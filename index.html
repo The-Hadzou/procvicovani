@@ -635,6 +635,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     o.firstChild.textContent = t; o.hidden = false;
   }
   function done(){ var o = document.getElementById("pdfWait"); if (o) o.hidden = true; }
+  // the overlay must never stay up: tap closes it once the file is made, and it hides when you come back to the page
+  document.addEventListener("click", function(e){ if (!busy && e.target.closest && e.target.closest("#pdfWait")) done(); });
+  window.addEventListener("pageshow", function(){ if (!busy) done(); });
+  window.addEventListener("focus", function(){ if (!busy) done(); });
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden && !busy) done(); });
   function tick(w){ return new Promise(function(r){ w.requestAnimationFrame(function(){ w.requestAnimationFrame(r); }); }); }
 
   async function make(){
@@ -694,8 +699,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       var name = (f.title || d.title || "vypisky").replace(/[\\/:*?"<>|]+/g, " ").trim() + ".pdf";
       undo.reverse().forEach(function(u){ u(); }); undo = [];
+      busy = false; done();
+      await tick(window);
       pdf.save(name);
-      done();
+      setTimeout(done, 1500);
     } catch (e) {
       undo.reverse().forEach(function(u){ try { u(); } catch (x) {} });
       overlay("PDF se nepodařilo vytvořit: " + e.message); setTimeout(done, 4000);
