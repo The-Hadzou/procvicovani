@@ -640,15 +640,21 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   window.addEventListener("pageshow", function(){ if (!busy) done(); });
   window.addEventListener("focus", function(){ if (!busy) done(); });
   document.addEventListener("visibilitychange", function(){ if (!document.hidden && !busy) done(); });
-  function tick(w){ return new Promise(function(r){ w.requestAnimationFrame(function(){ w.requestAnimationFrame(r); }); }); }
+  // wait for a repaint, but never forever: Safari on iPhone can pause animation frames in the embedded page
+  function tick(w){ return new Promise(function(r){ var t = setTimeout(r, 150); try { w.requestAnimationFrame(function(){ w.requestAnimationFrame(function(){ clearTimeout(t); r(); }); }); } catch (e) {} }); }
+  var stage = "", last = 0, dog = 0;
+  function step(t){ stage = t; last = Date.now(); }
+  function withTimeout(p, ms, what){ return Promise.race([p, new Promise(function(_, no){ setTimeout(function(){ no(new Error("vypršel čas (" + what + ")")); }, ms); })]); }
 
   async function make(){
     var f = typeof curFrame !== "undefined" ? curFrame : null;
     if (!f || !f.contentWindow || busy) return;
-    busy = true; overlay("Připravuji PDF…");
+    busy = true; overlay("Připravuji PDF…"); step("start");
+    clearInterval(dog);
+    dog = setInterval(function(){ if (busy && Date.now() - last > 30000) { clearInterval(dog); busy = false; overlay("PDF se nepodařilo vytvořit (zaseklo se: " + stage + "). Klepni pro zavření."); } }, 1000);
     var w = f.contentWindow, d = w.document, undo = [];
     try {
-      await tick(window); libs();
+      await tick(window); step("knihovny"); libs();
       // lay the page out at a fixed paper-like width
       var fs = f.getAttribute("style") || "";
       f.style.width = CW + "px"; f.style.right = "auto";
@@ -669,7 +675,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         e.setAttribute("style", (old ? old + ";" : "") + s);
         undo.push(function(){ old === null ? e.removeAttribute("style") : e.setAttribute("style", old); });
       });
-      w.scrollTo(0, 0); await tick(w); await tick(w);
+      step("rozložení stránky"); w.scrollTo(0, 0); await tick(w); await tick(w);
       var H = Math.ceil(d.documentElement.scrollHeight);
       // page breaks: never cut through a title block, paragraph, row, picture…
       var sel = ".pdf-keep,.keep,h1,h2,h3,h4,p,li,tr,figure,img,canvas,svg,.pair,.add,.ex,.eq,pre,blockquote,.quote,summary,dt,dd";
@@ -691,21 +697,33 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       }
       var pdf = new window.jspdf.jsPDF({unit: "mm", format: "a4", orientation: "portrait", compress: true});
       for (var i = 0; i < pages.length; i++) {
-        overlay("Připravuji PDF… strana " + (i + 1) + " z " + pages.length);
-        var c = await window.html2canvas(d.body, {scale: 2, x: 0, y: pages[i][0], width: CW, height: pages[i][1], windowWidth: CW, windowHeight: H,
-          scrollX: 0, scrollY: 0, backgroundColor: "#ffffff", useCORS: true, logging: false});
+        overlay("Připravuji PDF… strana " + (i + 1) + " z " + pages.length); step("strana " + (i + 1) + " z " + pages.length);
+        var c = await withTimeout(window.html2canvas(d.body, {scale: 2, x: 0, y: pages[i][0], width: CW, height: pages[i][1], windowWidth: CW, windowHeight: H,
+          scrollX: 0, scrollY: 0, backgroundColor: "#ffffff", useCORS: true, logging: false}), 25000, "strana " + (i + 1));
         if (i) pdf.addPage();
         pdf.addImage(c.toDataURL("image/jpeg", .8), "JPEG", MX, MY, PW - 2 * MX, (PW - 2 * MX) * pages[i][1] / CW, undefined, "FAST");
       }
       var name = (f.title || d.title || "vypisky").replace(/[\\/:*?"<>|]+/g, " ").trim() + ".pdf";
       undo.reverse().forEach(function(u){ u(); }); undo = [];
-      busy = false; done();
-      await tick(window);
-      pdf.save(name);
-      setTimeout(done, 1500);
+      step("ukládání"); busy = false; clearInterval(dog);
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (ios) {
+        // Safari on iPhone drops downloads that don't come straight from a tap, so let the user tap
+        var url = URL.createObjectURL(pdf.output("blob"));
+        overlay(""); var box = document.getElementById("pdfWait").firstChild;
+        box.innerHTML = '<p style="margin:0 0 12px">PDF je připravené.</p><a class="btn" id="pdfOpen" style="display:inline-block;padding:10px 18px;border-radius:6px;background:#2f4fb3;color:#fff;text-decoration:none" target="_blank" rel="noopener"></a><p style="margin:12px 0 0;font-weight:400;font-size:.9rem">Klepnutím mimo zavřeš.</p>';
+        var a = box.querySelector("#pdfOpen"); a.href = url; a.download = name; a.textContent = "Otevřít PDF";
+        a.addEventListener("click", function(e){ e.stopPropagation(); setTimeout(done, 300); });
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 600000);
+      } else {
+        done();
+        await tick(window);
+        pdf.save(name);
+        setTimeout(done, 1500);
+      }
     } catch (e) {
       undo.reverse().forEach(function(u){ try { u(); } catch (x) {} });
-      overlay("PDF se nepodařilo vytvořit: " + e.message); setTimeout(done, 4000);
+      clearInterval(dog); overlay("PDF se nepodařilo vytvořit (" + stage + "): " + e.message + ". Klepni pro zavření.");
     }
     busy = false;
   }
