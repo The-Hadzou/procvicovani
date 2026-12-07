@@ -235,7 +235,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Mřížka:</b> pomocná mřížka po metrech (přichytávání k ní se zapíná v záložce Mapa).</li>
     <li><b>Napojování ulic:</b> bod se sám přichytí k bodu nebo kamkoli na úsek jiné čáry (napojení do T). Když novou ulici začneš nebo skončíš na konci ulice stejné značky, spojí se s ní do jedné souvislé ulice (s jedním názvem a plynulými zatáčkami).</li>
     <li><b>Rohy:</b> hranaté = cesta se v bodě ostře zlomí; kulaté = cesta se v každém ohybu plynule stočí obloukem (poloměr zatáčky nastavíš v záložce Mapa). Klávesa <kbd>C</kbd>. Konce čar jsou vždy přesně v bodě, kam jsi je položil.</li>
-    <li><b>Pořadí:</b> vybraný prvek posuneš dopředu nebo dozadu (co leží nad čím) tlačítky v panelu vlevo nebo v záložce Prvky → Podle pořadí.</li>
+    <li><b>Pořadí:</b> plochy (park, areál, voda…) se samy dávají úplně dozadu, budovy nad ně, pak čáry a nahoře body. Vybraný prvek posuneš dopředu nebo dozadu (co leží nad čím) tlačítky v panelu vlevo nebo v záložce Prvky → Podle pořadí.</li>
     <li><b>Prvky</b> (záložka): seznam všeho nakresleného. 👁 skryje nebo zobrazí celou značku (třeba všechny budovy) nebo jeden prvek. Skryté prvky nebudou ani ve stažené mapě a legendě.</li>
     <li><b>👁 Náhled:</b> ukáže mapu přesně tak, jak se stáhne (bez pomůcek), a otevře záložku Prvky, kde můžeš zapnout jen některé části mapy a prvky. Žlutý pruh nad mapou vždy vypíše, co se do stažené mapy nedostane.</li>
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
@@ -339,7 +339,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 
   function defaults() {
     return { v: 1, center: null, scale: 5000, title: "", subtitle: "", author: "", place: "", year: String(new Date().getFullYear()),
-      show: { grid: true, num: true, bar: true, north: true, circle: true, mgrid: true, snap: false, lens: true, title: true, legend: true, tiraz: true }, round: false, rad: 20, snapv: 1, oc: 1,
+      show: { grid: true, num: true, bar: true, north: true, circle: true, mgrid: true, snap: false, lens: true, title: true, legend: true, tiraz: true }, round: false, rad: 20, snapv: 1, oc: 1, areav: 1,
       types: JSON.parse(JSON.stringify(LIB)), feats: [], libv: 2 };
   }
   var S;
@@ -348,7 +348,9 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   if (S.show.mgrid == null) { S.show.mgrid = true; S.show.snap = true; }
   if (S.show.lens == null) S.show.lens = true;
   if (S.round == null) S.round = false;
-  function kb(f) { if (f.k === "text") return 4e6; var t = null; for (var i = 0; i < S.types.length; i++) if (S.types[i].id === f.t) t = S.types[i]; return (t && t.kind === "area" ? 1 : t && t.kind === "line" ? 2 : 3) * 1e6; }
+  // pořadí vrstev: plochy kromě budov úplně vzadu (0), budovy (1), čáry (2), body (3), texty (4)
+  function kb(f) { if (f.k === "text") return 4e6; var t = null; for (var i = 0; i < S.types.length; i++) if (S.types[i].id === f.t) t = S.types[i];
+    if (t && t.kind === "area") return t.id === "budova" ? 1e6 : 0; return (t && t.kind === "line" ? 2 : 3) * 1e6; }
   function addLib() { if ((S.libv || 1) >= 2) return; var have = {}; S.types.forEach(function (t) { have[t.id] = 1; });
     LIB.forEach(function (t, i) { if (!have[t.id]) { var at = 0; S.types.forEach(function (x, j) { if (x.kind === t.kind) at = j + 1; }); S.types.splice(at, 0, JSON.parse(JSON.stringify(t))); } }); S.libv = 2; }
   addLib();
@@ -357,6 +359,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   if (S.rad == null) S.rad = 20;
   ["title", "legend", "tiraz"].forEach(function (k) { if (S.show[k] == null) S.show[k] = true; });
   if (!S.oc) { S.oc = 1; S.feats.forEach(function (f) { if (f.o == null) f.o = kb(f) + S.oc++; }); }
+  function areasBack() { if (S.areav || !S.oc) return; S.feats.forEach(function (f) { if (f.o >= 1e6 && f.o < 2e6 && f.t !== "budova") { var t = tById(f.t); if (t && t.kind === "area") f.o -= 1e6; } }); S.areav = 1; }
+  areasBack();
   if (!S.view) S.view = "draw"; if (S.op == null) S.op = 0.6; if (S.osm == null) S.osm = false;
   S.types.forEach(function (t) { if (t.id === "ulice2" && t.width === 1.6) t.width = 1; });
 
@@ -1145,7 +1149,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   $('[data-a2="preview"]').addEventListener("click", function () { setPreview(true); svgBox.scrollIntoView({ block: "nearest" }); });
   $("#file").addEventListener("change", function () {
     var f = this.files[0]; if (!f) return; var r = new FileReader();
-    r.onload = function () { try { var o = JSON.parse(r.result); if (o && o.format === "mapa-okoli-skoly") o = o.map; if (o.v !== 1 || !o.types || !o.feats) throw 0; S = o; sel = null; commit(); render(); refreshSide(); fillSettings(); if (S.show.lens == null) S.show.lens = true; if (S.round == null) S.round = false; if (!S.view) S.view = "draw"; if (S.op == null) S.op = 0.6; if (S.osm == null) S.osm = false; if (!S.hideT) S.hideT = {}; addLib(); palette(); syncBar(); $("#expMsg").textContent = "Kód mapy načten, můžeš pokračovat."; } catch (e) { $("#expMsg").textContent = "Tohle není soubor s kódem mapy (.mapa.json)."; } };
+    r.onload = function () { try { var o = JSON.parse(r.result); if (o && o.format === "mapa-okoli-skoly") o = o.map; if (o.v !== 1 || !o.types || !o.feats) throw 0; S = o; sel = null; commit(); render(); refreshSide(); fillSettings(); if (S.show.lens == null) S.show.lens = true; if (S.round == null) S.round = false; if (!S.view) S.view = "draw"; if (S.op == null) S.op = 0.6; if (S.osm == null) S.osm = false; if (!S.hideT) S.hideT = {}; if (!S.oc) { S.oc = 1; S.feats.forEach(function (f) { if (f.o == null) f.o = kb(f) + S.oc++; }); } areasBack(); addLib(); palette(); syncBar(); $("#expMsg").textContent = "Kód mapy načten, můžeš pokračovat."; } catch (e) { $("#expMsg").textContent = "Tohle není soubor s kódem mapy (.mapa.json)."; } };
     r.readAsText(f); this.value = "";
   });
 
