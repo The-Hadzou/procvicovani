@@ -1,0 +1,595 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{--bg:#f4f5f2;--surface:#fff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#2f6b3f;--accent-soft:#e1ede3;--grid:#e8eae4;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--fg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.6;
+ padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:2rem;align-items:start}
+.wrap.notoc{grid-template-columns:minmax(0,1fr);max-width:880px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:1.2rem} .toc{position:static!important}
+ body{font-size:1.05rem!important;padding-block:1.2rem 3rem!important} section{padding:1.2rem 1rem!important} h2{font-size:1.35rem!important}}
+@media (max-width:600px){table{min-width:0!important;font-size:.9rem!important} th,td{padding:.45rem .4rem!important} th{font-size:.72rem!important}}
+.toc summary{cursor:pointer;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:1.1rem;color:var(--accent)}
+.toc[open] summary::after{content:"–"}
+.toc[open] summary{margin-bottom:.5rem}
+.toc ul a{display:block;padding:.15rem 0}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:.4rem}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.lede p{margin:.3rem 0}
+.toc{position:sticky;top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.92rem}
+.toc strong{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.toc ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.toc li+li{margin-top:0}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);text-decoration:underline}
+main{display:grid;gap:1.5rem;min-width:0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);min-width:0;scroll-margin-top:1rem}
+h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.6rem;margin:0 0 .6rem;text-wrap:balance}
+h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.12rem;margin:1.6rem 0 .5rem;color:var(--accent)}
+h4{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.02rem;margin:1.2rem 0 .4rem}
+section>h3:first-of-type{margin-top:.8rem}
+p,li{max-width:68ch}
+p{margin:0 0 .8rem}
+ul,ol{padding-left:1.3rem;margin:0 0 .9rem}
+li+li{margin-top:.25rem}
+b,strong{font-weight:600}
+a{color:var(--accent)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;background:var(--accent-soft);padding:0 .3em;border-radius:3px}
+.tbl{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:1rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+blockquote{border-left:3px solid var(--accent);padding:.3rem 0 .3rem 1rem;font-style:italic;margin:1rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+.embed{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1rem 0;border-radius:0 4px 4px 0;font-size:1rem}
+.embed::before{content:"Obrázek";display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+footer{grid-column:1/-1;color:var(--muted);font-size:.9rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem}
+</style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Dějepis · výpisky</span><h1>Pravěk – příprava na test (archeologie, paleolit až eneolit)</h1></header><details class="toc" open><summary>Obsah</summary><ul><li><a href="#s1">Periodizace a důležitá data</a></li><li><a href="#s2">1. Co je pravěk a archeologie</a></li><li><a href="#s3">Spolupráce archeologie, experiment, datování a dějiny oboru</a></li><li><a href="#s4">2. Vznik a vývoj člověka</a></li><li><a href="#s5">3. Starší a střední doba kamenná (paleolit a mezolit)</a></li><li><a href="#s6">4. Mladší doba kamenná (neolit)</a></li><li><a href="#s7">5. Pozdní doba kamenná (eneolit)</a></li><li><a href="#s8">Slovníček pojmů A–Z</a></li><li><a href="#s9">Otázky na procvičení</a></li></ul></details><script>if(matchMedia("(max-width:860px)").matches)document.querySelector("details.toc").open=false;document.querySelectorAll(".toc a").forEach(function(a){a.addEventListener("click",function(){if(matchMedia("(max-width:860px)").matches)a.closest("details").open=false;});});</script><main><section id="s1"><h2>Periodizace a důležitá data</h2>
+<p>Pravěk trvá od starší doby kamenné (první lidé) do konce starší doby železné; další epochy se v Evropě řadí do rané doby dějinné (doba vzniku prvních států). Studuje ho <strong>prehistorie</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Období</th><th>Datace (př. n. l.)</th><th>Co si zapamatovat</th></tr></thead><tbody><tr><td><strong>Nejstarší paleolit</strong></td><td>3 500 000–1 000 000</td><td>východní Afrika, australopitékové a Homo habilis, Olduvajská rokle, štípání</td></tr><tr><td><strong>Starý paleolit</strong></td><td>1 000 000–300 000</td><td>člověk vzpřímený, pěstní klíny, oheň, šíření z Afriky do Evropy a Asie</td></tr><tr><td><strong>Střední paleolit</strong></td><td>300 000–40 000</td><td>neandertálci a nejstarší Homo sapiens, ledovec dosáhl maxima</td></tr><tr><td><strong>Mladý paleolit</strong></td><td>40 000–8000</td><td>Homo sapiens sapiens, umění (Lascaux, venuše), Dolní Věstonice, specializovaný lov</td></tr><tr><td><strong>Mezolit</strong> (střední doba kamenná)</td><td>8000–(místy) 3000</td><td>konec doby ledové, mikrolity, luk, pes, lovci a sběrači</td></tr><tr><td><strong>Neolit</strong> (mladší doba kamenná)</td><td>asi 9000 Přední východ; 5500–4000 střední Evropa</td><td>zemědělství, keramika, broušené nástroje, první vesnice</td></tr><tr><td><strong>Eneolit</strong> (pozdní doba kamenná)</td><td>4000–2200 střední Evropa</td><td>měď, oradlo, vůz, hornictví, megality, patriarchát, hradiště</td></tr></tbody></table></div>
+<h3>Vývoj člověka – data</h3>
+<div class="tbl"><table><thead><tr><th>Kdy</th><th>Kdo</th></tr></thead><tbody><tr><td>před 35 mil. let</td><td>egyptopitékus (nejstarší společný předek člověka a lidoopů)</td></tr><tr><td>před 17–16 mil. let</td><td>kenyapitékus (první skutečný lidoop)</td></tr><tr><td>před 11 mil. let</td><td>dryopitékové</td></tr><tr><td>před 3–4 mil. let</td><td>australopitékové (první hominidé)</td></tr><tr><td>asi 2,5 mil. let</td><td><strong>Homo habilis</strong> – člověk zručný, nejstarší pozůstatky člověka</td></tr><tr><td>2 mil. let</td><td><strong>Homo erectus</strong> – člověk vzpřímený</td></tr><tr><td>200 000 let</td><td><strong>Homo sapiens</strong> – člověk rozumný (neandertálci)</td></tr><tr><td>40 000 let</td><td><strong>Homo sapiens sapiens</strong> – člověk dnešního typu</td></tr></tbody></table></div>
+<h3>Další data, která se hodí</h3>
+<ul><li>kolem 25 000 př. n. l. – nejstarší keramické předměty (venuše z pálené hlíny), před více než 25 000 lety</li><li>kolem 15 000 př. n. l. – malby v jeskyni Lascaux</li><li>asi před 25 tisíci lety – Homo sapiens sapiens se rozšířil do Ameriky a Austrálie</li><li>před 6000 př. n. l. – kolonizační vlna z Turecka na západ (Balkán, pak dál do Evropy)</li><li>kolem 5500 př. n. l. – první zemědělci s lineární keramikou v Čechách a na Moravě</li><li>začátek 5. tisíciletí př. n. l. – rozpad kultury s lineární keramikou, vzniká kultura s vypíchanou keramikou</li><li>5. tisíciletí př. n. l. – vůz v Mezopotámii a Sýrii (v Evropě téměř současně)</li><li>3350–3100 př. n. l. – žil „Ötzi“ (ledovcová mumie z Hauslabova sedla)</li><li>1836 – Thomsen navrhl dělení pravěku na dobu kamennou, bronzovou a železnou</li><li>1953 – zahájen výzkum v Bylanech u Kutné Hory</li><li>1986 – objeven mladopaleolitický trojhrob v Dolních Věstonicích</li><li>1925 – objevena Věstonická venuše</li><li>1988 (1. 1.) – zákon o státní památkové péči č. 20/1987 Sb. začal platit</li></ul>
+</section><section id="s2"><h2>1. Co je pravěk a archeologie</h2>
+<p>Nejstarší příslušníci rodu Homo se objevili před více než třemi miliony let. <strong>Pravěk</strong> je nejstarší část dlouhého vývoje lidské společnosti: od starší doby kamenné, kdy Zemi osídlili první lidé, do konce starší doby železné.</p>
+<ul><li><strong>Prehistorie</strong> = historický obor, který se zabývá rekonstrukcí života dávno zaniklých společností (skládá „mozaiku“ pravěkého vývoje).</li><li><strong>Archeologie</strong> = věda, která vyhledává a zkoumá archeologické prameny; nejbližší spolupracovnice prehistorie.</li><li>Pro pravěk nemáme <strong>soudobé písemné prameny</strong>, proto se opíráme o prameny hmotné.</li><li><strong>Archeologické prameny jsou hmotné</strong> = všechny pozůstatky po činnosti pravěkých lidí. Předměty, které sloužily svým tvůrcům v každodenním životě, souhrnně nazýváme <strong>artefakty</strong>.</li></ul>
+<h3>Druhy archeologických pramenů</h3>
+<div class="tbl"><table><thead><tr><th>Pramen</th><th>Co to je / příklady</th></tr></thead><tbody><tr><td><strong>Pravěké sídliště</strong></td><td>soubor pozůstatků příbytků a dalších objektů; např. jámy (těžba materiálu na stavbu domu, později odpadní jámy s rozbitým nádobím a nástroji), zasypané hlínou</td></tr><tr><td><strong>Pohřebiště a hroby</strong></td><td>svědectví o zacházení s mrtvými = <strong>pohřební ritus</strong></td></tr><tr><td><strong>Místa těžby a výroby</strong></td><td>pravěké doly s hlubokými šachtami a štolami (kamenné suroviny, rudy), pozůstatky hromadné výroby keramiky nebo tavby železa</td></tr><tr><td><strong>Pole</strong></td><td>brázdy po orbě (dochovaly se např. pod mohylovými násypy)</td></tr><tr><td><strong>Mosty a komunikace</strong></td><td>dochovávají se zřídka</td></tr><tr><td><strong>Kultovní místa</strong></td><td>obřady související s představami pravěkých lidí a chápáním světa</td></tr><tr><td><strong>Hromadné nálezy – poklady</strong></td><td>soubory předmětů s výraznější hodnotou (typicky nalezené spíše náhodou)</td></tr><tr><td><strong>Ojedinělé (náhodné) nálezy</strong></td><td>objevené při terénních úpravách, stavbě, orbě</td></tr></tbody></table></div>
+<h3>Pohřební ritus</h3>
+<ul><li><strong>kostrový rit</strong> – pohřbeno nespálené tělo</li><li><strong>žárový rit</strong> – tělo před uložením do hrobu spáleno</li><li><strong>hroby ploché</strong> – jen zasypané, bez výraznějšího odlišení od okolního terénu</li><li><strong>mohyly</strong> – nad hrobem navršený hliněný násyp</li><li>Milodary jsou předměty vkládané do hrobu (na fotografii hrobu v učebnici jsou pohřbeni dva lidé současně a v hrobě jsou hliněné nádoby).</li></ul>
+<h3>Co archeologie umí a neumí</h3>
+<ul><li>Odpovídá spíše na otázku, <strong>jaké činnosti lidé vykonávali</strong>, než co si mysleli.</li><li>O pravěkém náboženství a mytologii víme velmi málo; stavby nebo předměty, kterým nerozumíme, se často označují jako <strong>kultovní</strong> (např. mohyly).</li></ul>
+<h3>Jak se prameny vyhledávají</h3>
+<ul><li>na polích a v lesích; snímkováním krajiny z nízko letícího letadla (<strong>letecká archeologie</strong>); potápěním v řekách, jezerech i mořích</li><li>na leteckých snímcích: soustavy tmavých skvrn a linie, vyšší vzrůst obilí na místech dávno překopaných a zasypaných humóznější půdou</li><li>při stavební činnosti, při skrývkách nadložních vrstev (povrchová těžba uhlí je pro archeology „ráj“), při hluboké orbě, těžbě písku nebo cihlářské hlíny</li></ul>
+<h3>Archeologický terénní výzkum</h3>
+<div class="tbl"><table><thead><tr><th>Typ výzkumu</th><th>Význam</th></tr></thead><tbody><tr><td><strong>systematický</strong></td><td>řeší rozsáhlejší problémy, hledá odpovědi na předem položené otázky, trvá i několik sezón</td></tr><tr><td><strong>předstihový (zjišťovací)</strong></td><td>zjišťuje, zda současná činnost (stavba, dálnice) neohrozí skryté objekty</td></tr><tr><td><strong>záchranný</strong></td><td>nález se objeví neočekávaně při zásahu do terénu; nutné nahlásit příslušnému archeologickému pracovišti a umožnit záchranu</td></tr></tbody></table></div>
+<ul><li><strong>Zákon o státní památkové péči</strong> č. 20/1987 Sb., platný od 1. 1. 1988 – nález se musí nahlásit.</li><li>Výzkum smějí provádět jen <strong>školení archeologové s oprávněním</strong>; soukromá osoba nesmí podnikat „vlastní vykopávky“.</li><li>Archeologické památky jsou <strong>společným dědictvím</strong> po našich dávných předcích; jejich poškození nebo zničení je <strong>trestné</strong>.</li><li>Po výzkumu se nálezy zpracují, ošetří konzervací v laboratořích a hlavně <strong>zdokumentují</strong> (popis, kresba, fotografie). Vybrané nálezy se vystavují v muzeích (v učebnici např. muzeum v Nussdorfu, Rakousko).</li></ul>
+</section><section id="s3"><h2>Spolupráce archeologie, experiment, datování a dějiny oboru</h2>
+<h3>Spolupráce archeologie s dalšími vědami</h3>
+<div class="tbl"><table><thead><tr><th>Obor</th><th>Čím pomáhá</th></tr></thead><tbody><tr><td><strong>dějepis</strong></td><td>zkoumání starověkých státních útvarů dává srovnání se soudobým pravěkým vývojem v Evropě</td></tr><tr><td><strong>etnologie (národopis)</strong></td><td>studuje kmeny a národnosti na nižším stupni vývoje; pomáhá při sociální organizaci, výrobě, použití předmětů (např. afričtí Křováci, australští domorodci žijící způsobem doby kamenné)</td></tr><tr><td><strong>numizmatika</strong></td><td>nejstarší platidla, ekonomika zaniklých společností</td></tr><tr><td><strong>srovnávací jazykověda</strong></td><td>vývoj jazyků na celém světě a jejich pravěké počátky</td></tr><tr><td><strong>dějiny umění</strong></td><td>nejstarší doklady pravěkého výtvarného projevu</td></tr><tr><td><strong>paleoantropologie</strong></td><td>vznik a vývoj člověka; vzezření pravěkých lidí, věk a pohlaví zemřelých, příčiny úmrtí, nemoci i léčení</td></tr><tr><td><strong>paleontologie</strong> a <strong>paleobotanika</strong></td><td>pravěká zvířata a rostlinstvo</td></tr><tr><td>další obory</td><td>výrobní postupy, druhy surovin na nástroje, způsoby jejich získávání</td></tr></tbody></table></div>
+<p>Pozor: nabízená řešení jsou jen <strong>pravděpodobná</strong>; skutečnost v pravěku mohla být úplně jiná (podobné předměty mohly mít odlišné použití).</p>
+<h3>Experiment</h3>
+<ul><li><strong>Experiment</strong> = pokus; v archeologii napodobování výrobních technik nebo použití konkrétních nástrojů.</li><li>Rekonstruují se pracovní nástroje pravěku a způsob jejich výroby, připravují se <strong>repliky</strong> pravěkých i mladších příbytků; používá se jen nářadí odpovídající danému období.</li><li>Aby byl experiment opravdu vědecký, musí dodržet řadu pravidel. Pouhé napodobování s fantazií je spíš <strong>pokus nebo hra</strong>, i když může vzbudit zájem o dějiny.</li></ul>
+<h3>Datování (chronologie)</h3>
+<p><strong>Chronologie</strong> = určování stáří archeologických památek.</p>
+<div class="tbl"><table><thead><tr><th>Druh</th><th>Co určuje</th><th>Metody</th></tr></thead><tbody><tr><td><strong>relativní chronologie</strong></td><td>co je starší a co mladší</td><td>pečlivé pozorování při terénním výzkumu</td></tr><tr><td><strong>absolutní chronologie</strong></td><td>skutečný letopočet</td><td>pomoc přírodních věd</td></tr></tbody></table></div>
+<ul><li><strong>Radiokarbonové datování (14C):</strong> rostliny přijímají z ovzduší radioaktivní uhlík 14C (vzniká působením kosmického záření), potravou se dostává do těl zvířat i lidí. Po smrti se 14C rozpadá na neradioaktivní 12C, <strong>poločas rozpadu 5730 let</strong>. Z poměru obou lze určit stáří organických látek. Nebylo přesné, protože množství 14C v pravěku nebylo konstantní (kolísání slunečního záření).</li><li><strong>Dendrochronologie:</strong> určování stáří pomocí <strong>letokruhů</strong> na dřevě (kmeny, trámy, sloupy). Stromy v jedné oblasti mají charakteristické ukládání letokruhů podle klimatu; křivky se na sebe navazují a vzniká <strong>srovnávací chronologická křivka</strong>. Ve Švýcarsku sestrojena až k roku <strong>4300 př. n. l.</strong>; umožňuje datování s přesností <strong>jednoho roku</strong>.</li><li><strong>Časová souvislost</strong> je doplněna <strong>souvislostí prostorovou</strong>. Nálezy a objekty příbuzné, trvající v určité době a na určitém území, shrnujeme pod pojem <strong>archeologická kultura</strong>. Názvy kultur se odvozují od charakteristického tvaru nádob, výzdoby nebo významné lokality.</li></ul>
+<h3>Dějiny archeologie – tři fáze</h3>
+<div class="tbl"><table><thead><tr><th>Období</th><th>Kdy</th><th>Co a kdo</th></tr></thead><tbody><tr><td><strong>starožitnické</strong></td><td>od počátků zájmu o nálezy do poloviny 19. stol.</td><td>hmotné prameny chápány jako kuriozity; zájem o mohyly a megality; 16. stol. zájem o památky, pražská sbírka pravěkých nálezů císaře <strong>Rudolfa II.</strong>; <strong>Josef Dobrovský</strong> – 1786 pohřební rit starých Slovanů; <strong>Jan Erazim Vocel</strong> – průkopník české archeologie, <em>Pravěk země české</em> (1866), 1850 první profesor archeologie na pražské univerzitě, 1854 časopis <em>Památky archeologické a místopisné</em> (vychází dodnes); <strong>C. J. Thomsen</strong> (dánský archeolog) – 1836 dělení na dobu kamennou, bronzovou a železnou</td></tr><tr><td><strong>archeologické</strong></td><td>polovina 19. stol. – první čtvrtina 20. stol.</td><td>podrobná analýza, archeologie se odpojila od dějepisu a sblížila s přírodními vědami; <strong>John Lubbock</strong> – rozdělil dobu kamennou na starší (paleolit) a mladší (neolit); <strong>Oskar Montelius</strong> (Švéd) – typologická metoda; v Čechách univerzitní škola (<strong>Niederle, Buchtela, Matiegka</strong>; <em>Rukověť české archeologie</em>, 1910) × muzejní (<strong>J. L. Píč</strong>); <strong>Inocenc Ladislav Červinka</strong> – <em>Morava za pravěku</em> (1902), časopis <em>Pravěk</em> (1903); <strong>Karel Absolon</strong> – Dolní Věstonice, jeskyně Pekárna</td></tr><tr><td><strong>prehistorické</strong></td><td>od 1. světové války</td><td>všestranná prehistorická analýza, rozbor všech souvislostí včetně vztahu člověka a přírodního prostředí; <strong>Vere Gordon Childe</strong> – teorie neolitické revoluce; po 2. světové válce rozvoj výzkumných prací i programu historické analýzy a syntézy</td></tr></tbody></table></div>
+</section><section id="s4"><h2>2. Vznik a vývoj člověka</h2>
+<p>Jedna část paleoantropologie se zabývá <strong>antropogenezí</strong> = studiem vývojové linie směřující od živočišných předchůdců člověka k formě <strong>Homo</strong>. Paleoantropologie má k dispozici kostěné pozůstatky z mnoha jedinců, někdy je však jedinec zastoupen jen malou částí kostry.</p>
+<h3>Vývojová řada (od nejstarších)</h3>
+<div class="tbl"><table><thead><tr><th>Kdo</th><th>Kdy / kde</th><th>Znaky</th></tr></thead><tbody><tr><td><strong>egyptopitékus</strong></td><td>před 35 mil. let, Egypt</td><td>primát vážící 5–6 kg; nejstarší společný předek člověka a antropoidních opic (lidoopů); pohyboval se po čtyřech ve stromech tropického pralesa, živil se ovocem</td></tr><tr><td><strong>kenyapitékus</strong></td><td>před 17–16 mil. let, východní Afrika</td><td>první skutečný lidoop; nový prvek = zesílená sklovina na povrchu zubů</td></tr><tr><td><strong>dryopitékové</strong></td><td>asi před 11 mil. let</td><td>první, kdo vyměnil Afriku za nové území (spojení Afriky s Eurasií); tlupy v korunách stromů, váha kolem 35 kg</td></tr><tr><td><strong>australopitékové</strong></td><td>před 3–4 mil. let</td><td><strong>první hominidé</strong>; jméno = „jižní opice“ (nevyjadřuje zemi původu)</td></tr><tr><td><strong>Homo habilis</strong> (člověk zručný)</td><td>asi 2,5 mil. let, oblast jezera Turkana (Keňa)</td><td>mozek 640–800 cm³; <strong>první výrobce v dějinách lidstva</strong> – štípáním a otloukáním vyráběl jednoduché kamenné a kostěné nástroje</td></tr><tr><td><strong>Homo erectus</strong> (člověk vzpřímený)</td><td>před 2 mil. let</td><td>mozek 775–1225 cm³; kratší obličejová část, mohutné nadočnicové oblouky</td></tr><tr><td><strong>Homo sapiens</strong> (člověk rozumný) vč. <strong>neandertálců</strong></td><td>asi před 200 tis. let</td><td>poddruhy; neandertálci pojmenováni podle naleziště Neanderthal v Německu</td></tr><tr><td><strong>Homo sapiens sapiens</strong></td><td>před 40 tis. let</td><td>člověk dnešního typu; dokončen tělesný vývoj</td></tr></tbody></table></div>
+<h3>Australopitékové podrobněji</h3>
+<ul><li><strong>Australopithecus afarensis</strong> – nejstarší; nálezy v Etiopii a Tanzanii; dlouhá nízká lebka, mozek asi 380–450 cm³; žil na rozhraní lesů a savany.</li><li><strong>Australopithecus africanus</strong> – opouštěl les, pohyboval se více po dvou dolních končetinách, asi 1,5 m vysoký, průměrně 50 kg. Nejznámější nález: <strong>taungské dítě</strong> (naleziště Taung, jižní Afrika).</li><li>Další druhy: Keňa, Jihoafrická republika, Tanzanie.</li><li><strong>Homo habilis</strong> – kostra pánve a dolních končetin již téměř shodná se současnou podobou.</li></ul>
+<h3>Homo erectus</h3>
+<ul><li>Rozšířil se z Afriky do Asie a později do Evropy (v době 1,5–1 mil. let).</li><li>Nálezy: <strong>Jáva</strong> (<em>Pithecanthropus erectus</em>), <strong>Čína</strong> (<em>Sinanthropus pekinensis</em>).</li><li>Na našem území doložen nástroji z <strong>Prahy-Sedlce, Přezletic u Prahy a Stránské skály u Brna</strong>.</li></ul>
+<h3>Neandertálci a Homo sapiens</h3>
+<ul><li>Dříve považováni za samostatnou fázi vývoje, nyní uznáni za <strong>variantu současného člověka</strong>.</li><li>Menší postava, velmi robustní kostra, mozek 1300–1640 cm³ (v průměru <strong>větší než dnešní člověk</strong>), silný chrup a mohutné nadočnicové valy.</li><li><strong>Příčina zániku není jasná:</strong> hromadná epidemie, přírodní katastrofa, nebo splynutí s vývojově pokročilejšími populacemi Homo sapiens sapiens.</li><li>Nejrychlejší rozvoj kultury kolem Středozemního moře: dokonalejší kamenné nástroje (škrabadla, drasadla, býchy, jemnější hroty, rydla), jejichž ostří se upravovalo <strong>retušováním</strong>; metoda <strong>trasologie</strong> určuje způsob použití.</li></ul>
+<h3>Homo sapiens sapiens</h3>
+<ul><li>Před 40 tisíci lety, v průběhu poslední doby ledové, dokončen tělesný vývoj.</li><li>Za místo vzniku se považuje <strong>střední Evropa a jihozápadní Asie</strong>; velmi brzy se rozšířil i do ostatních území.</li><li>Na nějaký čas soužití nebo střet s neandertálci.</li><li>Asi před <strong>25 tisíci lety</strong> se rozšířil do <strong>Ameriky a Austrálie</strong> přes pevninské mosty (po zvýšení hladiny moří byli potomci – Indiáni, austrálci – izolováni až do objevení Evropany).</li><li>Působením místních podmínek vznikly jednotlivé <strong>rasy</strong> (běloši, černoši, mongoloidi apod.).</li></ul>
+<h3>Lebky z obrázku 5</h3>
+<ol><li>„taungské dítě“ (<em>Australopithecus africanus</em>)</li><li>lebka „člověka 1470“ (Keňa, 1972; Homo habilis)</li><li><em>Homo erectus</em></li><li>archaický <em>Homo sapiens</em> (velký nadočnicový val, nízké čelo, zakulacený týl)</li><li>neandertálská žena z jeskyně Tabún na hoře Karmel (Izrael)</li><li><em>Homo sapiens sapiens</em>, lebka muže z Předmostí u Přerova</li></ol>
+<h3>Schéma nadčeledi Hominoidea</h3>
+<p>Nadčeleď <strong>Hominoidea</strong> se dělí na čeleď <strong>Pongidae</strong> (úzkonosé opice, gibon, orangutan, gorila, šimpanz) a čeleď <strong>Hominidae</strong> (člověk). Ve vývoji jsou zakresleny rody Aegyptopithecus, Dryopithecus, Ramapithecus, Proconsul, <em>Australopithecus</em> (afarensis, africanus, robustus, boisei, crassidens), <em>Homo habilis</em>, <em>Homo erectus</em>, <em>Homo sapiens neanderthalensis</em> a <em>Homo sapiens sapiens</em>. Časová osa vlevo: 40 – 25 – 12 – 2 – 0 mil. let.</p>
+<h3>Pojmy</h3>
+<ul><li><strong>Homo</strong> – v zoologickém systému rod z čeledi lidí (Hominidae); charakterizován rozvojem mozku a ruky schopné práce; zahrnuje všechny fosilní formy člověka a všechny současné populace.</li><li><strong>Trasologie</strong> – sledování stop opotřebení ostří pravěkých kamenných nástrojů pod mikroskopem; přesnější určení funkce nástrojů.</li></ul>
+</section><section id="s5"><h2>3. Starší a střední doba kamenná (paleolit a mezolit)</h2>
+<p>Vývoj rodu Homo proběhl v nejstarší a nejdelší etapě dějin lidstva. Začala zhruba před 3–4 mil. let a nazýváme ji <strong>starší doba kamenná (paleolit)</strong>. Vznikala <strong>lidská kultura</strong> = soubor hmotných a duchovních hodnot vytvářených lidskými pospolitostmi ve všech sférách činnosti.</p>
+<ul><li>Lidé zůstávali závislí na přírodě: základem obživy byl <strong>lov a rybolov, sběr plodin a drobných živočichů</strong>.</li><li>Toto hospodářství se nazývá <strong>kořistnické (přisvojovací, nevýrobní)</strong>; způsob života neznamenal výraznější zásah do přírody.</li><li><strong>Paleolit</strong> trval od sklonku třetihor po celou starší část čtvrtohor, mladší části čtvrtohor odpovídá <strong>mezolit</strong>.</li><li><strong>Klima:</strong> střídání <strong>dob ledových</strong> (průměrné teploty v Evropě o 10 °C nižší než dnes) a <strong>dob meziledových</strong> (až o 3 °C vyšší než dnes); měnila se fauna a flóra.</li></ul>
+<h3>Členění paleolitu</h3>
+<div class="tbl"><table><thead><tr><th>Fáze</th><th>Tvůrce kultury</th><th>Nálezy a znaky</th></tr></thead><tbody><tr><td><strong>nejstarší paleolit</strong></td><td>australopitékové, Homo habilis (člověk zručný)</td><td>nejdelší a nejméně poznaná fáze; východní Afrika; <strong>Olduvajská rokle</strong> (Tanzanie): kosti australopiteků i člověka zručného, primitivní kamenné nástroje, pozůstatek nejstaršího obydlí (kruhovitě uspořádané lávové balvany); krátkodobá tábořiště; nástroje = úštěpy a sekáče z valounů vzniklé vzájemným otloukáním, technika <strong>štípání</strong>; na sklonku vystřídal člověka zručného člověk vzpřímený a osídlení se šířilo z Afriky do Středomoří</td></tr><tr><td><strong>starý paleolit</strong></td><td>Homo erectus (člověk vzpřímený)</td><td>velké ochlazení, skandinávský ledovec dosáhl ve střední Evropě maximálního rozšíření (<strong>morény</strong>, pazourkové hlízy pro štípané nástroje); hrubé úštěpy, <strong>pěstní klíny</strong>; člověk uměl <strong>používat oheň</strong>, stavěl jednoduché příbytky; lovil drobnou zvěř, ryby, ptáky, koně, jeleny, lesní slony, bizony, tury; nálezy Přezletice u Prahy</td></tr><tr><td><strong>střední paleolit</strong></td><td>konec člověka vzpřímeného, poté nejstarší Homo sapiens a <strong>neandertálci</strong></td><td>úštěpy z předem upravených <strong>jader</strong>, stále i pěstní klíny; <strong>specializovaný lov</strong> (sobi na severu, medvědi v Alpách, jinde hlavně mamuti); rostlinná složka sběrem; bydleli v jeskyních a primitivních chatách; <strong>medvědí kult</strong> (kostry medvědů uložené v jeskyních); první <strong>rituální pohřby s milodary</strong></td></tr><tr><td><strong>mladý paleolit</strong></td><td>Homo sapiens sapiens</td><td>viz níže</td></tr></tbody></table></div>
+<p><strong>Pěstní klín</strong> = univerzální nástroj starého a středního paleolitu; srdcovitý tvar, dobrá držení v pěsti; řezání, sekání, lov, dělení zvěře, vyhrabávání kořenů, mohl být i zbraň.</p>
+<p><strong>Doklady rituálních pohřbů ve středním paleolitu:</strong> Srbsko (doklady lidojedství), Irák (hrob se zrnky květinových pylů), Uzbekistán (chlapec obložený pěti páry rohů kozorožce).</p>
+<h3>Mladý paleolit</h3>
+<ul><li>Zrychlení vývoje; nositelem kultury <strong>člověk současného typu</strong> (Homo sapiens sapiens), biologicky rovnocenný s dnešním člověkem.</li><li>Nejvyspělejší vývoj v jihovýchodní a střední Evropě a na Předním východě.</li><li><strong>Čepelová technika:</strong> z jader se připravovaly velmi dlouhé, úzké štípané <strong>čepele</strong> s mnohem delším ostřím. Z nich <strong>škrabadla</strong> (kůže), <strong>hroty</strong> (lov), <strong>rydla</strong> a <strong>vruby</strong> (dřevo, kost), <strong>vrtáky</strong>.</li><li>Suroviny: dobře štěpné horniny (pazourek, obsidián, křemenec); chyběly-li, dovážely se i z dálky.</li><li>Lidé žili v pevnějších skupinách, hovořili plně <strong>artikulovanou řečí</strong>.</li><li><strong>Specializovaný lov</strong> velkých zvířat – lovecké skupiny postupovaly za stády; muži používali <strong>oštěp</strong>, na konci mladého paleolitu i <strong>luk a šípy</strong>; <strong>ženy a děti sbíraly</strong> rostlinnou potravu.</li><li>Dlouhodobější tábořiště jen tam, kudy stáda opakovaně procházela – <strong>Dolní Věstonice</strong> na jižní Moravě.</li><li>Příbytky: jeskyně, skalní převisy, <strong>zahloubené chaty</strong> z mamutích kostí a dřevěných kůlů s napnutými kůžemi; uvnitř velké ohniště (Dolní Věstonice, Předmostí u Přerova).</li><li><strong>Dolní Věstonice – trojhrob:</strong> mladopaleolitický trojhrob objevený 1986; hrob tří jedinců, ozdoby z mamutoviny, zvířecí zuby, červené barvivo (symbolika života). K hrobu se váže i odvážná hypotéza o mladé rodičce zemřelé při nezdařeném porodu (podrobnosti si dohledej v učebnici, strana 16).</li></ul>
+<h3>Počátky umění v mladém paleolitu</h3>
+<ul><li><strong>Umělecké (estetické) cítění:</strong> jeskynní malby (severní Španělsko, jižní Francie – <strong>Altamira, Lascaux</strong>), rytiny a plastiky. Malby většinou zobrazují lovnou zvěř (koně, zubry/bizony, mamuty, nosorožce); někdy zvíře zasažené zbraní nebo doprovázené značkami. Mají patrně <strong>magický, kouzelný význam</strong> (lovecké kouzlo, úspěch lovu).</li><li><strong>Lascaux (Francie):</strong> kolem roku <strong>15 000 př. n. l.</strong> nádherné malby zvířat; v okolí dnes odhaleno kolem 200 jeskyní s malbami a rytinami; jeskyně sloužily jako posvátná místa.</li><li><strong>Malba šamana</strong> (kouzelníka) s nohama bizona, postavou člověka a parohy na hlavě = souvislost umění s náboženskými představami.</li><li><strong>Venuše</strong> = sošky převážně nahých žen se zdůrazněním ženských znaků (Francie, Rakousko, Slovensko, Ukrajina). Nejznámější <strong>Věstonická venuše</strong> – objevena <strong>1925</strong> v Dolních Věstonicích, jen <strong>111 mm</strong> vysoká, z <strong>pálené hlíny</strong> (první keramický předmět v dějinách, před více než <strong>25 000 lety</strong>). Zdůvodnění: <strong>kult ženy – matky, zachovatelky života</strong> a plodnosti.</li><li><strong>Pálená hlína:</strong> figurky zvířat a lidí; z mamutoviny např. <strong>hlavička ženy</strong> (Dolní Věstonice, 4,8 cm).</li></ul>
+<h3>Mezolit – střední doba kamenná</h3>
+<ul><li>Začíná asi před <strong>8000 lety</strong>; znamená <strong>závěr kořistnického způsobu života</strong> – lov a sběr byl jediným zdrojem obživy. Konec není jednotný (postupně převládal nový výrobní způsob); někde se lovci a sběrači udrželi dodnes.</li><li>Po skončení doby ledové se oteplilo: <strong>lesy a lesostepi</strong> nahradily tundru. Zvířata se rozptýlila a lovecké skupiny už nemusely putovat za stády → menší skupiny, lov v lese; velký význam sběr plodů, ořechů, lesních rostlin.</li><li><strong>Mikrolity</strong> = drobné hrotky geometrických tvarů (trojúhelníky, lichoběžníky), z nichž se skládala ostří nástrojů; luk patřil mezi základní zbraně (dále kopí, <strong>harpuna, bumerang</strong>). Sídliště často u vod (později zatopená → zachování organických předmětů).</li><li><strong>Pes</strong> = první domácí (ochočené) zvíře, patrně již v této době.</li><li>Shrnutí: mezolit znamenal pokračování předchozího vývoje za změněných přírodních podmínek; velké proměny na člověka teprve čekaly.</li></ul>
+<h3>Pojmy k paleolitu</h3>
+<ul><li><strong>Pěstní klín</strong> – viz výše.</li><li><strong>Venuše</strong> – soška nahé ženy s výrazně zdůrazněnými ženskými znaky (Francie, Rakousko, Slovensko, Ukrajina).</li><li><strong>Milodary</strong> – předměty ukládané do hrobu (zbraně, ozdoby, keramika, patrně i potrava).</li><li><strong>Plastika</strong> – drobný umělecký výrobek (soška člověka nebo zvířete).</li></ul>
+</section><section id="s6"><h2>4. Mladší doba kamenná (neolit)</h2>
+<p>Ve starší a střední době kamenné nikdy nedošlo k překročení původního <strong>kořistnického hospodaření</strong>: člověk nedokázal přírodu ovládnout tak, aby mu pravidelně a cíleně poskytovala živočišnou i rostlinnou obživu. Proto se <strong>změna způsobu hospodaření po objevu zemědělství</strong> považuje za jednu z nejvýznamnějších událostí v dějinách lidstva.</p>
+<h3>Neolitická revoluce</h3>
+<ul><li>Kvůli výrazným kvalitativním změnám se o mladší době kamenné hovoří jako o <strong>neolitické revoluci</strong> (teorii formuloval <strong>V. G. Childe</strong>).</li><li>Nejdřív k ní došlo na <strong>Předním východě</strong> (jih Malé Asie, syropalestinská oblast, jižní pobřeží Kaspického moře = <strong>úrodný půlměsíc</strong>) na přelomu <strong>10. a 9. tisíciletí př. n. l.</strong>; poté na Dálném východě (Čína, Mongolsko) a ve Střední Americe a severu Jižní Ameriky (mezi Mexikem a Peru).</li><li>Hranice mezi <strong>kořistnickým (přisvojovacím)</strong> a <strong>produktivním (výrobním) hospodařením</strong> nebyla ostrá; vznik nového způsobu života byl ve srovnání se starší dobou kamennou <strong>velmi krátký</strong>.</li><li>Podílely se změny klimatu po ústupu ledovce; první pole vznikala u vodních zdrojů v blízkosti divoce rostoucích obilnin.</li></ul>
+<h3>Počátky zemědělství a chovu</h3>
+<ul><li>Sběrači divoce rostoucích obilnin (<strong>pšenice, ječmen</strong>) si zásoby odnášeli do táboříšť; zrno bylo trvanlivé. Místo sběru začala vznikat <strong>malá obilní políčka</strong> v předem zvolených polohách.</li><li><strong>Domestikace (zdomácnění)</strong> – nejčastěji <strong>ovce, kozy</strong> (též gazely, antilopy); stádní zvířata respektují silnějšího vůdce a člověk převzal jeho úlohu.</li><li>Nové nástroje: <strong>kamenné čepelky</strong> (obsidián, pazourek) vkládané do dřevěných, kostěných nebo parohových rukojetí = <strong>primitivní srpy</strong> (upevněné smolou); <strong>hlazené (broušené) nástroje</strong> z měkčích hornin – <strong>sekery, tesly</strong> (ostří kolmo k ose topůrka) na těžbu a opracování dřeva; broušení na pískovcových brouscích; <strong>vrtání</strong> broušených nástrojů kvůli násadě; <strong>ruční kamenné dvoudílné mlýnky</strong> na drcení zrna.</li><li><strong>První hliněné (vypálené) nádoby</strong> – nutné pro skladování a vaření.</li><li><strong>Nové příbytky:</strong> první pevné příbytky, zprvu podobné stanům, později kruhové hliněné stavby s pevnou podlahou; vrchol – cihly ze sušené hlíny (<strong>vepřovice</strong>).</li><li><strong>Tkaní:</strong> schopnost vyrábět tkaniny na jednoduchých <strong>vertikálních stavech</strong>; pěstovaly se textilní plodiny <strong>len a konopí</strong>; doklady: hliněná závaží a <strong>přesleny</strong> (dvoukuželovité předměty pro navíjení nití na vřeteno).</li></ul>
+<h3>Neolitická kolonizace</h3>
+<ul><li><strong>Usedlý způsob života</strong> a dostatek obživy vedly k nárůstu počtu obyvatelstva. Přelidnění na Předním východě → lidé museli hledat nová území → <strong>kolonizace</strong> (záměrné osidlování prázdného území novým obyvatelstvem) do všech stran.</li><li>Kolonizační vlna z východu (Turecko) na západ dospěla před rokem <strong>6000 př. n. l.</strong> do Řecka; odtud přes Balkán do nitra Evropy. Vedle „suché“ cesty existovala i <strong>„mokrá cesta“</strong> přes ostrovy v Egejském moři (čluny vydlabané z jednoho kmene, s zvířaty a obilím).</li><li><strong>Jericho</strong> (Palestina) – jedna z nejstarších lokalit; výhodná poloha, obchod se solí a asfaltem z Mrtvého moře; opevněné sídliště s kamennou hradbou a věží (8. tisíc. př. n. l.), odhad asi 3000 obyvatel.</li></ul>
+<h3>České země v mladší době kamenné</h3>
+<ul><li>Kolem roku <strong>5500 př. n. l.</strong> se první zemědělci objevili ve střední Evropě, tedy i na našem území: <strong>kultura s lineární keramikou</strong> (nádoby zdobené rytými liniemi). Kolonizační proud přišel z východního a jižního Slovenska, do Čech a na Moravu (osídlení vázáno na příznivé přírodní podmínky, úrodné půdy – spraše).</li><li>Lineární keramika se vyráběla <strong>v ruce bez hrnčířského kruhu</strong> a vypalovala se v zahloubených ohništích a později v hrnčířských pecích.</li><li>Nejdůležitější lokality: <strong>Bylany u Kutné Hory</strong> (výzkum od 1953, od 1955 dlouhodobý systematický plošný výzkum; spraše dobře zachovaly půdorysy a sídliště nebylo později zničeno), <strong>Březno u Loun</strong>, <strong>Mohelnice u Zábřehu</strong>.</li><li>Začátkem 5. tisíciletí př. n. l. se jednota lineární keramiky rozpadla. V Čechách pokračovala <strong>kultura s vypíchanou keramikou</strong> (výzdoba vpichy); na jihovýchodě vznikl <strong>lengyelský (lendělský) komplex</strong> (západní Maďarsko, jihozápadní Slovensko, jižní Morava), jehož sídliště obsahují mohutné kruhové kultovní stavby – <strong>rondely</strong>. K lengyelské kultuře patří <strong>antropomorfní nádoby</strong> (Svodín, SR); k moravské malované keramice ženské hliněné sošky – idoly (Hluboké Mašůvky).</li><li>Vypíchaná keramika: první <strong>žárové</strong> pohřby (Miskovice u Kutné Hory, Plotiště nad Labem, Praha-Bubeneč); lineární keramika: pohřby <strong>nespálených těl</strong> (Vedrovice u Moravského Krumlova).</li></ul>
+<h3>Domy a vesnice (kultura s lineární keramikou)</h3>
+<div class="tbl"><table><thead><tr><th>Prvek</th><th>Popis</th></tr></thead><tbody><tr><td><strong>dům</strong></td><td><strong>dlouhý neolitický dům</strong>, orientace zhruba sever–jih; <strong>pět podélných řad kůlů</strong>; sedlová střecha (středová řada nesla hřeben); stěny propletené proutím a omazané hlínou (jámy u stěn = zdroj hlíny, později odpadní jámy); rozdělený příčně na <strong>tři prostory</strong>; šířka <strong>6–7 m</strong>, délka různá</td></tr><tr><td><strong>velikost domů</strong></td><td>jednorodinné asi 8 m; dvoj-/třírodinné 15–22 m; největší až 45 m (shromaždiště vesnice při událostech nebo ohrožení)</td></tr><tr><td><strong>vesnice</strong></td><td><strong>6–10 domů</strong>; kolem 50 dospělých osob; v domě 2–3 rodiny; obyvatelé příbuzní = <strong>rod</strong> (společná půda, rovnoměrné dělení výnosů); dcery zůstávaly v domě, synové se stěhovali</td></tr><tr><td><strong>pole</strong></td><td>v sousedství osady; půda získávána <strong>žďářením</strong>; bez hnojení se vyčerpala → zakládala se nová pole</td></tr><tr><td><strong>plodiny</strong></td><td>především <strong>pšenice</strong>, též <strong>hrách a čočka</strong>; obilí se uchovávalo v <strong>obilních silech</strong> (kruhové jámy vymazané hlínou a vypálené)</td></tr><tr><td><strong>chov</strong></td><td><strong>hovězí dobytek</strong> (převažuje), ovce, kozy, prase; lov málo významný</td></tr><tr><td><strong>suroviny</strong></td><td>kámen na štípané nástroje dovážen z Německa, Polska; současně <strong>sůl</strong></td></tr></tbody></table></div>
+<p>Neolit shrnutí: <strong>mladší dobou kamennou začíná období, kdy se člověk vymanil ze závislosti na přírodě a stal se zemědělcem</strong>, získával zkušenosti a měnil neobdělanou zemi v kulturní krajinu.</p>
+<h3>Pojmy k neolitu</h3>
+<ul><li><strong>Kolonizace</strong> – záměrné osidlování prázdného území novým obyvatelstvem.</li><li><strong>Žďáření</strong> – vypalování porostu za účelem získání půdy pro pěstování plodin.</li><li><strong>Rondel</strong> – stavba kruhového nebo elipsovitého půdorysu ohrazená příkopem s průchody do čtyř světových stran, případně dřevěnou hradbou z kůlů.</li></ul>
+<h3>Důležitá data</h3>
+<ul><li>asi 9000 př. n. l. – počátky neolitu na Předním východě</li><li>5500–4000 př. n. l. – neolit ve střední Evropě</li></ul>
+</section><section id="s7"><h2>5. Pozdní doba kamenná (eneolit)</h2>
+<p>Po převratné epoše mladší doby kamenné, kdy velká část lidstva přešla k produktivnímu hospodářství, přišlo období nazývané <strong>pozdní doba kamenná – eneolit</strong> (jihovýchodní, střední a východní Evropa vč. našeho území).</p>
+<div class="tbl"><table><thead><tr><th>Název</th><th>Kde se používá</th></tr></thead><tbody><tr><td><strong>eneolit</strong></td><td>jihovýchodní, střední a východní Evropa</td></tr><tr><td><strong>chalkolit</strong></td><td>Středomoří</td></tr><tr><td><strong>pozdní mladší doba kamenná / pozdní neolit</strong></td><td>Německo a Skandinávie</td></tr></tbody></table></div>
+<ul><li>Význam eneolitu není jen v novém materiálu – <strong>mědi</strong>, ale v celé řadě jevů včetně mnohem větší početnosti archeologických kultur.</li><li>Eneolit není jen přechodné období mezi neolitem a dobou bronzovou, ale <strong>modernější etapa výrobního hospodářství</strong>.</li><li>Podařilo se vyrobit <strong>nadprodukt</strong> (část potravy přebývající nad množstvím nutným k obživě) → vznik a rozvoj <strong>společenské dělby práce</strong>.</li></ul>
+<h3>Přední východ × Evropa</h3>
+<div class="tbl"><table><thead><tr><th>Přední východ</th><th>Evropa</th></tr></thead><tbody><tr><td>příznivé klima, <strong>umělé zavlažování</strong> → větší výnosy</td><td>podnebí <strong>drsnější</strong>, žádné mimořádné výnosy</td></tr><tr><td>nadprodukt živí <strong>řemeslníky a obchodníky</strong></td><td>žádná velká sídliště ani zvýšená koncentrace obyvatel</td></tr><tr><td>koncentrace obyvatel, <strong>nevýrobní skupiny</strong> (kněží, úředníci, bojovníci)</td><td>účast všech jedinců na opatřování obživy → <strong>méně ostré společenské protiklady</strong></td></tr><tr><td>vedoucí vrstvy, majetkové rozdíly, sídliště městského typu</td><td>pomalejší, pozitivní vývoj osídlení</td></tr><tr><td><strong>chrámy</strong>, základní kult = <strong>kult plodnosti</strong></td><td></td></tr><tr><td>vysoká úroveň zpracování mědi; koncem 4. tisíciletí <strong>města</strong> = zárodky městských států</td><td></td></tr></tbody></table></div>
+<h3>Oradlo a vůz</h3>
+<ul><li><strong>Oradlo</strong> = dřevěný hák tažený zapřaženými dobytčaty; vyžadovalo zvýšený <strong>podíl mužské síly</strong>; poprvé na <strong>Předním východě</strong>, odtud se šířilo do střední Evropy.</li><li><strong>Přímé doklady orby:</strong> <strong>stopy brázd</strong> pod mohylovými násypy (severozápadní Německo, Dánsko, Anglie).</li><li><strong>Nepřímé doklady:</strong> hliněné i měděné plastiky dobytčat v zápřahu, dřevěná <strong>jařma</strong> (jho = prostředek ke spojení zvířat s oradlem), rituální pohřby dobytčat, hovězí lebky s rohy se stopami namáhání v zápřahu. Doklady orby nalezeny překvapivě spíše v <strong>okrajových oblastech</strong> evropských zemědělských populací.</li><li><strong>Vůz</strong> (čtyřkolý, plná kola) – Mezopotámie a Sýrie v <strong>5. tisíciletí př. n. l.</strong>, téměř současně v Evropě; doloženo nálezy plných dubových kol a hliněných modelů vozu. Vůz tažený dobytčaty, sloužil k zemědělským pracím i dopravě dřeva a surovin i osob.</li></ul>
+<h3>Metalurgie mědi</h3>
+<ul><li>V eneolitu objeven nový materiál – <strong>kov</strong>. Z Předního východu se šířila znalost <strong>metalurgie</strong> = získávání kovu z rudy.</li><li>Prvním známým kovem (vedle vzácného zlata a stříbra) se stala <strong>měď</strong>. Zpočátku přírodní měď (plíšky, hrudky), později <strong>hutnění</strong> = tavba měděné rudy.</li><li>Doložena výzkumy rudných dolů v Bulharsku a dolním Podunají. Hotové výrobky: těžké <strong>sekery a sekeromlaty</strong>.</li><li><strong>Varna (Bulharsko)</strong> – rozsáhlé pohřebiště (gumelnický kulturní komplex): v desítkách kostrových i symbolických (bez nebožtíka) hrobů šperky ze zlata (téměř <strong>2000</strong> kusů, <strong>přes 5 kg</strong>), měděné nástroje, mramorové nádobky, malovaná keramika; sekeromlaty s topůrkem obaleným zlatým plechem. Doklad prohlubování rozdílů ve společnosti; podobný vývoj v Maďarsku a na Slovensku.</li><li><strong>Střední Evropa:</strong> zpočátku nedostatek mědi → hojné sekery a sekeromlaty z <strong>kamene napodobující kovové předlohy</strong>; zpracování mědi se šířilo pomaleji na západ, severozápad i sever.</li><li><strong>Makotřasy u Kladna:</strong> nález hliněného <strong>tavicího pohárku (tyglíku)</strong> se zbytky mědi = měď se zpracovávala i u nás <strong>slévaním</strong>; otázkou zůstává, jak se sem dostávala surovina a hotové výrobky.</li></ul>
+<h3>Počátky hornictví</h3>
+<ul><li>Protože měď byla vzácná, zůstával pro střední Evropu nejdůležitější surovinou <strong>kámen</strong>. Na přelomu neolitu a eneolitu nahradila jednoduché získávání suroviny z nehlubokých jam skutečná <strong>podzemní hornická těžba</strong> (pazourkové doly, prakticky v celé Evropě).</li><li><strong>Postup:</strong> vyhloubení svislé <strong>šachty</strong> (až skoro 20 m) → dosažení vrstvy pazourku → boční chodby – <strong>štoly</strong> (velmi nízké, horníci pracovali vleže); nástroje parohové a kamenné; surovina vytahována v koších; <strong>hlušina</strong> (nepotřebná hornina) vynášena nebo plněna do opuštěných šachet.</li><li>Bezpečnost: ponechávaly se <strong>pilíře</strong> (nevytěžená hornina), musela se zajišťovat ventilace a osvětlení loučemi.</li><li>Tragédie: <strong>Obourg (Belgie)</strong> – zavalený muž s parohovým kopáčem; <strong>Strépy (Belgie)</strong> – kostra dospělého a asi pětiletého dítěte → v dolech pracovaly i děti (osvětlovaly loučemi).</li><li><strong>Na našem území:</strong> jediné pozůstatky pravěkých hornických prací objeveny počátkem <strong>60. let 20. století v Tušimicích</strong> (severozápadní Čechy) – šachty se štolami, dobýval se <strong>křemenec</strong>; zničeny stavbou tepelné elektrárny.</li><li><strong>Dálkový obchod:</strong> štípané kamenné suroviny, rudy s mědí a <strong>sůl</strong>; osady u zdrojů dodávaly do vzdálenějších oblastí, nebo přicházely výpravy; protihodnota: vypěstované obilí, dobytek, zvířecí kůže, <strong>jantar</strong>.</li></ul>
+<h3>Megality</h3>
+<p>Ve <strong>západní Evropě</strong> se budují kamenné kultovní a pohřební památníky – <strong>megalitické stavby</strong> (pravěké stavby z velkých kamenů), dnes velmi přísně chráněné.</p>
+<div class="tbl"><table><thead><tr><th>Typ</th><th>Co to je / příklad</th></tr></thead><tbody><tr><td><strong>kamenné řady – aleje</strong></td><td>typické pro přímořské oblasti západní Evropy; nejznámější <strong>Carnac</strong> (Francie, pobřeží Atlantiku)</td></tr><tr><td><strong>chodbovité hroby – dolmeny</strong></td><td>hrobky z velkých balvanů, někdy pohřbeno i několik desítek zemřelých</td></tr><tr><td><strong>menhiry</strong></td><td>jednotlivé obří balvany, záměrně vztyčené</td></tr><tr><td><strong>kamenné kruhy</strong></td><td>nejlepším příkladem <strong>Stonehenge</strong> (jihozápadní Anglie): kruhový objekt o průměru asi <strong>110 m</strong>, vnější příkop a nízký val; jádro tvoří <strong>30 pískovcových kamenů</strong>, z nichž někdy dva vedle sebe jsou nahoře spojeny naplocho položeným třetím; uvnitř podkovovitý útvar s <strong>oltářním kamenem</strong></td></tr></tbody></table></div>
+<ul><li>Stonehenge = svědectví o stavebních schopnostech i <strong>astronomických znalostech</strong>; postaven patrně k oslavám <strong>letního slunovratu</strong>. Každoročně přitahuje tisíce vyznavačů nějakého kultu, čímž památky trpí.</li></ul>
+<h3>Sídliště na jezerech</h3>
+<ul><li>V alpské oblasti Švýcarska, Německa, Itálie a Rakouska od eneolitu do doby bronzové; <strong>nákolní sídliště</strong> – domy na dřevěných podlahách podpíraných kůly, na březích jezer, přístupné po dřevěných lávkách nebo lodí.</li><li>Hospodářské zázemí na břehu; po přirozeném přehrazení jezer a zvýšení hladiny byla sídliště zaplavena a v jezerním bahně se výborně <strong>konzervovaly organické předměty</strong> (dřevo). Datování <strong>dendrochronologií</strong> s přesností <strong>jednoho roku</strong>.</li></ul>
+<h3>Společnost v eneolitu – patriarchát</h3>
+<ul><li>Orba, metalurgie a hornictví změnily uspořádání společnosti. Dříve výsadní postavení žen; v eneolitu značně nabývá na významu <strong>mužská aktivita</strong> (orba, manipulace s dobytkem, práce v dolech, hutnění mědi, zpracování mědi, zlata a stříbra).</li><li><strong>Patriarchát</strong> = posílení postavení muže v rodině i ve společnosti.</li><li><strong>Archeologické doklady:</strong> výrazný <strong>pokles výskytu ženských plastik</strong> (venuší), místo nich plastiky zvířecí a skalní rytiny; <strong>mužské hroby s bohatší výbavou</strong>; menší chaty v osadách (rodinné hospodaření).</li><li><strong>Ženy</strong> byly zbavovány významnější účasti na získávání potravy: domácí práce, péče o rodinu, obydlí a oděv, pomoc při sklizni, sběr divokých plodin (ořechy).</li><li><strong>Zemědělství:</strong> oradlo nepřineslo vyšší výnosy, ale možnost obdělat větší plochy; pěstuje se i <strong>ječmen</strong> (dozrává v jiném období než pšenice); domácí zvířata – hovězí dobytek, ovce, kozy, prasata (zdroj masa, mléka, kůží, rohoviny, tažná síla); začíná <strong>ochočování koní</strong>.</li><li><strong>Hradiště</strong> – nový typ sídliště: dlouhé domy se postupně zmenšovaly; vznikají srubové stavby jen ze dřeva, <strong>polozemnice a zemnice</strong> (zahloubené). Hradiště ve výhodných vyvýšených polohách přirozeně chráněných prudkými srázy = hospodářská, správní i náboženská střediska; většina lidí žila v okolních menších osadách; mezi vesnicemi existovaly <strong>majetkové rozdíly</strong> (velikost půdy a stád) a hrozily násilné střety.</li><li><strong>Na konci eneolitu</strong> se na většině území Evropy hovořilo již <strong>indoevropskými jazyky</strong>, které se staly základem dnešních evropských národů.</li><li><strong>Ötzi</strong> – ledovcová mumie z Hauslabova sedla v jižním Tyrolsku; žil mezi lety 3350–3100 př. n. l.</li></ul>
+<h3>Osídlení českých zemí v eneolitu</h3>
+<p>Vývoj osídlení u nás od neolitu je nepřetržitý.</p>
+<div class="tbl"><table><thead><tr><th>Kultura</th><th>Doba / rozšíření</th><th>Typické znaky</th></tr></thead><tbody><tr><td><strong>kultury s nálevkovitými poháry</strong></td><td>starší eneolit; široce rozšířený komplex</td><td>název podle nálevkovitého hrdla poháru; doklady počátků exaktních věd (matematika, zeměměřičství, astronomie); <strong>Makotřasy</strong> u Kladna – čtyřúhelníkové příkopové ohrazení související s kalendářním systémem; poprvé <strong>mohylové násypy</strong> nad hroby</td></tr><tr><td><strong>kultura se šňůrovou keramikou</strong></td><td>mladší eneolit, přišli lidé z Německa a středního Podunají</td><td>keramika zdobená <strong>otiskem pletené šňůry</strong>; <strong>muži</strong> pohřbíváni ve skrčené poloze na <strong>pravém boku</strong>, ženy na <strong>levém</strong>, tváří k jihu; výbava mužů: kamenné sekeromlaty; nádoby a ozdoby; hroby pod mohylovými násypy</td></tr><tr><td><strong>kultura se zvoncovitými poháry</strong></td><td>téměř současně, v sousedství</td><td>pohár ve tvaru <strong>obráceného zvonu</strong>, výzdoba do vodorovných pásů; výbava mužů: <strong>luk a šípy, měděná dýka, nátepní destička</strong> (chránila zápěstí při střelbě); ženy: keramika a ozdoby (kostěné kuželovité knoflíky); <strong>muži na levém, ženy na pravém boku</strong> (opak šňůrové keramiky); pohřebiště Vikletice u Chomutova (164 hrobů)</td></tr></tbody></table></div>
+<p>Pozor na <strong>opačné pohřbívání</strong> obou kultur (šňůrová: muži vpravo; zvoncovité poháry: muži vlevo).</p>
+<h3>Pojmy k eneolitu</h3>
+<ul><li><strong>Sekeromlat</strong> – kamenný nebo kovový nástroj podobný sekeře s otvorem pro nasazení topůrka.</li><li><strong>Megality</strong> – pravěké stavby z velkých kamenů.</li><li><strong>Hradiště</strong> – sídliště budované zpravidla na vyvýšeninách a ohrazené z důvodu obrany příkopy, valy nebo palisádou (hradbou z těsně vedle sebe řazených a zahrocených kůlů).</li></ul>
+<h3>Důležitá data</h3>
+<ul><li><strong>4000–2200 př. n. l.</strong> – eneolit ve střední Evropě</li></ul>
+</section><section id="s8"><h2>Slovníček pojmů A–Z</h2>
+<div class="tbl"><table><thead><tr><th>Pojem</th><th>Vysvětlení</th></tr></thead><tbody><tr><td><strong>absolutní chronologie</strong></td><td>určení stáří ve skutečných letopočtech (radiokarbonová metoda, dendrochronologie)</td></tr><tr><td><strong>antropogeneze</strong></td><td>studium vývojové linie od živočišných předchůdců člověka k formě Homo</td></tr><tr><td><strong>archeologická kultura</strong></td><td>shrnutí nálezů a objektů příbuzných, trvajících v určité době a na určitém území; název podle charakteristického tvaru nádob, výzdoby či lokality</td></tr><tr><td><strong>archeologie</strong></td><td>věda, která vyhledává a zkoumá archeologické (hmotné) prameny; nejbližší spolupracovnice prehistorie</td></tr><tr><td><strong>artefakty</strong></td><td>předměty, které sloužily pravěkým lidem v každodenním životě a které tvořili</td></tr><tr><td><strong>australopitékové</strong></td><td>první hominidé (před 3–4 mil. let), „jižní opice“; A. afarensis, A. africanus</td></tr><tr><td><strong>broušené (hlazené) nástroje</strong></td><td>nástroje z měkčích hornin (sekery, tesly) broušené na brouscích; neolit</td></tr><tr><td><strong>čepelová technika</strong></td><td>výroba dlouhých úzkých čepelí z jader; mladý paleolit</td></tr><tr><td><strong>dendrochronologie</strong></td><td>datování podle letokruhů na dřevě; přesnost 1 rok (Švýcarsko do 4300 př. n. l.)</td></tr><tr><td><strong>dokumentace</strong></td><td>popis, kresba a fotografie nálezů po výzkumu</td></tr><tr><td><strong>dolmeny</strong></td><td>chodbovité hroby z velkých balvanů (megality)</td></tr><tr><td><strong>domestikace</strong></td><td>zdomácnění zvířat (ovce, kozy, později skot, prase, kůň); neolit</td></tr><tr><td><strong>dryopitékové</strong></td><td>asi před 11 mil. let; první, kdo vyměnili Afriku za nové území; tlupy v korunách stromů, 35 kg</td></tr><tr><td><strong>egyptopitékus</strong></td><td>před 35 mil. let; nejstarší společný předek člověka a lidoopů, 5–6 kg</td></tr><tr><td><strong>eneolit</strong></td><td>pozdní doba kamenná (4000–2200 př. n. l. ve střední Evropě); též chalkolit, pozdní neolit</td></tr><tr><td><strong>etnologie (národopis)</strong></td><td>studuje kmeny a národnosti na nižším stupni vývoje</td></tr><tr><td><strong>experiment</strong></td><td>pokus; v archeologii napodobování výrobních technik nebo použití konkrétních nástrojů</td></tr><tr><td><strong>hlušina</strong></td><td>nepotřebná hornina při těžbě</td></tr><tr><td><strong>hradiště</strong></td><td>sídliště na vyvýšeninách ohrazené příkopy, valy nebo palisádou (hradbou z zahrocených kůlů); eneolit</td></tr><tr><td><strong>hroby ploché</strong></td><td>hroby jen zasypané, bez výraznějšího odlišení od terénu</td></tr><tr><td><strong>hutnění</strong></td><td>tavba měděné rudy (získávání kovu z rudy)</td></tr><tr><td><strong>chalkolit</strong></td><td>označení eneolitu ve Středomoří</td></tr><tr><td><strong>chronologie</strong></td><td>určování stáří archeologických památek; relativní × absolutní</td></tr><tr><td><strong>Homo</strong></td><td>rod z čeledi lidí (Hominidae), charakterizovaný rozvojem mozku a ruky schopné práce</td></tr><tr><td><strong>Homo habilis</strong></td><td>člověk zručný, asi 2,5 mil. let; první výrobce nástrojů</td></tr><tr><td><strong>Homo erectus</strong></td><td>člověk vzpřímený, 2 mil. let; rozšířil se z Afriky do Asie a Evropy</td></tr><tr><td><strong>Homo sapiens</strong></td><td>člověk rozumný, 200 000 let (vč. neandertálců)</td></tr><tr><td><strong>Homo sapiens sapiens</strong></td><td>člověk dnešního typu, 40 000 let</td></tr><tr><td><strong>jařmo (jho)</strong></td><td>prostředek ke spojení zvířat s oradlem</td></tr><tr><td><strong>kenyapitékus</strong></td><td>první skutečný lidoop; 17–16 mil. let; zesílená sklovina zubů</td></tr><tr><td><strong>kolonizace</strong></td><td>záměrné osidlování prázdného území novým obyvatelstvem</td></tr><tr><td><strong>kořistnické (přisvojovací) hospodářství</strong></td><td>lov, rybolov, sběr; základ paleolitu a mezolitu (nevýrobní)</td></tr><tr><td><strong>kostrový rit</strong></td><td>pohřeb nespáleného těla</td></tr><tr><td><strong>kult</strong></td><td>uctívání, nemusí být spojen jen s náboženskými záležitostmi</td></tr><tr><td><strong>lidská kultura</strong></td><td>soubor hmotných a duchovních hodnot vytvářených lidskými pospolitostmi ve všech sférách činnosti</td></tr><tr><td><strong>megality</strong></td><td>pravěké stavby z velkých kamenů (menhiry, dolmeny, aleje, kruhy)</td></tr><tr><td><strong>menhiry</strong></td><td>jednotlivé obří vztyčené balvany</td></tr><tr><td><strong>metalurgie</strong></td><td>získávání kovu z rudy</td></tr><tr><td><strong>mezolit</strong></td><td>střední doba kamenná, 8000–3000 př. n. l. (místy)</td></tr><tr><td><strong>mikrolity</strong></td><td>drobné hrotky geometrických tvarů, skládaly se z nich ostří nástrojů; mezolit</td></tr><tr><td><strong>milodary</strong></td><td>předměty vkládané do hrobu (zbraně, ozdoby, keramika, potrava)</td></tr><tr><td><strong>mohyly</strong></td><td>hliněné násypy nad hroby</td></tr><tr><td><strong>nadprodukt</strong></td><td>část potravy přebývající nad množstvím nutným k obživě; předpoklad dělby práce</td></tr><tr><td><strong>nákolní sídliště</strong></td><td>sídliště na dřevěných podlahách nad vodou (jezera); eneolit až doba bronzová</td></tr><tr><td><strong>neolit</strong></td><td>mladší doba kamenná; neolitická revoluce</td></tr><tr><td><strong>neolitická revoluce</strong></td><td>přechod od přisvojovacího k výrobnímu hospodářství (zemědělství, chov); pojem V. G. Childe</td></tr><tr><td><strong>numizmatika</strong></td><td>věda o nejstarších platidlech; ekonomika zaniklých společností</td></tr><tr><td><strong>obilní sila</strong></td><td>kruhové jámy na uchování obilí (vymazané a vypálené)</td></tr><tr><td><strong>oradlo</strong></td><td>dřevěný hák tažený zapřaženými dobytčaty</td></tr><tr><td><strong>paleoantropologie</strong></td><td>věda o vzniku a vývoji člověka</td></tr><tr><td><strong>paleobotanika</strong></td><td>studium pravěkého rostlinstva</td></tr><tr><td><strong>paleolit</strong></td><td>starší doba kamenná (nejstarší, starý, střední, mladý)</td></tr><tr><td><strong>paleontologie</strong></td><td>studium pravěkých zvířat</td></tr><tr><td><strong>patriarchát</strong></td><td>posílení postavení muže v rodině a společnosti; eneolit</td></tr><tr><td><strong>pěstní klín</strong></td><td>kamenný nástroj srdcovitého tvaru, univerzální; starý a střední paleolit</td></tr><tr><td><strong>plastika</strong></td><td>drobný umělecký výrobek (soška člověka nebo zvířete)</td></tr><tr><td><strong>poklady</strong></td><td>hromadné nálezy předmětů s výraznější hodnotou</td></tr><tr><td><strong>pohřební ritus</strong></td><td>způsob zacházení se zemřelými (kostrový, žárový)</td></tr><tr><td><strong>prehistorie</strong></td><td>obor zabývající se rekonstrukcí života zaniklých společností</td></tr><tr><td><strong>přeslen</strong></td><td>hliněné závaží při navíjení nití na vřeteno (tkaní)</td></tr><tr><td><strong>radiokarbonové datování (14C)</strong></td><td>podle poměru 14C a 12C, poločas 5730 let</td></tr><tr><td><strong>relativní chronologie</strong></td><td>určení, co je starší a co mladší</td></tr><tr><td><strong>retušování</strong></td><td>jemná úprava ostří kamenných nástrojů</td></tr><tr><td><strong>rod</strong></td><td>společenství příbuzných rodin (neolitická vesnice)</td></tr><tr><td><strong>rondel</strong></td><td>kruhová kultovní stavba, příkop s průchody do čtyř světových stran (lengyelský komplex)</td></tr><tr><td><strong>sekeromlat</strong></td><td>kamenný nebo kovový nástroj podobný sekeře s otvorem pro topůrko</td></tr><tr><td><strong>šachta a štola</strong></td><td>svislý dolový otvor (až 20 m) a boční chodba</td></tr><tr><td><strong>štípání</strong></td><td>výroba nástrojů otloukáním kamenů (úštěpy)</td></tr><tr><td><strong>trasologie</strong></td><td>sledování stop opotřebení nástrojů pod mikroskopem</td></tr><tr><td><strong>typologická metoda</strong></td><td>studium vývoje jednotlivých druhů nálezů (Montelius)</td></tr><tr><td><strong>tyglík</strong></td><td>hliněný tavicí pohárek (Makotřasy)</td></tr><tr><td><strong>vepřovice</strong></td><td>cihly ze sušené hlíny</td></tr><tr><td><strong>venuše</strong></td><td>sošky nahých žen s výraznými ženskými znaky (Věstonická venuše, 111 mm, z pálené hlíny)</td></tr><tr><td><strong>žárový rit</strong></td><td>tělo před uložením do hrobu spáleno</td></tr><tr><td><strong>žďáření</strong></td><td>vypalování porostu za účelem získání půdy pro pole</td></tr></tbody></table></div>
+</section><section id="s9"><h2>Otázky na procvičení</h2>
+<p>50 otázek v pořadí látky; odpověď je vždy za šipkou, takže ji při procvičování můžeš zakrýt.</p>
+<ol><li><strong>Co je pravěk?</strong> → nejstarší část vývoje lidské společnosti, od starší doby kamenné (první lidé) do konce starší doby železné.<ul><li>✓ Uzná se i: od prvních lidí (paleolit) do konce starší doby železné / do vzniku písma a států</li><li>✗ Nestačí: „doba kamenná“ (pravěk zahrnuje i bronz a železo)</li></ul></li><li><strong>Co studuje prehistorie a co archeologie?</strong> → prehistorie rekonstruuje život zaniklých společností; archeologie vyhledává a zkoumá archeologické prameny.<ul><li>✓ Uzná se i: prehistorie = výklad a rekonstrukce života; archeologie = hledání a zkoumání pramenů</li><li>✗ Nestačí: prohodit obory</li></ul></li><li><strong>Jaká je povaha archeologických pramenů?</strong> → hmotné (soudobé písemné prameny pro pravěk nemáme).<ul><li>✓ Uzná se i: hmotné (němé) prameny</li><li>✗ Nestačí: písemné prameny</li></ul></li><li><strong>Co jsou artefakty?</strong> → předměty, které sloužily pravěkým lidem v každodenním životě.<ul><li>✓ Uzná se i: předměty vyrobené nebo upravené člověkem (nástroje, keramika, šperky)</li><li>✗ Nestačí: přírodní nálezy (kosti zvířat) jako artefakt</li></ul></li><li><strong>Jmenuj některé archeologické prameny.</strong> → sídliště, pohřebiště, místa výroby, těžební okrsky, pole, poklady, ojedinělé nálezy.<ul><li>✓ Uzná se i: kterékoli 3–4: sídliště, pohřebiště, výrobní místa, doly, pole, depoty (poklady), ojedinělé nálezy</li><li>✗ Nestačí: kroniky, listiny</li></ul></li><li><strong>Jaký je rozdíl mezi kostrovým a žárovým ritem?</strong> → kostrový = pohřeb nespáleného těla, žárový = tělo se před uložením spálilo.<ul><li>✓ Uzná se i: kostrový = tělo nespálené (inhumace); žárový = spálené (kremace)</li><li>✗ Nestačí: kostrový = jen kosti zvířat</li></ul></li><li><strong>Co jsou hroby ploché a mohyly?</strong> → ploché jsou jen zasypané, mohyly mají navršený hliněný násyp.<ul><li>✓ Uzná se i: plochý hrob bez násypu × mohyla s navršeným násypem</li><li>✗ Nestačí: mohyla = hrobka ze dřeva</li></ul></li><li><strong>Na jaké otázky odpovídají archeologické prameny spíše?</strong> → jaké činnosti lidé vykonávali (ne co si mysleli).<ul><li>✓ Uzná se i: co lidé dělali (hospodářství, výroba, bydlení), ne co si mysleli</li><li>✗ Nestačí: „co si lidé mysleli a jak se jmenovali“</li></ul></li><li><strong>Jaké druhy archeologických výzkumů znáš?</strong> → systematický, předstihový (zjišťovací), záchranný.<ul><li>✓ Uzná se i: systematický (plánovaný), předstihový (zjišťovací), záchranný</li><li>✗ Nestačí: jen „vykopávky“</li></ul></li><li><strong>Co říká zákon o památkové péči (č. 20/1987 Sb.)?</strong> → nález se musí nahlásit archeologickému pracovišti a umožnit záchranu; výzkumy smějí provádět jen oprávnění archeologové.<ul><li>✓ Uzná se i: nález nahlásit, umožnit záchranu; kopat smějí jen oprávnění archeologové</li><li>✗ Nestačí: „nález si můžeš nechat“</li></ul></li><li><strong>S jakými obory archeologie spolupracuje?</strong> → dějepis, etnologie, numizmatika, srovnávací jazykověda, dějiny umění, paleoantropologie, paleontologie, paleobotanika.<ul><li>✓ Uzná se i: kterékoli 3–4: historie, etnologie, numizmatika, jazykověda, dějiny umění, antropologie, paleontologie, botanika</li><li>✗ Nestačí: matematika jako hlavní obor spolupráce</li></ul></li><li><strong>Co je relativní a co absolutní chronologie?</strong> → relativní = co je starší a mladší; absolutní = skutečný letopočet.<ul><li>✓ Uzná se i: relativní = pořadí (starší/mladší), absolutní = letopočet</li><li>✗ Nestačí: prohodit pojmy</li></ul></li><li><strong>Jak funguje radiokarbonové datování?</strong> → z poměru 14C a 12C (poločas rozpadu 14C 5730 let) se určuje stáří organických látek.<ul><li>✓ Uzná se i: podle rozpadu uhlíku ¹⁴C (poločas 5730 let) v organických látkách</li><li>✗ Nestačí: datování kamene radiokarbonem (jen organické látky)</li></ul></li><li><strong>Co je dendrochronologie?</strong> → datování podle letokruhů; přesnost na jeden rok.<ul><li>✓ Uzná se i: datování podle letokruhů dřeva, přesné na rok</li><li>✗ Nestačí: datování podle vrstev v zemi (to je stratigrafie)</li></ul></li><li><strong>Co je archeologická kultura?</strong> → soubor příbuzných nálezů a objektů z určité doby a území.<ul><li>✓ Uzná se i: soubor podobných nálezů z určitého území a doby</li><li>✗ Nestačí: „kultura = umění“</li></ul></li><li><strong>Jaké jsou tři fáze dějin archeologie?</strong> → starožitnické, archeologické, prehistorické.<ul><li>✓ Uzná se i: starožitnická, archeologická, prehistorická</li><li>✗ Nestačí: paleolit, mezolit, neolit (to jsou období, ne fáze oboru)</li></ul></li><li><strong>Kdo navrhl dělení pravěku na dobu kamennou, bronzovou a železnou?</strong> → C. J. Thomsen, 1836.<ul><li>✓ Uzná se i: Christian Jürgensen Thomsen, 1836 (třídobý systém)</li><li>✗ Nestačí: Lubbock (ten dělil dobu kamennou)</li></ul></li><li><strong>Kdo napsal Pravěk země české a kdo byl první profesor archeologie v Praze?</strong> → Jan Erazim Vocel (1866; profesorem od 1850).<ul><li>✓ Uzná se i: Jan Erazim Vocel</li><li>✗ Nestačí: Josef Ladislav Píč (pozdější archeolog)</li></ul></li><li><strong>Kdo rozdělil dobu kamennou na paleolit a neolit?</strong> → John Lubbock.<ul><li>✓ Uzná se i: John Lubbock (1865)</li><li>✗ Nestačí: Thomsen</li></ul></li><li><strong>Kdo je autorem teorie neolitické revoluce?</strong> → Vere Gordon Childe.<ul><li>✓ Uzná se i: V. Gordon Childe</li><li>✗ Nestačí: Darwin</li></ul></li><li><strong>Kdo byl egyptopitékus?</strong> → nejstarší společný předek člověka a lidoopů, před 35 mil. let v Egyptě.<ul><li>✓ Uzná se i: společný předek lidoopů a člověka, asi před 35 mil. let, Egypt (Fajjúm)</li><li>✗ Nestačí: první člověk · pravěký Egypťan</li></ul></li><li><strong>Kdo byli první hominidé?</strong> → australopitékové, před 3–4 mil. let, „jižní opice“.<ul><li>✓ Uzná se i: australopitékové (jižní opice), 3–4 mil. let, Afrika</li><li>✗ Nestačí: neandertálci · Homo habilis (to už je rod Homo)</li></ul></li><li><strong>Jaký je nejznámější nález Australopithecus africanus?</strong> → taungské dítě (Taung, jižní Afrika).<ul><li>✓ Uzná se i: taungské dítě (Taung, Jižní Afrika)</li><li>✗ Nestačí: Lucy (to je Australopithecus afarensis z Etiopie)</li></ul></li><li><strong>Proč je Homo habilis důležitý?</strong> → první výrobce v dějinách; vyráběl jednoduché kamenné nástroje štípáním a otloukáním.<ul><li>✓ Uzná se i: první výrobce nástrojů (oblázkové nástroje), zručný člověk</li><li>✗ Nestačí: první, kdo užíval oheň (to je až erectus)</li></ul></li><li><strong>Kdy žil Homo erectus a kde se rozšířil?</strong> → před 2 mil. let; z Afriky do Asie (Jáva, Čína), později do Evropy.<ul><li>✓ Uzná se i: asi před 2 mil. let; z Afriky do Asie a Evropy</li><li>✗ Nestačí: jen v Africe</li></ul></li><li><strong>Kde u nás jsou doloženy nástroje Homo erectus?</strong> → Praha-Sedlec, Přezletice u Prahy, Stránská skála u Brna.<ul><li>✓ Uzná se i: Praha-Sedlec, Přezletice, Stránská skála (stačí dvě)</li><li>✗ Nestačí: Dolní Věstonice (to je mladý paleolit, Homo sapiens)</li></ul></li><li><strong>Co víš o neandertálcích?</strong> → asi před 200 tis. let, název podle Neanderthal; robustní kostra, mozek větší než dnes; varianta Homo sapiens; příčina zániku není jasná.<ul><li>✓ Uzná se i: asi 200–40 tis. let, Evropa, silná stavba těla, velký mozek, pohřbívali; zánik nejasný</li><li>✗ Nestačí: „předek dnešního člověka“ (je to vedlejší větev)</li></ul></li><li><strong>Kdy se objevil Homo sapiens sapiens a kde?</strong> → před 40 000 lety; střední Evropa a jihozápadní Asie.<ul><li>✓ Uzná se i: asi před 40 000 lety v Evropě (původ v Africe)</li><li>✗ Nestačí: před 2 mil. let</li></ul></li><li><strong>Jaké hospodářství měl paleolit?</strong> → kořistnické (přisvojovací): lov, rybolov, sběr.<ul><li>✓ Uzná se i: kořistnické (přisvojovací): lov, rybolov, sběr</li><li>✗ Nestačí: zemědělství (to je až neolit)</li></ul></li><li><strong>Kde je Olduvajská rokle?</strong> → Tanzanie; nejznámější naleziště nejstaršího paleolitu.<ul><li>✓ Uzná se i: Tanzanie (východní Afrika)</li><li>✗ Nestačí: Egypt · Jižní Afrika</li></ul></li><li><strong>Co je pěstní klín?</strong> → univerzální nástroj starého a středního paleolitu, srdcovitý tvar.<ul><li>✓ Uzná se i: univerzální kamenný nástroj tvaru kapky / srdce, starý a střední paleolit; ostrá špička, tupá část do ruky</li><li>✗ Nestačí: „sekera s topůrkem“</li></ul></li><li><strong>Co uměl člověk ve starém paleolitu?</strong> → používat oheň, stavět jednoduché příbytky.<ul><li>✓ Uzná se i: používal oheň, stavěl jednoduchá obydlí, pěstní klíny</li><li>✗ Nestačí: obdělával pole</li></ul></li><li><strong>Co znamená čepelová technika a kdy se používala?</strong> → výroba dlouhých čepelí z jader; mladý paleolit.<ul><li>✓ Uzná se i: z kamenného jádra se odštěpují dlouhé úzké čepele; mladý paleolit</li><li>✗ Nestačí: broušení nástrojů (to je neolit)</li></ul></li><li><strong>Jaké jsou nejznámější lokality mladého paleolitu u nás?</strong> → Dolní Věstonice, Předmostí u Přerova.<ul><li>✓ Uzná se i: Dolní Věstonice, Pavlov, Předmostí u Přerova</li><li>✗ Nestačí: Stránská skála (to je starý paleolit)</li></ul></li><li><strong>Jaké je nejstarší umění?</strong> → jeskynní malby (Altamira, Lascaux ~15 000 př. n. l.), rytiny, venuše (Věstonická venuše, 111 mm, pálená hlína).<ul><li>✓ Uzná se i: jeskynní malby (Altamira, Lascaux), rytiny, sošky venuší (Věstonická venuše z pálené hlíny)</li><li>✗ Nestačí: megality (to je eneolit)</li></ul></li><li><strong>Co je mikrolit?</strong> → drobný geometrický hrotek, z nichž se skládala ostří mezolitických nástrojů.<ul><li>✓ Uzná se i: drobný kamenný hrot nebo čepelka vsazovaná do násady (šípy, harpuny), mezolit</li><li>✗ Nestačí: „malý pěstní klín“</li></ul></li><li><strong>Které zvíře se poprvé ochočilo?</strong> → pes (mezolit).<ul><li>✓ Uzná se i: pes (v mezolitu)</li><li>✗ Nestačí: kočka · kůň</li></ul></li><li><strong>Kdy a kde došlo k neolitické revoluci?</strong> → asi 10.–9. tis. př. n. l. na Předním východě (úrodný půlměsíc).<ul><li>✓ Uzná se i: asi 10.–9. tis. př. n. l., Přední východ (úrodný půlměsíc)</li><li>✗ Nestačí: v Evropě · v Egyptě kolem 3000 př. n. l.</li></ul></li><li><strong>Jaké byly nové nástroje neolitu?</strong> → broušené sekery a tesly, kamenné mlýnky, srpy s vsazenými čepelkami.<ul><li>✓ Uzná se i: broušené sekery a kopytovité klíny, mlýnky, srpy, keramika</li><li>✗ Nestačí: kovové nástroje</li></ul></li><li><strong>Jak se šířila neolitická kolonizace do Evropy?</strong> → z Turecka do Řecka (před 6000 př. n. l.), přes Balkán; „mokrá cesta“ přes Egejské moře.<ul><li>✓ Uzná se i: z Malé Asie přes Balkán podél Dunaje do střední Evropy; také po moři</li><li>✗ Nestačí: ze severu Evropy</li></ul></li><li><strong>Které kultury patří do neolitu u nás?</strong> → kultura s lineární keramikou (od 5500 př. n. l.), poté vypíchaná keramika; lengyelská kultura na Moravě (rondely).<ul><li>✓ Uzná se i: lineární keramika, vypíchaná keramika, na Moravě lengyelská kultura</li><li>✗ Nestačí: šňůrová keramika a zvoncovité poháry (to je eneolit)</li></ul></li><li><strong>Jak vypadal dlouhý neolitický dům?</strong> → pět podélných řad kůlů, šířka 6–7 m, tři příčné prostory, stěny z proutí a hlíny.<ul><li>✓ Uzná se i: dlouhý dům (až 40 m), kůlová konstrukce, stěny z proutí omazané hlínou, sedlová střecha</li><li>✗ Nestačí: zemnice · kamenný dům</li></ul></li><li><strong>Jaké plodiny a zvířata neolit choval?</strong> → pšenice, hrách, čočka; hovězí dobytek, ovce, kozy, prase.<ul><li>✓ Uzná se i: obilí (pšenice, ječmen), luštěniny; skot, ovce, kozy, prasata</li><li>✗ Nestačí: brambory, kukuřice (přišly z Ameriky)</li></ul></li><li><strong>Co je žďáření?</strong> → vypalování porostu pro získání půdy pro pole.<ul><li>✓ Uzná se i: vypálení lesa nebo porostu kvůli novému poli</li><li>✗ Nestačí: „orba radlem“</li></ul></li><li><strong>Které jsou nové prvky eneolitu?</strong> → měď (metalurgie), oradlo, vůz, hornictví, megality, hradiště, patriarchát.<ul><li>✓ Uzná se i: měď, oradlo, vůz, kolo, hornictví, megality, hradiště, patriarchát</li><li>✗ Nestačí: železo · bronz (to je doba bronzová)</li></ul></li><li><strong>Co je nadprodukt a proč byl důležitý?</strong> → část potravy přebývající nad nutnou spotřebou; předpoklad společenské dělby práce.<ul><li>✓ Uzná se i: přebytek potravy nad spotřebu; uživí i lidi, kteří nepracují na poli (řemeslníci), vzniká dělba práce a majetkové rozdíly</li><li>✗ Nestačí: „nadbytek nástrojů“</li></ul></li><li><strong>Proč došlo k přechodu z matriarchátu k patriarchátu?</strong> → orba, práce v dolech a hutnictví vyžadovaly mužskou sílu → význam mužů vzrostl, ženy se věnovaly domácnosti; ubývá ženských plastik.<ul><li>✓ Uzná se i: těžká práce (orba, doly, hutnictví) zvýšila význam mužů</li><li>✗ Nestačí: „ženy přestaly pracovat“</li></ul></li><li><strong>Co jsou megality? Jmenuj příklady.</strong> → stavby z velkých kamenů: menhiry, dolmeny, aleje (Carnac), kruhy (Stonehenge).<ul><li>✓ Uzná se i: stavby z velkých kamenů: menhir, dolmen, kromlech (Stonehenge), aleje (Carnac)</li><li>✗ Nestačí: pyramidy</li></ul></li><li><strong>Jak probíhala těžba v pazourkovém dole?</strong> → svislá šachta (až 20 m), boční štoly, parohové/kamenné nástroje, koše, pilíře, louče; u nás Tušimice.<ul><li>✓ Uzná se i: šachty a štoly, nástroje z parohu a kamene, svícení loučemi; Tušimice</li><li>✗ Nestačí: „povrchová těžba bagry“</li></ul></li><li><strong>Čím se liší kultura se šňůrovou keramikou a se zvoncovitými poháry?</strong> → šňůrová: otisk šňůry, muži na pravém boku; zvoncovité poháry: tvar obráceného zvonu, luk a šípy, nátepní destička, muži na levém boku.<ul><li>✓ Uzná se i: šňůrová: otisk šňůry, muži na pravém boku · zvoncovité poháry: tvar zvonu, lukostřelci, muži na levém boku</li><li>✗ Nestačí: prohodit strany boku</li></ul></li></ol></section></main><footer>Převedeno z dokumentu na claude.ai.</footer></div><style id="pv-css">
+.pv-tabs{grid-column:1/-1;position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin-bottom:1rem;background:var(--bg,#f4f5f2);border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#d9ddd3);background:var(--surface,#fff);color:var(--fg,#1b1f1a);cursor:pointer}
+.pv-tabs button small{opacity:.7;font-weight:500}
+.pv-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:861px){.wrap:not(.notoc)>details.toc{grid-row:3/span 3}.wrap:not(.notoc)>.pv-panel{grid-column:2;max-width:none;justify-self:stretch}}.pv-panel>h2{margin-top:0}
+.pv-panel{grid-column:1/-1;background:var(--surface,#fff);border:1px solid var(--line,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin-bottom:1.5rem;max-width:860px;width:100%;justify-self:center}
+.pv-panel[hidden]{display:none!important}
+.pv-hint{color:var(--muted,#5e665c);font-size:.95rem;margin-top:0}
+.pv-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:220px;padding:1.6rem;margin:.6rem 0 1rem;border:1px solid var(--line,#d9ddd3);border-radius:10px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);cursor:pointer;text-align:center;font:600 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.pv-card.back{background:var(--accent-soft,#eef3ec);font:400 1.1rem/1.55 "Source Serif 4",Georgia,serif}
+.pv-card.known{box-shadow:inset 0 0 0 2px var(--good,#2c7a4b)}
+.pv-side{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5e665c)}
+.pv-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.pv-count{flex:1;text-align:center;font:500 .85rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}
+.pv-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.pv-btn.ghost{background:transparent;color:var(--accent)}
+.pv-btn.ok{background:var(--good,#2c7a4b);border-color:var(--good,#2c7a4b)}
+.pv-chk{font-size:.9rem;color:var(--muted,#5e665c);display:flex;gap:6px;align-items:center}
+.pv-q{border:1px solid var(--line,#d9ddd3);border-radius:8px;padding:12px 16px;margin:.7rem 0;background:var(--surface,#fff)}
+.pv-qh{margin-bottom:.3rem}.pv-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:var(--accent);color:#fff;font:600 .78rem "IBM Plex Mono",monospace}
+.pv-stem{margin-bottom:.5rem}
+.pv-opts{display:grid;gap:6px}.pv-opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;cursor:pointer}
+.pv-opt input{margin-top:.4em}
+.pv-opt.good,.pv-tf td.key{background:var(--good-soft,#e5f4ea)}.pv-opt.good{border-color:var(--good,#2c7a4b)}
+.pv-opt.bad{background:var(--bad-soft,#fbe6e4);border-color:var(--bad,#b3261e)}
+.pv-tf{border-collapse:collapse;width:100%}.pv-tf td,.pv-tf th{padding:6px 8px;border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tf th{font:500 .72rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}.pv-tf td:nth-child(n+2),.pv-tf th:nth-child(n+2){width:56px;text-align:center}
+.pv-tf tr.good td:first-child{color:var(--good,#2c7a4b)}.pv-tf tr.bad td:first-child{color:var(--bad,#b3261e)}
+.pv-fld{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted,#5e665c)}
+.pv-fld input{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);max-width:22em}
+.pv-fld input.good{border-color:var(--good,#2c7a4b);background:var(--good-soft,#e5f4ea)}.pv-fld input.bad{border-color:var(--bad,#b3261e);background:var(--bad-soft,#fbe6e4)}
+.pv-res.good{color:var(--good,#2c7a4b)}.pv-res.bad{color:var(--bad,#b3261e)}
+.pv-ex{border-top:1px dashed var(--line,#d9ddd3);margin-top:.6rem;padding-top:.5rem;font-size:.95rem}.pv-why{color:var(--muted,#5e665c);margin-top:.2rem}
+.pv-total{background:var(--accent-soft,#eef3ec);border:1px solid var(--accent);border-radius:8px;padding:12px 16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pv-panel,:root:not([data-theme="light"]) .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}}
+:root[data-theme="dark"] .pv-panel,:root[data-theme="dark"] .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}
+@media (max-width:600px){.pv-panel{padding:1rem}.pv-card{min-height:180px;font-size:1.1rem}}
+</style><script id="pv-data">window.PV_DATA={"cards": [["Prehistorie × archeologie", "Prehistorie rekonstruuje život zaniklých společností; archeologie vyhledává a zkoumá archeologické (hmotné) prameny."], ["Artefakty", "Předměty, které sloužily pravěkým lidem v každodenním životě."], ["Kostrový × žárový rit", "Kostrový: pohřbeno nespálené tělo. Žárový: tělo před uložením spáleno."], ["Mohyla", "Hliněný násyp navršený nad hrobem."], ["Milodary", "Předměty vkládané do hrobu (zbraně, ozdoby, keramika, potrava)."], ["Dendrochronologie", "Určování stáří podle letokruhů dřeva."], ["Thomsen 1836", "Navrhl dělení pravěku na dobu kamennou, bronzovou a železnou."], ["Australopitékové", "První hominidé, před 3–4 mil. let, východní a jižní Afrika."], ["Homo erectus", "Člověk vzpřímený, asi před 2 mil. let; pěstní klíny, oheň, šíření z Afriky."], ["Mladý paleolit", "40 000–8000 př. n. l., Homo sapiens sapiens, čepelová technika, umění (Lascaux, venuše), Dolní Věstonice."], ["Věstonická venuše", "Objevena 1925 v Dolních Věstonicích, 111 mm, z pálené hlíny."], ["Mezolit", "8000–(místy) 3000 př. n. l.; konec doby ledové, mikrolity, luk, pes."], ["Neolitická revoluce", "Přechod od kořistnického k výrobnímu hospodářství (zemědělství, chov); teorii formuloval V. G. Childe."], ["Kultura s lineární keramikou", "První zemědělci u nás, kolem 5500 př. n. l.; nádoby zdobené rytými liniemi; Bylany u Kutné Hory."], ["Žďáření", "Vypalování porostu kvůli získání půdy pro pole."], ["Rondel", "Kruhová nebo elipsovitá stavba ohrazená příkopem s průchody do čtyř světových stran."], ["Eneolit", "4000–2200 př. n. l. ve střední Evropě; měď, oradlo, vůz, megality, hradiště."]], "qs": [{"type": "mc", "stem": "Kdo navrhl dělení pravěku na dobu kamennou, bronzovou a železnou?", "opts": ["Thomsen", "Childe", "Vocel", "Darwin"], "ok": 0, "why": "Ch. J. Thomsen, 1836."}, {"type": "mc", "stem": "Ve kterém období vznikla Věstonická venuše?", "opts": ["starý paleolit", "mladý paleolit", "neolit", "eneolit"], "ok": 1, "why": "Mladý paleolit, Homo sapiens sapiens."}, {"type": "open", "stem": "Ve kterém roce byla objevena Věstonická venuše?", "ok": ["1925"], "why": "", "label": "Odpověď"}, {"type": "mc", "stem": "Co je žárový pohřební rit?", "opts": ["tělo je pohřbeno nespálené", "tělo je před pohřbem spáleno", "tělo je uloženo pod mohylou", "tělo je pohřbeno bez milodarů"], "ok": 1, "why": ""}, {"type": "mc", "stem": "Kdo formuloval teorii neolitické revoluce?", "opts": ["V. G. Childe", "Ch. J. Thomsen", "J. E. Vocel", "M. Kříž"], "ok": 0, "why": ""}, {"type": "mc", "stem": "Kolem kterého roku přišli první zemědělci na naše území?", "opts": ["8000 př. n. l.", "5500 př. n. l.", "3000 př. n. l.", "2200 př. n. l."], "ok": 1, "why": "Kultura s lineární keramikou, kolem 5500 př. n. l."}, {"type": "mc", "stem": "Které období charakterizují mikrolity, luk a pes?", "opts": ["starý paleolit", "mezolit", "neolit", "eneolit"], "ok": 1, "why": ""}, {"type": "open", "stem": "Jak se jmenuje určování stáří podle letokruhů?", "ok": ["dendrochronologie"], "why": "", "label": "Odpověď"}, {"type": "tf", "stem": "Rozhodni, zda platí:", "items": [["Pro pravěk máme soudobé písemné prameny.", false], ["Lineární keramika se vyráběla bez hrnčířského kruhu.", true], ["Neolitická revoluce začala nejdřív na Předním východě.", true], ["Mohyla je jáma na odpad.", false]], "why": "Pro pravěk písemné prameny nemáme, opíráme se o hmotné. Mohyla je násyp nad hrobem."}, {"type": "mc", "stem": "Kde je známé neolitické sídliště zkoumané od roku 1953?", "opts": ["Bylany u Kutné Hory", "Dolní Věstonice", "Předmostí u Přerova", "Lascaux"], "ok": 0, "why": ""}, {"type": "mc", "stem": "Co přinesl eneolit?", "opts": ["první keramiku", "měď, oradlo a vůz", "železo", "první zemědělství"], "ok": 1, "why": "Keramika a zemědělství jsou z neolitu, železo z doby železné."}, {"type": "mc", "stem": "Jak se nazývá hospodářství lovců a sběračů?", "opts": ["výrobní", "kořistnické", "zemědělské", "řemeslné"], "ok": 1, "why": ""}, {"type": "mc", "stem": "Co je rondel?", "opts": ["kruhová stavba ohrazená příkopem", "hliněný násyp nad hrobem", "obilní jáma vyložená kameny", "dlouhý neolitický dům"], "ok": 0, "why": "Rondely patří k lengyelskému komplexu (jižní Morava)."}]};</script><script id="pv-js">(function(){
+  var D = window.PV_DATA; if (!D) return;
+  var wrap = document.querySelector(".wrap"), $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function norm(s){
+    s = String(s).normalize("NFC").toLowerCase().replace(/[₀-₉]/g, function(c){ return SUB.indexOf(c); }).replace(/[⁰-⁹]/g, function(c){ return SUP.indexOf(c); })
+      .replace(/[⁰¹²³⁴-⁹]/g, function(c){ return SUP.indexOf(c); }).replace(/⁺/g, "+").replace(/⁻/g, "-").replace(/−/g, "-");
+    return s.replace(/\s+/g, "").replace(/[.]$/, "");
+  }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ---------- one page: notes, then flashcards, then test (like Prokaryota) ----------
+  var bar = document.createElement("nav"); bar.className = "pv-tabs op-tabs";
+  bar.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="cards">Kartičky <small>' + D.cards.length +
+    '</small></button><button type="button" data-v="test">Test <small>' + D.qs.length + '</small></button>';
+  var head = $("header.top", wrap); head.parentNode.insertBefore(bar, head.nextSibling);
+  var cardsEl = document.createElement("section"); cardsEl.className = "pv-panel"; cardsEl.id = "pv-cards";
+  var testEl = document.createElement("section"); testEl.className = "pv-panel"; testEl.id = "pv-test";
+  var foot = $("footer", wrap); wrap.insertBefore(cardsEl, foot); wrap.insertBefore(testEl, foot);
+  var toc = $("details.toc ul", wrap);
+  if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#pv-cards">Kartičky</a></li><li><a href="#pv-test">Test</a></li>');
+  bar.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var t = b.dataset.v === "cards" ? cardsEl : b.dataset.v === "test" ? testEl : null;
+    if (!t) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(t); else t.scrollIntoView();
+  });
+  // ---------- flashcards ----------
+  var deck = D.cards.map(function(c, i){ return i; }), pos = 0, known = {}, onlyUnknown = false;
+  cardsEl.innerHTML = '<h2>Kartičky</h2><p class="pv-hint">Klikni na kartičku a otoč ji. Šipkami listuješ, když je kartička vybraná.</p>' +
+    '<button type="button" class="pv-card" aria-live="polite"><span class="pv-side"></span><span class="pv-text"></span></button>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ghost" data-a="prev">‹ Předchozí</button><span class="pv-count"></span><button type="button" class="pv-btn ghost" data-a="next">Další ›</button></div>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ok" data-a="know">Umím</button><button type="button" class="pv-btn" data-a="dunno">Ještě ne</button>' +
+    '<button type="button" class="pv-btn ghost" data-a="shuffle">Zamíchat</button><label class="pv-chk"><input type="checkbox" data-a="only"> jen co ještě neumím</label></div>';
+  var card = $(".pv-card", cardsEl), flipped = false;
+  function curDeck(){ var d = onlyUnknown ? deck.filter(function(i){ return !known[i]; }) : deck; return d.length ? d : deck; }
+  function show(){
+    var d = curDeck(); pos = (pos + d.length) % d.length; var c = D.cards[d[pos]];
+    $(".pv-side", card).textContent = flipped ? "Odpověď" : "Otázka";
+    $(".pv-text", card).textContent = flipped ? c[1] : c[0];
+    card.classList.toggle("back", flipped); card.classList.toggle("known", !!known[d[pos]]);
+    var n = Object.keys(known).length;
+    $(".pv-count", cardsEl).textContent = (pos + 1) + " / " + d.length + " · umíš " + n + " z " + D.cards.length;
+  }
+  card.addEventListener("click", function(){ flipped = !flipped; show(); });
+  cardsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if (!b || b.tagName === "INPUT") return;
+    var a = b.dataset.a, d = curDeck();
+    if (a === "prev") pos--; if (a === "next") pos++;
+    if (a === "know") { known[d[pos]] = 1; if (!onlyUnknown) pos++; }
+    if (a === "dunno") { delete known[d[pos]]; pos++; }
+    if (a === "shuffle") { deck = shuffle(deck); pos = 0; }
+    flipped = false; show();
+  });
+  $("input[data-a=only]", cardsEl).addEventListener("change", function(e){ onlyUnknown = e.target.checked; pos = 0; flipped = false; show(); });
+  cardsEl.addEventListener("keydown", function(e){
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); pos++; flipped = false; show(); } else if (e.key === "ArrowLeft") { e.preventDefault(); pos--; flipped = false; show(); }
+  });
+  show();
+
+  // ---------- test ----------
+  var order = D.qs.map(function(q, i){ return i; });
+  function renderTest(){
+    testEl.innerHTML = '<h2>Test</h2><p class="pv-hint">' + D.qs.length + ' otázek z výpisků. U každé můžeš kliknout na Zkontrolovat, nebo dole vyhodnotit vše.</p>' +
+      order.map(function(i, n){
+        var q = D.qs[i], h = '<div class="pv-q" data-i="' + i + '"><div class="pv-qh"><span class="pv-n">' + (n + 1) + '</span></div><div class="pv-stem">' + q.stem + '</div>';
+        if (q.type === "mc") h += '<div class="pv-opts">' + q.opts.map(function(o, k){ return '<label class="pv-opt"><input type="radio" name="pq' + i + '" value="' + k + '"><span>' + o + '</span></label>'; }).join("") + '</div>';
+        if (q.type === "tf") h += '<table class="pv-tf"><tr><th></th><th>ANO</th><th>NE</th></tr>' + q.items.map(function(it, k){
+          return '<tr><td>' + it[0] + '</td><td><input type="radio" name="pq' + i + '_' + k + '" value="1" aria-label="ano"></td><td><input type="radio" name="pq' + i + '_' + k + '" value="0" aria-label="ne"></td></tr>'; }).join("") + '</table>';
+        if (q.type === "open") h += '<label class="pv-fld"><span>' + esc(q.label || "Odpověď") + '</span><input type="text" autocomplete="off" spellcheck="false"></label>';
+        return h + '<div class="pv-row"><button type="button" class="pv-btn chk">Zkontrolovat</button><span class="pv-res" aria-live="polite"></span></div><div class="pv-ex" hidden></div></div>';
+      }).join("") +
+      '<div class="pv-row pv-end"><button type="button" class="pv-btn" data-t="all">Vyhodnotit vše</button><button type="button" class="pv-btn ghost" data-t="again">Zamíchat a znovu</button></div><div class="pv-total" hidden></div>';
+  }
+  function check(box){
+    var i = +box.dataset.i, q = D.qs[i], ok = false, done = true, ans = "";
+    if (q.type === "mc") {
+      var s = box.querySelector("input:checked"); if (!s) done = false; ok = !!s && +s.value === q.ok;
+      box.querySelectorAll(".pv-opt").forEach(function(l, k){ l.classList.toggle("good", k === q.ok); l.classList.toggle("bad", !!s && +s.value === k && k !== q.ok); });
+      ans = q.opts[q.ok];
+    } else if (q.type === "tf") {
+      var r = 0;
+      q.items.forEach(function(it, k){
+        var s = box.querySelector('input[name="pq' + i + '_' + k + '"]:checked'); if (!s) done = false;
+        var good = s && (+s.value === 1) === it[1]; if (good) r++;
+        var tr = box.querySelectorAll(".pv-tf tr")[k + 1]; tr.classList.toggle("good", !!good); tr.classList.toggle("bad", !!s && !good);
+        tr.querySelectorAll("td")[it[1] ? 1 : 2].classList.add("key");
+      });
+      ok = r === q.items.length; ans = q.items.map(function(it){ return it[1] ? "ANO" : "NE"; }).join(", ");
+    } else {
+      var inp = box.querySelector("input"), v = inp.value.trim(); if (!v) done = false;
+      ok = !!v && q.ok.some(function(a){ return norm(a) === norm(v); });
+      inp.classList.toggle("good", ok); inp.classList.toggle("bad", !ok && !!v); ans = q.ok[0];
+    }
+    var res = box.querySelector(".pv-res"); res.textContent = ok ? "Správně" : done ? "Špatně" : "Nevyplněno"; res.className = "pv-res " + (ok ? "good" : "bad");
+    var ex = box.querySelector(".pv-ex"); ex.innerHTML = "<b>Správně:</b> " + ans + (q.why ? '<div class="pv-why">' + q.why + "</div>" : ""); ex.hidden = false;
+    return ok;
+  }
+  testEl.addEventListener("click", function(e){
+    var b = e.target.closest(".chk"); if (b) { check(b.closest(".pv-q")); return; }
+    var t = e.target.closest("[data-t]"); if (!t) return;
+    if (t.dataset.t === "again") { order = shuffle(order); renderTest(); if (window.__hubScrollTo) window.__hubScrollTo(testEl); return; }
+    var got = 0, boxes = testEl.querySelectorAll(".pv-q"); boxes.forEach(function(x){ if (check(x)) got++; });
+    var pct = Math.round(got / boxes.length * 100), tot = $(".pv-total", testEl);
+    tot.innerHTML = "<b>" + got + " / " + boxes.length + " správně (" + pct + " %)</b> " + (pct >= 85 ? "Výborně!" : pct >= 60 ? "Dobré, projdi si chyby." : "Vrať se k výpiskům a kartičkám a zkus to znovu.");
+    tot.hidden = false; tot.scrollIntoView({block: "nearest"});
+  });
+  renderTest();
+})();
+</script>
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--grid:#e8eae4;--accent:#a2611a;--accent-soft:#f6ead9}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#e3a35c;--accent-soft:#33261a;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#e3a35c;--accent-soft:#33261a;color-scheme:dark}</style>
+
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Co byla neolitická revoluce a proč se jí říká revoluce?", "need": [["lidé začali pěstovat plodiny (zemědělství)", ["zemedel", "pestov"]], ["začali chovat zvířata (domestikace)", ["chov", "domestik"]], ["usadili se, vznikly vesnice", ["usedl", "usadil", "vesnic"]], ["zásadní změna způsobu života", ["zmen", "prevrat", "zasad", "vyrobn"]]], "model": "Neolitická revoluce byl přechod od lovu a sběru k zemědělství a chovu zvířat. Lidé se usadili ve vesnicích. Revoluce proto, že to byla zásadní změna celého způsobu života (od kořistnického k výrobnímu hospodářství)."}, {"q": "Čím se liší kostrový a žárový pohřební rit?", "need": [["kostrový: tělo se pohřbí nespálené", ["nespal", "cel", "kostr"]], ["žárový: tělo se spálí", ["spal", "popel", "urn"]]], "model": "Při kostrovém ritu se pohřbí nespálené tělo. Při žárovém se tělo spálí a popel se uloží do hrobu, často do urny."}, {"q": "Proč se poznání pravěku opírá jen o hmotné prameny?", "need": [["pravěcí lidé neznali písmo / nejsou písemné prameny", ["pism", "psan", "pisemn"]], ["zkoumají se předměty a nálezy (artefakty)", ["hmotn", "predmet", "artefakt", "nalez", "pozustat"]]], "model": "Pro pravěk nemáme písemné prameny, protože lidé ještě neuměli psát. Proto se pracuje jen s hmotnými prameny, tedy s předměty a pozůstatky, které vykope archeologie."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

@@ -1,0 +1,753 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cermat – matematika</title><style>
+:root{--bg:#f4f5f2;--surface:#fff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#0f766e;--soft:#dff1ee;--on-accent:#fff;
+--good:#2c7a4b;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe6e4;--warn:#8a5a00;--warn-soft:#fbf0d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;
+--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;--warn:#f0c060;--warn-soft:#33290f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .6rem}
+h1 .beta{font:600 .8rem "IBM Plex Mono",monospace;vertical-align:middle;background:var(--warn-soft);color:var(--warn);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin-left:8px;letter-spacing:.06em}
+h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:2rem 0 .6rem}
+.lede{color:var(--muted);margin:0 0 1rem}
+a{color:var(--accent)}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:12px 16px;border-radius:6px;margin:1rem 0 1.4rem;font-size:.95rem}
+.warn b{color:var(--warn)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tab{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 22px 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fact b{display:block;font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent)}
+.fact span{font-size:.88rem;color:var(--muted)}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul.links li{margin:.3rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0 1rem}
+.chip{font:500 .88rem "Bricolage Grotesque",system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip small{color:var(--muted)}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.vt{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 18px;margin:1.2rem 0 .6rem}
+.vt-h,.ex-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+.vt-n{font-size:.85rem;color:var(--muted);font-style:italic}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:.7rem 0}
+.qh{display:flex;gap:10px;align-items:center;font:500 .75rem "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.04em;margin-bottom:.4rem}
+.qn{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.qp{margin-left:auto}
+.stem{margin-bottom:.6rem}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt input{margin-top:.45em}
+.ol{font:600 .9rem "IBM Plex Mono",monospace;color:var(--muted)}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+table.tf{border-collapse:collapse;width:100%}
+table.tf td,table.tf th{padding:7px 8px;border-bottom:1px solid var(--line)}
+table.tf th{font:500 .72rem "IBM Plex Mono",monospace;color:var(--muted)}
+table.tf td:nth-child(n+2),table.tf th:nth-child(n+2){width:56px;text-align:center}
+table.tf tr.good td:first-child{color:var(--good)}
+table.tf tr.bad td:first-child{color:var(--bad)}
+table.tf td.key{background:var(--good-soft)}
+.fields{display:flex;flex-wrap:wrap;gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);flex:0 1 auto}
+.fld input,.match select{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:10em;max-width:100%}
+.fld:has(input[style*="100%"]){flex:1 1 100%}
+input.good,select.good{border-color:var(--good);background:var(--good-soft)}
+input.bad,select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.match{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:8em 1fr;gap:10px;align-items:center}
+.match select{width:100%}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.res{font-size:.92rem}
+.res.good{color:var(--good)} .res.bad{color:var(--bad)} .res.part{color:var(--warn)}
+.ex{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.2rem;font-size:.95rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:1.4rem 0}
+.total{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:12px 16px}
+@media (max-width:600px){.wrap{padding:20px 16px 60px}.q{padding:12px 14px}.mrow{grid-template-columns:1fr}.card{padding:2px 14px 10px}}
+.chip.test{border-style:dashed}.timer{position:sticky;top:58px;z-index:4;background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:0 0 .8rem;font:500 .95rem "IBM Plex Mono",monospace}.timer.over{border-color:var(--bad);color:var(--bad)}</style></head><body><div class="wrap">
+<div class="eyebrow">Přijímačky · Matematika</div>
+<h1>Cermat – matematika</h1>
+<p class="lede">Příprava na didaktický test z matematiky u jednotné přijímací zkoušky na čtyřleté obory. Údaje o testu jsou z webu Cermatu, úlohy jsou vlastní, ne od Cermatu.</p>
+<div class="tabs" role="tablist">
+<button class="tab on" data-p="p-prehled" role="tab" aria-selected="true">Přehled testu</button>
+<button class="tab" data-p="p-proc" role="tab" aria-selected="false">Procvičování</button>
+<button class="tab" data-p="p-oficialni" role="tab" aria-selected="false">Oficiální testy</button>
+</div>
+<section class="panel" id="p-prehled">
+<div class="facts"><div class="fact"><b>70 min</b><span>časový limit</span></div><div class="fact"><b>50 b.</b><span>maximum bodů</span></div><div class="fact"><b>bez kalkulačky</b><span>jen propiska, tužka a rýsovací potřeby</span></div><div class="fact"><b>bez hranice</b><span>minimum si určuje škola</span></div></div>
+
+<h2>Jak test vypadá</h2>
+<div class="card">
+<p>Úlohy jsou z učiva ZŠ do 9. třídy. <b>Kalkulačka ani tabulky nejsou povolené.</b> V testovém sešitě jsou jen druhé mocniny 11–20, π ≐ 3,14 a 22/7 a vzorce pro kruh. Počítej proto ručně a hledej chytré zkratky.</p>
+<table class="t"><tr><th>Typ úlohy</th><th>Jak vypadá</th></tr>
+<tr><td>otevřená úloha</td><td>zapíšeš jen výsledek</td></tr>
+<tr><td>úloha s postupem</td><td>do záznamového archu píšeš i celý postup řešení, boduje se i on</td></tr>
+<tr><td>výběr ze 4–5 možností</td><td>správná je jedna</td></tr>
+<tr><td>svazek ANO/NE</td><td>rozhodneš o několika tvrzeních</td></tr>
+<tr><td>přiřazování</td><td>k úlohám přiřadíš výsledky (některé navíc)</td></tr>
+<tr><td>konstrukční úloha</td><td>rýsuješ (trojúhelník, kružnice, osa úhlu…)</td></tr></table>
+</div>
+<h2>Co se v testu objevuje</h2>
+<div class="card"><ul>
+<li><b>Čísla a výrazy:</b> zlomky, procenta, mocniny a odmocniny, nejmenší společný násobek a největší společný dělitel, úrok a daň, úpravy výrazů a vytýkání.</li>
+<li><b>Rovnice:</b> lineární rovnice, počet řešení, soustava dvou rovnic, slovní úlohy na rovnice.</li>
+<li><b>Závislosti a data:</b> přímá a nepřímá úměrnost, aritmetický průměr, četnost, tabulky a grafy.</li>
+<li><b>Geometrie:</b> Pythagorova věta, kruh a kružnice, podobnost trojúhelníků, tělesa (krychle, kvádr, jehlan), měřítko mapy, konstrukce.</li>
+<li><b>Úlohy na úsudek:</b> netradiční a kombinatorické úlohy bez vzorců.</li>
+</ul></div>
+<h2>Tipy</h2>
+<div class="card"><ul>
+<li>Na 50 bodů máš 70 minut. Začni úlohami, které umíš rychle, a k těžkým se vrať.</li>
+<li>U úloh s postupem piš postup vždycky. Body můžeš dostat i při drobné numerické chybě.</li>
+<li>Výsledek si ověř zkouškou nebo odhadem. Vyšla rychlost auta 800 km/h? Někde je chyba.</li>
+<li>Konstrukce rýsuj tužkou, pak obtáhni propiskou. Do záznamového archu se píše propiskou.</li>
+</ul></div>
+
+<p><button class="btn" type="button" data-go="p-proc">Začít procvičovat</button></p>
+</section>
+<section class="panel" id="p-proc" hidden>
+<p>77 úloh. Vyber okruh, nebo nech vše. U každé úlohy můžeš kliknout na <b>Zkontrolovat</b>, nebo dole vyhodnotit všechno najednou.</p>
+<div class="chips" id="chips"></div>
+<div class="timer" id="timer" hidden></div>
+<p class="vt-n">Náhodný cvičný test vybere úlohy za zhruba 25 bodů a dá ti na ně 35 minut, tedy polovinu skutečného testu (50 bodů za 70 minut). Počítej bez kalkulačky.</p>
+<div id="qlist"></div>
+<div class="bar"><button class="btn" type="button" id="all">Vyhodnotit vše</button><button class="btn ghost" type="button" id="reset">Smazat odpovědi</button></div>
+<div class="total" id="total" hidden></div>
+</section>
+<section class="panel" id="p-oficialni" hidden>
+
+<p>Nejlepší příprava jsou skutečné testy z minulých let. Cermat je zveřejňuje zdarma i s klíčem správných řešení.</p>
+<ul class="links">
+<li><a href="https://tau.cermat.gov.cz/" target="_blank" rel="noopener">TAU – trénuj a uč se</a>: webová aplikace Cermatu, ve které si vyzkoušíš celý test nebo jen úlohy z jednoho tématu. U některých úloh je i vzorové řešení.</li>
+<li><a href="https://prijimacky.cermat.gov.cz/menu/jednotna-prijimaci-zkouska/prijimacky-bez-obav/pruvodci-resenim-testu.html" target="_blank" rel="noopener">Průvodci řešením</a>: komentovaná řešení vybraných testů.</li>
+<li><a href="https://prijimacky.cermat.gov.cz/menu/jednotna-prijimaci-zkouska.html" target="_blank" rel="noopener">Jednotná přijímací zkouška</a>: aktuální pravidla, termíny a pomůcky.</li>
+</ul>
+<p>Vybírej testy pro <b>čtyřleté obory</b>. Šestiletá a osmiletá gymnázia mají vlastní, jednodušší varianty.</p>
+<ul class="links"><li><a href="https://prijimacky.cermat.gov.cz/menu/testova-zadani-k-procvicovani/testova-zadani-v-pdf/ctyrlete-obory-matematika.html" target="_blank" rel="noopener">Testy z matematiky v PDF (čtyřleté obory)</a>: zadání, záznamové archy a klíče z minulých let.</li><li><a href="https://prijimacky.cermat.gov.cz/files/files/SPECIFIKACE-POZADAVKU_MAT_2026-2027_final.pdf" target="_blank" rel="noopener">Specifikace požadavků z matematiky (PDF)</a>: přesný seznam toho, co se může v testu objevit.</li></ul>
+</section>
+</div>
+<script>window.TOPICS={"cisla": "Čísla a výrazy", "rovnice": "Rovnice", "zavislosti": "Závislosti a data", "geometrie": "Geometrie", "usudek": "Úlohy na úsudek"};window.QUESTIONS=[{"type": "open", "topic": "cisla", "stem": "Vypočtěte a výsledek zapište zlomkem v základním tvaru: (2/3 − 1/2) : 5/6", "fields": [{"num": 0.2, "label": "Výsledek"}], "ans": "1/5", "why": "2/3 − 1/2 = 4/6 − 3/6 = 1/6. Dělení zlomkem = násobení převrácenou hodnotou: 1/6 · 6/5 = <b>1/5<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Kolik je 15 % z 240?", "fields": [{"num": 36}], "ans": "36", "why": "1 % = 2,4; 15 % = 15 · 2,4 = <b>36<\/b>. Nebo 10 % = 24 a 5 % = 12, dohromady 36.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Cena bundy se nejdřív zvýšila o 20 %, potom snížila o 20 %. O kolik procent je výsledná cena <b>nižší<\/b> než původní?", "fields": [{"num": 4, "label": "O kolik %"}], "ans": "o 4 %", "why": "Původní cena 100 Kč → po zdražení 120 Kč → 20 % ze 120 je 24, takže 96 Kč. Je o <b>4 %<\/b> nižší. Druhá změna se počítá z jiného (vyššího) základu, proto se procenta neodečtou na nulu.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: 3² + √49 − 2 · 5", "fields": [{"num": 6}], "ans": "6", "why": "9 + 7 − 10 = <b>6<\/b>. Nejdřív mocniny a odmocniny, pak násobení, nakonec sčítání a odčítání.", "text": null, "pts": 1}, {"type": "mc", "topic": "cisla", "stem": "Který výraz se rovná (x + 3)²?", "opts": ["x² + 9", "x² + 6x + 9", "x² + 3x + 9", "2x + 6"], "ok": 1, "ans": "B", "why": "(a + b)² = a² + 2ab + b², tady x² + 2·3·x + 9. Častá chyba je A: zapomenutý prostřední člen.", "text": null, "pts": 1}, {"type": "mc", "topic": "cisla", "stem": "Rozložte vytýkáním: 6x² − 9x", "opts": ["3x(2x − 3)", "3(2x² − 3)", "x(6x − 9x)", "6x(x − 9)"], "ok": 0, "ans": "A", "why": "Největší společný dělitel 6 a 9 je 3, oba členy obsahují x. Vytkneme 3x: 6x² : 3x = 2x, 9x : 3x = 3.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Určete nejmenší společný násobek a největší společný dělitel čísel 12 a 18.", "fields": [{"num": 36, "label": "n(12, 18)", "w": "6em"}, {"num": 6, "label": "D(12, 18)", "w": "6em"}], "ans": "n = 36, D = 6", "why": "12 = 2² · 3, 18 = 2 · 3². Násobek: vezmi nejvyšší mocniny 2² · 3² = 36. Dělitel: společné nejnižší 2 · 3 = 6.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Na účtu je 20 000 Kč s roční úrokovou mírou 3 %. Kolik činí úrok za jeden rok? Kolik z něj zbude po zaplacení 15% daně z úroku?", "fields": [{"num": 600, "label": "Úrok (Kč)", "w": "7em"}, {"num": 510, "label": "Po zdanění (Kč)", "w": "7em"}], "ans": "600 Kč, po zdanění 510 Kč", "why": "3 % z 20 000 = 600 Kč. Daň 15 % ze 600 = 90 Kč. 600 − 90 = <b>510 Kč<\/b>.", "text": null, "pts": 1}, {"type": "tf", "topic": "cisla", "stem": "Rozhodněte, zda platí:", "items": [["√16 + √9 = √25", false], ["(−2)² = 4", true], ["10³ = 1 000", true], ["√0,04 = 0,2", true]], "ans": "NE, ANO, ANO, ANO", "why": "√16 + √9 = 4 + 3 = 7, kdežto √25 = 5. Odmocniny se nesčítají! 0,2 · 0,2 = 0,04, proto √0,04 = 0,2.", "text": null, "pts": 2}, {"type": "open", "topic": "rovnice", "stem": "Řešte rovnici: 3(x − 2) = x + 4", "fields": [{"num": 5, "label": "x ="}], "ans": "x = 5", "why": "3x − 6 = x + 4 → 2x = 10 → <b>x = 5<\/b>. Zkouška: 3 · 3 = 9 a 5 + 4 = 9.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte rovnici: x/2 + 3 = (x + 10)/3", "fields": [{"num": 2, "label": "x ="}], "ans": "x = 2", "why": "Vynásobíme 6: 3x + 18 = 2x + 20 → <b>x = 2<\/b>. Zkouška: 1 + 3 = 4 a 12/3 = 4.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte soustavu rovnic: x + y = 10, x − y = 4", "fields": [{"num": 7, "label": "x =", "w": "5em"}, {"num": 3, "label": "y =", "w": "5em"}], "ans": "x = 7, y = 3", "why": "Sečteme rovnice: 2x = 14 → x = 7. Dosadíme: 7 + y = 10 → y = 3.", "text": null, "pts": 1}, {"type": "tf", "topic": "rovnice", "stem": "Rozhodněte o počtu řešení:", "items": [["Rovnice 2x + 4 = 2(x + 2) má nekonečně mnoho řešení.", true], ["Rovnice 3x − 1 = 3x + 5 nemá řešení.", true], ["Rovnice x/3 = 0 nemá řešení.", false], ["Rovnice 5 − x = x − 5 má řešení x = 5.", true]], "ans": "ANO, ANO, NE, ANO", "why": "1) Po roznásobení 2x + 4 = 2x + 4 platí vždy. 2) Vyjde −1 = 5, nikdy. 3) Řešení je x = 0, to je normální řešení. 4) 10 = 2x → x = 5.", "text": null, "pts": 2}, {"type": "open", "topic": "rovnice", "stem": "Ve třídě je o 4 dívky více než chlapců. Dohromady je ve třídě 28 žáků. Kolik je chlapců?", "fields": [{"num": 12, "label": "Chlapců"}], "ans": "12", "why": "Chlapci x, dívky x + 4: x + x + 4 = 28 → 2x = 24 → <b>x = 12<\/b> (a 16 dívek).", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Tři dělníci udělají práci za 12 dní. Za kolik dní ji udělají čtyři dělníci (pracují stejně rychle)?", "fields": [{"num": 9, "label": "Dní"}], "ans": "9", "why": "Nepřímá úměrnost: více dělníků = méně dní. Celkem 3 · 12 = 36 „dělníkodní“, 36 : 4 = <b>9<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "4 kg jablek stojí 96 Kč. Kolik stojí 2,5 kg?", "fields": [{"num": 60, "label": "Kč"}], "ans": "60 Kč", "why": "Přímá úměrnost: 1 kg = 24 Kč, 2,5 · 24 = <b>60 Kč<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Žáci získali v testu 4, 7, 7, 10 a 12 bodů. Určete aritmetický průměr a četnost hodnoty 7.", "fields": [{"num": 8, "label": "Průměr", "w": "6em"}, {"num": 2, "label": "Četnost 7", "w": "6em"}], "ans": "průměr 8, četnost 2", "why": "Součet 40, pět hodnot: 40 : 5 = 8. Hodnota 7 se vyskytuje dvakrát.", "text": null, "pts": 1}, {"type": "mc", "topic": "zavislosti", "stem": "Ve které tabulce je mezi x a y <b>nepřímá úměrnost<\/b>?", "opts": ["x: 1, 2, 4 → y: 3, 6, 12", "x: 1, 2, 4 → y: 12, 6, 3", "x: 1, 2, 4 → y: 5, 6, 8", "x: 1, 2, 4 → y: 12, 10, 6"], "ok": 1, "ans": "B", "why": "U nepřímé úměrnosti je součin x · y stále stejný: 1 · 12 = 2 · 6 = 4 · 3 = 12. A je přímá úměrnost (podíl stejný), D jen klesá, ale součin se mění.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Auto ujelo 180 km za 2 hodiny 15 minut. Jaká byla jeho průměrná rychlost v km/h?", "fields": [{"num": 80, "label": "km/h"}], "ans": "80 km/h", "why": "2 h 15 min = 2,25 h. 180 : 2,25 = <b>80 km/h<\/b>. Pozor: 15 minut není 0,15 h, ale čtvrt hodiny.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Pravoúhlý trojúhelník má odvěsny 6 cm a 8 cm. Jak dlouhá je přepona?", "fields": [{"num": 10, "label": "cm"}], "ans": "10 cm", "why": "Pythagorova věta: c² = 6² + 8² = 36 + 64 = 100 → c = <b>10 cm<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Obdélník má strany 5 cm a 12 cm. Jak dlouhá je jeho úhlopříčka?", "fields": [{"num": 13, "label": "cm"}], "ans": "13 cm", "why": "Úhlopříčka je přepona pravoúhlého trojúhelníku: 25 + 144 = 169 → <b>13 cm<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Dva vnitřní úhly trojúhelníku mají 47° a 68°. Jak velký je třetí úhel?", "fields": [{"num": 65, "label": "°"}], "ans": "65°", "why": "Součet vnitřních úhlů trojúhelníku je 180°: 180 − 47 − 68 = <b>65°<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Kruh má poloměr 7 cm. Vypočtěte délku kružnice a obsah kruhu (π ≐ 22/7).", "fields": [{"num": 44, "label": "Délka (cm)", "w": "7em"}, {"num": 154, "label": "Obsah (cm²)", "w": "7em"}], "ans": "o = 44 cm, S = 154 cm²", "why": "o = 2πr = 2 · 22/7 · 7 = 44. S = πr² = 22/7 · 49 = 154. Při zlomku 22/7 se sedmička krásně zkrátí, proto ho volí.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Na mapě s měřítkem 1 : 50 000 je vzdálenost dvou obcí 4 cm. Jaká je skutečná vzdálenost v km?", "fields": [{"num": 2, "label": "km"}], "ans": "2 km", "why": "4 cm · 50 000 = 200 000 cm = 2 000 m = <b>2 km<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Trojúhelník A′B′C′ je podobný trojúhelníku ABC s poměrem podobnosti 3. Strana AB měří 4 cm. Kolik měří strana A′B′?", "fields": [{"num": 12, "label": "cm"}], "ans": "12 cm", "why": "Všechny strany se zvětší třikrát: 3 · 4 = <b>12 cm<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Krychle má hranu 3 cm. Vypočtěte její objem a povrch.", "fields": [{"num": 27, "label": "Objem (cm³)", "w": "7em"}, {"num": 54, "label": "Povrch (cm²)", "w": "7em"}], "ans": "V = 27 cm³, S = 54 cm²", "why": "V = a³ = 27. Povrch = 6 stěn · a² = 6 · 9 = 54.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Kolik různých trojmístných čísel lze sestavit z číslic 1, 2, 3, 4, pokud se číslice v čísle nesmějí opakovat?", "fields": [{"num": 24}], "ans": "24", "why": "Na první místo 4 možnosti, na druhé 3 zbylé, na třetí 2: 4 · 3 · 2 = <b>24<\/b>. Bez vzorců stačí vypsat třeba všechna čísla začínající 1 (je jich 6) a vynásobit čtyřmi.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "V sále je třikrát více dívek než chlapců. Dohromady je jich 48. Kolik je v sále chlapců?", "fields": [{"num": 12}], "ans": "12", "why": "Chlapci = 1 díl, dívky = 3 díly, celkem 4 díly = 48 → 1 díl = <b>12<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Šnek leze po zdi vysoké 10 m. Přes den vyleze 3 m, v noci sklouzne o 2 m. Kolikátý den se poprvé dostane nahoru?", "fields": [{"num": 8, "label": "Den"}], "ans": "8. den", "why": "Za den a noc postoupí o 1 m. Po 7 dnech a nocích je ve výšce 7 m a 8. den vyleze 3 m na 10 m. Pozor na past: není to 10. den.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: 2,4 · 0,5", "fields": [{"num": 1.2}], "ans": "1,2", "why": "Polovina z 2,4 je 1,2.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte a zapište zlomkem v základním tvaru: 3/4 + 5/6", "fields": [{"num": 1.5833333333333333, "tol": 1e-06}], "ans": "19/12", "why": "Společný jmenovatel 12: 9/12 + 10/12 = <b>19/12<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: 7,2 : 0,9", "fields": [{"num": 8}], "ans": "8", "why": "Posuneme desetinnou čárku u obou čísel: 72 : 9 = 8.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Mobil stál 8 000 Kč a zlevnil o 15 %. Kolik stojí teď?", "fields": [{"num": 6800, "label": "Kč"}], "ans": "6 800 Kč", "why": "15 % z 8 000 je 1 200. 8 000 − 1 200 = <b>6 800 Kč<\/b>. Nebo 85 % z 8 000.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Kolik procent je 18 ze 72?", "fields": [{"num": 25, "label": "%"}], "ans": "25 %", "why": "18 : 72 = 1/4 = <b>25 %<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Po zdražení o 10 % stojí bunda 660 Kč. Kolik stála původně?", "fields": [{"num": 600, "label": "Kč"}], "ans": "600 Kč", "why": "660 Kč je 110 % původní ceny. 1 % = 6 Kč, 100 % = <b>600 Kč<\/b>. Pozor: odečíst 10 % ze 660 (= 594) je chyba.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: (−3) · (−4) − 2 · (−5)", "fields": [{"num": 22}], "ans": "22", "why": "12 − (−10) = 12 + 10 = <b>22<\/b>.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: √(36 + 64)", "fields": [{"num": 10}], "ans": "10", "why": "Nejdřív sečíst pod odmocninou: √100 = 10. Ne √36 + √64 = 14.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte: 0,3²", "fields": [{"num": 0.09}], "ans": "0,09", "why": "0,3 · 0,3 = 0,09. Častá chyba je 0,9.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Vypočtěte hodnotu výrazu 2a² − 3b pro a = −2 a b = 4.", "fields": [{"num": -4}], "ans": "−4", "why": "2 · (−2)² − 3 · 4 = 2 · 4 − 12 = <b>−4<\/b>. (−2)² = +4.", "text": null, "pts": 1}, {"type": "mc", "topic": "cisla", "stem": "Který výraz se rovná (2x − 3)(x + 4)?", "opts": ["2x² + 5x − 12", "2x² − 12", "2x² + 11x − 12", "2x² − 5x − 12"], "ok": 0, "ans": "A", "why": "2x · x + 2x · 4 − 3 · x − 3 · 4 = 2x² + 8x − 3x − 12 = 2x² + 5x − 12.", "text": null, "pts": 1}, {"type": "mc", "topic": "cisla", "stem": "Který výraz se rovná (a − 5)²?", "opts": ["a² − 25", "a² − 10a + 25", "a² + 25", "a² − 5a + 25"], "ok": 1, "ans": "B", "why": "(a − b)² = a² − 2ab + b².", "text": null, "pts": 1}, {"type": "mc", "topic": "cisla", "stem": "Rozložte vytýkáním: 4ab + 6b²", "opts": ["2b(2a + 3b)", "2(2ab + 3b)", "b(4a + 6)", "4b(a + 2b)"], "ok": 0, "ans": "A", "why": "Společné je 2b: 4ab : 2b = 2a, 6b² : 2b = 3b.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Zaokrouhlete číslo 3,456 na desetiny.", "fields": [{"num": 3.5}], "ans": "3,5", "why": "Rozhoduje setina 5 → zaokrouhlíme nahoru: 3,5.", "text": null, "pts": 1}, {"type": "open", "topic": "cisla", "stem": "Na účet uložíme 50 000 Kč s roční úrokovou mírou 2 %. Jaký bude úrok za rok a kolik zbude po 15% dani z úroku?", "fields": [{"num": 1000, "label": "Úrok (Kč)", "w": "7em"}, {"num": 850, "label": "Po zdanění (Kč)", "w": "7em"}], "ans": "1 000 Kč, po zdanění 850 Kč", "why": "2 % z 50 000 = 1 000. Daň 15 % = 150. 1 000 − 150 = 850.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte rovnici: 5x − 7 = 2x + 8", "fields": [{"num": 5, "label": "x ="}], "ans": "x = 5", "why": "3x = 15 → x = 5.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte rovnici: (x − 1)/4 = (x + 2)/5", "fields": [{"num": 13, "label": "x ="}], "ans": "x = 13", "why": "Vynásobíme 20: 5(x − 1) = 4(x + 2) → 5x − 5 = 4x + 8 → x = 13.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte rovnici: 2(x + 3) − 3(x − 1) = 4", "fields": [{"num": 5, "label": "x ="}], "ans": "x = 5", "why": "2x + 6 − 3x + 3 = 4 → −x + 9 = 4 → x = 5. Pozor na −3 · (−1) = +3.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Řešte soustavu: 2x + y = 11, x − y = 1", "fields": [{"num": 4, "label": "x =", "w": "5em"}, {"num": 3, "label": "y =", "w": "5em"}], "ans": "x = 4, y = 3", "why": "Sečteme: 3x = 12 → x = 4, pak y = 4 − 1 = 3.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Otec je čtyřikrát starší než syn. Za 5 let bude jen třikrát starší. Kolik let je teď synovi?", "fields": [{"num": 10, "label": "Let"}], "ans": "10", "why": "Syn s, otec 4s. Za 5 let: 4s + 5 = 3(s + 5) → 4s + 5 = 3s + 15 → s = 10 (otci je 40).", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Dva cyklisté vyjedou současně proti sobě z míst vzdálených 60 km. Jeden jede 14 km/h, druhý 16 km/h. Za kolik hodin se potkají?", "fields": [{"num": 2, "label": "Hodin"}], "ans": "za 2 hodiny", "why": "Za hodinu se přiblíží o 14 + 16 = 30 km. 60 : 30 = 2.", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Obvod obdélníku je 30 cm. Délka je o 3 cm větší než šířka. Jaká je šířka?", "fields": [{"num": 6, "label": "cm"}], "ans": "6 cm", "why": "2(š + š + 3) = 30 → 4š + 6 = 30 → š = 6 (délka 9).", "text": null, "pts": 1}, {"type": "open", "topic": "rovnice", "stem": "Myslím si číslo. Když ho vynásobím třemi a odečtu 7, dostanu 20. Jaké číslo si myslím?", "fields": [{"num": 9}], "ans": "9", "why": "3x − 7 = 20 → 3x = 27 → x = 9.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "6 sešitů stojí 84 Kč. Kolik stojí 10 sešitů?", "fields": [{"num": 140, "label": "Kč"}], "ans": "140 Kč", "why": "1 sešit 14 Kč, 10 sešitů 140 Kč.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "5 čerpadel vyčerpá nádrž za 6 hodin. Za kolik hodin ji vyčerpají 3 čerpadla?", "fields": [{"num": 10, "label": "Hodin"}], "ans": "10 hodin", "why": "Nepřímá úměrnost: 5 · 6 = 30, 30 : 3 = 10.", "text": null, "pts": 1}, {"type": "mc", "topic": "zavislosti", "stem": "Grafem přímé úměrnosti je:", "opts": ["přímka procházející počátkem", "hyperbola", "přímka, která neprochází počátkem", "kružnice"], "ok": 0, "ans": "A", "why": "y = k · x, pro x = 0 je y = 0. Hyperbola je graf nepřímé úměrnosti.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Průměr tří čísel je 12. Dvě z nich jsou 10 a 11. Jaké je třetí?", "fields": [{"num": 15}], "ans": "15", "why": "Součet musí být 3 · 12 = 36. 36 − 10 − 11 = 15.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Ve třídě dostalo 20 žáků tyto známky: pět jedniček, osm dvojek, čtyři trojky, dvě čtyřky a jednu pětku. Jaká je průměrná známka? Kolik procent žáků mělo jedničku?", "fields": [{"num": 2.3, "label": "Průměr", "w": "6em"}, {"num": 25, "label": "% jedniček", "w": "6em"}], "ans": "2,3; 25 %", "why": "(5·1 + 8·2 + 4·3 + 2·4 + 1·5) : 20 = 46 : 20 = 2,3. Jedniček 5 z 20 = 25 %.", "text": null, "pts": 1}, {"type": "open", "topic": "zavislosti", "stem": "Chodec jde rychlostí 5 km/h. Kolik km ujde za 1 hodinu 24 minut?", "fields": [{"num": 7, "label": "km"}], "ans": "7 km", "why": "24 min = 0,4 h. 1,4 · 5 = 7 km.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Kvádr má rozměry 3 cm, 4 cm a 12 cm. Vypočtěte jeho objem a délku úhlopříčky stěny o rozměrech 3 cm × 4 cm.", "fields": [{"num": 144, "label": "Objem (cm³)", "w": "7em"}, {"num": 5, "label": "Úhlopříčka (cm)", "w": "7em"}], "ans": "144 cm³; 5 cm", "why": "V = 3 · 4 · 12 = 144. Úhlopříčka: √(9 + 16) = 5.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Vypočtěte povrch kvádru s rozměry 2 cm, 3 cm a 4 cm.", "fields": [{"num": 52, "label": "cm²"}], "ans": "52 cm²", "why": "S = 2(ab + bc + ac) = 2(6 + 12 + 8) = 52.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Trojúhelník má stranu 10 cm a výšku k ní 6 cm. Jaký je jeho obsah?", "fields": [{"num": 30, "label": "cm²"}], "ans": "30 cm²", "why": "S = a · v : 2 = 10 · 6 : 2 = 30.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Lichoběžník má základny 8 cm a 4 cm a výšku 5 cm. Jaký je jeho obsah?", "fields": [{"num": 30, "label": "cm²"}], "ans": "30 cm²", "why": "S = (a + c) · v : 2 = 12 · 5 : 2 = 30.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Jak velký je úhel vedlejší k úhlu 65°?", "fields": [{"num": 115, "label": "°"}], "ans": "115°", "why": "Vedlejší úhly mají dohromady 180°.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Rovnoramenný trojúhelník má úhel proti základně 40°. Jak velký je každý úhel při základně?", "fields": [{"num": 70, "label": "°"}], "ans": "70°", "why": "(180 − 40) : 2 = 70.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Kolo má průměr 70 cm. Kolik cm ujede za jednu otáčku? (π ≐ 22/7)", "fields": [{"num": 220, "label": "cm"}], "ans": "220 cm", "why": "Obvod = π · d = 22/7 · 70 = 220 cm.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Žebřík dlouhý 5 m je opřený o zeď. Jeho spodní konec je 3 m od zdi. Do jaké výšky žebřík dosahuje?", "fields": [{"num": 4, "label": "m"}], "ans": "4 m", "why": "√(25 − 9) = √16 = 4.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Skutečná vzdálenost 3 km. Kolik cm to bude na mapě s měřítkem 1 : 25 000?", "fields": [{"num": 12, "label": "cm"}], "ans": "12 cm", "why": "3 km = 300 000 cm. 300 000 : 25 000 = 12.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Tyč vysoká 2 m vrhá stín dlouhý 3 m. Strom ve stejnou chvíli vrhá stín 18 m. Jak je strom vysoký?", "fields": [{"num": 12, "label": "m"}], "ans": "12 m", "why": "Podobné trojúhelníky: stín je 6× delší, strom je 6 · 2 = 12 m.", "text": null, "pts": 1}, {"type": "mc", "topic": "geometrie", "stem": "Přímka má od středu kružnice vzdálenost rovnou poloměru. Jak se nazývá?", "opts": ["sečna", "tečna", "vnější přímka", "průměr"], "ok": 1, "ans": "B – tečna", "why": "Vzdálenost menší než poloměr = sečna (2 průsečíky), rovná = tečna (1 bod dotyku), větší = vnější přímka.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Čtverec má obsah 49 cm². Jaký má obvod?", "fields": [{"num": 28, "label": "cm"}], "ans": "28 cm", "why": "Strana √49 = 7 cm, obvod 4 · 7 = 28.", "text": null, "pts": 1}, {"type": "open", "topic": "geometrie", "stem": "Kolik hran a kolik stěn má pravidelný čtyřboký jehlan?", "fields": [{"num": 8, "label": "Hran", "w": "5em"}, {"num": 5, "label": "Stěn", "w": "5em"}], "ans": "8 hran, 5 stěn", "why": "4 hrany podstavy + 4 boční hrany = 8. Stěny: podstava + 4 trojúhelníky = 5.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Čtyři kamarádi si podají ruce každý s každým. Kolik podání rukou proběhne?", "fields": [{"num": 6}], "ans": "6", "why": "První podá ruku 3 ostatním, druhý ještě 2, třetí 1: 3 + 2 + 1 = 6.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Kolik dvojmístných čísel lze sestavit z číslic 0, 1, 2, pokud se číslice mohou opakovat?", "fields": [{"num": 6}], "ans": "6", "why": "Na první místo jen 1 nebo 2 (nula nesmí být první), na druhé 0, 1 nebo 2: 2 · 3 = 6 (10, 11, 12, 20, 21, 22).", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Jak velký úhel svírají ručičky hodin ve 3:00?", "fields": [{"num": 90, "label": "°"}], "ans": "90°", "why": "Ciferník má 360°, 12 hodin → 30° na hodinu. 3 · 30 = 90.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Které číslo následuje v řadě 2, 6, 18, 54, …?", "fields": [{"num": 162}], "ans": "162", "why": "Každé číslo je trojnásobkem předchozího: 54 · 3 = 162.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Ve třídě je 30 žáků. 18 hraje fotbal, 15 florbal a 5 nehraje ani jedno. Kolik žáků hraje obojí?", "fields": [{"num": 8}], "ans": "8", "why": "Aspoň jeden sport hraje 30 − 5 = 25 žáků. 18 + 15 = 33, takže 33 − 25 = 8 žáků je započteno dvakrát.", "text": null, "pts": 1}, {"type": "open", "topic": "usudek", "stem": "Krychli s hranou 4 cm složíme z krychliček o hraně 1 cm. Kolik krychliček potřebujeme? Povrch velké krychle natřeme. Kolik krychliček bude mít natřené právě 3 stěny?", "fields": [{"num": 64, "label": "Krychliček", "w": "6em"}, {"num": 8, "label": "Se 3 stěnami", "w": "6em"}], "ans": "64; 8", "why": "4 · 4 · 4 = 64. Tři natřené stěny mají jen rohové krychličky a rohy má krychle 8.", "text": null, "pts": 1}];window.TEXTS={};window.TEST_CFG={"pts": 25, "min": 35};</script>
+<script>(function(){
+  var Q = window.QUESTIONS, TOPICS = window.TOPICS;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var list = $("#qlist"), chips = $("#chips"), cur = "all", state = {}, testSet = null, tId = null, tEnd = 0, tStart = 0;
+  var CFG = window.TEST_CFG || {pts: 25, min: 30}, timer = $("#timer");
+  function fmt(ms){ ms = Math.max(0, ms); var m = Math.floor(ms / 60000), x = Math.floor(ms % 60000 / 1000); return m + ":" + (x < 10 ? "0" : "") + x; }
+  function tick(){ var left = tEnd - Date.now(); timer.innerHTML = "Cvičný test · zbývá <b>" + fmt(left) + "</b>" + (left <= 0 ? " · čas vypršel, vyhodnoť test" : ""); timer.classList.toggle("over", left <= 0); }
+  function stopTimer(){ clearInterval(tId); tId = null; }
+  function newTest(){
+    var idx = Q.map(function(q, i){ return i; }).sort(function(){ return Math.random() - .5; }), pick = [], pts = 0, texts = {};
+    idx.forEach(function(i){ if (pts >= CFG.pts) return; var q = Q[i];
+      if (q.text) { if (texts[q.text]) return; texts[q.text] = 1; Q.forEach(function(r, j){ if (r.text === q.text) { pick.push(j); pts += r.pts; } }); }
+      else { pick.push(i); pts += q.pts; } });
+    testSet = pick.sort(function(a, b){ return a - b; }); tStart = Date.now(); tEnd = tStart + CFG.min * 60000;
+    stopTimer(); timer.hidden = false; tick(); tId = setInterval(tick, 1000);
+  }
+
+  // ---------- answer normalisation ----------
+  function normText(s){
+    return String(s).toLowerCase().replace(/[„“”"]/g, '"').replace(/\s+/g, " ").replace(/\s*([,.?!])/g, "$1").trim().replace(/\.$/, "");
+  }
+  function num(s){
+    s = String(s).replace(/\s+/g, "").replace(/(km\/h|[a-zA-Zá-žÁ-Ž%°³².]+)$/, "").replace(",", ".");
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function fieldOk(f, v){
+    if (f.num !== undefined) { var x = num(v); return !isNaN(x) && Math.abs(x - f.num) <= (f.tol || 1e-9); }
+    var n = normText(v);
+    return f.ok.some(function(a){ return normText(a) === n; });
+  }
+
+  // ---------- rendering ----------
+  function head(q, i){
+    return '<div class="qh"><span class="qn">' + (i + 1) + '</span><span class="qt">' + esc(TOPICS[q.topic]) + '</span><span class="qp">' + q.pts + ' b.</span></div>';
+  }
+  function render(){
+    var shown = Q.map(function(q, i){ return [q, i]; }).filter(function(x){ return testSet ? testSet.indexOf(x[1]) >= 0 : (cur === "all" || x[0].topic === cur); });
+    var html = "", lastText = null;
+    shown.forEach(function(x, n){
+      var q = x[0], i = x[1];
+      if (q.text && q.text !== lastText) html += '<div class="vt"><div class="vt-h">Výchozí text</div>' + window.TEXTS[q.text] + '</div>';
+      lastText = q.text || null;
+      html += '<div class="q" data-i="' + i + '">' + head(q, n) + '<div class="stem">' + q.stem + '</div>' + body(q, i) +
+        '<div class="row"><button class="btn chk" type="button">Zkontrolovat</button><span class="res" aria-live="polite"></span></div>' +
+        '<div class="ex" hidden></div></div>';
+    });
+    list.innerHTML = html;
+    $("#total").hidden = true;
+  }
+  function body(q, i){
+    var h = "";
+    if (q.type === "mc") {
+      h += '<div class="opts">' + q.opts.map(function(o, k){
+        return '<label class="opt"><input type="radio" name="q' + i + '" value="' + k + '"><span class="ol">' + "ABCD"[k] + '</span><span>' + o + '</span></label>';
+      }).join("") + '</div>';
+    } else if (q.type === "tf") {
+      h += '<table class="tf"><tr><th></th><th>ANO</th><th>NE</th></tr>' + q.items.map(function(it, k){
+        return '<tr><td>' + it[0] + '</td><td><input type="radio" name="q' + i + '_' + k + '" value="1" aria-label="ano"></td><td><input type="radio" name="q' + i + '_' + k + '" value="0" aria-label="ne"></td></tr>';
+      }).join("") + '</table>';
+    } else if (q.type === "open") {
+      h += '<div class="fields">' + q.fields.map(function(f, k){
+        return '<label class="fld"><span>' + (f.label || "Odpověď") + '</span><input type="text" inputmode="' + (f.num !== undefined ? "decimal" : "text") + '" autocomplete="off" spellcheck="false" data-k="' + k + '"' + (f.w ? ' style="width:' + f.w + '"' : '') + '></label>';
+      }).join("") + '</div>';
+    } else if (q.type === "match") {
+      var opts = q.pairs.map(function(p){ return p[1]; }).slice().sort();
+      h += '<div class="match">' + q.pairs.map(function(p, k){
+        return '<label class="mrow"><span>' + p[0] + '</span><select data-k="' + k + '"><option value="">vyber…</option>' +
+          opts.map(function(o){ return '<option>' + esc(o) + '</option>'; }).join("") + '</select></label>';
+      }).join("") + '</div>';
+    }
+    return h;
+  }
+
+  // ---------- checking ----------
+  function check(box){
+    var i = +box.dataset.i, q = Q[i], pts = 0, done = true, marks = [];
+    if (q.type === "mc") {
+      var sel = box.querySelector("input:checked");
+      if (!sel) done = false; else pts = +sel.value === q.ok ? q.pts : 0;
+      box.querySelectorAll(".opt").forEach(function(l, k){ l.classList.toggle("good", k === q.ok); l.classList.toggle("bad", !!sel && +sel.value === k && k !== q.ok); });
+    } else if (q.type === "tf") {
+      var right = 0;
+      q.items.forEach(function(it, k){
+        var s = box.querySelector('input[name="q' + i + '_' + k + '"]:checked');
+        if (!s) done = false;
+        var ok = s && (+s.value === 1) === it[1]; if (ok) right++;
+        var tr = box.querySelectorAll(".tf tr")[k + 1];
+        tr.classList.toggle("good", !!ok); tr.classList.toggle("bad", !!s && !ok);
+        tr.querySelectorAll("td")[it[1] ? 1 : 2].classList.add("key");
+      });
+      pts = right === q.items.length ? q.pts : right === q.items.length - 1 ? Math.floor(q.pts / 2) : 0;
+      marks.push(right + " ze " + q.items.length + " správně");
+    } else if (q.type === "open") {
+      var all = true;
+      box.querySelectorAll(".fld input").forEach(function(inp){
+        var f = q.fields[+inp.dataset.k], v = inp.value.trim();
+        if (!v) done = false;
+        var ok = v && fieldOk(f, v); if (!ok) all = false;
+        inp.classList.toggle("good", !!ok); inp.classList.toggle("bad", !ok && !!v);
+      });
+      pts = all ? q.pts : 0;
+    } else if (q.type === "match") {
+      var r = 0;
+      box.querySelectorAll("select").forEach(function(s){
+        var p = q.pairs[+s.dataset.k];
+        if (!s.value) done = false;
+        var ok = s.value === p[1]; if (ok) r++;
+        s.classList.toggle("good", ok); s.classList.toggle("bad", !ok && !!s.value);
+      });
+      pts = r === q.pairs.length ? q.pts : r === q.pairs.length - 1 ? Math.floor(q.pts / 2) : 0;
+      marks.push(r + " ze " + q.pairs.length + " správně");
+    }
+    state[i] = pts;
+    var res = box.querySelector(".res");
+    res.textContent = (pts === q.pts ? "Správně" : pts > 0 ? "Částečně" : "Špatně") + " · " + pts + "/" + q.pts + " b." + (marks.length ? " (" + marks.join(", ") + ")" : "") + (done ? "" : " · něco jsi nevyplnil");
+    res.className = "res " + (pts === q.pts ? "good" : pts > 0 ? "part" : "bad");
+    var ex = box.querySelector(".ex");
+    ex.innerHTML = '<div class="ex-h">Řešení</div>' + q.ans + (q.why ? '<div class="ex-h">Proč</div>' + q.why : "");
+    ex.hidden = false;
+    return pts;
+  }
+
+  list.addEventListener("click", function(e){
+    var b = e.target.closest(".chk"); if (b) check(b.closest(".q"));
+  });
+  $("#all").addEventListener("click", function(){
+    var got = 0, max = 0;
+    list.querySelectorAll(".q").forEach(function(box){ got += check(box); max += Q[+box.dataset.i].pts; });
+    var used = testSet && tStart ? " Čas: " + fmt(Date.now() - tStart) + "." : ""; if (testSet) stopTimer();
+    var pct = max ? Math.round(got / max * 100) : 0, t = $("#total");
+    t.innerHTML = '<b>' + got + ' / ' + max + ' bodů (' + pct + ' %)</b> ' +
+      (pct >= 70 ? "Výborně, na přijímačkách by to bylo nadprůměrné." : pct >= 50 ? "Dobrý základ. Projdi si řešení u chyb." : "Zaměř se na úlohy, kde jsi chyboval, a zkus to znovu.") + used;
+    t.hidden = false; t.scrollIntoView({block: "nearest"});
+  });
+  $("#reset").addEventListener("click", function(){ state = {}; if (testSet) newTest(); render(); });
+
+  chips.innerHTML = ['<button type="button" class="chip on" data-t="all">Vše</button>'].concat(Object.keys(TOPICS).map(function(k){
+    var n = Q.filter(function(q){ return q.topic === k; }).length;
+    return '<button type="button" class="chip" data-t="' + k + '">' + esc(TOPICS[k]) + ' <small>' + n + '</small></button>';
+  })).concat(['<button type="button" class="chip test" data-t="test">⏱ Náhodný cvičný test</button>']).join("");
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    cur = b.dataset.t; chips.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    if (cur === "test") newTest(); else { testSet = null; stopTimer(); timer.hidden = true; }
+    render();
+  });
+
+  // ---------- tabs ----------
+  var tabs = document.querySelectorAll(".tab");
+  function showTab(id){
+    tabs.forEach(function(t){ var on = t.dataset.p === id; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
+    document.querySelectorAll(".panel").forEach(function(p){ p.hidden = p.id !== id; });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.dataset.p); scrollTo(0, 0); }); });
+  document.querySelectorAll("[data-go]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); showTab(a.dataset.go); scrollTo(0, 0); }); });
+  render();
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#0f766e;--soft:#dff1ee;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}.panel{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><script id="op-data">window.OP={"tabs": ".tabs .tab", "panels": [["#p-prehled", null], ["#p-proc", "Procvičování"], ["#p-oficialni", "Oficiální testy"]]};</script><script id="op-js">(function(){
+  var C = window.OP; if (!C) return;
+  var tabs = [].slice.call(document.querySelectorAll(C.tabs));
+  if (tabs[0]) tabs[0].parentElement.classList.add("op-tabs");
+  var panels = C.panels.map(function(p, i){ var el = document.querySelector(p[0]); return el ? {el: el, title: p[1], i: i} : null; });
+  function unhide(el){ if (el.hidden) el.hidden = false; }
+  panels.forEach(function(p){
+    if (!p) return;
+    unhide(p.el);
+    new MutationObserver(function(){ unhide(p.el); }).observe(p.el, {attributes: true, attributeFilter: ["hidden"]});
+    if (p.title) {
+      p.el.classList.add("op-panel");
+      var h = document.createElement("h2"); h.className = "op-title"; h.textContent = p.title; p.el.insertBefore(h, p.el.firstChild);
+    }
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); t.classList.remove("on", "active"); t.removeAttribute("role"); t.removeAttribute("aria-current"); });
+  document.addEventListener("click", function(e){
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { var ge = document.getElementById(g.dataset.go) || document.getElementById("p-" + g.dataset.go);
+      if (ge) { e.preventDefault(); e.stopImmediatePropagation(); unhide(ge); if (window.__hubScrollTo) window.__hubScrollTo(ge); else ge.scrollIntoView(); return; } }
+    var t = e.target.closest && e.target.closest(C.tabs); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var p = panels[tabs.indexOf(t)]; if (!p) return;
+    if (p.i === 0) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(p.el); else p.el.scrollIntoView();
+  }, true);
+})();
+</script><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Kino má 240 míst a je obsazené ze 75 %. Kolik míst zůstalo volných? Zapiš postup.", "need": [["75 % z 240 = 180 obsazených", ["180", "0,75", "75 %", "75%"]], ["volných je 60", ["60"]]], "model": "75 % z 240 = 0,75 · 240 = 180 obsazených míst. Volných je 240 − 180 = 60 míst. (Nebo rovnou 25 % z 240 = 60.)"}, {"q": "Obdélník má obvod 26 cm a jedna strana je o 3 cm delší než druhá. Vypočítej obsah. Zapiš postup.", "need": [["rovnice 2(x + x + 3) = 26 (nebo úvaha)", ["2(", "x+3", "x + 3", "13"]], ["strany 5 cm a 8 cm", ["5+8", "8"]], ["obsah 40 cm²", ["40"]]], "model": "2(x + x + 3) = 26 → 4x + 6 = 26 → x = 5. Strany jsou 5 cm a 8 cm, obsah S = 5 · 8 = 40 cm²."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

@@ -1,0 +1,1177 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cvičná písemka: buňka</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single exam sheet on a lab-bench ground; numbered tasks with point boxes in the margin; Gram-stain violet + safranin for right/wrong marking */
+:root {
+  --paper: #f4f3f7;
+  --sheet: #ffffff;
+  --ink: #1f1b2b;
+  --muted: #615b72;
+  --accent: #5b3fa8;
+  --accent-soft: #eee8fa;
+  --on-accent: #ffffff;
+  --mark: #c23a62;
+  --mark-soft: #fbe9ef;
+  --good: #2c7a4b;
+  --good-soft: #e5f4ea;
+  --line: #d9d4e4;
+  --cap: #f3ecd9;
+  --cyto: #f7f4fc;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14121b; --sheet: #1c1925; --ink: #ebe7f4; --muted: #a59db8;
+    --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+    --mark: #ff8aae; --mark-soft: #3b1f2a; --good: #6fd39a; --good-soft: #1b3326;
+    --line: #322c40; --cap: #2e2a1d; --cyto: #221e2d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14121b; --sheet: #1c1925; --ink: #ebe7f4; --muted: #a59db8;
+  --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+  --mark: #ff8aae; --mark-soft: #3b1f2a; --good: #6fd39a; --good-soft: #1b3326;
+  --line: #322c40; --cap: #2e2a1d; --cyto: #221e2d;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 1.1rem; line-height: 1.55;
+  padding-block: 1.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet { max-width: 800px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.1rem, 4vw, 2.6rem); display: grid; gap: 2rem; }
+header { display: grid; gap: .5rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 500; }
+.intro { margin: 0; color: var(--muted); max-width: 64ch; }
+
+.task { display: grid; gap: .9rem; }
+.task-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+.task-h h2 { font-family: var(--f-display); font-size: 1.25rem; margin: 0; text-wrap: balance; }
+.pts { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pts.scored { color: var(--accent); font-weight: 500; }
+.instr { margin: 0; color: var(--muted); font-size: 1rem; }
+
+ol.items { margin: 0; padding-left: 1.6rem; display: grid; gap: .7rem; }
+ol.items > li { padding-left: .2rem; }
+ol.items > li::marker { font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+
+input[type="text"], select, textarea {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--sheet);
+  border: 1px solid var(--line); border-radius: 4px; padding: .3rem .5rem; max-width: 100%;
+}
+input[type="text"] { border-width: 0 0 2px; border-radius: 0; border-color: var(--muted); padding: .1rem .3rem; width: 11em; font-family: var(--f-display); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; min-height: 5.5rem; resize: vertical; font-family: var(--f-body); }
+select { font-family: var(--f-display); }
+
+.ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+.bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+.fix { font-family: var(--f-display); font-size: .9rem; color: var(--mark); margin-left: .4rem; }
+.fix::before { content: "→ "; }
+
+.opts { display: grid; gap: .3rem; margin-top: .35rem; }
+.opts label { display: flex; gap: .55rem; align-items: baseline; padding: .3rem .55rem; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+.opts label:hover { border-color: var(--line); }
+.opts input { accent-color: var(--accent); }
+.opts .letter { font-family: var(--f-mono); color: var(--muted); font-size: .9rem; }
+
+.match { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .5rem 1rem; align-items: center; }
+.match .k { font-family: var(--f-display); font-weight: 600; }
+.match select { width: 100%; }
+@media (max-width: 560px) { .match { grid-template-columns: 1fr; gap: .2rem; } .match select { margin-bottom: .6rem; } }
+
+.figure { display: grid; gap: 1rem; }
+.figure svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.figure .fill-cap { fill: var(--cap); stroke: var(--muted); stroke-width: 1.5; }
+.figure .wall { fill: none; stroke: var(--accent); stroke-width: 7; }
+.figure .memb { fill: var(--cyto); stroke: var(--mark); stroke-width: 2; }
+.figure .dna { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.figure .ribo { fill: var(--muted); }
+.figure .plas { fill: none; stroke: var(--good); stroke-width: 2.5; }
+.figure .flag, .figure .fimb { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.figure .lead { stroke: var(--ink); stroke-width: 1.3; }
+.figure .tip { fill: var(--ink); stroke: var(--sheet); stroke-width: 1.5; }
+.figure .num circle { fill: var(--accent); }
+.figure .num text { fill: var(--on-accent); font-family: var(--f-mono); font-size: 14px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1rem; }
+.labels label { display: flex; gap: .5rem; align-items: center; }
+.labels .n { font-family: var(--f-mono); background: var(--accent); color: var(--on-accent); border-radius: 50%; width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+.labels select { flex: 1; min-width: 0; }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 420px; font-size: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .45rem .6rem; text-align: left; }
+th { font-family: var(--f-display); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-family: var(--f-display); font-weight: 600; }
+
+.tf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
+.tf .s { flex: 1 1 22rem; min-width: 0; }
+.tf .choice { display: flex; gap: .4rem; }
+.tf .choice label { font-family: var(--f-display); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .6rem; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center; }
+.tf .choice input { accent-color: var(--accent); }
+
+.open { display: grid; gap: .5rem; }
+.model { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .6rem .9rem; border-radius: 0 4px 4px 0; font-size: 1rem; display: grid; gap: .4rem; }
+.model .lab { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.model ul { margin: 0; padding-left: 1.2rem; }
+.self { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--f-display); font-size: .95rem; }
+
+.result-box { border: 2px solid var(--ink); border-radius: 6px; padding: 1rem 1.2rem; display: grid; gap: .5rem; }
+.grade-row { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+.grade { font-family: var(--f-display); font-size: 3rem; font-weight: 700; line-height: 1; color: var(--mark); }
+.score { font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.small { font-size: .95rem; color: var(--muted); margin: 0; }
+.breakdown { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: 1rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .55rem 1.1rem; border-radius: 4px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+a { color: var(--accent); }
+footer { color: var(--muted); font-size: .9rem; }
+</style>
+
+<div class="sheet">
+  <header>
+    <span class="eyebrow">Biologie · cvičná písemka</span>
+    <h1>Prokaryotní a eukaryotní buňka</h1>
+    <div class="meta"><span>Body: <b id="maxPts">–</b></span><span>Doporučený čas: <b>30 min</b></span><span>Čas: <b id="timer">0:00</b></span></div>
+    <p class="intro">Vyplň všechno bez nahlížení do zápisků a pak klikni na „Odevzdat“. Uzavřené úlohy se opraví samy. U otevřených otázek uvidíš vzorovou odpověď a body si přidělíš sám.</p>
+  </header>
+
+  <section class="task" id="t-fill">
+    <div class="task-h"><h2>1. Doplň chybějící pojem</h2><span class="pts" data-pts="fill"></span></div>
+    <ol class="items" id="fill"></ol>
+  </section>
+
+  <section class="task" id="t-mc">
+    <div class="task-h"><h2>2. Vyber správnou odpověď</h2><span class="pts" data-pts="mc"></span></div>
+    <p class="instr">Vždy je správně právě jedna možnost.</p>
+    <ol class="items" id="mc"></ol>
+  </section>
+
+  <section class="task" id="t-fig">
+    <div class="task-h"><h2>3. Popiš stavbu bakteriální buňky</h2><span class="pts" data-pts="fig"></span></div>
+    <div class="figure">
+      <svg viewBox="0 0 640 340" role="img" aria-label="Schéma bakteriální buňky s očíslovanými částmi 1 až 8">
+        <path class="fimb" d="M220 72 L214 48 M300 70 L300 46 M380 72 L386 48 M240 268 L234 292 M360 268 L366 292"/>
+        <path class="flag" d="M488 170 c20 -30 40 30 60 0 s40 30 60 0"/>
+        <rect class="fill-cap" x="110" y="70" width="380" height="200" rx="100"/>
+        <rect class="wall" x="126" y="86" width="348" height="168" rx="84"/>
+        <rect class="memb" x="136" y="96" width="328" height="148" rx="74"/>
+        <path class="dna" d="M240 165 q10 -18 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M250 182 q10 14 20 0 t20 0 t20 0 t20 0 t20 0"/>
+        <g class="ribo"><circle cx="180" cy="130" r="4.5"/><circle cx="185" cy="212" r="4.5"/><circle cx="420" cy="128" r="4.5"/><circle cx="430" cy="210" r="4.5"/><circle cx="270" cy="226" r="4.5"/><circle cx="310" cy="115" r="4.5"/><circle cx="165" cy="175" r="4.5"/><circle cx="350" cy="220" r="4.5"/></g>
+        <circle class="plas" cx="212" cy="182" r="9"/>
+        <circle class="plas" cx="392" cy="152" r="8"/>
+        <line class="lead" x1="118" y1="170" x2="40" y2="170"/>
+        <line class="lead" x1="151" y1="111" x2="60" y2="70"/>
+        <line class="lead" x1="158" y1="222" x2="60" y2="285"/>
+        <line class="lead" x1="300" y1="165" x2="300" y2="307"/>
+        <line class="lead" x1="430" y1="210" x2="520" y2="292"/>
+        <line class="lead" x1="397" y1="146" x2="470" y2="28"/>
+        <line class="lead" x1="548" y1="170" x2="600" y2="110"/>
+        <line class="lead" x1="215" y1="52" x2="160" y2="25"/>
+        <circle class="tip" cx="118" cy="170" r="3.5"/>
+        <circle class="tip" cx="151" cy="111" r="3.5"/>
+        <circle class="tip" cx="158" cy="222" r="3.5"/>
+        <circle class="tip" cx="300" cy="165" r="3.5"/>
+        <circle class="tip" cx="430" cy="210" r="3.5"/>
+        <circle class="tip" cx="397" cy="146" r="3.5"/>
+        <circle class="tip" cx="548" cy="170" r="3.5"/>
+        <circle class="tip" cx="215" cy="52" r="3.5"/>
+        <g class="num"><circle cx="40" cy="170" r="13"/><text x="40" y="170">1</text></g>
+        <g class="num"><circle cx="60" cy="70" r="13"/><text x="60" y="70">2</text></g>
+        <g class="num"><circle cx="60" cy="285" r="13"/><text x="60" y="285">3</text></g>
+        <g class="num"><circle cx="300" cy="320" r="13"/><text x="300" y="320">4</text></g>
+        <g class="num"><circle cx="520" cy="292" r="13"/><text x="520" y="292">5</text></g>
+        <g class="num"><circle cx="470" cy="28" r="13"/><text x="470" y="28">6</text></g>
+        <g class="num"><circle cx="600" cy="110" r="13"/><text x="600" y="110">7</text></g>
+        <g class="num"><circle cx="160" cy="25" r="13"/><text x="160" y="25">8</text></g>
+      </svg>
+      <div class="labels" id="fig"></div>
+    </div>
+  </section>
+
+  <section class="task" id="t-match">
+    <div class="task-h"><h2>4. Přiřaď organele její funkci</h2><span class="pts" data-pts="match"></span></div>
+    <div class="match" id="match"></div>
+  </section>
+
+  <section class="task" id="t-tbl">
+    <div class="task-h"><h2>5. Doplň srovnávací tabulku</h2><span class="pts" data-pts="tbl"></span></div>
+    <p class="instr">Bod za řádek, ve kterém máš správně oba sloupce.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Znak</th><th>Prokaryota</th><th>Eukaryota</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table></div>
+  </section>
+
+  <section class="task" id="t-tf">
+    <div class="task-h"><h2>6. Pravda, nebo nepravda?</h2><span class="pts" data-pts="tf"></span></div>
+    <ol class="items" id="tf"></ol>
+  </section>
+
+  <section class="task" id="t-open">
+    <div class="task-h"><h2>7. Odpověz celými větami</h2><span class="pts" data-pts="open"></span></div>
+    <ol class="items" id="open"></ol>
+  </section>
+
+  <div class="result-box" id="result" hidden>
+    <div class="grade-row">
+      <span class="grade" id="grade">–</span>
+      <span class="score" id="score"></span>
+    </div>
+    <div class="breakdown" id="breakdown"></div>
+    <p class="small" id="resultNote"></p>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="submit" type="button">Odevzdat</button>
+    <button class="btn" id="again" type="button">Nový pokus</button>
+  </div>
+
+  <footer>Podle prezentací „Prokaryota“ a „Eukaryota“. Zápisky a další procvičování najdeš na stránce Prokaryota a eukaryota. Hodnocení: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4. Ve škole může být stupnice jiná.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- data ---------- */
+  var FILL = [
+    { pre: "Základní stavební a funkční jednotka všech živých organismů je", post: ".", a: ["bunka"], show: "buňka" },
+    { pre: "Oblast s DNA u prokaryot, která není oddělená membránou, se nazývá", post: ".", a: ["nukleoid"], show: "nukleoid" },
+    { pre: "Dvojitá membrána s póry, která obaluje jádro eukaryot, se nazývá", post: ".", a: ["karyoteka", "jaderny obal", "jaderna membrana"], show: "karyotéka" },
+    { pre: "Ribozomy se tvoří v", post: ", tělísku uvnitř jádra.", a: ["jaderku", "jaderko"], show: "jadérku" },
+    { pre: "Bakteriální bičík je složený z bílkoviny", post: ".", a: ["flagelin", "flagelinu", "flageliny", "flagelinů"], show: "flagelin" },
+    { pre: "Přepážky vnitřní membrány mitochondrie se nazývají", post: ".", a: ["kristy", "krysty", "krista"], show: "kristy" },
+    { pre: "Membrána vakuoly se nazývá", post: ".", a: ["tonoplast"], show: "tonoplast" },
+    { pre: "Zásobní látkou rostlin je", post: ".", a: ["skrob"], show: "škrob" },
+    { pre: "Zásobní látkou živočichů a hub je", post: ".", a: ["glykogen"], show: "glykogen" },
+    { pre: "Tělní (somatické) buňky se dvěma sadami chromozomů jsou", post: " (2n).", a: ["diploidni"], show: "diploidní" }
+  ];
+
+  var MC = [
+    { q: "Mezi prokaryota patří:", o: ["bakterie a archea", "bakterie a prvoci", "houby a řasy", "viry a bakterie"] },
+    { q: "Buněčnou teorii potvrdil:", o: ["J. E. Purkyně", "R. Hooke", "A. van Leeuwenhoek", "J. G. Mendel"] },
+    { q: "Po Gramově barvení zůstanou růžové:", o: ["gramnegativní bakterie", "grampozitivní bakterie", "všechny koky", "archea"] },
+    { q: "Živočišná buňka nemá:", o: ["plastidy", "mitochondrie", "ribozomy", "Golgiho aparát"] },
+    { q: "Buněčná stěna hub je tvořena:", o: ["chitinem", "celulózou", "peptidoglykanem", "keratinem"] },
+    { q: "Fluidní mozaika je model:", o: ["cytoplazmatické membrány", "buněčné stěny", "jádra", "bakteriálního bičíku"] },
+    { q: "Tyčinkovité bakterie tvořící odolné endospory jsou:", o: ["bacily", "vibria", "koky", "spirochety"] },
+    { q: "Archea často žijí:", o: ["v extrémních podmínkách", "pouze v půdě", "pouze v eukaryotních buňkách", "pouze ve sladké vodě"] }
+  ];
+
+  var FIG = [
+    "pouzdro (kapsula)", "buněčná stěna", "cytoplazmatická membrána", "nukleoid",
+    "ribozom", "plazmid", "bičík", "fimbrie"
+  ];
+
+  var MATCH = [
+    ["mitochondrie", "buněčné dýchání, vznik ATP"],
+    ["chloroplast", "fotosyntéza"],
+    ["drsné ER", "syntéza bílkovin"],
+    ["hladké ER", "syntéza lipidů"],
+    ["Golgiho aparát", "úprava látek a jejich balení do váčků"],
+    ["lysozom", "rozklad látek trávicími enzymy"],
+    ["vakuola", "buněčná šťáva a turgor"],
+    ["jadérko", "tvorba ribozomů"]
+  ];
+
+  var TBL_OPTS = ["ano", "ne", "jen některé"];
+  var TBL = [
+    ["pravé jádro s membránou", "ne", "ano"],
+    ["ribozomy", "ano", "ano"],
+    ["mitochondrie", "ne", "ano"],
+    ["buněčná stěna", "ano", "jen některé"],
+    ["cytoplazmatická membrána", "ano", "ano"],
+    ["Golgiho aparát", "ne", "ano"],
+    ["tvoří mnohobuněčné organismy", "ne", "jen některé"]
+  ];
+
+  var TF = [
+    ["Prokaryota jsou vývojově starší než eukaryota.", true],
+    ["Nukleoid je od cytoplazmy oddělen membránou.", false],
+    ["Mitochondrie i plastidy mají vlastní kruhovou DNA.", true],
+    ["Při konjugaci vzniká nová buňka.", false],
+    ["Grampozitivní bakterie zůstanou po Gramově barvení fialové.", true],
+    ["Gamety jsou diploidní.", false],
+    ["Kvašení je energeticky výhodnější než dýchání.", false],
+    ["Plazmidy mohou nést odolnost bakterií vůči antibiotikům.", true]
+  ];
+
+  var OPEN = [
+    { q: "Vysvětli teorii endosymbiózy a uveď dva důkazy, které ji podporují.", max: 3,
+      model: ["Mitochondrie vznikla z pohlcené aerobní bakterie (1 b).", "Plastid vznikl z pohlcené autotrofní sinice (1 b).", "Důkazy, stačí dva (1 b): vlastní kruhová DNA, vlastní ribozomy podobné bakteriálním, 2 membrány, samostatné dělení."] },
+    { q: "Uveď čtyři rozdíly mezi prokaryotní a eukaryotní buňkou.", max: 4,
+      model: ["Za každý správný rozdíl 1 b, například:", "jádro: nukleoid bez membrány × pravé jádro s karyotékou", "membránové organely: nemá × má (mitochondrie, ER, Golgiho aparát…)", "velikost: 1–10 μm × 4 μm až několik cm", "DNA: jedna kruhová molekula + plazmidy × více chromozomů v jádře", "jen jednobuněčné × jedno- i mnohobuněčné", "stáří: starší × mladší"] },
+    { q: "Uveď tři rozdíly mezi rostlinnou a živočišnou buňkou.", max: 3,
+      model: ["Za každý rozdíl 1 b, například:", "rostlinná má buněčnou stěnu z celulózy, živočišná stěnu nemá", "rostlinná má plastidy, živočišná ne", "rostlinná má velkou vakuolu", "živočišná má lysozomy a organely pohybu", "zásobní látka: škrob × glykogen"] },
+    { q: "Co jsou plazmidy a proč jsou důležité pro medicínu?", max: 2,
+      model: ["Malé kruhové molekuly DNA s přídatnou genetickou informací (1 b).", "Bakterie si jimi předávají geny odolnosti vůči antibiotikům, takže léčba přestává účinkovat (1 b)."] },
+    { q: "Napiš rovnici buněčného dýchání a uveď, ve které organele probíhá.", max: 2,
+      model: ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energie (ATP) (1 b)", "v mitochondriích (1 b)"] }
+  ];
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
+  function placeholderOpt(sel, text) { var o = el("option", null, text); o.value = ""; sel.appendChild(o); }
+
+  var MAX = { fill: FILL.length, mc: MC.length, fig: FIG.length, match: MATCH.length, tbl: TBL.length, tf: TF.length,
+    open: OPEN.reduce(function (s, o) { return s + o.max; }, 0) };
+  var NAMES = { fill: "Doplň", mc: "Výběr", fig: "Obrázek", match: "Přiřaď", tbl: "Tabulka", tf: "P/N", open: "Otevřené" };
+  var TOTAL = Object.keys(MAX).reduce(function (s, k) { return s + MAX[k]; }, 0);
+  $("maxPts").textContent = TOTAL;
+
+  var submitted = false, auto = {}, uid = 0;
+
+  /* ---------- render ---------- */
+  function render() {
+    submitted = false; auto = {};
+    ["fill", "mc", "fig", "match", "tbl", "tf", "open"].forEach(function (id) { $(id).innerHTML = ""; });
+    document.querySelectorAll("[data-pts]").forEach(function (p) { p.classList.remove("scored"); p.textContent = MAX[p.dataset.pts] + " b"; });
+    $("result").hidden = true;
+    $("submit").disabled = false;
+    uid++;
+
+    FILL.forEach(function (f, i) {
+      var li = el("li");
+      li.appendChild(document.createTextNode(f.pre + " "));
+      var inp = el("input"); inp.type = "text"; inp.id = "fill-" + i; inp.autocomplete = "off"; inp.spellcheck = false;
+      inp.setAttribute("aria-label", f.pre + " …");
+      li.appendChild(inp);
+      li.appendChild(document.createTextNode(f.post));
+      $("fill").appendChild(li);
+    });
+
+    MC.forEach(function (m, i) {
+      var li = el("li");
+      li.appendChild(el("div", null, m.q));
+      var box = el("div", "opts");
+      shuffle(m.o.map(function (t, k) { return { t: t, k: k }; })).forEach(function (o, n) {
+        var lab = el("label");
+        var r = el("input"); r.type = "radio"; r.name = "mc-" + uid + "-" + i; r.value = o.k; r.id = "mc-" + i + "-" + o.k;
+        lab.appendChild(r);
+        lab.appendChild(el("span", "letter", "abcd"[n] + ")"));
+        lab.appendChild(el("span", null, o.t));
+        box.appendChild(lab);
+      });
+      li.appendChild(box);
+      $("mc").appendChild(li);
+    });
+
+    var figOpts = shuffle(FIG);
+    FIG.forEach(function (name, i) {
+      var lab = el("label");
+      lab.appendChild(el("span", "n", String(i + 1)));
+      var s = el("select"); s.id = "fig-" + i; s.setAttribute("aria-label", "Část číslo " + (i + 1));
+      placeholderOpt(s, "vyber…");
+      figOpts.forEach(function (n) { var o = el("option", null, n); o.value = n; s.appendChild(o); });
+      lab.appendChild(s);
+      $("fig").appendChild(lab);
+    });
+
+    var funcs = shuffle(MATCH.map(function (m) { return m[1]; }));
+    shuffle(MATCH).forEach(function (m, i) {
+      var k = el("label", "k", m[0]); k.htmlFor = "match-" + i;
+      var s = el("select"); s.id = "match-" + i; s.dataset.answer = m[1];
+      placeholderOpt(s, "vyber funkci…");
+      funcs.forEach(function (f) { var o = el("option", null, f); o.value = f; s.appendChild(o); });
+      var w = el("div"); w.appendChild(s);
+      $("match").appendChild(k); $("match").appendChild(w);
+    });
+
+    TBL.forEach(function (r, i) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, r[0]));
+      [1, 2].forEach(function (c) {
+        var td = el("td");
+        var s = el("select"); s.id = "tbl-" + i + "-" + c;
+        s.setAttribute("aria-label", r[0] + ", " + (c === 1 ? "prokaryota" : "eukaryota"));
+        placeholderOpt(s, "–");
+        TBL_OPTS.forEach(function (t) { var o = el("option", null, t); o.value = t; s.appendChild(o); });
+        td.appendChild(s); tr.appendChild(td);
+      });
+      $("tbl").appendChild(tr);
+    });
+
+    TF.forEach(function (t, i) {
+      var li = el("li");
+      var row = el("div", "tf");
+      row.appendChild(el("span", "s", t[0]));
+      var ch = el("span", "choice");
+      [["P", true], ["N", false]].forEach(function (v) {
+        var lab = el("label");
+        var r = el("input"); r.type = "radio"; r.name = "tf-" + uid + "-" + i; r.value = v[1] ? "1" : "0"; r.id = "tf-" + i + "-" + v[0];
+        lab.appendChild(r); lab.appendChild(document.createTextNode(v[0]));
+        ch.appendChild(lab);
+      });
+      row.appendChild(ch);
+      li.appendChild(row);
+      $("tf").appendChild(li);
+    });
+
+    OPEN.forEach(function (o, i) {
+      var li = el("li");
+      var box = el("div", "open");
+      var q = el("label", null, o.q + " (" + o.max + " b)"); q.htmlFor = "open-" + i;
+      var ta = el("textarea"); ta.id = "open-" + i; ta.rows = 3;
+      var model = el("div", "model"); model.hidden = true; model.id = "model-" + i;
+      model.appendChild(el("span", "lab", "Vzorová odpověď"));
+      var ul = el("ul");
+      o.model.forEach(function (m) { ul.appendChild(el("li", null, m)); });
+      model.appendChild(ul);
+      var self = el("div", "self");
+      var sl = el("label", null, "Kolik bodů si dáš?"); sl.htmlFor = "self-" + i;
+      var sel = el("select"); sel.id = "self-" + i;
+      placeholderOpt(sel, "ohodnoť se");
+      for (var p = 0; p <= o.max; p++) { var op = el("option", null, p + " b"); op.value = p; sel.appendChild(op); }
+      sel.addEventListener("change", updateResult);
+      self.appendChild(sl); self.appendChild(sel);
+      model.appendChild(self);
+      box.appendChild(q); box.appendChild(ta); box.appendChild(model);
+      li.appendChild(box);
+      $("open").appendChild(li);
+    });
+  }
+
+  /* ---------- timer ---------- */
+  var start = null, tick = null;
+  function fmt(s) { return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function startTimer() {
+    if (start || submitted) return;
+    start = Date.now();
+    tick = setInterval(function () { $("timer").textContent = fmt(Math.floor((Date.now() - start) / 1000)); }, 1000);
+  }
+  function stopTimer() { if (tick) clearInterval(tick); tick = null; }
+  document.querySelector(".sheet").addEventListener("input", startTimer);
+  document.querySelector(".sheet").addEventListener("change", startTimer);
+
+  /* ---------- grading ---------- */
+  function mark(node, ok) { node.classList.add(ok ? "ok-f" : "bad-f"); }
+  function addFix(after, text) { var s = el("span", "fix", text); after.insertAdjacentElement("afterend", s); }
+
+  function grade() {
+    var s;
+    s = 0;
+    FILL.forEach(function (f, i) {
+      var inp = $("fill-" + i), ok = f.a.indexOf(norm(inp.value)) !== -1;
+      if (ok) s++; else addFix(inp, f.show);
+      mark(inp, ok); inp.readOnly = true;
+    });
+    auto.fill = s;
+
+    s = 0;
+    MC.forEach(function (m, i) {
+      document.querySelectorAll('input[name="mc-' + uid + '-' + i + '"]').forEach(function (r) {
+        var lab = r.parentNode;
+        if (r.value === "0") lab.classList.add("ok-f");
+        if (r.checked) { if (r.value === "0") s++; else lab.classList.add("bad-f"); }
+        r.disabled = true;
+      });
+    });
+    auto.mc = s;
+
+    s = 0;
+    FIG.forEach(function (name, i) {
+      var sel = $("fig-" + i), ok = sel.value === name;
+      if (ok) s++; else addFix(sel, name);
+      mark(sel, ok); sel.disabled = true;
+    });
+    auto.fig = s;
+
+    s = 0;
+    MATCH.forEach(function (m, i) {
+      var sel = $("match-" + i), ok = sel.value === sel.dataset.answer;
+      if (ok) s++; else addFix(sel, sel.dataset.answer);
+      mark(sel, ok); sel.disabled = true;
+    });
+    auto.match = s;
+
+    s = 0;
+    TBL.forEach(function (r, i) {
+      var both = true;
+      [1, 2].forEach(function (c) {
+        var sel = $("tbl-" + i + "-" + c), ok = sel.value === r[c];
+        if (!ok) { both = false; addFix(sel, r[c]); }
+        mark(sel, ok); sel.disabled = true;
+      });
+      if (both) s++;
+    });
+    auto.tbl = s;
+
+    s = 0;
+    TF.forEach(function (t, i) {
+      var want = t[1] ? "1" : "0", got = null;
+      document.querySelectorAll('input[name="tf-' + uid + '-' + i + '"]').forEach(function (r) {
+        if (r.value === want) r.parentNode.classList.add("ok-f");
+        if (r.checked) { got = r.value; if (r.value !== want) r.parentNode.classList.add("bad-f"); }
+        r.disabled = true;
+      });
+      if (got === want) s++;
+    });
+    auto.tf = s;
+
+    OPEN.forEach(function (o, i) { $("model-" + i).hidden = false; $("open-" + i).readOnly = true; });
+  }
+
+  function updateResult() {
+    if (!submitted) return;
+    var open = 0, pending = 0;
+    OPEN.forEach(function (o, i) { var v = $("self-" + i).value; if (v === "") pending++; else open += +v; });
+    var total = 0, parts = [];
+    Object.keys(MAX).forEach(function (k) {
+      var got = k === "open" ? open : auto[k];
+      total += got;
+      parts.push(NAMES[k] + " " + got + "/" + MAX[k]);
+      var p = document.querySelector('[data-pts="' + k + '"]');
+      p.textContent = got + " / " + MAX[k] + " b"; p.classList.add("scored");
+    });
+    var pct = Math.round(total / TOTAL * 100);
+    var g = pct >= 90 ? 1 : pct >= 75 ? 2 : pct >= 50 ? 3 : pct >= 30 ? 4 : 5;
+    $("grade").textContent = g;
+    $("score").textContent = total + " / " + TOTAL + " b (" + pct + " %)";
+    $("breakdown").textContent = parts.join("  ·  ");
+    $("resultNote").textContent = pending
+      ? "Ještě si ohodnoť " + pending + " otevřen" + (pending === 1 ? "ou otázku" : pending < 5 ? "é otázky" : "ých otázek") + " v úloze 7 podle vzorové odpovědi. Zatím se počítají za 0 b."
+      : "Čas: " + $("timer").textContent + ". Chyby jsou označené červeně a správná odpověď je hned vedle.";
+  }
+
+  $("submit").addEventListener("click", function () {
+    if (submitted) return;
+    submitted = true;
+    stopTimer();
+    grade();
+    $("submit").disabled = true;
+    $("result").hidden = false;
+    updateResult();
+    $("t-open").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("again").addEventListener("click", function () {
+    stopTimer(); start = null; $("timer").textContent = "0:00";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  render();
+})();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--paper:#f4f5f2;--sheet:#ffffff;--ink:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#2f7d4f;--accent-soft:#e2f0e6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#6cc490;--accent-soft:#1d3326;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#6cc490;--accent-soft:#1d3326;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}section.task, .result-box{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Mezi prokaryota patří:", "type": "mc", "opts": [["bakterie a archea", true, "archea jsou prokaryota stejně jako bakterie"], ["bakterie a prvoci", false, "prvoci jsou eukaryota"], ["houby a řasy", false, "houby a řasy jsou eukaryota"], ["viry a bakterie", false, "viry nejsou buňky, takže nejsou ani prokaryota"]]}, {"q": "Buněčnou teorii potvrdil:", "type": "mc", "opts": [["J. E. Purkyně", true, "Purkyně (a Schleiden se Schwannem)"], ["R. Hooke", false, "Hooke popsal buňky korku, teorii nepotvrdil"], ["A. van Leeuwenhoek", false, "Leeuwenhoek pozoroval bakterie a prvoky"], ["J. G. Mendel", false, "Mendel je otec genetiky"]]}, {"q": "Po Gramově barvení zůstanou růžové:", "type": "mc", "opts": [["gramnegativní bakterie", true, "gramnegativní mají tenký peptidoglykan, barvivo se vymyje"], ["grampozitivní bakterie", false, "grampozitivní zůstanou fialové"], ["všechny koky", false, "koky mohou být G+ i G−"], ["archea", false, "archea se Gramovým barvením neurčují"]]}, {"q": "Živočišná buňka nemá:", "type": "mc", "opts": [["plastidy", true, "plastidy mají jen rostliny (a řasy)"], ["mitochondrie", false, "mitochondrie živočišná buňka má"], ["ribozomy", false, "ribozomy má každá buňka"], ["Golgiho aparát", false, "Golgiho aparát má"]]}, {"q": "Buněčná stěna hub je tvořena:", "type": "mc", "opts": [["chitinem", true, "chitin"], ["celulózou", false, "celulóza je u rostlin"], ["peptidoglykanem", false, "peptidoglykan je u bakterií"], ["keratinem", false, "keratin je bílkovina (vlasy)"]]}, {"q": "Fluidní mozaika je model:", "type": "mc", "opts": [["cytoplazmatické membrány", true, "model cytoplazmatické membrány: dvojvrstva fosfolipidů s bílkovinami"], ["buněčné stěny", false, "stěna je pevná, ne fluidní"], ["jádra", false, "jádro má obal (karyotéku), model se jmenuje jinak"], ["bakteriálního bičíku", false, "bičík je z flagelinu"]]}, {"q": "Tyčinkovité bakterie tvořící odolné endospory jsou:", "type": "mc", "opts": [["bacily", true, "bacily (např. Bacillus anthracis)"], ["vibria", false, "vibria jsou zahnutá a spory netvoří"], ["koky", false, "koky jsou kulovité"], ["spirochety", false, "spirochety jsou šroubovité"]]}, {"q": "Archea často žijí:", "type": "mc", "opts": [["v extrémních podmínkách", true, "horké prameny, slaná jezera, kyselé prostředí"], ["pouze v půdě", false, "nejen v půdě"], ["pouze v eukaryotních buňkách", false, "nežijí uvnitř eukaryot"], ["pouze ve sladké vodě", false, "nejen ve sladké vodě"]]}, {"q": "Prokaryota jsou vývojově starší než eukaryota.", "type": "tf", "val": true, "why": "Prokaryota se objevila asi před 3,5 miliardy let, eukaryota až mnohem později.", "trap": "Eukaryota jsou složitější, ale to neznamená starší."}, {"q": "Nukleoid je od cytoplazmy oddělen membránou.", "type": "tf", "val": false, "why": "Nukleoid nemá žádnou membránu, DNA leží volně v cytoplazmě.", "trap": "Membránou je oddělené jen jádro eukaryot (karyotéka)."}, {"q": "Mitochondrie i plastidy mají vlastní kruhovou DNA.", "type": "tf", "val": true, "why": "Obě mají vlastní kruhovou DNA a ribozomy, což podporuje endosymbiotickou teorii.", "trap": "Kruhová DNA připomíná bakterie, ne jádro."}, {"q": "Při konjugaci vzniká nová buňka.", "type": "tf", "val": false, "why": "Při konjugaci se jen předá DNA (plazmid) přes pilus, nová buňka nevzniká.", "trap": "Nová buňka vzniká při dělení."}, {"q": "Grampozitivní bakterie zůstanou po Gramově barvení fialové.", "type": "tf", "val": true, "why": "G+ mají silnou vrstvu peptidoglykanu, která udrží fialové barvivo.", "trap": "Růžové jsou G− bakterie."}, {"q": "Gamety jsou diploidní.", "type": "tf", "val": false, "why": "Gamety jsou haploidní (1n), aby po splynutí vznikla diploidní zygota.", "trap": "Diploidní (2n) jsou tělní buňky."}, {"q": "Kvašení je energeticky výhodnější než dýchání.", "type": "tf", "val": false, "why": "Dýchání (respirace) dá mnohem víc ATP než kvašení (fermentace).", "trap": "Kvašení probíhá bez kyslíku, ale je méně výhodné."}, {"q": "Plazmidy mohou nést odolnost bakterií vůči antibiotikům.", "type": "tf", "val": true, "why": "Plazmidy často nesou geny rezistence a bakterie si je předávají.", "trap": "Hlavní genetická informace je v nukleoidu, plazmidy jsou přídatné."}, {"q": "Základní stavební a funkční jednotka všech živých organismů je … .", "type": "open", "ok": ["buňka", "buňky (tvar nevadí)"], "no": ["organela", "jádro", "tkáň: to je soubor buněk"], "m": "Základní stavební a funkční jednotka všech živých organismů je"}, {"q": "Oblast s DNA u prokaryot, která není oddělená membránou, se nazývá … .", "type": "open", "ok": ["nukleoid", "jaderná oblast (popisně)"], "no": ["jádro: prokaryota pravé jádro nemají", "plazmid: malá přídatná DNA", "jadérko"], "m": "Oblast s DNA u prokaryot, která není oddělená membránou, se nazývá"}, {"q": "Dvojitá membrána s póry, která obaluje jádro eukaryot, se nazývá … .", "type": "open", "ok": ["karyotéka", "jaderný obal", "jaderná membrána"], "no": ["cytoplazmatická membrána", "tonoplast: membrána vakuoly"], "m": "Dvojitá membrána s póry, která obaluje jádro eukaryot, se nazývá"}, {"q": "Ribozomy se tvoří v … , tělísku uvnitř jádra.", "type": "open", "ok": ["jadérku", "jadérko (tvar nevadí)", "nukleolus"], "no": ["jádře: ribozomy se tvoří v jadérku uvnitř jádra", "endoplazmatickém retikulu: tam ribozomy sedí, netvoří se tam"], "m": "Ribozomy se tvoří v"}, {"q": "Bakteriální bičík je složený z bílkoviny … .", "type": "open", "ok": ["flagelin", "flagelinu", "flageliny"], "no": ["tubulin: z něj jsou bičíky eukaryot", "aktin", "keratin"], "m": "Bakteriální bičík je složený z bílkoviny"}, {"q": "Přepážky vnitřní membrány mitochondrie se nazývají … .", "type": "open", "ok": ["kristy", "krista (jedn. č.)", "krysty (překlep se uzná)"], "no": ["thylakoidy: membrány chloroplastu", "grana", "cisterny"], "m": "Přepážky vnitřní membrány mitochondrie se nazývají"}, {"q": "Membrána vakuoly se nazývá … .", "type": "open", "ok": ["tonoplast"], "no": ["karyotéka: obal jádra", "cytoplazmatická membrána"], "m": "Membrána vakuoly se nazývá"}, {"q": "Zásobní látkou rostlin je … .", "type": "open", "ok": ["škrob"], "no": ["glykogen: zásoba živočichů a hub", "celulóza: stavební látka stěny", "glukóza: cukr, ne zásobní polysacharid"], "m": "Zásobní látkou rostlin je"}, {"q": "Zásobní látkou živočichů a hub je … .", "type": "open", "ok": ["glykogen"], "no": ["škrob: zásoba rostlin", "tuk: zásoba, ale věta míří na polysacharid", "chitin: stavební látka stěny hub"], "m": "Zásobní látkou živočichů a hub je"}, {"q": "Tělní (somatické) buňky se dvěma sadami chromozomů jsou …  (2n).", "type": "open", "ok": ["diploidní", "2n (s doplněním diploidní)"], "no": ["haploidní: to jsou gamety", "triploidní"], "m": "Tělní (somatické) buňky se dvěma sadami chromozomů jsou"}, {"q": "Vysvětli teorii endosymbiózy a uveď dva důkazy, které ji podporují.", "type": "open", "ok": ["Mitochondrie = pohlcená aerobní bakterie, chloroplast = pohlcená sinice; důkazy: vlastní kruhová DNA, ribozomy 70S, dvě membrány, dělí se samy", "Jakékoli dva z důkazů stačí", "Popis „velká buňka pohltila menší a ta v ní přežila a začala spolupracovat“ + dva důkazy"], "no": ["Jen „organely vznikly z bakterií“ bez rozlišení mitochondrie a chloroplastu", "Důkaz „mají ribozomy“ bez upřesnění, že vlastní a bakteriální (70S)", "Tvrdit, že mitochondrie vznikla ze sinice"]}, {"q": "Uveď čtyři rozdíly mezi prokaryotní a eukaryotní buňkou.", "type": "open", "ok": ["Libovolné 4 z: jádro (nukleoid × karyotéka), membránové organely, velikost, DNA (kruhová × chromozomy), ribozomy 70S × 80S, jednobuněčné × i mnohobuněčné, stáří", "Rozdíl ve stěně: bakterie peptidoglykan × eukaryota celulóza/chitin nebo žádná"], "no": ["„Eukaryota mají ribozomy, prokaryota ne“ (obě je mají)", "„Prokaryota nemají DNA“", "Uvést jen vlastnost jedné skupiny bez srovnání"]}, {"q": "Uveď tři rozdíly mezi rostlinnou a živočišnou buňkou.", "type": "open", "ok": ["Libovolné 3 z: stěna z celulózy, plastidy, velká vakuola, zásobní látka škrob × glykogen, lysozomy a centrioly u živočišné, tvar (pravidelný × nepravidelný)"], "no": ["„Živočišná buňka nemá mitochondrie“ (má je)", "„Rostlinná buňka nemá jádro“", "Stěna z chitinu u rostlin (to jsou houby)"]}, {"q": "Co jsou plazmidy a proč jsou důležité pro medicínu?", "type": "open", "ok": ["Malé kruhové molekuly DNA navíc; nesou např. geny odolnosti vůči antibiotikům a bakterie si je předávají (konjugací)", "Využívají se i v genetickém inženýrství (vektory)"], "no": ["Jen „malá DNA“ bez důvodu důležitosti", "„Plazmidy jsou hlavní DNA bakterie“"]}, {"q": "Napiš rovnici buněčného dýchání a uveď, ve které organele probíhá.", "type": "open", "ok": ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energie (ATP); v mitochondriích", "Slovně: glukóza + kyslík → oxid uhličitý + voda + energie"], "no": ["Rovnice fotosyntézy (obráceně)", "Chloroplast místo mitochondrie", "Bez vyčíslení (6 O₂, 6 CO₂…) bývá srážka"]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="nv-css">:root{--nv-sheet:#fff;--nv-line:#d9ddd3;--nv-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}}
+:root[data-theme="dark"]{--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}
+
+.nv-head{margin:0 0 .4rem}.nv-head[hidden]{display:none!important}
+.nv-eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-head h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .4rem}
+.nv-tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin:0 0 1rem;background:var(--bg,var(--paper,#f4f5f2));border-bottom:1px solid var(--nv-line)}
+.nv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-sheet);color:inherit;cursor:pointer}
+.nv-tabs button.on{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:#fff}
+.nv-notes[hidden]{display:none!important}
+.nv-sheet{background:var(--nv-sheet);border:1px solid var(--nv-line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem;text-align:left}
+.nv-sheet h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .7rem}
+.nv-sheet h3{font:700 1.05rem "Bricolage Grotesque",system-ui,sans-serif;margin:1.1rem 0 .4rem;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-sheet ul{padding-left:1.2rem;margin:.4rem 0}.nv-sheet li{margin:.3rem 0}
+.nv-tbl{overflow-x:auto;margin:.6rem 0}.nv-sheet table{border-collapse:collapse;width:100%;font-size:.95rem}
+.nv-sheet th,.nv-sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--nv-line)}
+.nv-sheet th{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nv-mut)}
+.nv-head h1{text-decoration:none!important;border:0!important;padding:0!important}
+.nv-prac-title{margin:2rem 0 1rem!important}
+</style><script id="nv-data">window.NV={"eyebrow": "Biologie", "title": "Prokaryotní a eukaryotní buňka", "html": "<section class=\"nv-sheet\"><h2>Prokaryotní × eukaryotní buňka<\/h2>\n<p>Buňka je základní stavební a funkční jednotka všech živých organismů; podle stavby ji dělíme na prokaryotní a eukaryotní.<\/p>\n<div class=\"tbl\"><table><thead><tr><th>Znak<\/th><th>Prokaryotní buňka<\/th><th>Eukaryotní buňka<\/th><\/tr><\/thead><tbody><tr><td>Příklad<\/td><td>bakterie, sinice, archea<\/td><td>rostliny, houby, živočichové, prvoci<\/td><\/tr><tr><td>Velikost<\/td><td>asi 1–10 µm<\/td><td>asi 10–100 µm<\/td><\/tr><tr><td>Jádro<\/td><td>není; DNA leží volně v cytoplazmě (nukleoid)<\/td><td>je, obalené dvojitou membránou<\/td><\/tr><tr><td>DNA<\/td><td>kruhová, jeden chromozom (+ plazmidy)<\/td><td>lineární, více chromozomů s histony<\/td><\/tr><tr><td>Organely s membránou<\/td><td>nejsou<\/td><td>jsou (mitochondrie, ER, Golgi…)<\/td><\/tr><tr><td>Ribozomy<\/td><td>70S<\/td><td>80S (v mitochondriích a chloroplastech menší, prokaryotního typu)<\/td><\/tr><\/tbody><\/table><\/div>\n<\/section><section class=\"nv-sheet\"><h2>Organely eukaryotní buňky<\/h2>\n<div class=\"tbl\"><table><thead><tr><th>Organela<\/th><th>Stavba<\/th><th>Funkce<\/th><\/tr><\/thead><tbody><tr><td>Jádro<\/td><td>dvojitá membrána s póry, jadérko, chromatin<\/td><td>uchovává DNA, řídí buňku, probíhá zde transkripce; v jadérku vznikají ribozomy<\/td><\/tr><tr><td>Ribozom<\/td><td>rRNA + bílkoviny, bez membrány<\/td><td>translace = syntéza bílkovin<\/td><\/tr><tr><td>Drsné ER<\/td><td>membrány s ribozomy<\/td><td>syntéza bílkovin pro export a pro membrány<\/td><\/tr><tr><td>Hladké ER<\/td><td>membrány bez ribozomů<\/td><td>syntéza lipidů, detoxikace, zásoba Ca²⁺<\/td><\/tr><tr><td>Golgiho aparát<\/td><td>zploštělé váčky (cisterny)<\/td><td>úprava, třídění a balení bílkovin do váčků<\/td><\/tr><tr><td>Mitochondrie<\/td><td>dvojitá membrána, vlastní kruhová DNA a ribozomy<\/td><td>buněčné dýchání, tvorba ATP<\/td><\/tr><tr><td>Chloroplast (rostliny)<\/td><td>dvojitá membrána, tylakoidy, vlastní DNA<\/td><td>fotosyntéza<\/td><\/tr><tr><td>Lysozom (živočichové)<\/td><td>váček s trávicími enzymy<\/td><td>rozklad látek a poškozených organel<\/td><\/tr><tr><td>Vakuola (rostliny)<\/td><td>jedna velká, obalená tonoplastem<\/td><td>zásoba vody a látek, turgor<\/td><\/tr><tr><td>Cytoskelet<\/td><td>mikrotubuly, aktinová vlákna<\/td><td>tvar buňky, pohyb, vnitřní transport<\/td><\/tr><tr><td>Buněčná membrána<\/td><td>fosfolipidová dvojvrstva s bílkovinami<\/td><td>řízený přenos látek dovnitř a ven<\/td><\/tr><tr><td>Buněčná stěna<\/td><td>celulóza (rostliny), chitin (houby), murein (bakterie)<\/td><td>ochrana a tvar; živočišné buňky ji nemají<\/td><\/tr><\/tbody><\/table><\/div>\n<\/section><section class=\"nv-sheet\"><h2>Endosymbiotická teorie<\/h2><p>Mitochondrie a chloroplasty mají vlastní DNA a ribozomy prokaryotního typu, což podporuje endosymbiotickou teorii: vznikly z pohlcených prokaryot.<\/p>\n<\/section>", "practice": "Písemka"};</script><script id="nv-js">(function(){
+  var N = window.NV; if (!N) return;
+  var c = [].find.call(document.body.children, function(e){ return !/^(SCRIPT|STYLE|NAV|BUTTON|TITLE|META|LINK|NOSCRIPT|TEMPLATE)$/.test(e.tagName); }); if (!c) return;
+  var head = c.querySelector(":scope > header");
+  if (!head) {
+    head = document.createElement("header"); head.className = "nv-head";
+    head.innerHTML = '<span class="nv-eyebrow">' + N.eyebrow + '</span><h1>' + N.title + '</h1>';
+    c.insertBefore(head, c.firstChild);
+  }
+  var practice = [].filter.call(c.children, function(e){ return e !== head; });
+  var tabs = document.createElement("nav"); tabs.className = "nv-tabs op-tabs";
+  tabs.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="prac">' + (N.practice || "Procvičování") + '</button>';
+  var notes = document.createElement("section"); notes.className = "nv-notes"; notes.innerHTML = N.html;
+  var title = document.createElement("h2"); title.className = "op-title nv-prac-title"; title.textContent = N.practice || "Procvičování";
+  c.insertBefore(tabs, head.nextSibling); c.insertBefore(notes, tabs.nextSibling); c.insertBefore(title, notes.nextSibling);
+  practice.forEach(function(e){ e.classList.add("op-panel"); });
+  tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v === "notes") scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(title); else title.scrollIntoView();
+  });
+})();
+</script><style id="pis-flat">body>.sheet{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:880px;padding:2rem max(16px,env(safe-area-inset-left,0px)) 4rem!important}body>.sheet>header{border-bottom:0!important;padding-bottom:0!important}.result-box{border-width:1px!important}</style><style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

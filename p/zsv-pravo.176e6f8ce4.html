@@ -1,0 +1,1366 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ZSV – Právo a stát</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column on graph-paper ground; sidebar contents on wide screens; teacher-red "doplnění" marks; practice deck at the end */
+:root {
+  --paper: #f3f5f8;
+  --sheet: #ffffff;
+  --grid: #e3e8ef;
+  --ink: #1b2433;
+  --muted: #5b6678;
+  --accent: #2f4fb3;      /* fountain-pen blue */
+  --accent-soft: #e6ecfb;
+  --on-accent: #ffffff;
+  --mark: #c2402f;        /* teacher red */
+  --mark-soft: #fbebe8;
+  --good: #2c7a4b;
+  --good-soft: #e5f4ea;
+  --hl: #fff1a8;
+  --line: #d5dbe5;
+  --f-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #12161e; --sheet: #191f2a; --grid: #1f2633;
+    --ink: #e4e8f0; --muted: #9aa5b8;
+    --accent: #8ea8ff; --accent-soft: #232d48; --on-accent: #10141c;
+    --mark: #ff8a78; --mark-soft: #3a2220;
+    --good: #6fd39a; --good-soft: #1b3326;
+    --hl: #5a4c12; --line: #2d3647;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #12161e; --sheet: #191f2a; --grid: #1f2633;
+  --ink: #e4e8f0; --muted: #9aa5b8;
+  --accent: #8ea8ff; --accent-soft: #232d48; --on-accent: #10141c;
+  --mark: #ff8a78; --mark-soft: #3a2220;
+  --good: #6fd39a; --good-soft: #1b3326;
+  --hl: #5a4c12; --line: #2d3647;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static !important; } }
+
+header.top { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; font-family: var(--f-display); font-size: .92rem; }
+nav.toc strong { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+main { display: grid; gap: 1.5rem; min-width: 0; }
+section { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem clamp(1rem, 3vw, 2.2rem); }
+h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0 0 .2rem; text-wrap: balance; }
+.src { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
+h3 { font-family: var(--f-display); font-size: 1.12rem; margin: 1.6rem 0 .5rem; color: var(--accent); }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 1.3rem; }
+li + li { margin-top: .25rem; }
+b, strong { font-weight: 600; }
+.term { font-weight: 600; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.quote { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1rem; font-style: italic; margin: 1rem 0; }
+.quote cite { display: block; font-style: normal; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+.add { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: .7rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+.add::before { content: "Doplnění"; display: block; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: .2rem; }
+.add.warn::before { content: "Pozor / ověř"; }
+.add p, .add ul { margin: .2rem 0; }
+
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: .8rem 0; }
+.pair { border: 1px solid var(--line); border-radius: 4px; padding: .7rem .9rem; }
+.pair .k { font-family: var(--f-display); font-weight: 600; }
+.pair .v { color: var(--muted); font-size: 1rem; }
+.cz { font-family: var(--f-mono); font-size: .68rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .35rem; border-radius: 3px; margin-left: .3rem; vertical-align: middle; }
+
+.tbl { overflow-x: auto; margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .8rem 0; font-family: var(--f-display); }
+.flow span { border: 1px solid var(--line); padding: .3rem .7rem; border-radius: 4px; }
+.flow i { color: var(--muted); font-style: normal; }
+
+.ladder { display: grid; gap: 4px; margin: 1rem 0; max-width: 560px; }
+.ladder div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .9rem; border-radius: 4px; background: var(--accent-soft); font-family: var(--f-display); }
+.ladder div small { font-family: var(--f-body); color: var(--muted); font-size: .9rem; text-align: right; }
+.ladder div:nth-child(1) { margin: 0 24%; } .ladder div:nth-child(2) { margin: 0 16%; } .ladder div:nth-child(3) { margin: 0 8%; }
+@media (max-width: 520px) { .ladder div { margin: 0 !important; flex-direction: column; } .ladder div small { text-align: left; } }
+
+ol.rank { counter-reset: r; list-style: none; padding: 0; display: grid; gap: .35rem; }
+ol.rank li { counter-increment: r; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: baseline; }
+ol.rank li::before { content: counter(r) "."; font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+ol.rank li em { color: var(--muted); font-size: .95rem; }
+
+.powers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 640px) { .powers { grid-template-columns: 1fr; } }
+.powers > div { border-top: 3px solid var(--accent); padding-top: .5rem; }
+.powers h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.powers ul { margin: 0; font-size: 1rem; }
+footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+
+/* --- controls --- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .5rem; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .9rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.4; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: .95rem; }
+body.hide-terms main .notes .term:not(.shown) { color: transparent; background: var(--accent-soft); border-radius: 3px; cursor: pointer; user-select: none; }
+body.hide-terms main .notes .term:not(.shown):hover { outline: 1px dashed var(--accent); }
+
+/* --- practice --- */
+#procvicovani { border-color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin: 1rem 0 1.2rem; }
+.tab { font-family: var(--f-display); font-weight: 600; border: 0; background: none; color: var(--muted); padding: .55rem .8rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 1rem; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); }
+.best { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-left: .25rem; font-weight: 400; }
+.panel { display: grid; gap: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.meter { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select { font-family: var(--f-display); font-size: .95rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); max-width: 100%; }
+
+.card { perspective: 1000px; height: 230px; cursor: pointer; max-width: 600px; width: 100%; border: 0; padding: 0; background: none; text-align: center; color: var(--ink); font: inherit; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.card-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.face.back { transform: rotateY(180deg); background: var(--accent-soft); }
+.face .small { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+.face .big { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; text-wrap: balance; line-height: 1.25; }
+.face .body { font-size: 1.1rem; text-wrap: pretty; }
+
+.q { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; text-wrap: balance; margin: 0; max-width: 640px; }
+.opts { display: grid; gap: .5rem; max-width: 640px; }
+.opt { text-align: left; font-family: var(--f-body); font-size: 1.05rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .65rem .9rem; border-radius: 4px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.opt:disabled { cursor: default; }
+.explain { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .9rem; font-size: 1rem; max-width: 640px; margin: 0; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 640px; }
+.progress > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 2.6rem; max-width: 640px; }
+.chip { font-family: var(--f-display); font-size: .98rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .75rem; border-radius: 4px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.answer { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; max-width: 600px; counter-reset: a; }
+ol.answer li { counter-increment: a; display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; border: 1px dashed var(--line); border-radius: 4px; padding: .35rem .7rem; font-family: var(--f-display); min-height: 2.5rem; margin: 0; max-width: none; }
+ol.answer li::before { content: counter(a) "."; font-family: var(--f-mono); color: var(--accent); font-size: .85rem; }
+ol.answer li.filled { border-style: solid; }
+ol.answer li.ok { border-color: var(--good); background: var(--good-soft); }
+ol.answer li.bad { border-color: var(--mark); background: var(--mark-soft); }
+ol.answer li button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 .3rem; }
+ol.answer li button:focus-visible { outline: 2px solid var(--accent); }
+
+.sort-term { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; text-align: center; max-width: 600px; text-wrap: balance; }
+.sort-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; max-width: 600px; }
+.feedback { font-size: 1rem; min-height: 1.6em; max-width: 600px; margin: 0; }
+.feedback.ok { color: var(--good); }
+.feedback.bad { color: var(--mark); }
+.result { font-family: var(--f-display); font-size: 1.25rem; font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .card-inner, .progress > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">ZSV · Základy práva</span>
+    <h1>Právo a stát</h1>
+    <p class="lede">Přepis a doplnění zápisků ze sešitu (strany 1 a 4–11 z 12). Text ze sešitu je běžným písmem, červené rámečky „Doplnění“ přidávají to, co se u maturity a v písemkách obvykle chce navíc.</p>
+    <div class="toolbar">
+      <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
+      <a class="btn primary" href="#procvicovani">Procvičovat</a>
+      <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Obsah">
+    <strong>Obsah</strong>
+    <ol>
+      <li><a href="#funkce">Funkce práva</a></li>
+      <li><a href="#deleni">Vývoj a dělení práva</a></li>
+      <li><a href="#soudy">Soustava soudů</a></li>
+      <li><a href="#predpisy">Právní předpisy</a></li>
+      <li><a href="#ustava">Ústava ČR</a></li>
+      <li><a href="#moc">Dělba státní moci</a></li>
+      <li><a href="#norma">Právní norma a vztah</a></li>
+      <li><a href="#systemy">Právní systémy</a></li>
+      <li><a href="#procvicovani">Procvičování</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="funkce" class="notes">
+      <h2>Funkce práva</h2>
+      <span class="src">sešit str. 1</span>
+      <p>Právo ve společnosti plní několik funkcí:</p>
+      <ul>
+        <li><span class="term">udržuje společnost</span> – řád a pravidla soužití (regulativní funkce)</li>
+        <li><span class="term">jistota</span> – lidé vědí, co smí a co ne (právní jistota)</li>
+        <li><span class="term">bezpečnost</span> – chrání život, zdraví, majetek (ochranná funkce)</li>
+        <li><span class="term">trestá</span> – postih porušení (represivní / sankční funkce)</li>
+        <li><span class="term">výchova k dodržování pravidel</span> (výchovná funkce)</li>
+        <li><span class="term">práva a povinnosti</span> – stanoví, co komu náleží a co musí</li>
+      </ul>
+      <div class="quote">„Každý může činit, co není zákonem zakázáno, a nikdo nesmí být nucen činit, co zákon neukládá.“<cite>Ústava ČR čl. 2 odst. 4 · Listina čl. 2 odst. 3</cite></div>
+      <div class="pairs">
+        <div class="pair"><div class="k">de lege lata</div><div class="v">jak právo <b>je</b> (platné právo)</div></div>
+        <div class="pair"><div class="k">de lege ferenda</div><div class="v">jak by právo <b>mělo být</b> (návrhy změn)</div></div>
+      </div>
+      <div class="add"><p>Pro stát platí opak: státní moc smí jednat <b>jen</b> v mezích a způsoby, které stanoví zákon (čl. 2 odst. 3 Ústavy).</p></div>
+    </section>
+
+    <section id="deleni" class="notes">
+      <h2>Vývoj a dělení práva</h2>
+      <span class="src">sešit str. 4–5</span>
+      <h3>Vývoj</h3>
+      <div class="flow"><span>tabu</span><i>→</i><span>zvykové</span><i>→</i><span>obyčejové</span><i>→</i><span>kodifikované (psané)</span></div>
+
+      <h3>Základní dvojice</h3>
+      <div class="pairs">
+        <div class="pair"><div class="k">přirozené</div><div class="v">existuje od pradávna, nezávisle na státu (právo na život, svobodu)</div></div>
+        <div class="pair"><div class="k">pozitivní</div><div class="v">stanovené státem, psané zákony</div></div>
+        <div class="pair"><div class="k">subjektivní <span class="cz">right</span></div><div class="v">nárok konkrétní osoby na něco</div></div>
+        <div class="pair"><div class="k">objektivní <span class="cz">law</span></div><div class="v">systém právních norem</div></div>
+        <div class="pair"><div class="k">soukromé</div><div class="v">vztahy FO–FO, PO–PO, FO–PO; strany jsou si <b>rovny</b></div></div>
+        <div class="pair"><div class="k">veřejné</div><div class="v">jednou stranou je stát, který je <b>nadřazený</b></div></div>
+      </div>
+      <p><b>FO</b> = fyzická osoba (člověk), <b>PO</b> = právnická osoba (firma, spolek, obec).</p>
+
+      <h3>Hmotné a procesní právo</h3>
+      <p>Hmotné právo říká, <i>co</i> se smí a nesmí. Procesní právo říká, <i>jak</i> se postupuje u soudu nebo úřadu.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Odvětví</th><th>Hmotné</th><th>Procesní</th></tr></thead>
+        <tbody>
+          <tr><td>trestní</td><td>trestní zákoník</td><td>trestní řád</td></tr>
+          <tr><td>občanské</td><td>občanský zákoník</td><td>občanský soudní řád</td></tr>
+          <tr><td>správní</td><td>jednotlivé zákony (např. stavební, o přestupcích)</td><td>správní řád <em>(v sešitě chybí)</em></td></tr>
+        </tbody>
+      </table></div>
+      <div class="add"><p>Soukromé právo: občanské, obchodní, pracovní, rodinné. Veřejné právo: ústavní, správní, trestní, finanční.</p></div>
+    </section>
+
+    <section id="soudy" class="notes">
+      <h2>Soustava obecných soudů ČR</h2>
+      <span class="src">sešit str. 5</span>
+      <div class="ladder" aria-label="Pyramida soudů od nejvyššího">
+        <div>Nejvyšší soud <small>Brno · rozhoduje o dovolání</small></div>
+        <div>vrchní soudy <small>Praha, Olomouc</small></div>
+        <div>krajské soudy</div>
+        <div>okresní soudy <small>většina sporů začíná tady</small></div>
+      </div>
+      <ul>
+        <li><span class="term">odvolání</span> – <b>řádný</b> opravný prostředek k soudu o stupeň výš (okresní → krajský, krajský → vrchní).</li>
+        <li><span class="term">dovolání</span> – <b>mimořádný</b> opravný prostředek k Nejvyššímu soudu proti pravomocnému rozhodnutí.</li>
+      </ul>
+      <div class="add"><p>Mimo soustavu obecných soudů stojí <b>Ústavní soud</b> (Brno, 15 soudců, chrání ústavnost). Vedle Nejvyššího soudu je ještě <b>Nejvyšší správní soud</b> (Brno).</p></div>
+    </section>
+
+    <section id="predpisy" class="notes">
+      <h2>Právní předpisy a jejich síla</h2>
+      <span class="src">sešit str. 6–7 · úkol</span>
+      <p>Pyramida ze sešitu: čím výš, tím větší právní síla. Nižší předpis nesmí odporovat vyššímu. Shora dolů jdou předpisy od <b>obecných</b> ke <b>konkrétním</b>.</p>
+      <div class="ladder">
+        <div>ústavní pořádek</div>
+        <div>zákony</div>
+        <div>vyhlášky ministerstev</div>
+        <div>obecně závazné vyhlášky krajů a obcí</div>
+      </div>
+
+      <h3>Úkol: seřadit podle právní síly</h3>
+      <p>Pojmy ze sešitu, seřazené tak, jak je to v ČR správně:</p>
+      <ol class="rank">
+        <li><span><b>Ústava ČR</b>, <b>Listina základních práv a svobod</b>, <b>ústavní zákony</b> <em>– dohromady ústavní pořádek</em></span></li>
+        <li><span><b>mezinárodní smlouvy</b> <em>– schválené parlamentem a ratifikované mají přednost před zákonem (čl. 10 Ústavy)</em></span></li>
+        <li><span><b>zákony</b> a <b>zákonná opatření Senátu</b> <em>– Senát je vydává jen při rozpuštěné sněmovně</em></span></li>
+        <li><span><b>podzákonné předpisy:</b> nařízení vlády → vyhlášky ministerstev → vyhlášky krajů a obcí</span></li>
+      </ol>
+      <div class="add"><p><b>Ústavní soud</b> v řadě není předpis. Svým <b>nálezem</b> ale může zrušit zákon nebo jeho část, pokud odporuje ústavnímu pořádku.</p></div>
+    </section>
+
+    <section id="ustava" class="notes">
+      <h2>Ústava ČR</h2>
+      <span class="src">sešit str. 6–7</span>
+      <h3>Typy ústav</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Typ</th><th>Opak</th><th>ČR</th></tr></thead>
+        <tbody>
+          <tr><td>rigidní <small>(těžko změnitelná)</small></td><td>flexibilní</td><td>rigidní – změna potřebuje 3/5 poslanců i senátorů</td></tr>
+          <tr><td>oktrojovaná <small>(vydaná panovníkem, nevzešla z parlamentu)</small></td><td>schválená</td><td>schválená</td></tr>
+          <tr><td>nepsaná</td><td>psaná</td><td>psaná</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Ústavní pořádek</h3>
+      <ul>
+        <li>Ústava ČR</li>
+        <li>LZPS – Listina základních práv a svobod</li>
+        <li>ústavní zákony</li>
+      </ul>
+      <p><span class="term">Preambule</span> je úvodní prohlášení Ústavy. Obsahuje odhodlání a věrnost občanů Čech, Moravy a Slezska.</p>
+      <div class="add"><p>Ústava byla přijata <b>16. 12. 1992</b> a je účinná od <b>1. 1. 1993</b>. Má 8 hlav a 113 článků.</p></div>
+    </section>
+
+    <section id="moc" class="notes">
+      <h2>Dělba státní moci</h2>
+      <span class="src">sešit str. 7, 9, 10</span>
+      <div class="powers">
+        <div><h4>zákonodárná</h4><ul><li>Parlament:</li><li>Poslanecká sněmovna (PSP)</li><li>Senát</li></ul></div>
+        <div><h4>výkonná</h4><ul><li>prezident</li><li>vláda</li><li>státní správa</li><li>státní zastupitelství</li></ul></div>
+        <div><h4>soudní</h4><ul><li>soustava soudů</li><li>Ústavní soud</li></ul></div>
+      </div>
+
+      <h3>Kdo koho volí a jmenuje</h3>
+      <ul>
+        <li><b>Lid</b> přímo volí Poslaneckou sněmovnu, Senát i prezidenta (přímá volba prezidenta od roku 2013).</li>
+        <li><b>Vláda</b> vychází ze sněmovny: prezident ji jmenuje a ona musí získat <b>důvěru PSP</b>.</li>
+        <li><b>Ústavní soud:</b> soudce jmenuje prezident se <b>souhlasem Senátu</b>.</li>
+      </ul>
+      <div class="add warn"><p>U sněmovny je v sešitě poznámka „67 poslanců“, ale sněmovna má 200 poslanců. Možná se to týká nějakého konkrétního hlasování, tak si to ověř u spolužáků nebo v učebnici.</p></div>
+
+      <h3>Zákonodárná moc</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Poslanecká sněmovna</th><th>Senát</th></tr></thead>
+        <tbody>
+          <tr><td>členů</td><td>200 poslanců</td><td>81 senátorů</td></tr>
+          <tr><td>volební období</td><td>4 roky</td><td>6 let, každé 2 roky se volí 1/3</td></tr>
+          <tr><td>volební systém</td><td>poměrný</td><td>většinový (dvoukolový)</td></tr>
+          <tr><td>věk pro zvolení</td><td>21 let</td><td>40 let</td></tr>
+        </tbody>
+      </table></div>
+      <p>Při hlasování musí souhlasit víc než polovina přítomných.</p>
+      <p><span class="term">Zákonodárná iniciativa</span> (kdo smí podat návrh zákona): poslanec, skupina poslanců, Senát, vláda, zastupitelstvo kraje.</p>
+      <div class="add"><p>Návrh zákona může podat i jediný poslanec, nejen skupina. Věk pro zvolení v tabulce chybí v sešitě, ale bývá v testech.</p></div>
+    </section>
+
+    <section id="norma" class="notes">
+      <h2>Právní norma a právní vztah</h2>
+      <span class="src">sešit str. 8, 10</span>
+      <div class="pairs">
+        <div class="pair"><div class="k">platnost</div><div class="v">od kdy je zákon součástí práva: dnem vyhlášení ve Sbírce zákonů</div></div>
+        <div class="pair"><div class="k">účinnost</div><div class="v">od kdy se zákon musí dodržovat („musí se jím řídit“)</div></div>
+      </div>
+      <p><span class="term">Legisvakanční lhůta</span> je doba mezi platností a účinností zákona. Lidé se během ní mají se zákonem seznámit. Obvykle trvá aspoň 15 dní.</p>
+      <p><span class="term">Působnost</span> právní normy:</p>
+      <ul>
+        <li><b>časová</b> – od kdy do kdy platí</li>
+        <li><b>územní</b> (prostorová) – kde platí</li>
+        <li><b>osobní</b> – na koho se vztahuje</li>
+      </ul>
+      <div class="add warn"><p>V sešitě je u působnosti třetí slovo těžko čitelné (asi „organizační“). V učebnicích se obvykle uvádí působnost <b>osobní</b> a někdy i <b>věcná</b>.</p></div>
+
+      <h3>Prvky právního vztahu</h3>
+      <ul>
+        <li><span class="term">Subjekt práva</span> – FO a PO, mají právní osobnost (mohou mít práva a povinnosti).</li>
+        <li><span class="term">Objekt práva</span> – nemá právní osobnost, je pasivní, např. kočka, stůl, židle.</li>
+        <li><span class="term">Právní vztah</span> – vztah mezi dvěma subjekty práva, např. smlouva, vlastnictví, manželství.</li>
+        <li><span class="term">Právní skutečnost</span> – to, co vztah vytvoří, změní nebo ukončí, např. delikt.</li>
+      </ul>
+      <div class="add"><p>Druhy právních skutečností: <b>právní jednání</b> (smlouva, závěť), <b>protiprávní jednání</b> (delikt, trestný čin), <b>právní události</b> (narození, smrt, uplynutí času). Prvky právního vztahu bývají v testu jako trojice: subjekt, objekt, obsah (práva a povinnosti).</p></div>
+    </section>
+
+    <section id="systemy" class="notes">
+      <h2>Právní systémy (kultury)</h2>
+      <span class="src">sešit str. 11</span>
+      <div class="tbl"><table>
+        <thead><tr><th>Kontinentální</th><th>Anglosaský</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:400">psané právní normy, právo je kodifikované</td><td>precedens – soudce rozhoduje podle starších rozhodnutí soudů</td></tr>
+          <tr><td style="font-weight:400">inkviziční soudnictví (soud sám shromažďuje a provádí důkazy)</td><td>„soudce právo <b>vytváří</b>“</td></tr>
+          <tr><td style="font-weight:400">dělení na soukromé a veřejné právo</td><td>VB, USA, Kanada, Austrálie, Nový Zéland…</td></tr>
+          <tr><td style="font-weight:400">„soudce právo <b>nalézá</b>“</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <div class="add"><p>ČR patří do <b>kontinentálního</b> systému. Anglosaský systém se jinak nazývá <i>common law</i>.</p></div>
+    </section>
+
+    <section id="procvicovani">
+      <h2>Procvičování</h2>
+      <p class="hint">Čtyři způsoby, jak si látku vyzkoušet. Nejlepší výsledky se ukládají v tomto prohlížeči.</p>
+      <div class="tabs" role="tablist" aria-label="Typ procvičování">
+        <button class="tab" role="tab" id="tab-cards" aria-controls="p-cards" aria-selected="true">Kartičky</button>
+        <button class="tab" role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false">Kvíz<span class="best" id="best-quiz"></span></button>
+        <button class="tab" role="tab" id="tab-order" aria-controls="p-order" aria-selected="false">Seřaď<span class="best" id="best-order"></span></button>
+        <button class="tab" role="tab" id="tab-sort" aria-controls="p-sort" aria-selected="false">Roztřiď<span class="best" id="best-sort"></span></button>
+      </div>
+
+      <div class="panel" id="p-cards" role="tabpanel" aria-labelledby="tab-cards">
+        <div class="row"><span class="meter" id="cardMeter"></span></div>
+        <button class="card" id="card" type="button" aria-label="Otočit kartičku">
+          <span class="card-inner">
+            <span class="face front"><span class="small">Pojem</span><span class="big" id="cardFront"></span></span>
+            <span class="face back"><span class="small">Vysvětlení</span><span class="body" id="cardBack"></span></span>
+          </span>
+        </button>
+        <div class="row">
+          <button class="btn" id="cardFlip" type="button">Otočit</button>
+          <button class="btn" id="cardAgain" type="button" disabled>Ještě ne</button>
+          <button class="btn primary" id="cardKnow" type="button" disabled>Umím</button>
+          <button class="btn" id="cardRestart" type="button">Zamíchat znovu</button>
+        </div>
+        <p class="hint">„Ještě ne“ vrátí kartičku na konec balíčku.</p>
+      </div>
+
+      <div class="panel" id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+        <div class="progress"><i id="quizBar"></i></div>
+        <span class="meter" id="quizMeter"></span>
+        <p class="q" id="quizQ"></p>
+        <div class="opts" id="quizOpts"></div>
+        <p class="explain" id="quizExplain" hidden></p>
+        <div class="row"><button class="btn primary" id="quizNext" type="button" hidden>Další otázka</button></div>
+      </div>
+
+      <div class="panel" id="p-order" role="tabpanel" aria-labelledby="tab-order" hidden>
+        <div class="row">
+          <label class="label" for="orderSet">Úloha</label>
+          <select id="orderSet"></select>
+        </div>
+        <p class="q" id="orderPrompt"></p>
+        <span class="label">Nabídka – klikni v pořadí</span>
+        <div class="chips" id="orderPool"></div>
+        <span class="label">Tvoje pořadí</span>
+        <ol class="answer" id="orderAnswer"></ol>
+        <p class="feedback" id="orderFeedback" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn primary" id="orderCheck" type="button" disabled>Zkontrolovat</button>
+          <button class="btn" id="orderReset" type="button">Začít znovu</button>
+        </div>
+      </div>
+
+      <div class="panel" id="p-sort" role="tabpanel" aria-labelledby="tab-sort" hidden>
+        <div class="row">
+          <label class="label" for="sortSet">Téma</label>
+          <select id="sortSet"></select>
+          <span class="meter" id="sortMeter"></span>
+        </div>
+        <div class="sort-term" id="sortTerm"></div>
+        <div class="sort-btns" id="sortBtns"></div>
+        <p class="feedback" id="sortFeedback" aria-live="polite"></p>
+        <div class="row"><button class="btn" id="sortRestart" type="button">Začít znovu</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>V sešitě chyběly strany 2, 3 a 12 z 12. Pokud je vyfotíš, doplním je.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- data ---------- */
+  var CARDS = [
+    ["de lege lata", "Jak právo je – platné právo."],
+    ["de lege ferenda", "Jak by právo mělo být – návrhy změn."],
+    ["přirozené právo", "Existuje od pradávna, nezávisle na státu (život, svoboda)."],
+    ["pozitivní právo", "Právo stanovené státem, psané zákony."],
+    ["subjektivní právo", "Nárok konkrétní osoby na něco (anglicky right)."],
+    ["objektivní právo", "Systém právních norem (anglicky law)."],
+    ["soukromé právo", "Strany jsou si rovny: FO–FO, PO–PO, FO–PO."],
+    ["veřejné právo", "Jednou stranou je stát, který je nadřazený."],
+    ["hmotné právo", "Říká, co se smí a nesmí (např. trestní zákoník)."],
+    ["procesní právo", "Říká, jak se postupuje u soudu nebo úřadu (např. trestní řád)."],
+    ["odvolání", "Řádný opravný prostředek k soudu o stupeň výš."],
+    ["dovolání", "Mimořádný opravný prostředek k Nejvyššímu soudu proti pravomocnému rozhodnutí."],
+    ["ústavní pořádek", "Ústava ČR, Listina základních práv a svobod a ústavní zákony."],
+    ["rigidní ústava", "Těžko změnitelná – v ČR je ke změně potřeba 3/5 poslanců i senátorů."],
+    ["oktrojovaná ústava", "Vydaná panovníkem, nevzešla z parlamentu. Opak: schválená."],
+    ["preambule", "Úvodní prohlášení Ústavy – odhodlání a věrnost občanů Čech, Moravy a Slezska."],
+    ["platnost zákona", "Od vyhlášení ve Sbírce zákonů je zákon součástí práva."],
+    ["účinnost zákona", "Od kdy se zákon musí dodržovat."],
+    ["legisvakanční lhůta", "Doba mezi platností a účinností, obvykle aspoň 15 dní."],
+    ["působnost právní normy", "Časová, územní a osobní (někdy i věcná)."],
+    ["subjekt práva", "FO a PO – mají právní osobnost."],
+    ["objekt práva", "Nemá právní osobnost, je pasivní (věc, kočka, stůl)."],
+    ["právní skutečnost", "Vytvoří, změní nebo ukončí právní vztah: jednání, protiprávní jednání, událost."],
+    ["zákonodárná iniciativa", "Kdo smí podat návrh zákona: poslanec, skupina poslanců, Senát, vláda, zastupitelstvo kraje."],
+    ["Poslanecká sněmovna", "200 poslanců, 4 roky, poměrný systém, volitelnost od 21 let."],
+    ["Senát", "81 senátorů, 6 let, každé 2 roky 1/3, většinový systém, volitelnost od 40 let."],
+    ["kontinentální systém", "Psané kodifikované právo, soudce právo nalézá. Patří sem ČR."],
+    ["anglosaský systém", "Precedenty, soudce právo vytváří. VB, USA, Kanada, Austrálie…"]
+  ];
+
+  var QUIZ = [
+    { q: "Co znamená de lege ferenda?", o: ["Jak by právo mělo být", "Jak právo je", "Právo platné od pradávna", "Právo stanovené soudem"], a: 0, e: "De lege ferenda = jak by právo mělo být. De lege lata = jak právo je." },
+    { q: "Co tvoří ústavní pořádek ČR?", o: ["Ústava, Listina a ústavní zákony", "Ústava, zákony a vyhlášky", "Ústava, Listina a mezinárodní smlouvy", "Ústava a nálezy Ústavního soudu"], a: 0, e: "Ústavní pořádek = Ústava ČR + LZPS + ústavní zákony." },
+    { q: "Kolik má Senát senátorů?", o: ["81", "200", "67", "15"], a: 0, e: "Senát má 81 senátorů, sněmovna 200 poslanců." },
+    { q: "Jak dlouhé je volební období senátora?", o: ["6 let", "4 roky", "5 let", "2 roky"], a: 0, e: "Senátor je volen na 6 let a každé 2 roky se obmění třetina Senátu." },
+    { q: "Jakým systémem se volí Poslanecká sněmovna?", o: ["Poměrným", "Většinovým dvoukolovým", "Nepřímo přes kraje", "Losem"], a: 0, e: "PSP se volí poměrně, Senát většinově (dvoukolově)." },
+    { q: "Co je legisvakanční lhůta?", o: ["Doba mezi platností a účinností zákona", "Doba, po kterou zákon platí", "Lhůta pro podání odvolání", "Doba projednávání zákona v Senátu"], a: 0, e: "Mezi vyhlášením (platností) a účinností – lidé se mají se zákonem seznámit." },
+    { q: "K jakému soudu se podává dovolání?", o: ["K Nejvyššímu soudu", "K Ústavnímu soudu", "K vrchnímu soudu", "K okresnímu soudu"], a: 0, e: "Dovolání je mimořádný opravný prostředek k Nejvyššímu soudu." },
+    { q: "Která moc patří k výkonné?", o: ["Vláda", "Senát", "Ústavní soud", "Poslanecká sněmovna"], a: 0, e: "Výkonná moc: prezident, vláda, státní správa, státní zastupitelství." },
+    { q: "Jaká je česká ústava?", o: ["Rigidní, schválená, psaná", "Flexibilní, oktrojovaná, psaná", "Rigidní, oktrojovaná, nepsaná", "Flexibilní, schválená, nepsaná"], a: 0, e: "Ke změně je potřeba 3/5 většina, schválil ji parlament a je psaná." },
+    { q: "Ve kterém právním systému soudce právo „vytváří“?", o: ["V anglosaském", "V kontinentálním", "V obou", "V žádném"], a: 0, e: "V anglosaském systému vznikají precedenty, v kontinentálním soudce právo nalézá." },
+    { q: "Co je typické pro soukromé právo?", o: ["Strany jsou si rovny", "Stát je nadřazený", "Jen vztahy mezi státy", "Rozhoduje vždy Ústavní soud"], a: 0, e: "V soukromém právu jsou strany rovné, ve veřejném je stát nadřazený." },
+    { q: "Co je objekt práva?", o: ["Věc nebo hodnota, o kterou jde", "Fyzická nebo právnická osoba", "Vztah mezi dvěma osobami", "Orgán, který právo vymáhá"], a: 0, e: "Subjekty (FO, PO) mají právní osobnost, objekty ne." },
+    { q: "Co z toho je právní událost?", o: ["Narození", "Uzavření smlouvy", "Krádež", "Sepsání závěti"], a: 0, e: "Událost nastane bez vůle člověka (narození, smrt). Smlouva a závěť jsou jednání, krádež je protiprávní jednání." },
+    { q: "Od kolika let lze být zvolen senátorem?", o: ["40", "21", "18", "35"], a: 0, e: "Senátor 40 let, poslanec 21 let." },
+    { q: "Co má větší právní sílu než zákon?", o: ["Mezinárodní smlouva", "Nařízení vlády", "Vyhláška ministerstva", "Vyhláška kraje"], a: 0, e: "Podle čl. 10 Ústavy má ratifikovaná mezinárodní smlouva přednost před zákonem." },
+    { q: "Kdy byla přijata Ústava ČR?", o: ["16. 12. 1992", "1. 1. 1993", "28. 10. 1918", "17. 11. 1989"], a: 0, e: "Přijata 16. 12. 1992, účinná od 1. 1. 1993." }
+  ];
+
+  var ORDER = [
+    { name: "Právní síla předpisů", prompt: "Seřaď od nejvyšší právní síly po nejnižší.",
+      items: ["ústavní pořádek", "mezinárodní smlouvy", "zákony", "nařízení vlády", "vyhlášky ministerstev", "vyhlášky krajů a obcí"] },
+    { name: "Soustava obecných soudů", prompt: "Seřaď soudy od nejvyššího po nejnižší.",
+      items: ["Nejvyšší soud", "vrchní soud", "krajský soud", "okresní soud"] },
+    { name: "Vývoj práva", prompt: "Seřaď vývoj práva od nejstaršího.",
+      items: ["tabu", "zvykové právo", "obyčejové právo", "kodifikované (psané) právo"] }
+  ];
+
+  var SORT = [
+    { name: "Dělba moci", cats: ["zákonodárná", "výkonná", "soudní"],
+      items: [["Poslanecká sněmovna", 0], ["Senát", 0], ["prezident", 1], ["vláda", 1], ["státní zastupitelství", 1], ["státní správa", 1], ["Ústavní soud", 2], ["Nejvyšší soud", 2], ["krajský soud", 2]] },
+    { name: "Právní systémy", cats: ["kontinentální", "anglosaský"],
+      items: [["psané právní normy", 0], ["precedens", 1], ["soudce právo nalézá", 0], ["soudce právo vytváří", 1], ["inkviziční soudnictví", 0], ["Česká republika", 0], ["USA", 1], ["Velká Británie", 1], ["dělení na soukromé a veřejné právo", 0]] },
+    { name: "Soukromé × veřejné", cats: ["soukromé", "veřejné"],
+      items: [["občanské právo", 0], ["obchodní právo", 0], ["pracovní právo", 0], ["rodinné právo", 0], ["ústavní právo", 1], ["trestní právo", 1], ["správní právo", 1], ["finanční právo", 1]] },
+    { name: "Hmotné × procesní", cats: ["hmotné", "procesní"],
+      items: [["trestní zákoník", 0], ["trestní řád", 1], ["občanský zákoník", 0], ["občanský soudní řád", 1], ["správní řád", 1]] },
+    { name: "Právní skutečnosti", cats: ["právní jednání", "protiprávní jednání", "právní událost"],
+      items: [["kupní smlouva", 0], ["závěť", 0], ["krádež", 1], ["přestupek", 1], ["narození", 2], ["smrt", 2], ["uplynutí lhůty", 2]] }
+  ];
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem("zsv-pravo:" + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem("zsv-pravo:" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function saveBest(key, pct) {
+    var b = store.get("best-" + key);
+    if (b == null || pct > b) { store.set("best-" + key, pct); b = pct; }
+    showBest(key);
+  }
+  function showBest(key) {
+    var b = store.get("best-" + key);
+    var s = $("best-" + key);
+    if (s) s.textContent = b == null ? "" : " " + b + " %";
+  }
+
+  /* ---------- hide terms ---------- */
+  var hideBtn = $("hideToggle");
+  hideBtn.addEventListener("click", function () {
+    var on = !document.body.classList.contains("hide-terms");
+    document.body.classList.toggle("hide-terms", on);
+    hideBtn.setAttribute("aria-pressed", String(on));
+    hideBtn.textContent = on ? "Ukázat pojmy" : "Skrýt pojmy";
+    $("hideHint").hidden = !on;
+    document.querySelectorAll(".notes .term.shown").forEach(function (t) { t.classList.remove("shown"); });
+  });
+  document.querySelectorAll(".notes .term").forEach(function (t) {
+    t.addEventListener("click", function () { if (document.body.classList.contains("hide-terms")) t.classList.add("shown"); });
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.tabIndex = i === 0 ? 0 : -1;
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(n); n.focus();
+      }
+    });
+  });
+
+  /* ---------- flashcards ---------- */
+  var deck, known, card = $("card");
+  function cardsStart() { deck = shuffle(CARDS); known = 0; cardShow(); }
+  function cardShow() {
+    card.classList.remove("flipped");
+    $("cardAgain").disabled = true; $("cardKnow").disabled = true;
+    if (!deck.length) {
+      $("cardFront").textContent = "Hotovo!";
+      $("cardBack").textContent = "Všech " + CARDS.length + " kartiček umíš. Zamíchej a jeď znovu.";
+      $("cardMeter").textContent = CARDS.length + " / " + CARDS.length + " umíš";
+      $("cardFlip").disabled = true;
+      return;
+    }
+    $("cardFlip").disabled = false;
+    $("cardFront").textContent = deck[0][0];
+    $("cardBack").textContent = deck[0][1];
+    $("cardMeter").textContent = known + " / " + CARDS.length + " umíš · zbývá " + deck.length;
+  }
+  function cardFlip() {
+    if (!deck.length) return;
+    card.classList.toggle("flipped");
+    var f = card.classList.contains("flipped");
+    $("cardAgain").disabled = !f; $("cardKnow").disabled = !f;
+  }
+  card.addEventListener("click", cardFlip);
+  $("cardFlip").addEventListener("click", cardFlip);
+  $("cardKnow").addEventListener("click", function () { deck.shift(); known++; cardShow(); });
+  $("cardAgain").addEventListener("click", function () { deck.push(deck.shift()); cardShow(); });
+  $("cardRestart").addEventListener("click", cardsStart);
+
+  /* ---------- quiz ---------- */
+  var qs, qi, qScore;
+  function quizStart() { qs = shuffle(QUIZ); qi = 0; qScore = 0; quizShow(); }
+  function quizShow() {
+    var box = $("quizOpts");
+    box.innerHTML = "";
+    $("quizExplain").hidden = true;
+    $("quizNext").hidden = true;
+    $("quizBar").style.width = (qi / qs.length * 100) + "%";
+    if (qi >= qs.length) {
+      var pct = Math.round(qScore / qs.length * 100);
+      $("quizMeter").textContent = "";
+      $("quizQ").textContent = "Výsledek: " + qScore + " z " + qs.length + " (" + pct + " %)";
+      saveBest("quiz", pct);
+      var again = el("button", "btn primary", "Zkusit znovu");
+      again.type = "button";
+      again.addEventListener("click", quizStart);
+      box.appendChild(again);
+      return;
+    }
+    var item = qs[qi];
+    $("quizMeter").textContent = "Otázka " + (qi + 1) + " z " + qs.length + " · správně " + qScore;
+    $("quizQ").textContent = item.q;
+    shuffle(item.o.map(function (t, i) { return { t: t, i: i }; })).forEach(function (o) {
+      var b = el("button", "opt", o.t);
+      b.type = "button";
+      b.dataset.correct = o.i === item.a ? "1" : "0";
+      b.addEventListener("click", function () {
+        var ok = o.i === item.a;
+        if (ok) qScore++;
+        box.querySelectorAll(".opt").forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.correct === "1") x.classList.add("ok");
+        });
+        if (!ok) b.classList.add("bad");
+        $("quizExplain").textContent = (ok ? "Správně. " : "Špatně. ") + item.e;
+        $("quizExplain").hidden = false;
+        $("quizNext").hidden = false;
+        $("quizNext").textContent = qi + 1 < qs.length ? "Další otázka" : "Zobrazit výsledek";
+        $("quizNext").focus();
+      });
+      box.appendChild(b);
+    });
+  }
+  $("quizNext").addEventListener("click", function () { qi++; quizShow(); });
+
+  /* ---------- ordering ---------- */
+  var oSet, oAnswer;
+  ORDER.forEach(function (o, i) { var op = el("option", null, o.name); op.value = i; $("orderSet").appendChild(op); });
+  function orderStart() {
+    oSet = ORDER[+$("orderSet").value];
+    oAnswer = [];
+    $("orderPrompt").textContent = oSet.prompt;
+    $("orderFeedback").textContent = ""; $("orderFeedback").className = "feedback";
+    var pool = shuffle(oSet.items);
+    var tries = 0;
+    while (pool.join() === oSet.items.join() && tries++ < 5) pool = shuffle(oSet.items);
+    oSet.pool = pool;
+    orderRender();
+  }
+  function orderRender(checked) {
+    var poolBox = $("orderPool"), ans = $("orderAnswer");
+    poolBox.innerHTML = ""; ans.innerHTML = "";
+    oSet.pool.forEach(function (t) {
+      if (oAnswer.indexOf(t) !== -1) return;
+      var c = el("button", "chip", t);
+      c.type = "button";
+      c.addEventListener("click", function () { oAnswer.push(t); $("orderFeedback").textContent = ""; orderRender(); });
+      poolBox.appendChild(c);
+    });
+    if (oAnswer.length === oSet.items.length && !checked) poolBox.appendChild(el("span", "hint", "Vše zařazeno – zkontroluj."));
+    for (var i = 0; i < oSet.items.length; i++) {
+      var li = el("li");
+      var t = oAnswer[i];
+      li.appendChild(el("span", null, t || ""));
+      if (t) {
+        li.classList.add("filled");
+        if (checked) li.classList.add(t === oSet.items[i] ? "ok" : "bad");
+        var x = el("button", null, "×");
+        x.type = "button";
+        x.setAttribute("aria-label", "Vrátit " + t);
+        (function (term) {
+          x.addEventListener("click", function () { oAnswer.splice(oAnswer.indexOf(term), 1); $("orderFeedback").textContent = ""; orderRender(); });
+        })(t);
+        li.appendChild(x);
+      } else {
+        li.appendChild(el("span"));
+      }
+      ans.appendChild(li);
+    }
+    $("orderCheck").disabled = oAnswer.length !== oSet.items.length;
+  }
+  $("orderCheck").addEventListener("click", function () {
+    var right = 0;
+    oSet.items.forEach(function (t, i) { if (oAnswer[i] === t) right++; });
+    orderRender(true);
+    var fb = $("orderFeedback");
+    if (right === oSet.items.length) { fb.textContent = "Všechno správně!"; fb.className = "feedback ok"; }
+    else {
+      fb.textContent = right + " z " + oSet.items.length + " na správném místě. Správně je: " + oSet.items.join(" → ");
+      fb.className = "feedback bad";
+    }
+    var done = store.get("order-done") || {};
+    if (right === oSet.items.length) done[oSet.name] = true;
+    store.set("order-done", done);
+    var n = Object.keys(done).length;
+    store.set("best-order", Math.round(n / ORDER.length * 100));
+    showBest("order");
+  });
+  $("orderReset").addEventListener("click", orderStart);
+  $("orderSet").addEventListener("change", orderStart);
+
+  /* ---------- sorting ---------- */
+  var sSet, sItems, sI, sScore, sLock;
+  SORT.forEach(function (s, i) { var op = el("option", null, s.name); op.value = i; $("sortSet").appendChild(op); });
+  function sortStart() {
+    sSet = SORT[+$("sortSet").value];
+    sItems = shuffle(sSet.items); sI = 0; sScore = 0; sLock = false;
+    var btns = $("sortBtns");
+    btns.innerHTML = "";
+    sSet.cats.forEach(function (c, ci) {
+      var b = el("button", "btn", c);
+      b.type = "button";
+      b.addEventListener("click", function () { sortAnswer(ci); });
+      btns.appendChild(b);
+    });
+    $("sortFeedback").textContent = ""; $("sortFeedback").className = "feedback";
+    sortShow();
+  }
+  function sortShow() {
+    var btns = $("sortBtns").querySelectorAll("button");
+    if (sI >= sItems.length) {
+      var pct = Math.round(sScore / sItems.length * 100);
+      $("sortTerm").textContent = "Výsledek: " + sScore + " z " + sItems.length + " (" + pct + " %)";
+      $("sortMeter").textContent = "";
+      btns.forEach(function (b) { b.disabled = true; });
+      var all = store.get("sort-best") || {};
+      if (all[sSet.name] == null || pct > all[sSet.name]) all[sSet.name] = pct;
+      store.set("sort-best", all);
+      var vals = SORT.map(function (s) { return all[s.name] || 0; });
+      store.set("best-sort", Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / SORT.length));
+      showBest("sort");
+      return;
+    }
+    btns.forEach(function (b) { b.disabled = false; });
+    $("sortTerm").textContent = sItems[sI][0];
+    $("sortMeter").textContent = (sI + 1) + " / " + sItems.length + " · správně " + sScore;
+  }
+  function sortAnswer(ci) {
+    if (sLock || sI >= sItems.length) return;
+    var item = sItems[sI], fb = $("sortFeedback");
+    if (ci === item[1]) { sScore++; fb.textContent = "Správně: " + item[0] + " → " + sSet.cats[item[1]]; fb.className = "feedback ok"; }
+    else { fb.textContent = "Špatně: " + item[0] + " patří pod " + sSet.cats[item[1]]; fb.className = "feedback bad"; }
+    sLock = true;
+    setTimeout(function () { sI++; sLock = false; sortShow(); }, ci === item[1] ? 600 : 1400);
+  }
+  $("sortRestart").addEventListener("click", sortStart);
+  $("sortSet").addEventListener("change", sortStart);
+
+  /* ---------- start ---------- */
+  ["quiz", "order", "sort"].forEach(showBest);
+  cardsStart(); quizStart(); orderStart(); sortStart();
+})();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--paper:#f4f5f2;--sheet:#ffffff;--ink:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--grid:#e8eae4;--accent:#b03a3a;--accent-soft:#f8e3e1;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#f08a8a;--accent-soft:#3a1e1e;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#f08a8a;--accent-soft:#3a1e1e;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;color-scheme:dark}</style>
+
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Co znamená de lege ferenda?", "type": "mc", "opts": [["Jak by právo mělo být", true, "De lege ferenda = jak by právo mělo být. De lege lata = jak právo je."], ["Jak právo je", false, "jak právo je = de lege lata"], ["Právo platné od pradávna", false, "právo od pradávna je obyčejové právo"], ["Právo stanovené soudem", false, "právo stanovené soudem je precedent (judikatura)"]]}, {"q": "Co tvoří ústavní pořádek ČR?", "type": "mc", "opts": [["Ústava, Listina a ústavní zákony", true, "Ústavní pořádek = Ústava ČR + LZPS + ústavní zákony."], ["Ústava, zákony a vyhlášky", false, "zákony a vyhlášky do ústavního pořádku nepatří"], ["Ústava, Listina a mezinárodní smlouvy", false, "mezinárodní smlouvy mají přednost před zákonem, ale nejsou ústavní pořádek"], ["Ústava a nálezy Ústavního soudu", false, "nálezy Ústavního soudu jsou závazné, ale ústavní pořádek netvoří"]]}, {"q": "Kolik má Senát senátorů?", "type": "mc", "opts": [["81", true, "Senát má 81 senátorů, sněmovna 200 poslanců."], ["200", false, "200 je počet poslanců"], ["67", false, "67 nesedí"], ["15", false, "15 je počet členů Ústavního soudu"]]}, {"q": "Jak dlouhé je volební období senátora?", "type": "mc", "opts": [["6 let", true, "Senátor je volen na 6 let a každé 2 roky se obmění třetina Senátu."], ["4 roky", false, "4 roky má poslanec"], ["5 let", false, "5 let má prezident"], ["2 roky", false, "2 roky je interval, po kterém se volí třetina senátorů"]]}, {"q": "Jakým systémem se volí Poslanecká sněmovna?", "type": "mc", "opts": [["Poměrným", true, "PSP se volí poměrně, Senát většinově (dvoukolově)."], ["Většinovým dvoukolovým", false, "většinově dvoukolově se volí Senát"], ["Nepřímo přes kraje", false, "nepřímo přes kraje se nevolí nic z toho"], ["Losem", false, "los se nepoužívá"]]}, {"q": "Co je legisvakanční lhůta?", "type": "mc", "opts": [["Doba mezi platností a účinností zákona", true, "Mezi vyhlášením (platností) a účinností – lidé se mají se zákonem seznámit."], ["Doba, po kterou zákon platí", false, "doba platnosti zákona se legisvakance neříká"], ["Lhůta pro podání odvolání", false, "lhůta pro odvolání je procesní lhůta"], ["Doba projednávání zákona v Senátu", false, "projednávání v Senátu má vlastní lhůtu (30 dní), ale to není legisvakance"]]}, {"q": "K jakému soudu se podává dovolání?", "type": "mc", "opts": [["K Nejvyššímu soudu", true, "Dovolání je mimořádný opravný prostředek k Nejvyššímu soudu."], ["K Ústavnímu soudu", false, "k Ústavnímu soudu se podává ústavní stížnost"], ["K vrchnímu soudu", false, "vrchní soud rozhoduje o odvolání proti krajským soudům"], ["K okresnímu soudu", false, "okresní soud je první stupeň"]]}, {"q": "Která moc patří k výkonné?", "type": "mc", "opts": [["Vláda", true, "Výkonná moc: prezident, vláda, státní správa, státní zastupitelství."], ["Senát", false, "Senát je zákonodárná moc"], ["Ústavní soud", false, "Ústavní soud je soudní moc"], ["Poslanecká sněmovna", false, "Poslanecká sněmovna je zákonodárná moc"]]}, {"q": "Jaká je česká ústava?", "type": "mc", "opts": [["Rigidní, schválená, psaná", true, "Ke změně je potřeba 3/5 většina, schválil ji parlament a je psaná."], ["Flexibilní, oktrojovaná, psaná", false, "flexibilní by šla měnit jako běžný zákon; oktrojovaná = vydaná panovníkem"], ["Rigidní, oktrojovaná, nepsaná", false, "nepsaná je např. britská ústava"], ["Flexibilní, schválená, nepsaná", false, "flexibilní ani nepsaná není"]]}, {"q": "Ve kterém právním systému soudce právo „vytváří“?", "type": "mc", "opts": [["V anglosaském", true, "V anglosaském systému vznikají precedenty, v kontinentálním soudce právo nalézá."], ["V kontinentálním", false, "v kontinentálním systému soudce právo jen nalézá a aplikuje"], ["V obou", false, "jen v anglosaském"], ["V žádném", false, "v anglosaském ano"]]}, {"q": "Co je typické pro soukromé právo?", "type": "mc", "opts": [["Strany jsou si rovny", true, "V soukromém právu jsou strany rovné, ve veřejném je stát nadřazený."], ["Stát je nadřazený", false, "nadřazený stát je typický pro veřejné právo"], ["Jen vztahy mezi státy", false, "vztahy mezi státy řeší mezinárodní právo"], ["Rozhoduje vždy Ústavní soud", false, "Ústavní soud nerozhoduje každý soukromý spor"]]}, {"q": "Co je objekt práva?", "type": "mc", "opts": [["Věc nebo hodnota, o kterou jde", true, "Subjekty (FO, PO) mají právní osobnost, objekty ne."], ["Fyzická nebo právnická osoba", false, "osoby jsou subjekty práva"], ["Vztah mezi dvěma osobami", false, "právní vztah je vztah mezi subjekty"], ["Orgán, který právo vymáhá", false, "soud je orgán, ne objekt"]]}, {"q": "Co z toho je právní událost?", "type": "mc", "opts": [["Narození", true, "Událost nastane bez vůle člověka (narození, smrt). Smlouva a závěť jsou jednání, krádež je protiprávní jednání."], ["Uzavření smlouvy", false, "smlouva je právní jednání (projev vůle)"], ["Krádež", false, "krádež je protiprávní jednání"], ["Sepsání závěti", false, "závěť je právní jednání"]]}, {"q": "Od kolika let lze být zvolen senátorem?", "type": "mc", "opts": [["40", true, "Senátor 40 let, poslanec 21 let."], ["21", false, "21 let platí pro poslance"], ["18", false, "18 let je volební právo (volit)"], ["35", false, "35 let v ČR pro žádnou volenou funkci neplatí; prezident i senátor musí mít 40"]]}, {"q": "Co má větší právní sílu než zákon?", "type": "mc", "opts": [["Mezinárodní smlouva", true, "Podle čl. 10 Ústavy má ratifikovaná mezinárodní smlouva přednost před zákonem."], ["Nařízení vlády", false, "nařízení vlády je pod zákonem"], ["Vyhláška ministerstva", false, "vyhláška ministerstva je pod zákonem"], ["Vyhláška kraje", false, "vyhláška obce je nejníž"]]}, {"q": "Kdy byla přijata Ústava ČR?", "type": "mc", "opts": [["16. 12. 1992", true, "Přijata 16. 12. 1992, účinná od 1. 1. 1993."], ["1. 1. 1993", false, "1. 1. 1993 nabyla účinnosti, přijata byla dřív"], ["28. 10. 1918", false, "28. 10. 1918 vznikla Československá republika"], ["17. 11. 1989", false, "17. 11. 1989 je sametová revoluce"]]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

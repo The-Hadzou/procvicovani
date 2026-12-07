@@ -1,0 +1,804 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Test z doby bronzové a železné</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: one ruled test sheet in a single column, a sticky score strip on top, red-pen feedback under each answer */
+:root{
+  --bg:#eef0f4; --sheet:#fbfbfd; --ink:#1d2433; --muted:#5b6475; --rule:#b9c0cf;
+  --pen:#1f3f9e; --red:#c0262d; --ok:#17744a; --half:#a86400;
+  --redbg:#fbeaea; --okbg:#e6f4ec; --halfbg:#fbf1dd;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --sheet:#1a1f2a; --ink:#e6e9f1; --muted:#9aa3b5; --rule:#434b5e;
+  --pen:#8fb0ff; --red:#ff7b80; --ok:#5fd09a; --half:#f0b45a;
+  --redbg:#3a1f23; --okbg:#173326; --halfbg:#3a2e17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --sheet:#1a1f2a; --ink:#e6e9f1; --muted:#9aa3b5; --rule:#434b5e;
+  --pen:#8fb0ff; --red:#ff7b80; --ok:#5fd09a; --half:#f0b45a;
+  --redbg:#3a1f23; --okbg:#173326; --halfbg:#3a2e17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.wrap{max-width:740px;margin:0 auto}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;font-family:var(--ui);font-size:14px;border-bottom:1px solid var(--rule)}
+.score{font-size:15px;font-weight:600}
+.score small{font-weight:400;color:var(--muted);margin-left:8px}
+.meter{flex:1 1 120px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden;min-width:80px}
+.meter i{display:block;height:100%;width:0;background:var(--pen);transition:width .25s}
+button{font:inherit;font-family:var(--ui);font-size:14px;cursor:pointer;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px}
+button:hover{border-color:var(--pen)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+button.primary{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:28px clamp(16px,4vw,40px) 36px;margin-top:16px}
+h1{font-size:23px;line-height:1.25;margin:0;text-wrap:balance;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.head span{font-weight:600}
+.who{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 8px;font-size:15px}
+.who label{display:flex;gap:8px;align-items:baseline;flex:1 1 220px;min-width:0}
+.who input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--pen);font-family:var(--hand);font-size:22px;padding:0 2px}
+.q{padding:22px 0 8px;border-top:1px dashed var(--rule);margin-top:18px}
+.q:first-of-type{border-top:0}
+.qt{margin:0 0 8px}
+.qt b{font-variant-numeric:tabular-nums;margin-right:4px}
+.ans{display:block;width:100%;border:0;background:transparent;color:var(--pen);font-family:var(--hand);font-size:23px;line-height:34px;padding:0 4px;border-bottom:1px solid var(--rule);border-radius:0}
+textarea.ans{resize:vertical;min-height:102px;background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);border-bottom:0}
+.sub{display:flex;gap:10px;align-items:baseline;margin:2px 0}
+.sub>span{font-size:15px;color:var(--muted);flex:0 0 auto;max-width:42%}
+.sub .ans{flex:1;min-width:0}
+.inl{display:inline-block;width:min(210px,100%);vertical-align:baseline}
+.fill{line-height:2.4}
+.fill .ans{display:inline-block;width:min(200px,60vw);margin:0 4px;line-height:30px}
+.ans.ok{border-bottom:2px solid var(--ok)}
+.ans.no{border-bottom:2px solid var(--red)}
+textarea.ans.ok{box-shadow:inset 3px 0 var(--ok)}
+textarea.ans.no{box-shadow:inset 3px 0 var(--red)}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fb{margin-top:14px;padding:12px 14px;border-radius:6px;font-family:var(--ui);font-size:14.5px;line-height:1.5;background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.half{background:var(--halfbg);border-left-color:var(--half)}
+.fb.bad{background:var(--redbg);border-left-color:var(--red)}
+.fb .key{margin:4px 0 0}
+.fb .lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pen{font-family:var(--hand);font-size:21px;color:var(--red);line-height:1.2;margin:8px 0 0}
+.grade{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grade button[aria-pressed="true"]{color:var(--sheet);border-color:transparent}
+.grade .g1[aria-pressed="true"]{background:var(--ok)}
+.grade .g5[aria-pressed="true"]{background:var(--half)}
+.grade .g0[aria-pressed="true"]{background:var(--red)}
+.fin{margin-top:28px;padding:16px;border:1px solid var(--rule);border-radius:6px;font-family:var(--ui)}
+.fin h2{margin:0 0 4px;font-size:17px}
+@media (max-width:480px){.sub{flex-direction:column;gap:0}.sub>span{max-width:none}}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <div class="score" id="score">0 / 9 b.<small id="done">hodnoceno 0 z 9</small></div>
+    <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+    <div class="row" style="margin:0">
+      <button id="all" class="primary" type="button">Zkontrolovat vše</button>
+      <button id="reset" type="button">Smazat</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="head"><h1>Doba bronzová a doba železná</h1><span>1. ročník</span></div>
+    <div class="who">
+      <label>Datum <input id="dt" type="text" autocomplete="off"></label>
+      <label>Třída <input id="cl" type="text" value="" autocomplete="off"></label>
+    </div>
+    <div class="who"><label>Jméno a příjmení <input id="nm" type="text" autocomplete="off"></label></div>
+    <div id="qs"></div>
+    <div class="fin" id="fin" hidden></div>
+  </main>
+</div>
+
+<script>
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+/* part: {l:label, rows:0=line|n=textarea, need:[regex], i:inline index} */
+const Q=[
+{t:"Vymezte časově dobu bronzovou.",parts:[{need:[/2200/,/750/]}],
+ key:"Asi <b>2200–750 př. n. l.</b> Starší 2200–1600, střední 1600–1250, mladší 1250–750."},
+{t:"Doplňte text:<br>Ve starší době bronzové byla nejvyspělejší oblast {0}, v mladší době bronzové upadala v důsledku {1} a rozvíjela se spíše oblast {2}.",
+ parts:[{need:[/egej/]},{need:[/such|neurod|hlad/]},{need:[/stredni\s*evrop/]}],
+ key:"<b>Egejská</b> (minojská Kréta) · <b>sucha</b> · <b>střední Evropa</b>.",
+ pen:"Na listu byla „Mykénská“ přeškrtnutá."},
+{t:"Jak se jmenovala kultura starší doby bronzové spojená s nalezištěm v Čechách?",parts:[{need:[/unetic/]}],
+ key:"<b>Únětická kultura</b> (podle Únětic u Prahy)."},
+{t:"Vysvětlete a popište chemické složení bronzu.",parts:[{rows:2,need:[/\bmed|medi/,/\bcin/,/9|90|devet/]}],
+ key:"Bronz je <b>slitina mědi a cínu</b>. Asi <b>9 dílů mědi na 1 díl cínu</b> (90 % Cu, 10 % Sn). Je tvrdší než čistá měď."},
+{t:"V které společnosti byly zaznamenány knížecí hroby? Popište tyto hroby.",parts:[{rows:3,need:[/halstat|bylansk|zelezn/,/mohyl|komor|prostor/,/bohat|vybav|zbran|vuz|sperk/]}],
+ key:"<b>Halštatská společnost</b> (starší doba železná, v Čechách bylanská kultura). Hroby: prostorné, mohyla s dřevěnou komorou, <b>bohatá výbava</b> (zbraně, ozdoby, vůz, importy).",
+ pen:"Učitel strhl 0,5 b.: chybělo časové zařazení a popis."},
+{t:"Do kterého období doby železné spadá kultura laténská? Vymezte toto období časově.",parts:[{need:[/mlad/,/450/,/prelom|konec|\bn\.? ?l/]}],
+ key:"<b>Mladší doba železná</b>, asi <b>450 př. n. l. – přelom letopočtu</b>."},
+{t:"Určete zeměpisně území Evropy, kde žili:",parts:[{l:"Markomani –",need:[/cech/]},{l:"Ilyrové –",need:[/balkan|dalmac|bosn|albans|jadran/]}],
+ key:"<b>Markomani</b> – <b>Čechy</b>. <b>Ilyrové</b> – <b>západní Balkán</b> (Dalmácie, Bosna, Albánie).",
+ pen:"„Ve středních Čechách“ bylo málo: −1 b. Ilyrové zůstali prázdní."},
+{t:"Popište, jak byl využíván rotační mlýnek. Které společenství ho v Evropě uvedlo do hospodářské výroby?",parts:[{rows:3,need:[/kelt/,/otac|rukoj|horn|kamen|klik/,/obil|mouk|mlet|mel/]}],
+ key:"Obilí se sypalo do otvoru <b>horního kamene</b>, který se otáčel rukojetí nad spodním. Mlelo se plynule a rychleji. Zavedli ho <b>Keltové</b>."},
+{t:"Vysvětlete pojmy:",parts:[
+ {l:"depoty –",need:[/hromad|ukryt|sklad|soubor|nalez/],k:"hromadné nálezy kovových předmětů (bronz) ukryté v zemi."},
+ {l:"druidové –",need:[/knez/],k:"<b>keltští kněží</b> a učenci. „Vysoce postavení členové“ nestačí."},
+ {l:"runy –",need:[/pismo|znak|german/],k:"písmo Germánů."},
+ {l:"limes romanus –",need:[/hranic|opevn|val/],k:"opevněná hranice Římské říše na Rýně a Dunaji."},
+ {l:"mohyla –",need:[/nasyp|hlin|kamen|zem/],k:"hrob s násypem hlíny a kamení."}],
+ key:null}
+];
+const st={g:{},checked:{}};
+const $=id=>document.getElementById(id);
+const qs=$("qs");
+function build(){
+  qs.innerHTML="";
+  Q.forEach((q,n)=>{
+    const d=document.createElement("section");d.className="q";d.id="q"+n;
+    let h='<p class="qt"><b>'+(n+1)+'/</b> ';
+    const inl=/\{0\}/.test(q.t);
+    if(inl){
+      h+='</p><p class="qt fill">'+q.t.replace(/\{(\d)\}/g,(m,i)=>'<input class="ans" id="a'+n+'_'+i+'" type="text" autocomplete="off" aria-label="Doplnění '+(+i+1)+'">');
+      h+='</p>';
+    }else{
+      h+=q.t+'</p>';
+      q.parts.forEach((p,i)=>{
+        const id='a'+n+'_'+i;
+        if(p.rows) h+='<textarea class="ans" id="'+id+'" rows="'+p.rows+'" aria-label="Odpověď '+(n+1)+'"></textarea>';
+        else if(p.l) h+='<div class="sub"><span>'+p.l+'</span><input class="ans" id="'+id+'" type="text" autocomplete="off"></div>';
+        else h+='<input class="ans" id="'+id+'" type="text" autocomplete="off" aria-label="Odpověď '+(n+1)+'">';
+      });
+    }
+    h+='<div class="row"><button type="button" data-chk="'+n+'">Zkontrolovat</button></div><div id="fb'+n+'"></div>';
+    d.innerHTML=h;qs.appendChild(d);
+  });
+  qs.querySelectorAll("[data-chk]").forEach(b=>b.onclick=()=>check(+b.dataset.chk,true));
+  qs.querySelectorAll(".ans").forEach(e=>e.addEventListener("input",()=>{const n=+e.id.slice(1).split("_")[0];if(st.checked[n]){e.classList.remove("ok","no")}}));
+}
+function ratio(n){
+  const q=Q[n];let got=0,tot=0;
+  q.parts.forEach((p,i)=>{
+    const el=$("a"+n+"_"+i),v=norm(el.value);
+    const hit=p.need.filter(r=>r.test(v)).length;
+    got+=hit;tot+=p.need.length;
+    el.classList.remove("ok","no");
+    el.classList.add(v.trim()===""?"no":(hit===p.need.length?"ok":"no"));
+  });
+  return got/tot;
+}
+function check(n,scroll){
+  const q=Q[n],r=ratio(n);st.checked[n]=true;
+  const cls=r===1?"":(r>=.5?"half":"bad");
+  const msg=r===1?"Sedí s klíčem. Přečti si ještě celou odpověď.":(r>=.5?"Část odpovědi sedí. Porovnej s klíčem.":"Zatím to nesedí. Porovnej s klíčem.");
+  let key=q.key?'<p class="key">'+q.key+'</p>':q.parts.map(p=>'<p class="key"><b>'+p.l.replace(/ –$/,"")+'</b> – '+p.k+'</p>').join("");
+  let h='<div class="fb '+cls+'"><div class="lab">'+msg+'</div>'+key+(q.pen?'<p class="pen">'+q.pen+'</p>':'')+'</div>';
+  h+='<div class="grade" role="group" aria-label="Moje hodnocení"><span style="font-family:var(--ui);font-size:14px;align-self:center">Moje hodnocení:</span>'+
+    '<button type="button" class="g1" data-g="1">Správně</button><button type="button" class="g5" data-g="0.5">Částečně</button><button type="button" class="g0" data-g="0">Špatně</button></div>';
+  $("fb"+n).innerHTML=h;
+  if(st.g[n]===undefined) st.g[n]=r===1?1:(r>=.5?.5:0);
+  $("fb"+n).querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{st.g[n]=+b.dataset.g;paint(n);update()});
+  paint(n);update();
+}
+function paint(n){
+  $("fb"+n).querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.g===st.g[n])));
+}
+function fmt(x){return String(x).replace(".",",")}
+function update(){
+  const ks=Object.keys(st.g),sum=ks.reduce((a,k)=>a+st.g[k],0);
+  $("score").firstChild.textContent=fmt(sum)+" / "+Q.length+" b.";
+  $("done").textContent="hodnoceno "+ks.length+" z "+Q.length;
+  $("mbar").style.width=(ks.length/Q.length*100)+"%";
+  const f=$("fin");
+  if(ks.length===Q.length){
+    const p=sum/Q.length;
+    f.hidden=false;
+    f.innerHTML="<h2>Výsledek: "+fmt(sum)+" z "+Q.length+" bodů</h2><div>"+(p>=.85?"Výborně, tohle umíš.":p>=.6?"Slušný základ. Projdi červeně označené otázky znovu.":"Vrať se k otázkám, které jsi označil jako špatně, a zkus test znovu.")+"</div>";
+  }else f.hidden=true;
+}
+$("all").onclick=()=>{Q.forEach((q,n)=>check(n,false))};
+$("reset").onclick=()=>{st.g={};st.checked={};build();update();window.scrollTo({top:0})};
+build();update();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--sheet:#ffffff;--ink:#1b1f1a;--muted:#5e665c;--rule:#d9ddd3;--pen:#a2611a;--ok:#2c7a4b;--okbg:#e5f4ea;--red:#b3261e;--redbg:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--rule:#2c332b;--pen:#e3a35c;--ok:#62cf85;--okbg:#173326;--red:#ff8a80;--redbg:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--sheet:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--rule:#2c332b;--pen:#e3a35c;--ok:#62cf85;--okbg:#173326;--red:#ff8a80;--redbg:#3a1f23;color-scheme:dark}</style>
+
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Vymezte časově dobu bronzovou.", "type": "open", "ok": ["2200–750 př. n. l.", "„asi 2300/2200 až 800/750 př. n. l.“ (učebnice se v datech liší o pár set let)"], "no": ["Bez „př. n. l.“", "Data doby železné (750 př. n. l. – změna letopočtu)"], "m": "Vymezte časově dobu bronzovou."}, {"q": "Doplňte text: Ve starší době bronzové byla nejvyspělejší oblast {0}, v mladší době bronzové upadala v důsledku {1} a rozvíjela se spíše oblast {2}.", "type": "open", "ok": ["egejská · sucha · střední Evropa", "Místo „egejská“ i „Kréta a Řecko“, „mínojská a mykénská“", "Místo „sucha“ i „neúroda“, „změna klimatu“", "Místo „střední Evropa“ i „Evropa na sever od Alp“"], "no": ["„Mykénská“ do první mezery (byla přeškrtnutá)", "„Egypt“ nebo „Mezopotámie“"], "m": "Doplňte text:"}, {"q": "Jak se jmenovala kultura starší doby bronzové spojená s nalezištěm v Čechách?", "type": "open", "ok": ["únětická kultura", "„kultura únětická podle Únětic u Prahy“"], "no": ["knovízská nebo milavečská (to je mladší doba bronzová)", "bylanská (to je halštat, doba železná)"], "m": "Jak se jmenovala kultura starší doby bronzové spojená s nalezištěm v Čechách?"}, {"q": "Vysvětlete a popište chemické složení bronzu.", "type": "open", "ok": ["slitina mědi a cínu, asi 9 : 1 (90 % Cu, 10 % Sn)", "„9–10 dílů mědi na 1 díl cínu“", "Plus vlastnost: tvrdší než měď, lépe se odlévá"], "no": ["„slitina mědi a železa“ nebo „mědi a zinku“ (to je mosaz)", "Bez poměru: učitel chce i složení"], "m": "Vysvětlete a popište chemické složení bronzu."}, {"q": "V které společnosti byly zaznamenány knížecí hroby? Popište tyto hroby.", "type": "open", "ok": ["Halštatská společnost (starší doba železná), v Čechách bylanská kultura; hrobky prostorné, pod mohylou, s vozem, zbraněmi, nádobami, šperky", "Příklad Hradenín na Kolínsku přidá body"], "no": ["Jen „byly bohaté“ (strhl 0,5 b.)", "Laténská nebo únětická kultura"], "m": "V které společnosti byly zaznamenány knížecí hroby? Popište tyto hroby."}, {"q": "Do kterého období doby železné spadá kultura laténská? Vymezte toto období časově.", "type": "open", "ok": ["mladší doba železná, 450 př. n. l. – změna letopočtu", "„od 5. st. př. n. l. do přelomu letopočtu“"], "no": ["starší doba železná (to je halštat 750–450)", "Bez dat"], "m": "Do kterého období doby železné spadá kultura laténská? Vymezte toto období časově."}, {"q": "Určete zeměpisně území Evropy, kde žili:", "type": "open", "ok": ["Markomani – Čechy; Ilyrové – západní Balkán (Jaderské moře, Dalmácie, Albánie)", "Markomani i „Bohemia, české země“"], "no": ["„ve středních Čechách“ (málo, strhl 1 b.)", "Ilyrové na Moravě nebo v Řecku"], "m": "Určete zeměpisně území Evropy, kde žili:"}, {"q": "Popište, jak byl využíván rotační mlýnek. Které společenství ho v Evropě uvedlo do hospodářské výroby?", "type": "open", "ok": ["Keltové; obilí se sypalo do otvoru horního kamene, který se otáčel rukojetí nad spodním, mouka vycházela po okraji", "„točily se dva kameny na sobě“"], "no": ["Germáni nebo Římané", "Jen „mlelo se obilí“ bez popisu"], "m": "Popište, jak byl využíván rotační mlýnek. Které společenství ho v Evropě uvedlo do hospodářské výroby?"}, {"q": "Vysvětlete pojmy:", "type": "open", "ok": ["depoty: hromadné nálezy (poklady) bronzových předmětů ukryté v zemi", "druidové: keltští kněží (obřady, oběti, věštění, léčení)", "runy: písmo Germánů (24 znaků)", "limes romanus: opevněná hranice Římské říše (Rýn, Dunaj)", "mohyla: hrob s násypem z hlíny a kamení"], "no": ["druidové jen jako „vysoce postavení lidé“ (strhl 0,5 b.)", "runy jako „keltské písmo“", "limes jako „římská silnice“"], "m": "Vysvětlete pojmy:"}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="nv-css">:root{--nv-sheet:#fff;--nv-line:#d9ddd3;--nv-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}}
+:root[data-theme="dark"]{--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}
+
+.nv-head{margin:0 0 .4rem}.nv-head[hidden]{display:none!important}
+.nv-eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-head h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .4rem}
+.nv-tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin:0 0 1rem;background:var(--bg,var(--paper,#f4f5f2));border-bottom:1px solid var(--nv-line)}
+.nv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-sheet);color:inherit;cursor:pointer}
+.nv-tabs button.on{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:#fff}
+.nv-notes[hidden]{display:none!important}
+.nv-sheet{background:var(--nv-sheet);border:1px solid var(--nv-line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem;text-align:left}
+.nv-sheet h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .7rem}
+.nv-sheet h3{font:700 1.05rem "Bricolage Grotesque",system-ui,sans-serif;margin:1.1rem 0 .4rem;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-sheet ul{padding-left:1.2rem;margin:.4rem 0}.nv-sheet li{margin:.3rem 0}
+.nv-tbl{overflow-x:auto;margin:.6rem 0}.nv-sheet table{border-collapse:collapse;width:100%;font-size:.95rem}
+.nv-sheet th,.nv-sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--nv-line)}
+.nv-sheet th{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nv-mut)}
+.nv-head h1{text-decoration:none!important;border:0!important;padding:0!important}
+.nv-prac-title{margin:2rem 0 1rem!important}
+</style><script id="nv-data">window.NV={"eyebrow": "Dějepis", "title": "Doba bronzová a železná", "html": "<section class=\"nv-sheet\"><h2>Přehled dat<\/h2><div class=\"nv-tbl\"><table><tr><th>Období<\/th><th>Datace<\/th><\/tr><tr><td>starší doba bronzová<\/td><td>2200–1600 př. n. l.<\/td><\/tr><tr><td>střední doba bronzová<\/td><td>1600–1250 př. n. l.<\/td><\/tr><tr><td>mladší doba bronzová<\/td><td>1250–750 př. n. l.<\/td><\/tr><tr><td>starší doba železná (halštat)<\/td><td>750–450 př. n. l.<\/td><\/tr><tr><td>mladší doba železná (latén)<\/td><td>450 př. n. l. – změna letopočtu<\/td><\/tr><tr><td>doba římská<\/td><td>0–400 n. l.<\/td><\/tr><\/table><\/div><\/section><section class=\"nv-sheet\"><h2>Doba bronzová<\/h2><ul><li><b>Bronz<\/b> = slitina <b>mědi a cínu<\/b> (asi 1 díl cínu na 9–10 dílů mědi). Lépe se odlévá a je tvrdší než měď.<\/li><li>Měď se dovážela hlavně z <b>Alp<\/b>, cín se asi těžil v <b>Krušných horách<\/b>.<\/li><li><b>Odlévání na ztracenou formu:<\/b> voskový model → obalit hlínou → vypálit (vosk vyteče) → nalít roztavený bronz → po vychladnutí formu rozbít.<\/li><li>Ve starší době bronzové byla nejvyspělejší <b>egejská oblast<\/b> (Kréta, Řecko). V mladší upadala kvůli <b>suchu<\/b> a rozvíjela se <b>střední Evropa<\/b>.<\/li><li>Mykény dovážely <b>jantar<\/b> z Baltu, <b>měď<\/b> z Transylvánie a Itálie, <b>cín<\/b> z Anglie a Španělska.<\/li><\/ul><h3>Únětická kultura (starší doba bronzová)<\/h3><ul><li>Podle pohřebiště v <b>Únětících u Prahy<\/b>, střed v Čechách a na Moravě, vyspělá a bohatá společnost.<\/li><li>Poprvé osídleny <b>jižní Čechy<\/b>; domy s kůlovou konstrukcí; kvalitní keramika, typický <b>koflík<\/b>.<\/li><li>Pohřby <b>ve skrčené poloze na pravém boku<\/b>, hlavou k jihu a tváří k východu.<\/li><\/ul><h3>Kultura popelnicových polí (mladší doba bronzová)<\/h3><ul><li>Mrtví se <b>spálili<\/b>, popel se dal do <b>urny (popelnice)<\/b> a uložil do jámy.<\/li><li>V Čechách <b>knovízská<\/b> (podle Knovíze u Slaného; v urně otvor jako „cesta pro duši“, někteří mrtví v sídlištních jamách) a <b>milavečská<\/b> kultura.<\/li><li>Národy na konci doby bronzové: Germáni, Keltové, Baltové, Venetové, Italikové, Ilyrové, Thrákové. Prapředkové Slovanů mezi Karpaty a Dněprem.<\/li><\/ul><\/section><section class=\"nv-sheet\"><h2>Doba železná<\/h2><ul><li>Znalost výroby železa se šířila z <b>Malé Asie<\/b> kolem poloviny 2. tisíciletí př. n. l., střední Evropu zasáhla v <b>8. století př. n. l.<\/b><\/li><li>Novinky: <b>hutnictví<\/b> (tavba v pecích), kovářství, kolářství; železné sekery a srpy; větší význam koně, chov kura domácího.<\/li><\/ul><h3>Halštatská kultura (starší doba železná)<\/h3><ul><li>Podle <b>Hallstattu<\/b> v Rakousku (pohřebiště přes 1300 hrobů), bohatství přinesla <b>sůl<\/b>.<\/li><li><b>Knížecí hroby:<\/b> kníže v prostorné hrobce vedle čtyřkolového vozu nebo na něm, mnoho nádob a zbraní. V Čechách <b>bylanská kultura<\/b> (Hradenín na Kolínsku).<\/li><li><b>Hradiště<\/b> budovali náčelníci s družinou, ležela u obchodních cest. V Čechách <b>Závist nad Zbraslaví<\/b>.<\/li><\/ul><h3>Laténská kultura a Keltové (mladší doba železná)<\/h3><ul><li>Od 5. století př. n. l., podle naleziště <b>La Tène<\/b> ve Švýcarsku. Keltové se rozšířili až do Malé Asie, Francie, Belgie a Španělska.<\/li><li><b>Bójové<\/b> = keltský kmen v Čechách, od nich <b>Boiohaemum (Bohemia)<\/b>. Keltského původu jsou asi i názvy řek (Ohře, Labe, Jizera, Vltava).<\/li><li>Keltové proslavili hutnictví a kovářství, <b>hrnčířský kruh<\/b>, <b>rotační mlýny<\/b> na obilí a <b>ražbu mincí<\/b>.<\/li><li><b>Oppidum<\/b> = velké opevněné keltské sídliště (od 2. st. př. n. l.): Závist (170 ha), Stradonice, Hrazany, Třísov.<\/li><\/ul><\/section><section class=\"nv-sheet\"><h2>Doba římská a stěhování národů<\/h2><ul><li>Doba římská = první čtyři století n. l., kontakt s Římskou říší. Kmeny za hranicemi Římané nazývali <b>barbary<\/b>; <b>limes romanus<\/b> byla opevněná hranice na Rýně a Dunaji.<\/li><li><b>Markomani<\/b> (Čechy, král <b>Marobud<\/b>) a <b>Kvádové<\/b> (Morava, jihozápadní Slovensko) byly germánské kmeny. <b>Ilyrové<\/b> žili na Balkáně.<\/li><li>Germáni byli polyteisté: nejvyšší bůh <b>Odin (Wodan)<\/b>, bůh hromu <b>Donar (Thor)<\/b>. Písmo <b>runy<\/b> (24 znaků).<\/li><li><b>Terra sigillata<\/b> = římská červená lesklá keramika s reliéfní výzdobou.<\/li><li><b>Stěhování národů<\/b> (přelom 4. a 5. st.): roku <b>375<\/b> rozvrátili Hunové říši Ostrogótů. Z Čech odešli Markomani a Kvádové.<\/li><li><b>Slované<\/b> přišli do českých zemí před polovinou 6. století, pravlast mezi Karpaty, Vislou a Dněprem.<\/li><\/ul><\/section>", "practice": "Test"};</script><script id="nv-js">(function(){
+  var N = window.NV; if (!N) return;
+  var c = [].find.call(document.body.children, function(e){ return !/^(SCRIPT|STYLE|NAV|BUTTON|TITLE|META|LINK|NOSCRIPT|TEMPLATE)$/.test(e.tagName); }); if (!c) return;
+  var head = c.querySelector(":scope > header");
+  if (!head) {
+    head = document.createElement("header"); head.className = "nv-head";
+    head.innerHTML = '<span class="nv-eyebrow">' + N.eyebrow + '</span><h1>' + N.title + '</h1>';
+    c.insertBefore(head, c.firstChild);
+  }
+  var practice = [].filter.call(c.children, function(e){ return e !== head; });
+  var tabs = document.createElement("nav"); tabs.className = "nv-tabs op-tabs";
+  tabs.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="prac">' + (N.practice || "Procvičování") + '</button>';
+  var notes = document.createElement("section"); notes.className = "nv-notes"; notes.innerHTML = N.html;
+  var title = document.createElement("h2"); title.className = "op-title nv-prac-title"; title.textContent = N.practice || "Procvičování";
+  c.insertBefore(tabs, head.nextSibling); c.insertBefore(notes, tabs.nextSibling); c.insertBefore(title, notes.nextSibling);
+  practice.forEach(function(e){ e.classList.add("op-panel"); });
+  tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v === "notes") scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(title); else title.scrollIntoView();
+  });
+})();
+</script><style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

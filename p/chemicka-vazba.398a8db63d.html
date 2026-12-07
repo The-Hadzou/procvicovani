@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemická vazba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column, two views (výpisky / procvičování), ΔX scale as the page's signature graphic. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #15212b;
+  --muted: #56646f;
+  --line: #d9e0e6;
+  --accent: #0a6f6a;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff1ef;
+  --good: #1d7a3e;
+  --good-soft: #e1f3e7;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --z1: #e3ecf1;
+  --z2: #bfe3df;
+  --z3: #8fd0c9;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e161c;
+    --surface: #16212a;
+    --ink: #e6edf2;
+    --muted: #9aa9b5;
+    --line: #27343f;
+    --accent: #4cc9bf;
+    --accent-ink: #06201e;
+    --accent-soft: #123433;
+    --good: #5fd08a;
+    --good-soft: #14301f;
+    --bad: #ff8a80;
+    --bad-soft: #3a1917;
+    --z1: #1d2a33;
+    --z2: #1a4a47;
+    --z3: #1f6d68;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e161c;
+  --surface: #16212a;
+  --ink: #e6edf2;
+  --muted: #9aa9b5;
+  --line: #27343f;
+  --accent: #4cc9bf;
+  --accent-ink: #06201e;
+  --accent-soft: #123433;
+  --good: #5fd08a;
+  --good-soft: #14301f;
+  --bad: #ff8a80;
+  --bad-soft: #3a1917;
+  --z1: #1d2a33;
+  --z2: #1a4a47;
+  --z3: #1f6d68;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--font-body);
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+
+header.top { padding: 40px 0 20px; }
+.kicker { margin: 0 0 8px; font: 500 13px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 {
+  margin: 0;
+  font: 800 clamp(34px, 7vw, 54px)/1.02 var(--font-display);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.sub { margin: 12px 0 0; color: var(--muted); max-width: 60ch; }
+
+nav.tabs {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 4px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: 6px;
+}
+nav.tabs a {
+  padding: 10px 16px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+nav.tabs a:hover { color: var(--ink); }
+nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h2 {
+  margin: 48px 0 12px;
+  font: 800 clamp(24px, 4.5vw, 30px)/1.15 var(--font-display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+h3 { margin: 28px 0 8px; font: 600 19px/1.3 var(--font-display); }
+p { margin: 0 0 12px; max-width: 68ch; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; max-width: 68ch; }
+li { margin: 4px 0; }
+.lead { font-size: 19px; }
+.muted { color: var(--muted); }
+.note { font-size: 15px; color: var(--muted); }
+
+.tw { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.box h3 { margin: 0 0 6px; font-size: 17px; }
+.box p { margin: 0 0 6px; }
+.box p:last-child { margin-bottom: 0; }
+.eq { font: 500 15px/1.5 var(--font-mono); color: var(--accent); }
+
+/* ΔX calculator */
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 16px 0 8px; }
+.calc h3 { margin: 0 0 4px; }
+.calc .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+.calc label { font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+select {
+  font: 500 17px/1.2 var(--font-body);
+  color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 10px; min-width: 96px;
+}
+.dash { font: 500 20px/1 var(--font-mono); color: var(--muted); align-self: flex-end; padding-bottom: 10px; }
+.result { margin: 6px 0 0; font-weight: 600; font-size: 18px; }
+.result span { color: var(--accent); }
+.scale { width: 100%; height: auto; display: block; margin-top: 6px; }
+.scale text { fill: var(--ink); font: 500 12px var(--font-body); }
+.scale .tick { fill: var(--muted); font: 400 11.5px var(--font-mono); }
+.scale .marker { transition: transform .3s ease; }
+@media (prefers-reduced-motion: reduce) { .scale .marker { transition: none; } }
+
+/* practice */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 28px 0 0; }
+button {
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 14px;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.link { border: 0; background: none; color: var(--accent); padding: 6px 4px; text-decoration: underline; }
+
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+.q .qt { margin: 0 0 8px; }
+.q .qt b.n { font: 500 15px/1 var(--font-mono); color: var(--accent); margin-right: 8px; }
+.q .data { font-size: 15px; color: var(--muted); }
+.opts { display: grid; gap: 8px; margin: 10px 0 4px; }
+.opt, .tfbtn { text-align: left; font-weight: 500; }
+.opt.good, .tfbtn.good { border-color: var(--good); background: var(--good-soft); }
+.opt.bad, .tfbtn.bad { border-color: var(--bad); background: var(--bad-soft); }
+.fb { margin: 10px 0 0; padding: 10px 12px; border-radius: 6px; font-size: 15.5px; max-width: none; }
+.fb.good { background: var(--good-soft); border-left: 4px solid var(--good); }
+.fb.bad { background: var(--bad-soft); border-left: 4px solid var(--bad); }
+.mc .reset { display: none; }
+.mc.done .reset { display: inline-block; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.checks label {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg);
+  font-weight: 500; cursor: pointer;
+}
+.checks label.good { border-color: var(--good); background: var(--good-soft); }
+.checks label.bad { border-color: var(--bad); background: var(--bad-soft); }
+.checks label.miss { border: 2px dashed var(--good); }
+.tf { border-top: 1px solid var(--line); padding: 10px 0; }
+.tf:first-of-type { border-top: 0; }
+.tf p { margin: 0 0 8px; }
+.tf .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.tf .tfbtn { padding: 8px 14px; }
+
+details.sol { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+details.sol summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details.sol[open] summary { margin-bottom: 8px; }
+details.sol .tw { margin-top: 8px; }
+
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+@media (max-width: 480px) {
+  body { font-size: 16.5px; }
+  .calc { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Chemie VG</p>
+  <h1>Chemická vazba</h1>
+  <p class="sub">Výpisky z prezentace P5 a úlohy k procvičení. Úlohy si můžeš vyzkoušet a potom zobrazit řešení.</p>
+</header>
+
+<nav class="tabs" aria-label="Části stránky">
+  <a href="#vypisky">Výpisky</a>
+  <a href="#procvicovani">Procvičování</a>
+</nav>
+
+<!-- ================= VÝPISKY ================= -->
+<main id="v-vypisky">
+
+<h2>Vznik a charakteristiky vazby</h2>
+<p class="lead">Chemická vazba vznikne, když se atomy přiblíží, jejich valenční orbitaly se překryjí a atomy tím získají stabilnější elektronovou konfiguraci.</p>
+
+<h3>Charakteristiky</h3>
+<ul>
+  <li><b>Délka vazby</b>: vzdálenost jader vázaných atomů, udává se v pm.</li>
+  <li><b>Energie a pevnost vazby</b>: pevnost se hodnotí podle energie nutné k rozštěpení vazby.</li>
+  <li><b>Prostorové uspořádání</b>: vazebný úhel.</li>
+</ul>
+
+<h3>Na čem závisí délka vazby</h3>
+<p>Na velikosti atomů, na rozdílu jejich elektronegativit a na násobnosti vazby.</p>
+<ul>
+  <li>Větší atomy, delší vazba: H–H 74 pm, Cl–Cl 199 pm, I–I 267 pm.</li>
+  <li>Vliv velikosti atomu a ΔX: H–F 92 pm, H–O 96 pm, H–N 101 pm.</li>
+  <li>Vyšší násobnost, kratší vazba: C–N 147 pm, C=N 138 pm, C≡N 116 pm.</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>Vazba</th><th>Délka (pm)</th><th>Disociační energie celková (kJ/mol)</th><th>z toho σ (kJ/mol)</th><th>z toho π (kJ/mol)</th></tr></thead>
+  <tbody>
+    <tr><td>C–C</td><td>154</td><td>347</td><td>347</td><td>–</td></tr>
+    <tr><td>C=C</td><td>134</td><td>611</td><td>347</td><td>264</td></tr>
+    <tr><td>C≡C</td><td>120</td><td>847</td><td>347</td><td>264 + 236</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Vazebná a disociační energie</h2>
+<div class="pair">
+  <div class="box">
+    <h3>Vazebná energie</h3>
+    <p>Energie, která se <b>uvolní</b> při vzniku vazby.</p>
+    <p class="eq">H + H → H–H</p>
+  </div>
+  <div class="box">
+    <h3>Disociační energie</h3>
+    <p>Energie, která je <b>nutná</b> pro rozštěpení vazby.</p>
+    <p class="eq">H–H → H + H</p>
+  </div>
+</div>
+<p>Obě mají stejnou velikost, ale opačné znaménko: −E<sub>v</sub> = E<sub>D</sub>. Čím větší E<sub>D</sub>, tím pevnější a stabilnější vazba.</p>
+<p class="note">U H₂ slajd uvádí 458 kJ/mol, graf na stejném slajdu má minimum u asi 432 kJ/mol při 74 pm. Podstatný je vztah, ne přesné číslo.</p>
+
+<h2>Polarita kovalentní vazby</h2>
+<p>Polarita závisí na rozdílu elektronegativit (ΔX) vázaných atomů. Čím větší ΔX, tím polárnější vazba.</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Typ vazby</th><th>Rozdíl ΔX</th><th>Vazebný elektronový pár</th><th>Příklad</th></tr></thead>
+  <tbody>
+    <tr><td>Kovalentní nepolární</td><td>0 nebo ΔX &lt; 0,4</td><td>rozdělen symetricky, oba atomy ho táhnou stejně silně</td><td>H–H, Cl–Cl, O=O</td></tr>
+    <tr><td>Kovalentní polární</td><td>0,4 &lt; ΔX &lt; 1,7</td><td>rozdělen asymetricky</td><td>H–Cl</td></tr>
+    <tr><td>Iontová</td><td>ΔX &gt; 1,7</td><td>elektrony se přenesou na elektronegativnější atom</td><td>NaCl</td></tr>
+  </tbody>
+</table>
+</div>
+<p>U polární vazby vzniká na atomech parciální náboj δ. Atom s menší elektronegativitou nese δ+, atom s větší elektronegativitou nese δ−. Polární vazbu značíme zesílenou čárou směrem k elektronegativnějšímu atomu.</p>
+
+<div class="calc">
+  <h3>Spočítej ΔX</h3>
+  <p class="note" style="margin:0">Elektronegativity jsou z periodické soustavy v prezentaci.</p>
+  <div class="row">
+    <label for="el1">První atom
+      <select id="el1"></select>
+    </label>
+    <span class="dash" aria-hidden="true">–</span>
+    <label for="el2">Druhý atom
+      <select id="el2"></select>
+    </label>
+  </div>
+  <p class="result" id="calcResult" aria-live="polite"></p>
+  <svg class="scale" viewBox="0 0 700 96" role="img" aria-label="Stupnice ΔX od 0 do 3,2 rozdělená na nepolární, polární a iontovou vazbu">
+    <rect x="30" y="34" width="80" height="26" fill="var(--z1)"/>
+    <rect x="110" y="34" width="260" height="26" fill="var(--z2)"/>
+    <rect x="370" y="34" width="300" height="26" fill="var(--z3)"/>
+    <text x="70" y="51" text-anchor="middle">nepolární</text>
+    <text x="240" y="51" text-anchor="middle">polární kovalentní</text>
+    <text x="520" y="51" text-anchor="middle">iontová</text>
+    <text class="tick" x="30" y="78" text-anchor="middle">0</text>
+    <text class="tick" x="110" y="78" text-anchor="middle">0,4</text>
+    <text class="tick" x="370" y="78" text-anchor="middle">1,7</text>
+    <text class="tick" x="670" y="78" text-anchor="middle">3,2</text>
+    <g class="marker" id="marker" style="transform: translateX(30px)">
+      <line x1="0" y1="22" x2="0" y2="68" stroke="var(--accent)" stroke-width="3"/>
+      <circle cx="0" cy="20" r="6" fill="var(--accent)"/>
+    </g>
+  </svg>
+</div>
+
+<h2>Vazba σ a vazba π</h2>
+<div class="pair">
+  <div class="box">
+    <h3>σ (sigma)</h3>
+    <p>Největší hustota vazebných elektronů leží na spojnici jader.</p>
+    <p class="muted">Vzniká čelním překryvem orbitalů s–s, s–p nebo p–p.</p>
+  </div>
+  <div class="box">
+    <h3>π (pí)</h3>
+    <p>Největší hustota vazebných elektronů je symetricky rozložena mimo spojnici jader.</p>
+    <p class="muted">Vzniká bočním překryvem p orbitalů.</p>
+  </div>
+</div>
+
+<h2>Násobnost vazby</h2>
+<p>Vaznost je číslo, které udává, kolik kovalentních vazeb (vazebných elektronových párů) daný atom vytváří s jinými atomy.</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Vazba</th><th>Složení</th><th>Vazebné el. páry</th><th>Vlastnosti</th><th>Příklad</th></tr></thead>
+  <tbody>
+    <tr><td>Jednoduchá</td><td>σ</td><td>1</td><td>delší a slabší než dvojná a trojná</td><td>Cl–Cl</td></tr>
+    <tr><td>Dvojná</td><td>σ + π</td><td>2</td><td>kratší a pevnější než jednoduchá</td><td>O=O</td></tr>
+    <tr><td>Trojná</td><td>σ + 2π</td><td>3</td><td>nejkratší a nejpevnější</td><td>N≡N</td></tr>
+  </tbody>
+</table>
+</div>
+<p>U Cl₂ se překrývají dva p orbitaly s nepárovým elektronem (jedna σ), zbylé elektronové páry jsou volné. U N₂ jsou tři nepárové p elektrony na každém atomu, proto vznikne jedna σ a dvě π.</p>
+
+<h2>Ionizační energie a elektronová afinita</h2>
+<div class="tw">
+<table>
+  <thead><tr><th></th><th>Ionizační energie</th><th>Elektronová afinita</th></tr></thead>
+  <tbody>
+    <tr><td>Význam</td><td>energie nutná k odtržení elektronu z valenční vrstvy, vzniká kation</td><td>energie uvolněná při vzniku aniontu</td></tr>
+    <tr><td>V periodě zleva doprava</td><td>roste</td><td>roste</td></tr>
+    <tr><td>Znaménko</td><td>vždy kladná, energii je nutné dodat</td><td>může být nulová nebo záporná</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Prvky s vysokou elektronovou afinitou snadno tvoří anionty.</p>
+
+<h2>Iontová vazba</h2>
+<ul>
+  <li>Extrémní případ polární kovalentní vazby, ΔX &gt; 1,7.</li>
+  <li>Rozdíl elektronegativit je tak velký, že dojde k přenosu elektronů. Elektronegativnější atom si přitáhne elektrony od elektropozitivnějšího.</li>
+  <li>Vznikají kationty a anionty s elektronovou konfigurací vzácného plynu. Iontová vazba je elektrostatické přitahování opačně nabitých iontů.</li>
+</ul>
+<div class="pair">
+  <div class="box">
+    <h3>Vznik NaCl</h3>
+    <p class="eq">Na → Na⁺ + e⁻<br>[Ne]3s¹ → [Ne]</p>
+    <p class="eq">Cl + e⁻ → Cl⁻<br>[Ne]3s²3p⁵ → [Ar]</p>
+  </div>
+  <div class="box">
+    <h3>Vlastnosti</h3>
+    <ul style="margin:0">
+      <li>v pevném stavu tvoří iontové krystaly</li>
+      <li>v krystalu NaCl je každý Na⁺ obklopen anionty Cl⁻ a naopak, jednotlivé molekuly NaCl neexistují</li>
+      <li>dobře se rozpouštějí ve vodě</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Koordinační vazba (donor–akceptorová)</h2>
+<ul>
+  <li>Jeden atom je <b>donor</b> (dárce elektronového páru), druhý <b>akceptor</b> (příjemce elektronového páru).</li>
+  <li>Donor musí mít ve valenční sféře volný elektronový pár, akceptor prázdný (vakantní) orbital.</li>
+  <li>Vlastnosti koordinační a kovalentní vazby jsou stejné, liší se jen způsobem vzniku.</li>
+</ul>
+<div class="pair">
+  <div class="box">
+    <h3>Oxoniový kation</h3>
+    <p class="eq">H₂O + H⁺ → H₃O⁺</p>
+    <p>Kyslík je donor, proton H⁺ je akceptor.</p>
+  </div>
+  <div class="box">
+    <h3>Amonný kation</h3>
+    <p class="eq">NH₃ + H⁺ → NH₄⁺</p>
+    <p>Dusík je donor, proton H⁺ je akceptor.</p>
+  </div>
+</div>
+
+<h2>Mezimolekulové síly (nevazebné interakce)</h2>
+<div class="pair">
+  <div class="box">
+    <h3>Vodíkové můstky</h3>
+    <ul style="margin:0">
+      <li>zvyšují teplotu varu a viskozitu kapalin</li>
+      <li>ovlivňují rozpustnost látek</li>
+      <li>mohou být i vnitromolekulární, například v nukleových kyselinách a bílkovinách</li>
+      <li>na slajdech: řetězec HF, voda a dimer karboxylové kyseliny</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Van der Waalsovy síly</h3>
+    <ul style="margin:0">
+      <li>přitahování mezi dipóly (δ+ jedné molekuly a δ− druhé)</li>
+      <li>na slajdu také hydratované ionty Na⁺ a Cl⁻, obklopené molekulami vody jako dipóly</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Strukturní elektronové vzorce</h2>
+<p>V kyselinách je vodík vázán na kyslík (skupina –OH), kyslíky se vážou na centrální atom a zbylé kyslíky mají s centrálním atomem dvojnou vazbu.</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Kyselina</th><th>Vzorec</th><th>Stavba</th></tr></thead>
+  <tbody>
+    <tr><td>Sírová</td><td>H₂SO₄</td><td>S se dvěma =O a dvěma –OH</td></tr>
+    <tr><td>Siřičitá</td><td>H₂SO₃</td><td>S s jedním =O a dvěma –OH</td></tr>
+    <tr><td>Uhličitá</td><td>H₂CO₃</td><td>C s jedním =O a dvěma –OH</td></tr>
+    <tr><td>Chlorná</td><td>HClO</td><td>H–O–Cl</td></tr>
+    <tr><td>Dichromová</td><td>H₂Cr₂O₇</td><td>HO–Cr(=O)₂–O–Cr(=O)₂–OH</td></tr>
+    <tr><td>Heptaoxodifosforečná</td><td>H₄P₂O₇</td><td>(HO)₂P(=O)–O–P(=O)(OH)₂</td></tr>
+  </tbody>
+</table>
+</div>
+
+</main>
+
+<!-- ================= PROCVIČOVÁNÍ ================= -->
+<main id="v-procvicovani" hidden>
+
+<div class="toolbar">
+  <p class="muted" style="margin:0">16 úloh. Elektronegativity: H 2,20 · Li 0,97 · Na 1,00 · Mg 1,20 · Al 1,50 · C 2,50 · P 2,10 · S 2,40 · N 3,10 · O 3,50 · F 4,10 · Cl 2,80 · Br 2,70</p>
+  <button type="button" class="primary" id="toggleAll">Zobrazit všechna řešení</button>
+</div>
+
+<h2>Část A: úlohy ze slajdů</h2>
+
+<div class="q" id="q1">
+  <p class="qt"><b class="n">1</b>Napište, kolikavazné budou prvky v základním stavu: a) kyslík, b) dusík, c) fosfor, d) chlor.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>Vaznost odpovídá počtu nepárových elektronů v základním stavu: a) kyslík 2, b) dusík 3, c) fosfor 3, d) chlor 1.</p>
+  </details>
+</div>
+
+<div class="q" id="q2">
+  <p class="qt"><b class="n">2</b>Napište typy vazeb v následujících sloučeninách. Pokud je to možné, určete polaritu vazby a vyznačte parciální náboje atomů: a) NaF, b) HBr, c) CO, d) N₂.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <div class="tw"><table>
+      <thead><tr><th>Sloučenina</th><th>ΔX</th><th>Typ vazby</th><th>Náboje</th></tr></thead>
+      <tbody>
+        <tr><td>NaF</td><td>4,10 − 1,00 = 3,10</td><td>iontová (ΔX &gt; 1,7)</td><td>Na⁺, F⁻</td></tr>
+        <tr><td>HBr</td><td>2,70 − 2,20 = 0,50</td><td>polární kovalentní, jednoduchá (σ)</td><td>H δ+, Br δ−</td></tr>
+        <tr><td>CO</td><td>3,50 − 2,50 = 1,00</td><td>polární kovalentní, trojná (σ + 2π); jedna z vazeb je koordinační (O je donor, C akceptor)</td><td>C δ+, O δ−</td></tr>
+        <tr><td>N₂</td><td>0</td><td>nepolární kovalentní, trojná (σ + 2π)</td><td>žádné parciální náboje</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</div>
+
+<div class="q mc" id="q3" data-correct="c" data-explain="Trojná vazba má σ + 2π a každá vazba π tvoří 2 elektrony, dohromady 4.">
+  <p class="qt"><b class="n">3</b>Kolik elektronů tvoří π-vazbu (vazby) v trojné vazbě?</p>
+  <div class="opts">
+    <button type="button" class="opt" data-k="a">a) 2 elektrony</button>
+    <button type="button" class="opt" data-k="b">b) 3 elektrony</button>
+    <button type="button" class="opt" data-k="c">c) 4 elektrony</button>
+    <button type="button" class="opt" data-k="d">d) 6 elektronů</button>
+  </div>
+  <p class="fb" hidden></p>
+  <button type="button" class="link reset">Zkusit znovu</button>
+</div>
+
+<div class="q mc" id="q4" data-correct="d" data-explain="Dusík v amoniaku dává volný elektronový pár protonu H⁺ (prázdný orbital 1s). U kyseliny sírové jsou na slajdech všechny vazby S–O kreslené jako kovalentní.">
+  <p class="qt"><b class="n">4</b>Ve které sloučenině bude přítomna koordinačně kovalentní vazba?</p>
+  <div class="opts">
+    <button type="button" class="opt" data-k="a">a) voda</button>
+    <button type="button" class="opt" data-k="b">b) kyselina sírová</button>
+    <button type="button" class="opt" data-k="c">c) hydroxid sodný</button>
+    <button type="button" class="opt" data-k="d">d) amonný kation</button>
+  </div>
+  <p class="fb" hidden></p>
+  <button type="button" class="link reset">Zkusit znovu</button>
+</div>
+
+<div class="q" id="q5">
+  <p class="qt"><b class="n">5</b>Porovnejte mezi sebou koordinační vazbu a kovalentní vazbu.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p><b>Shoda:</b> obojí je kovalentní vazba a má stejné vlastnosti.</p>
+    <p><b>Rozdíl je ve vzniku.</b> U kovalentní vazby přispěje každý atom jedním nepárovým elektronem (Cl–Cl). U koordinační vazby oba elektrony dodá donor s volným elektronovým párem a akceptor poskytne prázdný (vakantní) orbital (H₃O⁺, NH₄⁺).</p>
+  </details>
+</div>
+
+<div class="q" id="q6">
+  <p class="qt"><b class="n">6</b>Označte molekuly, které obsahují jednu nebo více π-vazeb.</p>
+  <div class="checks">
+    <label><input type="checkbox" value="O2"> O₂</label>
+    <label><input type="checkbox" value="H2O"> H₂O</label>
+    <label><input type="checkbox" value="N2"> N₂</label>
+    <label><input type="checkbox" value="NaCl"> NaCl</label>
+    <label><input type="checkbox" value="CO2"> CO₂</label>
+    <label><input type="checkbox" value="Cl2"> Cl₂</label>
+  </div>
+  <button type="button" class="primary" id="q6check">Zkontrolovat</button>
+  <p class="fb" id="q6fb" hidden></p>
+</div>
+
+<div class="q" id="q7">
+  <p class="qt"><b class="n">7</b>Zapište strukturní elektronový vzorec kyseliny sírové, uhličité, chlorné, dichromové (H₂Cr₂O₇) a heptaoxodifosforečné (H₄P₂O₇).</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p class="data">Volné elektronové páry: každý kyslík má dva, chlor v HClO tři.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Kyselina</th><th>Strukturní vzorec</th></tr></thead>
+      <tbody>
+        <tr><td>Sírová H₂SO₄</td><td>H–O–S(=O)₂–O–H</td></tr>
+        <tr><td>Uhličitá H₂CO₃</td><td>H–O–C(=O)–O–H</td></tr>
+        <tr><td>Chlorná HClO</td><td>H–O–Cl</td></tr>
+        <tr><td>Dichromová H₂Cr₂O₇</td><td>H–O–Cr(=O)₂–O–Cr(=O)₂–O–H</td></tr>
+        <tr><td>Heptaoxodifosforečná H₄P₂O₇</td><td>(H–O)₂P(=O)–O–P(=O)(O–H)₂</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</div>
+
+<h2>Část B: další úlohy</h2>
+
+<div class="q" id="q8">
+  <p class="qt"><b class="n">8</b>Seřaďte vazby od nejkratší po nejdelší: Cl–Cl, H–H, I–I. Proč jsou rozdíly právě takové?</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>H–H (74 pm) &lt; Cl–Cl (199 pm) &lt; I–I (267 pm). Čím větší atomy, tím delší vazba.</p>
+  </details>
+</div>
+
+<div class="q" id="q9">
+  <p class="qt"><b class="n">9</b>Seřaďte vazby od nejpevnější po nejslabší a od nejdelší po nejkratší: C=C, C–C, C≡C.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>Pevnost (disociační energie): C≡C (847 kJ/mol) &gt; C=C (611 kJ/mol) &gt; C–C (347 kJ/mol).</p>
+    <p>Délka je opačně: C–C 154 pm &gt; C=C 134 pm &gt; C≡C 120 pm.</p>
+  </details>
+</div>
+
+<div class="q" id="q10">
+  <p class="qt"><b class="n">10</b>Vypočítejte ΔX a určete typ vazby (nepolární, polární, iontová): H–Cl, C–H, H–O, Na–Cl, P–H.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p class="data">ΔX &lt; 0,4 nepolární, 0,4 až 1,7 polární, nad 1,7 iontová.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Vazba</th><th>ΔX</th><th>Typ</th></tr></thead>
+      <tbody>
+        <tr><td>H–Cl</td><td>2,80 − 2,20 = 0,60</td><td>polární, H δ+, Cl δ−</td></tr>
+        <tr><td>C–H</td><td>2,50 − 2,20 = 0,30</td><td>nepolární</td></tr>
+        <tr><td>H–O</td><td>3,50 − 2,20 = 1,30</td><td>polární, H δ+, O δ−</td></tr>
+        <tr><td>Na–Cl</td><td>2,80 − 1,00 = 1,80</td><td>iontová</td></tr>
+        <tr><td>P–H</td><td>2,20 − 2,10 = 0,10</td><td>nepolární</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</div>
+
+<div class="q" id="q11">
+  <p class="qt"><b class="n">11</b>Určete počet vazeb σ a π v molekulách Cl₂, O₂, N₂ a CO₂.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <ul>
+      <li>Cl₂: 1 σ, 0 π</li>
+      <li>O₂: 1 σ + 1 π</li>
+      <li>N₂: 1 σ + 2 π</li>
+      <li>CO₂ (O=C=O): 2 σ + 2 π</li>
+    </ul>
+  </details>
+</div>
+
+<div class="q" id="q12">
+  <p class="qt"><b class="n">12</b>Rozhodněte, zda je výrok pravdivý.</p>
+  <div class="tf" data-answer="n" data-explain="Vazba σ vzniká čelním překryvem. Boční překryv je vazba π.">
+    <p>a) Vazba σ vzniká bočním překryvem orbitalů.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="p" data-explain="Dvojná vazba (σ + π) je kratší a pevnější než jednoduchá.">
+    <p>b) Dvojná vazba je kratší a pevnější než jednoduchá.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="n" data-explain="Ionizační energie je vždy kladná, protože na odtržení elektronu je nutné energii dodat.">
+    <p>c) Ionizační energie může mít zápornou hodnotu.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="n" data-explain="V krystalu NaCl jsou ionty Na⁺ a Cl⁻, jednotlivé molekuly NaCl neexistují.">
+    <p>d) V krystalu NaCl existují jednotlivé molekuly NaCl.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="n" data-explain="Vlastnosti jsou stejné, liší se jen způsobem vzniku vazby.">
+    <p>e) Koordinační a kovalentní vazba mají různé vlastnosti.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="p" data-explain="Vodíkové můstky zvyšují teplotu varu a viskozitu kapalin.">
+    <p>f) Vodíkové můstky zvyšují teplotu varu.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+  <div class="tf" data-answer="p" data-explain="Elektronová afinita může být nulová nebo záporná.">
+    <p>g) Elektronová afinita může být nulová.</p>
+    <div class="btns"><button type="button" class="tfbtn" data-v="p">Pravda</button><button type="button" class="tfbtn" data-v="n">Nepravda</button></div>
+    <p class="fb" hidden></p>
+  </div>
+</div>
+
+<div class="q" id="q13">
+  <p class="qt"><b class="n">13</b>Zapište vznik iontové vazby v NaCl včetně elektronových konfigurací a uveďte tři vlastnosti iontových sloučenin.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>Na → Na⁺ + e⁻: [Ne]3s¹ → [Ne].<br>Cl + e⁻ → Cl⁻: [Ne]3s²3p⁵ → [Ar].</p>
+    <p>Kation a anion se elektrostaticky přitahují. Vlastnosti: v pevném stavu tvoří iontové krystaly, neexistují jednotlivé molekuly, dobře se rozpouštějí ve vodě.</p>
+  </details>
+</div>
+
+<div class="q" id="q14">
+  <p class="qt"><b class="n">14</b>Při vzniku vazby H–H se uvolní 458 kJ/mol (hodnota ze slajdu). Jak se tato energie nazývá a jaká je disociační energie této vazby?</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>Je to vazebná energie (E = −458 kJ/mol, uvolňuje se). Disociační energie má stejnou velikost a opačné znaménko, tedy +458 kJ/mol.</p>
+  </details>
+</div>
+
+<div class="q" id="q15">
+  <p class="qt"><b class="n">15</b>Mezi molekulami kterých látek vznikají vodíkové můstky: H₂O, HF, CH₄, NaCl? Uveďte dva důsledky vodíkových můstků.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>Vodíkové můstky tvoří H₂O a HF. CH₄ je nepolární a NaCl je iontový krystal.</p>
+    <p>Důsledky: vyšší teplota varu, vyšší viskozita kapalin, vliv na rozpustnost látek (stačí dva).</p>
+  </details>
+</div>
+
+<div class="q" id="q16">
+  <p class="qt"><b class="n">16</b>Určete donor a akceptor elektronového páru při vzniku H₃O⁺ a NH₄⁺.</p>
+  <details class="sol"><summary>Zobrazit řešení</summary>
+    <p>H₃O⁺: donor je kyslík (volný elektronový pár), akceptor proton H⁺ (prázdný orbital 1s).</p>
+    <p>NH₄⁺: donor je dusík, akceptor proton H⁺.</p>
+  </details>
+</div>
+
+</main>
+
+<footer>
+  Zdroj: prezentace P5 Chemická vazba, Chemie VG. Hodnoty elektronegativit jsou z periodické soustavy v prezentaci.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  /* ---------- views (hash routing) ---------- */
+  var views = {
+    vypisky: document.getElementById('v-vypisky'),
+    procvicovani: document.getElementById('v-procvicovani')
+  };
+  var links = document.querySelectorAll('nav.tabs a');
+  var first = true;
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    var name = h === 'procvicovani' ? 'procvicovani' : 'vypisky';
+    Object.keys(views).forEach(function (k) { views[k].hidden = (k !== name); });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + name) { a.setAttribute('aria-current', 'page'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+    if (!first) { window.scrollTo(0, 0); }
+    first = false;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- ΔX calculator ---------- */
+  var EN = { H: 2.20, Li: 0.97, C: 2.50, N: 3.10, O: 3.50, F: 4.10, Na: 1.00, Mg: 1.20, Al: 1.50, P: 2.10, S: 2.40, Cl: 2.80, Br: 2.70 };
+  var order = ['H', 'Li', 'C', 'N', 'O', 'F', 'Na', 'Mg', 'Al', 'P', 'S', 'Cl', 'Br'];
+  var s1 = document.getElementById('el1');
+  var s2 = document.getElementById('el2');
+  var out = document.getElementById('calcResult');
+  var marker = document.getElementById('marker');
+  function fill(sel, def) {
+    order.forEach(function (sym) {
+      var o = document.createElement('option');
+      o.value = sym; o.textContent = sym;
+      if (sym === def) { o.selected = true; }
+      sel.appendChild(o);
+    });
+  }
+  fill(s1, 'H'); fill(s2, 'Cl');
+  function fmt(x) { return x.toFixed(2).replace('.', ','); }
+  function calc() {
+    var a = s1.value, b = s2.value;
+    var d = Math.round(Math.abs(EN[a] - EN[b]) * 100) / 100;
+    var lo = EN[a] <= EN[b] ? a : b;
+    var hi = lo === a ? b : a;
+    var type, charges;
+    if (d === 0.4 || d === 1.7) {
+      type = 'hraniční hodnota, podle slajdů ji nelze jednoznačně zařadit';
+      charges = '';
+    } else if (d < 0.4) {
+      type = 'nepolární kovalentní vazba';
+      charges = 'žádné parciální náboje';
+    } else if (d < 1.7) {
+      type = 'polární kovalentní vazba';
+      charges = lo + ' δ+, ' + hi + ' δ−';
+    } else {
+      type = 'iontová vazba';
+      charges = lo + '⁺, ' + hi + '⁻';
+    }
+    out.innerHTML = 'ΔX = <span>' + fmt(d) + '</span> · ' + type + (charges ? ' · ' + charges : '');
+    var x = 30 + Math.min(d, 3.2) / 3.2 * 640;
+    marker.style.transform = 'translateX(' + x + 'px)';
+  }
+  s1.addEventListener('change', calc);
+  s2.addEventListener('change', calc);
+  calc();
+
+  /* ---------- multiple choice ---------- */
+  document.querySelectorAll('.mc').forEach(function (box) {
+    var correct = box.getAttribute('data-correct');
+    var fb = box.querySelector('.fb');
+    var opts = box.querySelectorAll('button.opt');
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (box.classList.contains('done')) { return; }
+        box.classList.add('done');
+        var ok = btn.getAttribute('data-k') === correct;
+        btn.classList.add(ok ? 'good' : 'bad');
+        if (!ok) { box.querySelector('[data-k="' + correct + '"]').classList.add('good'); }
+        fb.hidden = false;
+        fb.className = 'fb ' + (ok ? 'good' : 'bad');
+        fb.textContent = (ok ? 'Správně. ' : 'Nesprávně. ') + box.getAttribute('data-explain');
+      });
+    });
+    box.querySelector('.reset').addEventListener('click', function () {
+      box.classList.remove('done');
+      opts.forEach(function (b) { b.classList.remove('good', 'bad'); });
+      fb.hidden = true;
+    });
+  });
+
+  /* ---------- question 6 (checkboxes) ---------- */
+  var right = { O2: true, N2: true, CO2: true };
+  document.getElementById('q6check').addEventListener('click', function () {
+    var allOk = true;
+    document.querySelectorAll('#q6 .checks label').forEach(function (l) {
+      var inp = l.querySelector('input');
+      var isRight = !!right[inp.value];
+      l.classList.remove('good', 'bad', 'miss');
+      if (inp.checked && isRight) { l.classList.add('good'); }
+      else if (inp.checked && !isRight) { l.classList.add('bad'); allOk = false; }
+      else if (!inp.checked && isRight) { l.classList.add('miss'); allOk = false; }
+    });
+    var fb = document.getElementById('q6fb');
+    fb.hidden = false;
+    fb.className = 'fb ' + (allOk ? 'good' : 'bad');
+    fb.textContent = (allOk ? 'Správně. ' : 'Zelené volby jsou správně, červené jsou navíc, čárkovaně orámované chybí. ') +
+      'Vazbu π mají O₂ (O=O), N₂ (N≡N) a CO₂ (O=C=O). H₂O a Cl₂ mají jen vazby σ, NaCl je iontový krystal.';
+  });
+
+  /* ---------- question 12 (true / false) ---------- */
+  document.querySelectorAll('.tf').forEach(function (row) {
+    var answer = row.getAttribute('data-answer');
+    var fb = row.querySelector('.fb');
+    var btns = row.querySelectorAll('.tfbtn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) { b.classList.remove('good', 'bad'); });
+        var ok = btn.getAttribute('data-v') === answer;
+        btn.classList.add(ok ? 'good' : 'bad');
+        fb.hidden = false;
+        fb.className = 'fb ' + (ok ? 'good' : 'bad');
+        fb.textContent = (ok ? 'Správně. ' : 'Nesprávně. ') + row.getAttribute('data-explain');
+      });
+    });
+  });
+
+  /* ---------- show / hide all solutions ---------- */
+  var toggle = document.getElementById('toggleAll');
+  var allOpen = false;
+  toggle.addEventListener('click', function () {
+    allOpen = !allOpen;
+    document.querySelectorAll('details.sol').forEach(function (d) { d.open = allOpen; });
+    toggle.textContent = allOpen ? 'Skrýt všechna řešení' : 'Zobrazit všechna řešení';
+  });
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--ink:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#1f5fa8;--accent-soft:#e2ecf8;--accent-ink:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7aaef0;--accent-soft:#1a2a44;--accent-ink:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7aaef0;--accent-soft:#1a2a44;--accent-ink:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}main#v-vypisky, main#v-procvicovani .q{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Napište, kolikavazné budou prvky v základním stavu: a) kyslík, b) dusík, c) fosfor, d) chlor.", "type": "open", "ok": ["O dvojvazný, N trojvazný, P trojvazný, Cl jednovazný", "Zdůvodnění počtem nepárových elektronů (O 2p⁴: 2, N 2p³: 3, P 3p³: 3, Cl 3p⁵: 1)"], "no": ["P pětivazný: to platí až v excitovaném stavu (3d), ne v základním", "Cl sedmivazný: také jen excitovaný stav", "Vaznost podle čísla skupiny (VI → 6)"]}, {"q": "Napište typy vazeb v následujících sloučeninách. Pokud je to možné, určete polaritu vazby a vyznačte parciální náboje atomů: a) NaF, b) HBr, c) CO, d) N₂.", "type": "open", "ok": ["NaF iontová (Na⁺ F⁻), HBr polární (H δ+, Br δ−), CO polární trojná (C δ+, O δ−), N₂ nepolární trojná", "U CO stačí „polární kovalentní“, koordinační vazba je bonus"], "no": ["HBr iontová (ΔX 0,5 je polární)", "Parciální náboje obráceně (δ− na méně elektronegativním)", "N₂ polární"]}, {"q": "Kolik elektronů tvoří π-vazbu (vazby) v trojné vazbě?", "type": "mc", "opts": [["a) 2 elektrony", false, "2 elektrony tvoří jen jednu π vazbu, trojná má dvě"], ["b) 3 elektrony", false, "vazba je vždy pár elektronů, liché číslo nesedí"], ["c) 4 elektrony", true, "trojná = σ + 2π, každá π má 2 elektrony"], ["d) 6 elektronů", false, "6 elektronů má celá trojná vazba i se σ"]]}, {"q": "Ve které sloučenině bude přítomna koordinačně kovalentní vazba?", "type": "mc", "opts": [["a) voda", false, "ve vodě jsou jen obyčejné kovalentní vazby O–H (koordinační vznikne až v H₃O⁺)"], ["b) kyselina sírová", false, "na slajdech jsou vazby S–O kreslené jako kovalentní dvojné"], ["c) hydroxid sodný", false, "Na⁺ a OH⁻ drží iontová vazba, O–H je kovalentní"], ["d) amonný kation", true, "dusík dá volný elektronový pár protonu H⁺"]]}, {"q": "Porovnejte mezi sebou koordinační vazbu a kovalentní vazbu.", "type": "open", "ok": ["Vlastnosti stejné, liší se vznikem: kovalentní = každý atom dá elektron, koordinační = oba elektrony dá donor a akceptor má prázdný orbital", "S příkladem: Cl₂ × NH₄⁺ nebo H₃O⁺"], "no": ["„Koordinační vazba je slabší“ (není)", "„Koordinační vazba je iontová“"]}, {"q": "Označte molekuly, které obsahují jednu nebo více π-vazeb.", "type": "mc", "opts": [["O₂", true, "O=O, dvojná vazba = σ + π"], ["H₂O", false, "jen dvě jednoduché vazby O–H (σ)"], ["N₂", true, "N≡N, trojná = σ + 2π"], ["NaCl", false, "iontová vazba, žádné kovalentní π"], ["CO₂", true, "O=C=O, dvě dvojné vazby = 2π"], ["Cl₂", false, "Cl–Cl jen jednoduchá σ"]]}, {"q": "Zapište strukturní elektronový vzorec kyseliny sírové, uhličité, chlorné, dichromové (H₂Cr₂O₇) a heptaoxodifosforečné (H₄P₂O₇).", "type": "open", "ok": ["Vodíky vždy na kyslíku (–OH), zbylé kyslíky dvojnou vazbou na centrální atom", "Volné elektronové páry: každý O dva, Cl v HClO tři", "U dvojjaderných kyselin můstek –O– mezi centrálními atomy"], "no": ["Vodík přímo na S, C, Cl, Cr nebo P", "H–Cl–O u kyseliny chlorné (správně H–O–Cl)"]}, {"q": "Seřaďte vazby od nejkratší po nejdelší: Cl–Cl, H–H, I–I. Proč jsou rozdíly právě takové?", "type": "open", "ok": ["H–H < Cl–Cl < I–I, protože větší atomy mají delší vazbu", "S délkami 74 < 199 < 267 pm"], "no": ["Pořadí podle abecedy nebo podle elektronegativity"]}, {"q": "Seřaďte vazby od nejpevnější po nejslabší a od nejdelší po nejkratší: C=C, C–C, C≡C.", "type": "open", "ok": ["Pevnost C≡C > C=C > C–C; délka C–C > C=C > C≡C", "Zdůvodnění: víc vazebných párů = pevnější a kratší"], "no": ["Stejné pořadí pro pevnost i délku (délka je obráceně)"]}, {"q": "Vypočítejte ΔX a určete typ vazby (nepolární, polární, iontová): H–Cl, C–H, H–O, Na–Cl, P–H.", "type": "open", "ok": ["H–Cl 0,60 polární, C–H 0,30 nepolární, H–O 1,30 polární, Na–Cl 1,80 iontová, P–H 0,10 nepolární", "Mírně jiné ΔX podle jiné tabulky elektronegativit se uzná, pokud sedí typ"], "no": ["C–H polární (0,3 < 0,4)", "Záporné ΔX (bere se rozdíl kladně)"]}, {"q": "Určete počet vazeb σ a π v molekulách Cl₂, O₂, N₂ a CO₂.", "type": "open", "ok": ["Cl₂ 1σ; O₂ 1σ + 1π; N₂ 1σ + 2π; CO₂ 2σ + 2π"], "no": ["CO₂ 1σ + 1π (má dvě dvojné vazby)"]}, {"q": "Vazba σ vzniká bočním překryvem orbitalů.", "type": "tf", "val": false, "why": "σ vzniká čelním překryvem (na spojnici jader), boční překryv dává π.", "trap": "Plete se σ a π."}, {"q": "Dvojná vazba je kratší a pevnější než jednoduchá.", "type": "tf", "val": true, "why": "Víc sdílených elektronů drží atomy blíž a pevněji (C=C 134 pm × C–C 154 pm).", "trap": ""}, {"q": "Ionizační energie může mít zápornou hodnotu.", "type": "tf", "val": false, "why": "Na odtržení elektronu musíš energii vždy dodat, takže je kladná.", "trap": "Záporná může být elektronová afinita, ne ionizační energie."}, {"q": "V krystalu NaCl existují jednotlivé molekuly NaCl.", "type": "tf", "val": false, "why": "Krystal tvoří mřížka iontů Na⁺ a Cl⁻, každý obklopený opačnými ionty.", "trap": "Vzorec NaCl jen udává poměr iontů 1 : 1."}, {"q": "Koordinační a kovalentní vazba mají různé vlastnosti.", "type": "tf", "val": false, "why": "Vlastnosti jsou stejné, liší se jen tím, kdo dodá elektrony.", "trap": ""}, {"q": "Vodíkové můstky zvyšují teplotu varu.", "type": "tf", "val": true, "why": "Molekuly drží pevněji u sebe, proto má voda vysokou teplotu varu.", "trap": "Vodíkové můstky nejsou chemická vazba, ale mezimolekulová síla."}, {"q": "Elektronová afinita může být nulová.", "type": "tf", "val": true, "why": "Elektronová afinita může být kladná, nulová i záporná (např. u vzácných plynů).", "trap": "Nulová ani záporná nemůže být ionizační energie."}, {"q": "Zapište vznik iontové vazby v NaCl včetně elektronových konfigurací a uveďte tři vlastnosti iontových sloučenin.", "type": "open", "ok": ["Na → Na⁺ + e⁻ ([Ne]3s¹ → [Ne]); Cl + e⁻ → Cl⁻ ([Ne]3s²3p⁵ → [Ar]); vlastnosti: krystaly, vysoká teplota tání, rozpustné ve vodě, taveniny a roztoky vedou proud", "Kterékoli tři vlastnosti"], "no": ["Cl → Cl⁻ + e⁻ (chlor elektron přijímá, ne odevzdává)", "„NaCl tvoří molekuly“"]}, {"q": "Při vzniku vazby H–H se uvolní 458 kJ/mol (hodnota ze slajdu). Jak se tato energie nazývá a jaká je disociační energie této vazby?", "type": "open", "ok": ["Vazebná energie (−458 kJ/mol); disociační energie +458 kJ/mol", "Uzná se i 432 kJ/mol, pokud uvedeš, že je to hodnota z grafu"], "no": ["Disociační energie −458 (znaménko obráceně)", "Ionizační energie"]}, {"q": "Mezi molekulami kterých látek vznikají vodíkové můstky: H₂O, HF, CH₄, NaCl? Uveďte dva důsledky vodíkových můstků.", "type": "open", "ok": ["H₂O a HF; důsledky: vyšší teplota varu, vyšší viskozita, lepší rozpustnost (stačí dva)", "Uzná se i vysvětlení: vodík vázaný na F, O nebo N"], "no": ["CH₄ (C–H není dost polární)", "NaCl (iontová látka, ne molekuly)"]}, {"q": "Určete donor a akceptor elektronového páru při vzniku H₃O⁺ a NH₄⁺.", "type": "open", "ok": ["H₃O⁺: donor O, akceptor H⁺; NH₄⁺: donor N, akceptor H⁺"], "no": ["Donor H⁺ (proton nemá elektrony, je akceptor)"]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><script id="op-data">window.OP={"tabs": "nav.tabs a", "panels": [["#v-vypisky", null], ["#v-procvicovani", "Procvičování"]]};</script><script id="op-js">(function(){
+  var C = window.OP; if (!C) return;
+  var tabs = [].slice.call(document.querySelectorAll(C.tabs));
+  if (tabs[0]) tabs[0].parentElement.classList.add("op-tabs");
+  var panels = C.panels.map(function(p, i){ var el = document.querySelector(p[0]); return el ? {el: el, title: p[1], i: i} : null; });
+  function unhide(el){ if (el.hidden) el.hidden = false; }
+  panels.forEach(function(p){
+    if (!p) return;
+    unhide(p.el);
+    new MutationObserver(function(){ unhide(p.el); }).observe(p.el, {attributes: true, attributeFilter: ["hidden"]});
+    if (p.title) {
+      p.el.classList.add("op-panel");
+      var h = document.createElement("h2"); h.className = "op-title"; h.textContent = p.title; p.el.insertBefore(h, p.el.firstChild);
+    }
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); t.classList.remove("on", "active"); t.removeAttribute("role"); t.removeAttribute("aria-current"); });
+  document.addEventListener("click", function(e){
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { var ge = document.getElementById(g.dataset.go) || document.getElementById("p-" + g.dataset.go);
+      if (ge) { e.preventDefault(); e.stopImmediatePropagation(); unhide(ge); if (window.__hubScrollTo) window.__hubScrollTo(ge); else ge.scrollIntoView(); return; } }
+    var t = e.target.closest && e.target.closest(C.tabs); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var p = panels[tabs.indexOf(t)]; if (!p) return;
+    if (p.i === 0) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(p.el); else p.el.scrollIntoView();
+  }, true);
+})();
+</script><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body>
+</html>

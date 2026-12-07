@@ -1,0 +1,1142 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Intervaly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: one reading column on a microscope-slide grid; sidebar contents on wide screens; colours from the Gram stain (crystal violet + safranin) */
+:root {
+  --paper: #f4f3f7;
+  --sheet: #ffffff;
+  --grid: #e6e3ee;
+  --ink: #1f1b2b;
+  --muted: #615b72;
+  --accent: #5b3fa8;      /* crystal violet */
+  --accent-soft: #eee8fa;
+  --on-accent: #ffffff;
+  --mark: #c23a62;        /* safranin */
+  --mark-soft: #fbe9ef;
+  --good: #2c7a4b;
+  --good-soft: #e5f4ea;
+  --hl: #ffeaa0;
+  --line: #d9d4e4;
+           /* prokaryota column */
+  
+  
+  
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+    --ink: #ebe7f4; --muted: #a59db8;
+    --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+    --mark: #ff8aae; --mark-soft: #3b1f2a;
+    --good: #6fd39a; --good-soft: #1b3326;
+    --hl: #5c4a12; --line: #322c40;
+       
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+  --ink: #ebe7f4; --muted: #a59db8;
+  --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+  --mark: #ff8aae; --mark-soft: #3b1f2a;
+  --good: #6fd39a; --good-soft: #1b3326;
+  --hl: #5c4a12; --line: #322c40;
+     
+}
+th.pro, td.pro { background: var(--pro-soft); }
+th.pro { color: var(--pro); }
+th.eu { color: var(--accent); }
+.gram { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 560px) { .gram { grid-template-columns: 1fr; } }
+.gram > div { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; }
+.gram .dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.gram .plus .dot { background: var(--accent); }
+.gram .minus .dot { background: var(--mark); }
+.gram h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.gram ul { margin: 0; font-size: 1rem; }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: var(--mark); font-weight: 600; }
+.eq { font-family: var(--f-mono); font-size: .95rem; background: var(--accent-soft); padding: .5rem .8rem; border-radius: 4px; display: inline-block; max-width: 100%; overflow-x: auto; }
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static !important; } }
+
+header.top { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; font-family: var(--f-display); font-size: .92rem; }
+nav.toc strong { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+main { display: grid; gap: 1.5rem; min-width: 0; }
+section { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem clamp(1rem, 3vw, 2.2rem); }
+h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0 0 .2rem; text-wrap: balance; }
+.src { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
+h3 { font-family: var(--f-display); font-size: 1.12rem; margin: 1.6rem 0 .5rem; color: var(--accent); }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 1.3rem; }
+li + li { margin-top: .25rem; }
+b, strong { font-weight: 600; }
+.term { font-weight: 600; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.quote { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1rem; font-style: italic; margin: 1rem 0; }
+.quote cite { display: block; font-style: normal; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+.add { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: .7rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+.add::before { content: "Doplnění"; display: block; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: .2rem; }
+.add.warn::before { content: "Pozor / ověř"; }
+.add p, .add ul { margin: .2rem 0; }
+
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: .8rem 0; }
+.pair { border: 1px solid var(--line); border-radius: 4px; padding: .7rem .9rem; }
+.pair .k { font-family: var(--f-display); font-weight: 600; }
+.pair .v { color: var(--muted); font-size: 1rem; }
+.cz { font-family: var(--f-mono); font-size: .68rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .35rem; border-radius: 3px; margin-left: .3rem; vertical-align: middle; }
+
+.tbl { overflow-x: auto; margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .8rem 0; font-family: var(--f-display); }
+.flow span { border: 1px solid var(--line); padding: .3rem .7rem; border-radius: 4px; }
+.flow i { color: var(--muted); font-style: normal; }
+
+.ladder { display: grid; gap: 4px; margin: 1rem 0; max-width: 560px; }
+.ladder div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .9rem; border-radius: 4px; background: var(--accent-soft); font-family: var(--f-display); }
+.ladder div small { font-family: var(--f-body); color: var(--muted); font-size: .9rem; text-align: right; }
+.ladder div:nth-child(1) { margin: 0 24%; } .ladder div:nth-child(2) { margin: 0 16%; } .ladder div:nth-child(3) { margin: 0 8%; }
+@media (max-width: 520px) { .ladder div { margin: 0 !important; flex-direction: column; } .ladder div small { text-align: left; } }
+
+ol.rank { counter-reset: r; list-style: none; padding: 0; display: grid; gap: .35rem; }
+ol.rank li { counter-increment: r; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: baseline; }
+ol.rank li::before { content: counter(r) "."; font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+ol.rank li em { color: var(--muted); font-size: .95rem; }
+
+.powers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 640px) { .powers { grid-template-columns: 1fr; } }
+.powers > div { border-top: 3px solid var(--accent); padding-top: .5rem; }
+.powers h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.powers ul { margin: 0; font-size: 1rem; }
+footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+
+/* --- controls --- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .5rem; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .9rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.4; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: .95rem; }
+body.hide-terms main .notes .term:not(.shown) { color: transparent; background: var(--accent-soft); border-radius: 3px; cursor: pointer; user-select: none; }
+body.hide-terms main .notes .term:not(.shown):hover { outline: 1px dashed var(--accent); }
+
+/* --- practice --- */
+#procvicovani { border-color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin: 1rem 0 1.2rem; }
+.tab { font-family: var(--f-display); font-weight: 600; border: 0; background: none; color: var(--muted); padding: .55rem .8rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 1rem; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); }
+.best { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-left: .25rem; font-weight: 400; }
+.panel { display: grid; gap: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.meter { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select { font-family: var(--f-display); font-size: .95rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); max-width: 100%; }
+
+.card { perspective: 1000px; height: 230px; cursor: pointer; max-width: 600px; width: 100%; border: 0; padding: 0; background: none; text-align: center; color: var(--ink); font: inherit; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.card-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.face.back { transform: rotateY(180deg); background: var(--accent-soft); }
+.face .small { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+.face .big { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; text-wrap: balance; line-height: 1.25; }
+.face .body { font-size: 1.1rem; text-wrap: pretty; }
+
+.q { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; text-wrap: balance; margin: 0; max-width: 640px; }
+.opts { display: grid; gap: .5rem; max-width: 640px; }
+.opt { text-align: left; font-family: var(--f-body); font-size: 1.05rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .65rem .9rem; border-radius: 4px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.opt:disabled { cursor: default; }
+.explain { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .9rem; font-size: 1rem; max-width: 640px; margin: 0; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 640px; }
+.progress > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 2.6rem; max-width: 640px; }
+.chip { font-family: var(--f-display); font-size: .98rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .75rem; border-radius: 4px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.answer { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; max-width: 600px; counter-reset: a; }
+ol.answer li { counter-increment: a; display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; border: 1px dashed var(--line); border-radius: 4px; padding: .35rem .7rem; font-family: var(--f-display); min-height: 2.5rem; margin: 0; max-width: none; }
+ol.answer li::before { content: counter(a) "."; font-family: var(--f-mono); color: var(--accent); font-size: .85rem; }
+ol.answer li.filled { border-style: solid; }
+ol.answer li.ok { border-color: var(--good); background: var(--good-soft); }
+ol.answer li.bad { border-color: var(--mark); background: var(--mark-soft); }
+ol.answer li button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 .3rem; }
+ol.answer li button:focus-visible { outline: 2px solid var(--accent); }
+
+.sort-term { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; text-align: center; max-width: 600px; text-wrap: balance; }
+.sort-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; max-width: 600px; }
+.feedback { font-size: 1rem; min-height: 1.6em; max-width: 600px; margin: 0; }
+.feedback.ok { color: var(--good); }
+.feedback.bad { color: var(--mark); }
+.result { font-family: var(--f-display); font-size: 1.25rem; font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .card-inner, .progress > i { transition: none; } }
+
+/* --- cvičná písemka (scoped) --- */
+#pisemka { border: 2px solid var(--ink); display: grid; gap: 2rem; }
+#pisemka .p-head { display: grid; gap: .5rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+#pisemka .p-head h2 { margin: 0; }
+#pisemka .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .meta b { color: var(--ink); font-weight: 500; }
+#pisemka .intro { margin: 0; color: var(--muted); }
+#pisemka .task { display: grid; gap: .9rem; }
+#pisemka .task-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+#pisemka .task-h h3 { margin: 0; color: var(--ink); font-size: 1.2rem; text-wrap: balance; }
+#pisemka .pts { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#pisemka .pts.scored { color: var(--accent); font-weight: 500; }
+#pisemka .instr { margin: 0; color: var(--muted); font-size: 1rem; }
+#pisemka ol.items { margin: 0; padding-left: 1.6rem; display: grid; gap: .7rem; }
+#pisemka ol.items > li { padding-left: .2rem; max-width: none; margin: 0; }
+#pisemka ol.items > li::marker { font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+#pisemka input[type="text"], #pisemka select, #pisemka textarea { font-size: 1rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: .3rem .5rem; max-width: 100%; }
+#pisemka input[type="text"] { border-width: 0 0 2px; border-radius: 0; border-color: var(--muted); padding: .1rem .3rem; width: 11em; font-family: var(--f-display); }
+#pisemka input:focus-visible, #pisemka select:focus-visible, #pisemka textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pisemka textarea { width: 100%; min-height: 5.5rem; resize: vertical; font-family: var(--f-body); }
+#pisemka select { font-family: var(--f-display); }
+#pisemka .ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+#pisemka .bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+#pisemka .fix { font-family: var(--f-display); font-size: .9rem; color: var(--mark); margin-left: .4rem; }
+#pisemka .fix::before { content: "→ "; }
+#pisemka .p-opts { display: grid; gap: .3rem; margin-top: .35rem; }
+#pisemka .p-opts label { display: flex; gap: .55rem; align-items: baseline; padding: .3rem .55rem; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+#pisemka .p-opts label:hover { border-color: var(--line); }
+#pisemka .p-opts input, #pisemka .tf input { accent-color: var(--accent); }
+#pisemka .letter { font-family: var(--f-mono); color: var(--muted); font-size: .9rem; }
+#pisemka .match { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .5rem 1rem; align-items: center; }
+#pisemka .match .k { font-family: var(--f-display); font-weight: 600; }
+#pisemka .match select { width: 100%; }
+@media (max-width: 560px) { #pisemka .match { grid-template-columns: 1fr; gap: .2rem; } #pisemka .match select { margin-bottom: .6rem; } }
+#pisemka .figure { display: grid; gap: 1rem; }
+#pisemka .figure svg { width: 100%; max-width: 640px; height: auto; display: block; }
+#pisemka .fill-cap { fill: var(--cap); stroke: var(--muted); stroke-width: 1.5; }
+#pisemka .wall { fill: none; stroke: var(--accent); stroke-width: 7; }
+#pisemka .memb { fill: var(--cyto); stroke: var(--mark); stroke-width: 2; }
+#pisemka .dna { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .ribo { fill: var(--muted); }
+#pisemka .plas { fill: none; stroke: var(--good); stroke-width: 2.5; }
+#pisemka .flag, #pisemka .fimb { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .lead { stroke: var(--ink); stroke-width: 1.3; }
+#pisemka .tip { fill: var(--ink); stroke: var(--sheet); stroke-width: 1.5; }
+#pisemka .num circle { fill: var(--accent); }
+#pisemka .num text { fill: var(--on-accent); font-family: var(--f-mono); font-size: 14px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+#pisemka .labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1rem; }
+#pisemka .labels label { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+#pisemka .labels .n { font-family: var(--f-mono); background: var(--accent); color: var(--on-accent); border-radius: 50%; width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+#pisemka .labels select { flex: 1; min-width: 0; }
+#pisemka table { min-width: 420px; }
+#pisemka td { vertical-align: middle; }
+#pisemka .tf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
+#pisemka .tf .s { flex: 1 1 22rem; min-width: 0; }
+#pisemka .tf .choice { display: flex; gap: .4rem; }
+#pisemka .tf .choice label { font-family: var(--f-display); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .6rem; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center; }
+#pisemka .open { display: grid; gap: .5rem; }
+#pisemka .model { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .6rem .9rem; border-radius: 0 4px 4px 0; font-size: 1rem; display: grid; gap: .4rem; }
+#pisemka .model .lab { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+#pisemka .model ul { margin: 0; padding-left: 1.2rem; }
+#pisemka .self { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--f-display); font-size: .95rem; }
+#pisemka .result-box { border: 2px solid var(--ink); border-radius: 6px; padding: 1rem 1.2rem; display: grid; gap: .5rem; }
+#pisemka .grade-row { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+#pisemka .grade { font-family: var(--f-display); font-size: 3rem; font-weight: 700; line-height: 1; color: var(--mark); }
+#pisemka .score { font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pisemka .note { font-size: .95rem; color: var(--muted); margin: 0; }
+#pisemka .breakdown { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* maths pages: number lines, Venn canvases, answer boxes */
+:root { --c0: var(--accent); --c1: var(--mark); --c2: var(--good); --c3: #c2700c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c3: #f0a850; } }
+:root[data-theme="dark"] { --c3: #f0a850; }
+.nl { width: 100%; max-width: 640px; height: auto; display: block; margin: .4rem 0; }
+.nl .ax { stroke: var(--ink); stroke-width: 1.5; }
+.nl .axh { fill: var(--ink); }
+.nl .tl { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.nl .nm { font: 700 14px var(--f-display); }
+.nl .seg { stroke-width: 4; stroke-linecap: butt; }
+.nl .drop { stroke-width: 1; stroke-dasharray: 3 3; }
+.nl .end { stroke-width: 2.2; fill: var(--sheet); }
+.nl .c0 { stroke: var(--c0); fill: var(--c0); } .nl .c1 { stroke: var(--c1); fill: var(--c1); } .nl .c2 { stroke: var(--c2); fill: var(--c2); } .nl .c3 { stroke: var(--c3); fill: var(--c3); }
+.nl .seg, .nl .drop { fill: none; }
+.nl .end:not(.full) { fill: var(--sheet); }
+.nl text.nm.c0, .nl text.nm.c1, .nl text.nm.c2, .nl text.nm.c3 { stroke: none; }
+.nl .arr { stroke: none; }
+canvas.venn { width: 100%; max-width: 360px; height: auto; display: block; border-radius: 4px; touch-action: manipulation; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
+.vgrid figure { margin: 0; }
+.vgrid figcaption { font-family: var(--f-display); font-weight: 600; text-align: center; font-size: 1rem; }
+.vgrid figcaption small { display: block; font-family: var(--f-body); font-weight: 400; color: var(--muted); font-size: .9rem; }
+.vfig { margin-top: .6rem; max-width: 300px; }
+.ans-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; max-width: 640px; }
+.ans-row input, .ptask input[type=text] { flex: 1 1 14rem; min-width: 0; font: 500 1.1rem var(--f-mono); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.ans-row input:focus-visible, .ptask input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+.bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+.fb, .sol { border-left: 3px solid var(--accent); padding: .45rem .9rem; max-width: 640px; font-size: 1rem; margin: 0; }
+.fb.good, .sol.good { border-color: var(--good); }
+.fb.bad, .sol.bad { border-color: var(--mark); }
+.fb.warn { border-color: var(--muted); color: var(--muted); }
+.how { margin-top: .35rem; color: var(--ink); }
+.qfig:empty { display: none; }
+.qfig { max-width: 640px; }
+ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; columns: 2 14rem; }
+.ex { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.ex > b:first-child { font-family: var(--f-display); color: var(--accent); }
+.ex .sol-s { border-top: 1px dashed var(--line); margin-top: .6rem; padding-top: .5rem; }
+.ex .sol-s > summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; color: var(--accent); }
+.ex .sol-s > summary:focus-visible { outline: 2px solid var(--accent); }
+.m { font-family: var(--f-mono); font-size: .95em; white-space: nowrap; }
+#pisemka .items { list-style: none; padding: 0; }
+#pisemka .ptask { display: grid; gap: .6rem; margin: 0; max-width: none; }
+#pisemka .ptask + .ptask { margin-top: 1.4rem; }
+#pisemka .ptask ul.data { margin: .3rem 0; }
+.pts.scored { color: var(--accent); font-weight: 500; }
+.panel > p.q, .panel > p.hint, .panel > .meter, .panel > .qfig { margin: 0; }
+.panel { gap: .8rem; }
+.kg { width: 100%; max-width: 340px; height: auto; display: block; margin: .4rem 0; }
+.kg .ax { stroke: var(--ink); stroke-width: 1.5; } .kg .axh { fill: var(--ink); }
+.kg .gl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.kg .tl, .kg .an { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.kg .an { font: 700 14px var(--f-display); fill: var(--accent); }
+.kg .pt { fill: var(--muted); } .kg .pt.on { fill: var(--accent); }
+.kgrid { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; }
+.kgrid figure { margin: 0; flex: 1 1 260px; max-width: 340px; }
+.kgrid figcaption { font-size: .95rem; color: var(--muted); }
+
+main > section, main > * { min-width: 0; }
+</style>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Matematika</span>
+    <h1>Intervaly</h1>
+    <p class="lede">Zápis intervalů, číselná osa, průnik, sjednocení, rozdíl a doplněk (negace), nerovnice. Podle výpisků z hodiny, doplněno o vysvětlení a příklady.</p>
+    <div class="toolbar">
+      <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
+      <a class="btn primary" href="#procvicovani">Procvičovat</a>
+      <a class="btn" href="#pisemka">Cvičná písemka</a>
+      <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#co">Co je interval</a></li><li><a href="#druhy">Druhy intervalů</a></li><li><a href="#operace">Operace s intervaly</a></li><li><a href="#nerovnice">Nerovnice a intervaly</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <main>
+    <section id="co" class="notes">
+      <h2>Co je interval</h2>
+
+      <p><span class="term">Interval</span> je množina všech reálných čísel, která leží mezi dvěma čísly, takzvanými <span class="term">mezemi</span>. Na rozdíl od výčtu {1, 2, 3} obsahuje interval <b>nekonečně mnoho</b> čísel, i všechna desetinná.</p>
+      <p>Závorka říká, jestli krajní bod do intervalu patří:</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">⟨ ⟩ lomená závorka</div><div class="v">krajní bod <b>patří</b> do intervalu, v nerovnosti ≤ nebo ≥, na ose <b>plný kroužek</b></div></div>
+        <div class="pair"><div class="k">( ) kulatá závorka</div><div class="v">krajní bod <b>nepatří</b>, v nerovnosti &lt; nebo &gt;, na ose <b>prázdný kroužek</b></div></div>
+      </div>
+      <div class="add"><p>V sešitě se lomená závorka píše jako &lt; a &gt; (třeba &lt;−50; 50&gt;). Tady na webu můžeš psát obojí. Meze odděluj středníkem, protože čárka je v češtině desetinná: ⟨0,5; 3).</p></div>
+    </section>
+    <section id="druhy" class="notes">
+      <h2>Druhy intervalů</h2>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Interval</th><th>Nerovnost</th><th>Název</th></tr></thead>
+        <tbody>
+          <tr><td>⟨a; b⟩</td><td>a ≤ x ≤ b</td><td>uzavřený</td></tr>
+          <tr><td>(a; b)</td><td>a &lt; x &lt; b</td><td>otevřený</td></tr>
+          <tr><td>⟨a; b)</td><td>a ≤ x &lt; b</td><td>zleva uzavřený, zprava otevřený</td></tr>
+          <tr><td>(a; b⟩</td><td>a &lt; x ≤ b</td><td>zleva otevřený, zprava uzavřený</td></tr>
+          <tr><td>⟨a; ∞)</td><td>x ≥ a</td><td>neomezený zprava</td></tr>
+          <tr><td>(a; ∞)</td><td>x &gt; a</td><td>neomezený zprava</td></tr>
+          <tr><td>(−∞; b⟩</td><td>x ≤ b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; b)</td><td>x &lt; b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; ∞)</td><td>x ∈ ℝ</td><td>všechna reálná čísla</td></tr>
+        </tbody>
+      </table></div>
+      <div class="add warn"><p><b>U nekonečna je vždy kulatá závorka.</b> Nekonečno není číslo, takže do intervalu „patřit“ nemůže. Zápis ⟨−∞; 4⟩ je chyba.</p></div>
+      <h3>Na číselné ose</h3>
+      <p>Interval ⟨−3; 2) má plný kroužek u −3 a prázdný u 2. Interval (1; ∞) končí šipkou:</p>
+      <div class="nlf" data-nl='[["", "<-3;2)"]]'></div><div class="nlf" data-nl='[["", "(1;inf)", 1]]'></div>
+      <h3>Množinový zápis</h3>
+      <p>Interval lze zapsat i jako množinu: <span class="m">{x ∈ ℝ; −7 ≤ x &lt; 1}</span> čti „všechna reálná x, pro která platí −7 ≤ x &lt; 1“. Je to interval <b>⟨−7; 1)</b>.</p>
+    </section>
+    <section id="operace" class="notes">
+      <h2>Operace s intervaly</h2>
+
+      <p>Nejjistější postup: <b>oba intervaly nakresli nad sebe na jednu osu</b>, vyznač kroužky a výsledek čti z obrázku.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k"><span class="term">Průnik</span> A ∩ B</div><div class="v">čísla, která patří do A <b>i</b> do B (kde se úsečky překrývají)</div></div>
+        <div class="pair"><div class="k"><span class="term">Sjednocení</span> A ∪ B</div><div class="v">čísla, která patří do A <b>nebo</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Rozdíl</span> A \ B</div><div class="v">čísla z A, která <b>nepatří</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Doplněk</span> A′ <span class="cz">v hodině: negace</span></div><div class="v">všechna čísla (ze základní množiny), která nepatří do A</div></div>
+      </div>
+      <div class="add"><p><b>Doplněk, nebo negace?</b> V hodině se A′ říká <b>negace</b>, v učebnicích a v testech Cermatu <b>doplněk</b>. Myslí se tím totéž: všechno (ze základní množiny), co do A nepatří. Název negace pochází z výroků: x patří do A′ právě tehdy, když platí negace výroku „x patří do A“.</p></div>
+      <h3>Příklad z hodiny</h3>
+      <p>I₁ = (−5; 7⟩, I₂ = (0; 15), I₃ = (15; 20), I₄ = ⟨−50; 50⟩</p>
+      <div class="nlf" data-nl='[["I₁", "(-5;7>"], ["I₂", "(0;15)"], ["I₃", "(15;20)", 2]]'></div>
+      <p class="src">I₄ je mnohem delší, proto má vlastní osu (I₂ je pro srovnání):</p>
+      <div class="nlf" data-nl='[["I₄", "<-50;50>", 3], ["I₂", "(0;15)", 1]]'></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Zadání</th><th>Výsledek</th><th>Proč</th></tr></thead>
+        <tbody>
+          <tr><td>I₁ ∩ I₂</td><td>(0; 7⟩</td><td>společná část začíná u 0 (do I₂ nepatří) a končí u 7 (patří do obou)</td></tr>
+          <tr><td>I₂ ∪ I₃</td><td>(0; 15) ∪ (15; 20)</td><td>číslo 15 nepatří ani do jednoho, je to tedy (0; 20) bez bodu 15, píše se i (0; 20) \ {15}</td></tr>
+          <tr><td>I₄ ∩ I₂</td><td>(0; 15)</td><td>I₂ leží celý uvnitř I₄</td></tr>
+          <tr><td>I₁ ∩ I₃</td><td>∅</td><td>nemají společný bod, průnik je prázdná množina { }</td></tr>
+          <tr><td>I₄′ (v ℝ)</td><td>(−∞; −50) ∪ (50; ∞)</td><td>−50 a 50 patřily do I₄, takže do doplňku nepatří</td></tr>
+          <tr><td>(I₁ ∩ I₂)′ v I₄</td><td>⟨−50; 0⟩ ∪ (7; 50⟩</td><td>z I₄ odebereme (0; 7⟩; 0 tam zůstane, 7 ne</td></tr>
+        </tbody>
+      </table></div>
+      <div class="add"><p><b>Pravidlo pro kroužky u rozdílu a doplňku:</b> co bylo plné, se změní na prázdné, a naopak. Bod, který z intervalu „vyřízneš“, už do výsledku nepatří.</p></div>
+    </section>
+    <section id="nerovnice" class="notes">
+      <h2>Nerovnice a intervaly</h2>
+
+      <p>Řešení nerovnice se zapisuje právě intervalem.</p>
+      <h3>Lineární nerovnice</h3>
+      <p><span class="m">2x − 3 ≤ 5</span> → <span class="m">2x ≤ 8</span> → <span class="m">x ≤ 4</span> → <b>(−∞; 4⟩</b></p>
+      <div class="add warn"><p>Když násobíš nebo dělíš <b>záporným</b> číslem, otoč znak nerovnosti: −3x &lt; 6 → x &gt; −2.</p></div>
+      <h3>Součin dvou závorek</h3>
+      <p><span class="m">{x ∈ ℝ; (x − 2)(x + 4) &gt; 0}</span></p>
+      <ol>
+        <li>Najdi <b>nulové body</b>: x = 2 a x = −4.</li>
+        <li>Rozdělí osu na tři části. V každé zjisti znaménko, třeba dosazením: x = −5 → (−7)(−1) = 7 &gt; 0; x = 0 → (−2)(4) = −8 &lt; 0; x = 3 → (1)(7) = 7 &gt; 0.</li>
+        <li>Vyber části se správným znaménkem: <b>(−∞; −4) ∪ (2; ∞)</b>. Nulové body nepatří, protože je tam ostrá nerovnost &gt;.</li>
+      </ol>
+      <div class="nlf" data-nl='[["", "(-inf;-4) u (2;inf)"]]'></div>
+      <p>Pro „&lt; 0“ by vyšla prostřední část (−4; 2), pro „≤ 0“ uzavřená ⟨−4; 2⟩.</p>
+    </section>
+    <section id="chyby" class="notes">
+      <h2>Časté chyby</h2>
+
+      <ul>
+        <li>Lomená závorka u nekonečna: ⟨−∞; 3) je špatně, správně (−∞; 3).</li>
+        <li>Prohozené meze: menší číslo je vždy vlevo, (7; −5) neexistuje.</li>
+        <li>Sjednocení „slepené“ přes bod, který nepatří ani do jednoho: (0; 15) ∪ (15; 20) není (0; 20).</li>
+        <li>U průniku vezmi u každého kraje <b>přísnější</b> závorku: (0; 15) ∩ ⟨0; 7⟩ = (0; 7⟩.</li>
+        <li>Zapomenutý otočený znak při dělení záporným číslem.</li>
+      </ul>
+    </section>
+
+    <section id="procvicovani">
+      <h2>Procvičování</h2>
+      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-write">Zápis intervalu</button><button class="tab" type="button" data-p="d-op">Operace</button><button class="tab" type="button" data-p="d-ineq">Nerovnice</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-write" hidden></div><div class="panel" id="d-op" hidden></div><div class="panel" id="d-ineq" hidden></div><div class="panel" id="d-quiz" hidden></div>
+    </section>
+    <section id="pisemka" data-tq-after>
+      <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
+      <ol class="items"></ol>
+      <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
+        <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
+      <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
+    </section>
+  </main>
+  <footer>Podle výpisků z hodiny matematiky (intervaly). Příklady v procvičování jsou generované.</footer>
+</div>
+<script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
+var M = (function () {
+  "use strict";
+  var M = {};
+  M.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  M.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  M.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  M.esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  M.el = function (html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
+  M.grade = function (p) { return p >= .9 ? 1 : p >= .75 ? 2 : p >= .5 ? 3 : p >= .3 ? 4 : 5; };
+
+  /* ---------- tabs inside #procvicovani ---------- */
+  M.tabs = function (root) {
+    var tabs = [].slice.call(root.querySelectorAll(".tab"));
+    function show(t) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); document.getElementById(x.dataset.p).hidden = !on; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t); }); });
+    show(tabs[0]);
+  };
+
+  /* ---------- flash cards ---------- */
+  M.cards = function (root, data) {
+    var order = [], i = 0;
+    root.innerHTML = '<div class="row"><span class="meter"></span><button class="btn" data-a="mix" type="button">Zamíchat</button></div>' +
+      '<button class="card" type="button" aria-label="Kartička, otoč kliknutím"><span class="card-inner"><span class="face front"><span class="small">Pojem</span><span class="big"></span></span>' +
+      '<span class="face back"><span class="small">Vysvětlení</span><span class="body"></span></span></span></button>' +
+      '<div class="row"><button class="btn" data-a="prev" type="button">← Předchozí</button><button class="btn primary" data-a="next" type="button">Další →</button></div>';
+    var card = root.querySelector(".card");
+    function draw() {
+      var c = data[order[i]]; card.classList.remove("flipped");
+      card.querySelector(".big").innerHTML = c[0]; card.querySelector(".body").innerHTML = c[1];
+      root.querySelector(".meter").textContent = (i + 1) + " / " + data.length;
+    }
+    function mix() { order = M.shuffle(data.map(function (_, k) { return k; })); i = 0; draw(); }
+    card.addEventListener("click", function () { card.classList.toggle("flipped"); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { i = (i + 1) % data.length; draw(); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { i = (i - 1 + data.length) % data.length; draw(); e.preventDefault(); }
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "mix") mix();
+      if (b.dataset.a === "next") { i = (i + 1) % data.length; draw(); }
+      if (b.dataset.a === "prev") { i = (i - 1 + data.length) % data.length; draw(); }
+    });
+    order = data.map(function (_, k) { return k; }); draw();
+  };
+
+  /* ---------- multiple choice quiz: items {q, opts:[[text, correct, why]], fig?} ---------- */
+  M.quiz = function (root, items, n) {
+    var list, i, score;
+    function start() {
+      list = M.shuffle(items).slice(0, Math.min(n || 10, items.length)); i = 0; score = 0; ask();
+    }
+    function ask() {
+      if (i >= list.length) {
+        var g = M.grade(score / list.length);
+        root.innerHTML = '<p class="result">Výsledek: ' + score + ' / ' + list.length + ' (známka ' + g + ')</p>' +
+          '<div class="row"><button class="btn primary" type="button" data-a="again">Začít znovu</button></div>';
+        return;
+      }
+      var it = typeof list[i] === "function" ? list[i]() : list[i];
+      list[i] = it;
+      root.innerHTML = '<div class="progress"><i style="width:' + (100 * i / list.length) + '%"></i></div>' +
+        '<span class="meter">Otázka ' + (i + 1) + ' / ' + list.length + ' · správně ' + score + '</span>' +
+        '<p class="q">' + it.q + '</p>' + (it.fig ? '<div class="qfig"></div>' : '') + '<div class="opts"></div><p class="explain" hidden></p>' +
+        '<div class="row"><button class="btn primary" type="button" data-a="next" hidden>Další otázka →</button></div>';
+      if (it.fig) it.fig(root.querySelector(".qfig"));
+      var box = root.querySelector(".opts");
+      M.shuffle(it.opts).forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = o[0];
+        b.addEventListener("click", function () {
+          [].forEach.call(box.children, function (x) { x.disabled = true; if (x._ok) x.classList.add("ok"); });
+          if (o[1]) score++; else b.classList.add("bad");
+          var ex = root.querySelector(".explain"); ex.hidden = false;
+          var right = it.opts.filter(function (x) { return x[1]; })[0];
+          ex.innerHTML = (o[1] ? "<b>Správně.</b> " : "<b>Špatně.</b> " + (o[2] ? o[2] + ". " : "")) + (right[2] || "");
+          root.querySelector('[data-a="next"]').hidden = false;
+        });
+        b._ok = o[1]; box.appendChild(b);
+      });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "next") { i++; ask(); }
+      if (b.dataset.a === "again") start();
+    });
+    start();
+  };
+
+  /* ---------- endless drill: gen() -> {q, fig?(el), input?:placeholder, check(v)->true|false|"msg", ans, how} ---------- */
+  M.drill = function (root, gen, hint) {
+    var cur, ok = 0, all = 0;
+    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="qfig"></div>' +
+      '<form class="ans-row"><input type="text" autocomplete="off" spellcheck="false" aria-label="Odpověď"><button class="btn primary" type="submit">Zkontrolovat</button></form>' +
+      (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      '<div class="fb" hidden></div><div class="row"><button class="btn" type="button" data-a="new">Další příklad →</button></div>';
+    var inp = root.querySelector("input"), fb = root.querySelector(".fb"), form = root.querySelector("form");
+    function next() {
+      cur = gen(); fb.hidden = true; inp.value = ""; inp.className = ""; inp.disabled = false;
+      root.querySelector(".q").innerHTML = cur.q;
+      var f = root.querySelector(".qfig"); f.innerHTML = ""; if (cur.fig) cur.fig(f);
+      inp.placeholder = cur.input || "";
+      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (inp.disabled) { next(); inp.focus(); return; }
+      var r = cur.check(inp.value);
+      if (typeof r === "string") { fb.hidden = false; fb.className = "fb warn"; fb.innerHTML = r; return; }
+      all++; if (r) ok++;
+      inp.disabled = true; inp.className = r ? "ok-f" : "bad-f";
+      fb.hidden = false; fb.className = "fb " + (r ? "good" : "bad");
+      fb.innerHTML = (r ? "<b>Správně!</b> " : "<b>Špatně.</b> Správně: <b>" + cur.ans + "</b>") + (cur.how ? '<div class="how">' + cur.how + '</div>' : "");
+      root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+      root.querySelector('[data-a="new"]').focus();
+    });
+    root.querySelector('[data-a="new"]').addEventListener("click", function () { next(); inp.focus(); });
+    next();
+  };
+
+  /* ---------- practice paper: tasks() -> [{q, fig?, input?, opts?, check, ans, how, pts?}] ---------- */
+  M.paper = function (root, make, minutes) {
+    var tasks;
+    function build() {
+      tasks = make();
+      var total = tasks.reduce(function (s, t) { return s + (t.pts || 1); }, 0);
+      root.querySelector(".meta").innerHTML = '<span>Úloh: <b>' + tasks.length + '</b></span><span>Bodů: <b>' + total + '</b></span><span>Čas: <b>' + minutes + ' min</b></span>';
+      var ol = root.querySelector(".items"); ol.innerHTML = "";
+      tasks.forEach(function (t, k) {
+        var li = document.createElement("li"); li.className = "ptask";
+        li.innerHTML = '<div class="task-h"><h3>' + (k + 1) + '. ' + t.q + '</h3><span class="pts">' + (t.pts || 1) + ' b.</span></div><div class="qfig"></div>' +
+          (t.opts ? '<div class="p-opts">' + t.opts.map(function (o, j) { return '<label><input type="radio" name="pq' + k + '" value="' + j + '"><span class="letter">' + "abcd"[j] + ')</span> <span>' + o + '</span></label>'; }).join("") + '</div>'
+                  : '<input type="text" autocomplete="off" spellcheck="false" placeholder="' + (t.input || "") + '" aria-label="Odpověď na úlohu ' + (k + 1) + '">') +
+          '<div class="sol" hidden></div>';
+        if (t.fig) t.fig(li.querySelector(".qfig"));
+        ol.appendChild(li);
+      });
+      root.querySelector(".result-box").hidden = true;
+      root.querySelector('[data-a="submit"]').disabled = false;
+    }
+    function submit() {
+      var got = 0, total = 0;
+      [].forEach.call(root.querySelectorAll(".ptask"), function (li, k) {
+        var t = tasks[k], p = t.pts || 1, v, r; total += p;
+        if (t.opts) { var c = li.querySelector("input:checked"); v = c ? +c.value : -1; r = v === t.right; }
+        else { var inp = li.querySelector("input"); v = inp.value; r = v.trim() ? t.check(v) === true : false; inp.className = r ? "ok-f" : "bad-f"; inp.disabled = true; }
+        if (r) got += p;
+        li.querySelector(".pts").textContent = (r ? p : 0) + " / " + p + " b."; li.querySelector(".pts").classList.add("scored");
+        var s = li.querySelector(".sol"); s.hidden = false; s.className = "sol " + (r ? "good" : "bad");
+        s.innerHTML = (r ? "<b>Správně.</b> " : "<b>Správně je:</b> " + t.ans + ". ") + (t.how ? '<div class="how">' + t.how + '</div>' : "");
+        [].forEach.call(li.querySelectorAll("input[type=radio]"), function (x) { x.disabled = true; });
+      });
+      var box = root.querySelector(".result-box"); box.hidden = false;
+      box.querySelector(".grade").textContent = M.grade(got / total);
+      box.querySelector(".score").textContent = got + " / " + total + " bodů (" + Math.round(100 * got / total) + " %)";
+      root.querySelector('[data-a="submit"]').disabled = true;
+      box.scrollIntoView({ block: "nearest" });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "submit") submit();
+      if (b.dataset.a === "again") { build(); root.scrollIntoView({ block: "start" }); }
+    });
+    build();
+  };
+
+  /* ---------- "hide terms" toggle in the header ---------- */
+  M.hideTerms = function () {
+    var b = document.getElementById("hideToggle"), h = document.getElementById("hideHint"); if (!b) return;
+    b.addEventListener("click", function () {
+      var on = !document.body.classList.contains("hide-terms");
+      document.body.classList.toggle("hide-terms", on); b.setAttribute("aria-pressed", on); h.hidden = !on;
+      b.textContent = on ? "Ukázat pojmy" : "Skrýt pojmy";
+      [].forEach.call(document.querySelectorAll(".term.shown"), function (t) { t.classList.remove("shown"); });
+    });
+    document.addEventListener("click", function (e) { var t = e.target.closest("main .notes .term"); if (t && document.body.classList.contains("hide-terms")) t.classList.add("shown"); });
+  };
+  return M;
+})();
+</script>
+<script>/* Intervals: set algebra, parser, number line drawing, generators. */
+(function () {
+  "use strict";
+  var INF = Infinity;
+  /* a set is a list of pieces {a, b, ac, bc} (a may be -INF, b may be INF; a===b means the single point {a}) */
+  function I(a, b, ac, bc) { return [{ a: a, b: b, ac: !!ac && a !== -INF, bc: !!bc && b !== INF }]; }
+  function has(S, x) { return S.some(function (p) { return (x > p.a || (x === p.a && p.ac)) && (x < p.b || (x === p.b && p.bc)); }); }
+  function pts(S) { var o = []; S.forEach(function (p) { if (isFinite(p.a)) o.push(p.a); if (isFinite(p.b)) o.push(p.b); }); return o; }
+  function uniq(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.filter(function (x, i) { return i === 0 || x !== a[i - 1]; }); }
+  /* rebuild a canonical set from a membership test and the points where it can change */
+  function fromPred(f, P) {
+    P = uniq(P);
+    if (!P.length) return f(0) ? I(-INF, INF) : [];
+    var el = [{ r: 1, x: P[0] - 1, l: -INF, h: P[0] }];
+    P.forEach(function (p, k) {
+      el.push({ r: 0, x: p });
+      el.push({ r: 1, x: k + 1 < P.length ? (p + P[k + 1]) / 2 : p + 1, l: p, h: k + 1 < P.length ? P[k + 1] : INF });
+    });
+    var out = [], cur = null;
+    el.forEach(function (e) {
+      var on = f(e.x);
+      if (on && !cur) cur = e.r ? { a: e.l, ac: false } : { a: e.x, ac: true };
+      if (on) { if (e.r) { cur.b = e.h; cur.bc = false; } else { cur.b = e.x; cur.bc = true; } }
+      if (!on && cur) { out.push(cur); cur = null; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function op(A, B, f) { return fromPred(function (x) { return f(has(A, x), has(B, x)); }, pts(A).concat(pts(B))); }
+  var OPS = {
+    "∩": function (a, b) { return a && b; }, "∪": function (a, b) { return a || b; },
+    "\\": function (a, b) { return a && !b; }
+  };
+  function compl(A) { return fromPred(function (x) { return !has(A, x); }, pts(A)); }
+  function same(A, B) {
+    var P = uniq(pts(A).concat(pts(B)));
+    var xs = P.length ? [P[0] - 1, P[P.length - 1] + 1] : [0];
+    P.forEach(function (p, k) { xs.push(p); if (k + 1 < P.length) xs.push((p + P[k + 1]) / 2); });
+    return xs.every(function (x) { return has(A, x) === has(B, x); });
+  }
+  function num(x) {
+    if (x === INF) return "∞"; if (x === -INF) return "−∞";
+    var s = (Math.round(x * 1000) / 1000).toString().replace(".", ",");
+    return s.charAt(0) === "-" ? "−" + s.slice(1) : s;
+  }
+  function fmt(S) {
+    if (!S.length) return "∅";
+    if (S.length === 1 && S[0].a === -INF && S[0].b === INF) return "ℝ";
+    return S.map(function (p) {
+      if (p.a === p.b) return "{" + num(p.a) + "}";
+      return (p.ac ? "⟨" : "(") + num(p.a) + "; " + num(p.b) + (p.bc ? "⟩" : ")");
+    }).join(" ∪ ");
+  }
+  /* inequality text for one piece */
+  function ineq(p, v) {
+    v = v || "x";
+    if (p.a === -INF && p.b === INF) return v + " ∈ ℝ";
+    if (p.a === -INF) return v + (p.bc ? " ≤ " : " < ") + num(p.b);
+    if (p.b === INF) return v + (p.ac ? " ≥ " : " > ") + num(p.a);
+    return num(p.a) + (p.ac ? " ≤ " : " < ") + v + (p.bc ? " ≤ " : " < ") + num(p.b);
+  }
+
+  /* ---------- parser for typed answers ---------- */
+  function pnum(t) {
+    t = t.trim().replace(/\s+/g, "");
+    if (/^[+]?(∞|inf|nekonecno|nekonečno)$/i.test(t)) return INF;
+    if (/^-(∞|inf|nekonecno|nekonečno)$/i.test(t)) return -INF;
+    var m = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[1] / +m[2];
+    if (/^-?\d+(\.\d+)?$/.test(t) || /^-?\.\d+$/.test(t)) return +t;
+    return NaN;
+  }
+  function parse(s) {
+    s = String(s).replace(/[−–—]/g, "-").replace(/ /g, " ").trim();
+    if (!s) return "Napiš odpověď.";
+    if (/^(∅|\{\s*\}|prazdna|prázdná|prázdná množina|prazdna mnozina)$/i.test(s)) return [];
+    if (/^(ℝ|r)$/i.test(s)) return I(-INF, INF);
+    var parts = s.split(/\s*(?:∪|\bU\b|\bu\b|\bsjednoceno\b)\s*|\s*(?<=[\)\]>⟩}])\s*[uU]\s*(?=[\(\[<⟨{])/);
+    var out = [];
+    for (var k = 0; k < parts.length; k++) {
+      var t = parts[k].trim(); if (!t) return "Mezi ∪ chybí interval.";
+      if (/^(ℝ|r)$/i.test(t)) { out = out.concat(I(-INF, INF)); continue; }
+      var m = t.match(/^\{(.*)\}$/);
+      if (m) {
+        var items = m[1].indexOf(";") >= 0 ? m[1].split(";") : m[1].split(",");
+        for (var j = 0; j < items.length; j++) { var v = pnum(items[j].replace(",", ".")); if (!isFinite(v)) return "Nerozumím bodu „" + M.esc(items[j]) + "“."; out.push({ a: v, b: v, ac: true, bc: true }); }
+        continue;
+      }
+      m = t.match(/^([\(\[<⟨])(.*)([\)\]>⟩])$/);
+      if (!m) return "Nerozumím zápisu „" + M.esc(t) + "“. Piš třeba ⟨2; 5) nebo &lt;2;5).";
+      var inner = m[2], sep;
+      if (inner.indexOf(";") >= 0) sep = inner.split(";");
+      else if ((inner.match(/,/g) || []).length === 1) sep = inner.split(",");
+      else return "Odděl meze středníkem, např. (0; 7⟩.";
+      if (sep.length !== 2) return "Interval má mít právě dvě meze.";
+      var a = pnum(sep[0].replace(",", ".")), b = pnum(sep[1].replace(",", "."));
+      if (isNaN(a) || isNaN(b)) return "Nerozumím číslům v „" + M.esc(t) + "“.";
+      var ac = /[\[<⟨]/.test(m[1]), bc = /[\]>⟩]/.test(m[3]);
+      if ((a === -INF && ac) || (b === INF && bc)) return "U nekonečna se píše vždy kulatá (otevřená) závorka.";
+      if (a >= b) return "Levá mez musí být menší než pravá.";
+      out.push({ a: a, b: b, ac: ac, bc: bc });
+    }
+    var A = out; return fromPred(function (x) { return has(A, x); }, pts(A));
+  }
+  function checker(S) {
+    return function (v) { var U = parse(v); return typeof U === "string" ? U : same(U, S); };
+  }
+
+  /* ---------- number line ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function axis(el, sets, opt) {
+    opt = opt || {};
+    var P = []; sets.forEach(function (s) { P = P.concat(pts(s.set)); });
+    P = uniq(P.concat(opt.extra || []));
+    if (!P.length) P = [0];
+    var lo = P[0], hi = P[P.length - 1], span = Math.max(hi - lo, 4), pad = span * .18;
+    var W = 600, rowH = 26, top = 14, H = top + sets.length * rowH + 44, x0 = 46, x1 = W - 30;
+    var X = function (x) { return x === -INF ? x0 - 12 : x === INF ? x1 + 12 : x0 + (x - (lo - pad)) / (span + 2 * pad) * (x1 - x0); };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="nl" role="img" aria-label="' + (opt.label || "Číselná osa") + '">';
+    var ay = H - 30;
+    svg += '<line x1="6" y1="' + ay + '" x2="' + (W - 8) + '" y2="' + ay + '" class="ax"/><path d="M' + (W - 8) + ' ' + ay + 'l-9 -5v10z" class="axh"/>';
+    P.forEach(function (p) { svg += '<line x1="' + X(p) + '" x2="' + X(p) + '" y1="' + (ay - 5) + '" y2="' + (ay + 5) + '" class="ax"/><text x="' + X(p) + '" y="' + (ay + 21) + '" class="tl">' + num(p) + '</text>'; });
+    sets.forEach(function (s, k) {
+      var y = top + k * rowH + 8, c = "c" + (s.c || k);
+      if (s.name) svg += '<text x="' + 4 + '" y="' + (y + 4) + '" class="nm ' + c + '">' + s.name + '</text>';
+      s.set.forEach(function (p) {
+        var xa = Math.max(X(p.a), x0 - 18), xb = Math.min(X(p.b), x1 + 18);
+        if (p.a !== p.b) {
+          svg += '<line x1="' + xa + '" x2="' + xb + '" y1="' + y + '" y2="' + y + '" class="seg ' + c + '"/>';
+          if (p.a !== -INF) svg += '<line x1="' + xa + '" x2="' + xa + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.b !== INF) svg += '<line x1="' + xb + '" x2="' + xb + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.a === -INF) svg += '<path d="M' + xa + ' ' + y + 'l9 -5v10z" class="arr ' + c + '"/>';
+          if (p.b === INF) svg += '<path d="M' + xb + ' ' + y + 'l-9 -5v10z" class="arr ' + c + '"/>';
+        }
+        if (p.a !== -INF) svg += '<circle cx="' + xa + '" cy="' + y + '" r="5.5" class="end ' + c + (p.ac ? ' full' : '') + '"/>';
+        if (p.b !== INF && p.b !== p.a) svg += '<circle cx="' + xb + '" cy="' + y + '" r="5.5" class="end ' + c + (p.bc ? ' full' : '') + '"/>';
+      });
+    });
+    el.innerHTML = svg + "</svg>";
+  }
+
+  /* ---------- generators ---------- */
+  var R = M.rnd, pick = M.pick;
+  function randInt(opt) {
+    opt = opt || {};
+    var a = R(-10, 8), b = R(a + 1, Math.min(a + 12, 12)), ac = Math.random() < .5, bc = Math.random() < .5;
+    if (opt.inf && Math.random() < .3) { if (Math.random() < .5) { a = -INF; ac = false; } else { b = INF; bc = false; } }
+    return I(a, b, ac, bc);
+  }
+  function overlapPair() {
+    for (;;) {
+      var A = randInt({ inf: true }), B = randInt({ inf: true });
+      if (A[0].a === -INF && B[0].a === -INF) continue;
+      if (A[0].b === INF && B[0].b === INF) continue;
+      var P = uniq(pts(A).concat(pts(B))); if (P.length < 3) continue;
+      if (Math.random() < .8 && !op(A, B, OPS["∩"]).length) continue;
+      return [A, B];
+    }
+  }
+  var ANS_HINT = "Piš např. ⟨2; 5), &lt;2;5), (−∞; 3⟩ nebo (0; 7) ∪ (9; 12). Prázdná množina: ∅ nebo {}. Nekonečno: ∞ nebo inf.";
+
+  function genWrite() {
+    var mode = R(0, 2), S = randInt({ inf: true }), p = S[0];
+    if (mode === 0) return { q: "Zapiš jako interval: <b>" + ineq(p) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: (p.ac || p.bc ? "≤ / ≥ znamená, že krajní bod patří do intervalu → lomená závorka ⟨ ⟩. " : "") + "< / > znamená, že krajní bod nepatří → kulatá závorka ( )." };
+    if (mode === 1) return { q: "Který interval je vyznačený na ose?", fig: function (el) { axis(el, [{ set: S, c: 0 }]); }, input: "interval", check: checker(S), ans: fmt(S),
+      how: "Plný kroužek = bod patří do intervalu (⟨ ⟩), prázdný kroužek = nepatří (( )). Šipka = interval pokračuje do nekonečna." };
+    return { q: "Zapiš jako interval: <b>{x ∈ ℝ; " + ineq(p) + "}</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: "Množinový zápis čteš jako „všechna reálná x, pro která platí …“. Stačí přepsat nerovnost na interval." };
+  }
+  function opQuestion() {
+    var pr = overlapPair(), A = pr[0], B = pr[1], kind = pick(["∩", "∩", "∪", "∪", "A\\B", "B\\A", "A′", "B′"]), S, txt;
+    if (kind === "∩") { S = op(A, B, OPS["∩"]); txt = "A ∩ B"; }
+    else if (kind === "∪") { S = op(A, B, OPS["∪"]); txt = "A ∪ B"; }
+    else if (kind === "A\\B") { S = op(A, B, OPS["\\"]); txt = "A \\ B"; }
+    else if (kind === "B\\A") { S = op(B, A, OPS["\\"]); txt = "B \\ A"; }
+    else if (kind === "A′") { S = compl(A); txt = "A′ (doplněk = negace A v ℝ)"; }
+    else { S = compl(B); txt = "B′ (doplněk = negace B v ℝ)"; }
+    var how = { "∩": "Průnik = jen to, co patří do A <b>i</b> do B (kde se úsečky překrývají).", "∪": "Sjednocení = vše, co patří do A <b>nebo</b> do B. Když se intervaly nepřekrývají, zůstane zápis se znakem ∪.",
+      "A\\B": "Rozdíl A \\ B = z A odeber všechno, co patří do B. Krajní bod B, který do B patří, z A vypadne (a naopak).", "B\\A": "Rozdíl B \\ A = z B odeber všechno, co patří do A.",
+      "A′": "Doplněk (v hodině negace) = všechno na ose kromě A. Plný kroužek se mění na prázdný a naopak.", "B′": "Doplněk (v hodině negace) = všechno na ose kromě B. Plný kroužek se mění na prázdný a naopak." }[kind];
+    return { q: "A = " + fmt(A) + ", B = " + fmt(B) + ". Urči <b>" + txt + "</b>.", A: A, B: B, S: S,
+      fig: function (el) { axis(el, [{ set: A, name: "A", c: 0 }, { set: B, name: "B", c: 1 }]); }, input: "výsledek", check: checker(S), ans: fmt(S),
+      how: how + '<div class="ansfig"></div>' };
+  }
+  function genOp() {
+    var t = opQuestion(), how = t.how;
+    t.how = how; var origCheck = t.check;
+    t.check = function (v) { var r = origCheck(v); setTimeout(function () { var f = document.querySelector("#d-op .ansfig"); if (f) axis(f, [{ set: t.S, name: "výsl.", c: 2 }], { extra: pts(t.A).concat(pts(t.B)) }); }); return r; };
+    return t;
+  }
+  function genIneq() {
+    var mode = R(0, 2);
+    if (mode === 0) { // linear  k·x + q (<,≤,>,≥) r
+      var k = pick([2, 3, 4, 5, -2, -3]), x = R(-6, 6), q = R(-9, 9), rel = pick(["<", "≤", ">", "≥"]), rhs = k * x + q;
+      var flip = k < 0, r2 = flip ? { "<": ">", "≤": "≥", ">": "<", "≥": "≤" }[rel] : rel;
+      var S = r2 === "<" ? I(-INF, x, 0, 0) : r2 === "≤" ? I(-INF, x, 0, 1) : r2 === ">" ? I(x, INF, 0, 0) : I(x, INF, 1, 0);
+      var lhs = (k === 1 ? "" : k === -1 ? "−" : num(k)) + "x" + (q ? (q > 0 ? " + " + q : " − " + (-q)) : "");
+      return { q: "Vyřeš v ℝ a výsledek zapiš intervalem: <b>" + lhs + " " + rel + " " + num(rhs) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+        how: num(k) + "x " + rel + " " + num(rhs - q) + " → x " + r2 + " " + num(x) + (flip ? " (dělíš záporným číslem, proto se znak nerovnosti otočí)" : "") };
+    }
+    var p = R(-7, 5), s = R(p + 1, p + 8), rel2 = pick([">", "<", "≥", "≤"]);
+    var f = function (x) { var v = (x - p) * (x - s); return rel2 === ">" ? v > 0 : rel2 === "<" ? v < 0 : rel2 === "≥" ? v >= 0 : v <= 0; };
+    var S2 = fromPred(f, [p, s]);
+    var fac = function (r) { return r === 0 ? "x" : "(x " + (r > 0 ? "− " + r : "+ " + (-r)) + ")"; };
+    return { q: "Vyřeš v ℝ: <b>" + fac(p) + " · " + fac(s) + " " + rel2 + " 0</b>", input: "interval", check: checker(S2), ans: fmt(S2),
+      how: "Nulové body jsou " + num(p) + " a " + num(s) + ". Součin je kladný, když jsou obě závorky stejného znaménka (vlevo od " + num(p) + " nebo vpravo od " + num(s) +
+        "), a záporný mezi nulovými body. " + (rel2 === "≥" || rel2 === "≤" ? "Kvůli „=“ patří nulové body do výsledku (lomené závorky)." : "Nulové body do výsledku nepatří (kulaté závorky).") };
+  }
+
+  /* ---------- fixed quiz ---------- */
+  var QUIZ = [
+    { q: "Co znamená lomená závorka ⟨ u čísla 3?", opts: [["Číslo 3 do intervalu patří", 1, "Lomená = uzavřená = krajní bod patří (≤, ≥)."], ["Číslo 3 do intervalu nepatří", 0, "to platí pro kulatou závorku"], ["Interval začíná v nekonečnu", 0], ["Číslo 3 je jediný prvek", 0]] },
+    { q: "Který zápis je chybný?", opts: [["⟨−∞; 4⟩", 1, "U nekonečna musí být vždy kulatá závorka: (−∞; 4⟩."], ["(−∞; 4⟩", 0], ["(4; ∞)", 0], ["⟨4; 4,5)", 0]] },
+    { q: "Nerovnost −2 &lt; x ≤ 5 jako interval:", opts: [["(−2; 5⟩", 1, "< → kulatá, ≤ → lomená."], ["⟨−2; 5)", 0], ["⟨−2; 5⟩", 0], ["(−2; 5)", 0]] },
+    { q: "Interval ⟨1; 6) jako nerovnost:", opts: [["1 ≤ x &lt; 6", 1], ["1 &lt; x ≤ 6", 0], ["1 ≤ x ≤ 6", 0], ["1 &lt; x &lt; 6", 0]] },
+    { q: "(−5; 7⟩ ∩ (0; 15) =", opts: [["(0; 7⟩", 1, "Společná část je od 0 (nepatří) do 7 (patří)."], ["(−5; 15)", 0, "to je sjednocení"], ["⟨0; 7⟩", 0, "0 do průniku nepatří, protože nepatří do (0; 15)"], ["(0; 7)", 0, "7 patří do obou, takže i do průniku"]] },
+    { q: "(0; 15) ∪ (15; 20) =", opts: [["(0; 20) bez čísla 15", 1, "Číslo 15 nepatří ani do jednoho intervalu."], ["(0; 20) včetně čísla 15", 0, "15 by tam patřilo, ale nepatří ani do jednoho"], ["⟨0; 20⟩ bez čísla 15", 0], ["(15; 20) bez čísla 15", 0]] },
+    { q: "(−5; 7⟩ ∩ (15; 20) =", opts: [["∅", 1, "Intervaly nemají společný bod, průnik je prázdná množina."], ["(7; 15)", 0, "to je mezera mezi nimi"], ["(−5; 20)", 0], ["{7}", 0]] },
+    { q: "Doplněk (negace) intervalu ⟨−50; 50⟩ v ℝ je:", opts: [["(−∞; −50) ∪ (50; ∞)", 1, "Krajní body patřily do intervalu, takže do doplňku nepatří."], ["(−∞; −50⟩ ∪ ⟨50; ∞)", 0], ["(−50; 50)", 0], ["∅", 0]] },
+    { q: "⟨1; 8⟩ \\ (3; 5) =", opts: [["⟨1; 3⟩ ∪ ⟨5; 8⟩", 1, "3 a 5 do (3; 5) nepatří, takže v rozdílu zůstanou."], ["⟨1; 3) ∪ (5; 8⟩", 0], ["(3; 5)", 0], ["⟨1; 8⟩", 0]] },
+    { q: "Co je ℝ⁺ zapsané intervalem?", opts: [["(0; ∞)", 1, "Kladná čísla, nula mezi ně nepatří."], ["⟨0; ∞)", 0, "to jsou nezáporná čísla"], ["(−∞; 0)", 0], ["⟨1; ∞)", 0]] },
+    { q: "Kolik celých čísel leží v intervalu (−2; 3⟩?", opts: [["5", 1, "−1, 0, 1, 2, 3"], ["6", 0, "−2 tam nepatří"], ["4", 0], ["3", 0]] },
+    { q: "Které číslo patří do intervalu ⟨−7; 1)?", opts: [["sin 60° ≈ 0,87", 1, "0,87 je mezi −7 a 1."], ["1", 0, "1 nepatří, závorka je kulatá"], ["−8", 0], ["√2 ≈ 1,41", 0]] },
+    { q: "Řešení (x − 2)(x + 4) > 0 je:", opts: [["(−∞; −4) ∪ (2; ∞)", 1, "Součin je kladný vně nulových bodů −4 a 2."], ["(−4; 2) ∪ (2; ∞)", 0, "tady je součin záporný"], ["⟨−4; 2⟩", 0], ["(−∞; −4⟩ ∪ ⟨2; ∞)", 0, "chybí část vlevo od −4"]] },
+    { q: "Na ose je u čísla 4 prázdný kroužek. Co to znamená?", opts: [["4 do intervalu nepatří", 1], ["4 do intervalu patří", 0], ["Interval končí v nekonečnu", 0], ["Je to chyba", 0]] },
+    { q: "Interval (a; b) je:", opts: [["otevřený", 1], ["uzavřený", 0], ["zleva uzavřený", 0], ["neomezený", 0]] },
+    { q: "Pro x &lt; 3 je správný interval:", opts: [["(−∞; 3)", 1], ["(−∞; 3⟩", 0], ["(3; ∞)", 0], ["⟨−∞; 3)", 0, "u nekonečna nikdy lomená"]] },
+    { q: "Co platí pro A ∩ B, když A ⊂ B?", opts: [["A ∩ B = A", 1, "Průnik s nadmnožinou je ta menší množina."], ["A ∩ B = B", 0, "to platí pro sjednocení"], ["A ∩ B = ∅", 0], ["A ∩ B = ℝ", 0]] }
+  ];
+  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
+
+  var CARDS = [
+    ["Interval", "Množina všech reálných čísel mezi dvěma mezemi (případně až do nekonečna)."],
+    ["⟨a; b⟩", "Uzavřený interval: a ≤ x ≤ b. Obě meze patří do intervalu."],
+    ["(a; b)", "Otevřený interval: a &lt; x &lt; b. Meze do intervalu nepatří."],
+    ["⟨a; b)", "Zleva uzavřený, zprava otevřený: a ≤ x &lt; b."],
+    ["(a; b⟩", "Zleva otevřený, zprava uzavřený: a &lt; x ≤ b."],
+    ["(−∞; b⟩", "Všechna x ≤ b. U nekonečna je vždy kulatá závorka."],
+    ["(a; ∞)", "Všechna x &gt; a."],
+    ["Plný × prázdný kroužek", "Plný = krajní bod patří (⟨ ⟩, ≤). Prázdný = nepatří (( ), &lt;)."],
+    ["A ∩ B", "Průnik: čísla, která patří do A <b>i</b> do B. Na ose místo, kde se úsečky překrývají."],
+    ["A ∪ B", "Sjednocení: čísla, která patří do A <b>nebo</b> do B (stačí do jednoho)."],
+    ["A \\ B", "Rozdíl: čísla z A, která nepatří do B."],
+    ["A′", "Doplněk, v hodině negace (v ℝ): všechna čísla, která nepatří do A."],
+    ["∅", "Prázdná množina, píše se také { }. Výsledek průniku intervalů bez společného bodu."],
+    ["{x ∈ ℝ; −7 ≤ x &lt; 1}", "Množinový zápis intervalu ⟨−7; 1)."],
+    ["(x − 2)(x + 4) &gt; 0", "Součin je kladný vně nulových bodů: (−∞; −4) ∪ (2; ∞)."]
+  ];
+
+  function paper() {
+    var t = [];
+    for (var i = 0; i < 2; i++) t.push(genWrite());
+    for (i = 0; i < 4; i++) t.push(opQuestion());
+    t.push(genIneq()); t.push(genIneq());
+    var q = M.pick(QUIZ), opts = M.shuffle(q.opts);
+    t.push({ q: q.q, opts: opts.map(function (o) { return o[0]; }), right: opts.findIndex(function (o) { return o[1]; }), ans: opts.filter(function (o) { return o[1]; })[0][0], how: opts.filter(function (o) { return o[1]; })[0][2] });
+    t.forEach(function (x) { if (x.how) x.how = x.how.replace('<div class="ansfig"></div>', ""); });
+    return t;
+  }
+
+  /* ---------- notes figures ---------- */
+  [].forEach.call(document.querySelectorAll("[data-nl]"), function (el) {
+    var sets = JSON.parse(el.dataset.nl).map(function (s, k) { var P = parse(s[1]); return { set: P, name: s[0], c: s.length > 2 ? s[2] : k }; });
+    axis(el, sets);
+  });
+
+  M.hideTerms();
+  M.tabs(document.getElementById("procvicovani"));
+  M.cards(document.getElementById("d-cards"), CARDS);
+  M.drill(document.getElementById("d-write"), genWrite, ANS_HINT);
+  M.drill(document.getElementById("d-op"), genOp, ANS_HINT);
+  M.drill(document.getElementById("d-ineq"), genIneq, ANS_HINT);
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
+  M.paper(document.getElementById("pisemka"), paper, 25);
+  window.__INT = { parse: parse, fmt: fmt, same: same, op: op, compl: compl, I: I, genWrite: genWrite, genOp: opQuestion, genIneq: genIneq, ineq: ineq };
+})();
+</script>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

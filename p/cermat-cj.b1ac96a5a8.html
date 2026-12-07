@@ -1,0 +1,753 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cermat – čeština</title><style>
+:root{--bg:#f4f5f2;--surface:#fff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#0f766e;--soft:#dff1ee;--on-accent:#fff;
+--good:#2c7a4b;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe6e4;--warn:#8a5a00;--warn-soft:#fbf0d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;
+--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;--warn:#f0c060;--warn-soft:#33290f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .6rem}
+h1 .beta{font:600 .8rem "IBM Plex Mono",monospace;vertical-align:middle;background:var(--warn-soft);color:var(--warn);border:1px solid currentColor;border-radius:999px;padding:2px 10px;margin-left:8px;letter-spacing:.06em}
+h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:2rem 0 .6rem}
+.lede{color:var(--muted);margin:0 0 1rem}
+a{color:var(--accent)}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);padding:12px 16px;border-radius:6px;margin:1rem 0 1.4rem;font-size:.95rem}
+.warn b{color:var(--warn)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:1rem}
+.tab{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 22px 14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.fact b{display:block;font:800 1.5rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent)}
+.fact span{font-size:.88rem;color:var(--muted)}
+table.t{border-collapse:collapse;width:100%;font-size:.95rem}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ul.links li{margin:.3rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0 1rem}
+.chip{font:500 .88rem "Bricolage Grotesque",system-ui,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip small{color:var(--muted)}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.vt{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 18px;margin:1.2rem 0 .6rem}
+.vt-h,.ex-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.6rem}
+.vt-n{font-size:.85rem;color:var(--muted);font-style:italic}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:.7rem 0}
+.qh{display:flex;gap:10px;align-items:center;font:500 .75rem "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.04em;margin-bottom:.4rem}
+.qn{background:var(--accent);color:var(--on-accent);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.qp{margin-left:auto}
+.stem{margin-bottom:.6rem}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt input{margin-top:.45em}
+.ol{font:600 .9rem "IBM Plex Mono",monospace;color:var(--muted)}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+table.tf{border-collapse:collapse;width:100%}
+table.tf td,table.tf th{padding:7px 8px;border-bottom:1px solid var(--line)}
+table.tf th{font:500 .72rem "IBM Plex Mono",monospace;color:var(--muted)}
+table.tf td:nth-child(n+2),table.tf th:nth-child(n+2){width:56px;text-align:center}
+table.tf tr.good td:first-child{color:var(--good)}
+table.tf tr.bad td:first-child{color:var(--bad)}
+table.tf td.key{background:var(--good-soft)}
+.fields{display:flex;flex-wrap:wrap;gap:12px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);flex:0 1 auto}
+.fld input,.match select{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:10em;max-width:100%}
+.fld:has(input[style*="100%"]){flex:1 1 100%}
+input.good,select.good{border-color:var(--good);background:var(--good-soft)}
+input.bad,select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.match{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:8em 1fr;gap:10px;align-items:center}
+.match select{width:100%}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.res{font-size:.92rem}
+.res.good{color:var(--good)} .res.bad{color:var(--bad)} .res.part{color:var(--warn)}
+.ex{border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.2rem;font-size:.95rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:1.4rem 0}
+.total{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:12px 16px}
+@media (max-width:600px){.wrap{padding:20px 16px 60px}.q{padding:12px 14px}.mrow{grid-template-columns:1fr}.card{padding:2px 14px 10px}}
+.chip.test{border-style:dashed}.timer{position:sticky;top:58px;z-index:4;background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:0 0 .8rem;font:500 .95rem "IBM Plex Mono",monospace}.timer.over{border-color:var(--bad);color:var(--bad)}</style></head><body><div class="wrap">
+<div class="eyebrow">Přijímačky · Český jazyk a literatura</div>
+<h1>Cermat – čeština</h1>
+<p class="lede">Příprava na didaktický test z češtiny u jednotné přijímací zkoušky na čtyřleté obory. Údaje o testu jsou z webu Cermatu, úlohy jsou vlastní, ne od Cermatu.</p>
+<div class="tabs" role="tablist">
+<button class="tab on" data-p="p-prehled" role="tab" aria-selected="true">Přehled testu</button>
+<button class="tab" data-p="p-proc" role="tab" aria-selected="false">Procvičování</button>
+<button class="tab" data-p="p-oficialni" role="tab" aria-selected="false">Oficiální testy</button>
+</div>
+<section class="panel" id="p-prehled">
+<div class="facts"><div class="fact"><b>60 min</b><span>časový limit</span></div><div class="fact"><b>50 b.</b><span>maximum bodů</span></div><div class="fact"><b>propiska</b><span>jediná povolená pomůcka</span></div><div class="fact"><b>bez hranice</b><span>minimum si určuje škola</span></div></div>
+
+<h2>Jak test vypadá</h2>
+<div class="card">
+<p>Test stojí hlavně na <b>výchozích textech</b>: úryvky z knih, článků, návodů, ale i tabulky nebo grafy. K nim jsou otázky. Podle specifikací Cermatu je hlavní důraz na <b>čtenářskou gramotnost</b>, tedy jestli textu rozumíš.</p>
+<table class="t"><tr><th>Typ úlohy</th><th>Jak vypadá</th></tr>
+<tr><td>výběr ze 4 možností</td><td>A–D, správná je jedna</td></tr>
+<tr><td>svazek ANO/NE</td><td>4 tvrzení, u každého rozhodneš, jestli platí</td></tr>
+<tr><td>přiřazování</td><td>spojíš k sobě položky ze dvou seznamů (jedna bývá navíc)</td></tr>
+<tr><td>uspořádání</td><td>seřadíš části textu, aby navazovaly</td></tr>
+<tr><td>otevřená úloha</td><td>odpověď napíšeš sám: slovo, tvar, opravenou větu</td></tr></table>
+</div>
+<h2>Co se v testu objevuje</h2>
+<div class="card"><ul>
+<li><b>Porozumění textu:</b> hlavní myšlenka, vhodný nadpis, co z textu vyplývá a co ne, fakt vs. názor, manipulace a nadsázka.</li>
+<li><b>Sloh a komunikace:</b> slohové útvary (inzerát, žádost, zpráva, popis…), účel textu, komunikační funkce věty, navazování textu.</li>
+<li><b>Pravopis:</b> i/y, shoda přísudku s podmětem, mě/mně, s/z, velká písmena, čárky.</li>
+<li><b>Slovní zásoba:</b> význam slov a rčení, synonyma a antonyma, slova nadřazená a podřazená, spisovné a nespisovné.</li>
+<li><b>Tvarosloví a skladba:</b> slovní druhy, pády, mluvnické kategorie sloves, podmět a přísudek, druhy vedlejších vět, poměry mezi větami.</li>
+<li><b>Literatura:</b> literární druhy (lyrika, epika, drama) a žánry (bajka, pověst, balada…), verš, rým, metafora, personifikace, přirovnání. <b>Neptají se</b> na autory ani literární směry.</li>
+</ul></div>
+<h2>Tipy</h2>
+<div class="card"><ul>
+<li>Nejdřív si přečti otázky k textu, pak teprve text. Víš, co hledáš.</li>
+<li>Pozor na slova jako <i>vždy, nikdy, hlavně, výrazně</i>: z pravdivé věty často udělají nepravdivou.</li>
+<li>U svazku ANO/NE se vyplatí být přesný. Za 4 správná tvrzení jsou plné body, za 3 obvykle část bodů, za méně nic.</li>
+<li>Na 50 bodů máš 60 minut, tedy asi minutu na bod. U úlohy, která nejde, se nezasekávej.</li>
+</ul></div>
+
+<p><button class="btn" type="button" data-go="p-proc">Začít procvičovat</button></p>
+</section>
+<section class="panel" id="p-proc" hidden>
+<p>94 úloh. Vyber okruh, nebo nech vše. U každé úlohy můžeš kliknout na <b>Zkontrolovat</b>, nebo dole vyhodnotit všechno najednou.</p>
+<div class="chips" id="chips"></div>
+<div class="timer" id="timer" hidden></div>
+<p class="vt-n">Náhodný cvičný test vybere úlohy za zhruba 25 bodů a dá ti na ně 30 minut, tedy polovinu skutečného testu (50 bodů za 60 minut).</p>
+<div id="qlist"></div>
+<div class="bar"><button class="btn" type="button" id="all">Vyhodnotit vše</button><button class="btn ghost" type="button" id="reset">Smazat odpovědi</button></div>
+<div class="total" id="total" hidden></div>
+</section>
+<section class="panel" id="p-oficialni" hidden>
+
+<p>Nejlepší příprava jsou skutečné testy z minulých let. Cermat je zveřejňuje zdarma i s klíčem správných řešení.</p>
+<ul class="links">
+<li><a href="https://tau.cermat.gov.cz/" target="_blank" rel="noopener">TAU – trénuj a uč se</a>: webová aplikace Cermatu, ve které si vyzkoušíš celý test nebo jen úlohy z jednoho tématu. U některých úloh je i vzorové řešení.</li>
+<li><a href="https://prijimacky.cermat.gov.cz/menu/jednotna-prijimaci-zkouska/prijimacky-bez-obav/pruvodci-resenim-testu.html" target="_blank" rel="noopener">Průvodci řešením</a>: komentovaná řešení vybraných testů.</li>
+<li><a href="https://prijimacky.cermat.gov.cz/menu/jednotna-prijimaci-zkouska.html" target="_blank" rel="noopener">Jednotná přijímací zkouška</a>: aktuální pravidla, termíny a pomůcky.</li>
+</ul>
+<p>Vybírej testy pro <b>čtyřleté obory</b>. Šestiletá a osmiletá gymnázia mají vlastní, jednodušší varianty.</p>
+<ul class="links"><li><a href="https://prijimacky.cermat.gov.cz/menu/testova-zadani-k-procvicovani/testova-zadani-v-pdf/ctyrlete-obory-cesky-jazyk-a-literatura.html" target="_blank" rel="noopener">Testy z češtiny v PDF (čtyřleté obory)</a>: zadání, záznamové archy a klíče z minulých let.</li><li><a href="https://prijimacky.cermat.gov.cz/files/files/SPECIFIKACE-POZADAVKU_CJL_2026-2027_final.pdf" target="_blank" rel="noopener">Specifikace požadavků z češtiny (PDF)</a>: přesný seznam toho, co se může v testu objevit.</li></ul>
+</section>
+</div>
+<script>window.TOPICS={"text": "Porozumění textu", "pravopis": "Pravopis", "mluvnice": "Tvarosloví a skladba", "slova": "Slovní zásoba", "sloh": "Sloh a komunikace", "lit": "Literatura"};window.QUESTIONS=[{"type": "mc", "topic": "text", "stem": "Které z následujících tvrzení <b>odpovídá<\/b> výchozímu textu?", "opts": ["Dospívající spí málo hlavně kvůli mobilům.", "U dospívajících se melatonin začíná vylučovat později než u dospělých.", "Pozdější začátek vyučování podle dat posunul i večerní usínání.", "Po posunutí vyučování se známky studentů výrazně zlepšily."], "ok": 1, "ans": "B", "why": "A: text říká, že mobil <i>není jediná<\/i> příčina. C: data to naopak zatím nepotvrzují. D: známky se zlepšily jen <i>mírně<\/i>. U přijímaček pozor na slova jako „hlavně“, „výrazně“, „vždy“: často dělají z pravdivé věty nepravdivou.", "text": "spanek", "pts": 1}, {"type": "tf", "topic": "text", "stem": "Rozhodněte, zda jednotlivá tvrzení odpovídají výchozímu textu.", "items": [["Dospívající by měli spát alespoň osm hodin denně.", true], ["Text uvádí, ve kterých zemích školy posunuly začátek vyučování.", false], ["Podle textu se v období dospívání posouvá biologický rytmus.", true], ["Data ze škol potvrzují námitku kritiků.", false]], "ans": "ANO, NE, ANO, NE", "why": "Za svazek čtyř tvrzení jsou 2 body, když máš všechna správně, a 1 bod za tři správná. Druhé tvrzení: text říká jen „některé školy v zahraničí“. Čtvrté: data námitku „zatím nepotvrzují“.", "text": "spanek", "pts": 2}, {"type": "mc", "topic": "text", "stem": "Který nadpis <b>nejlépe vystihuje hlavní myšlenku<\/b> výchozího textu?", "opts": ["Mobily jsou hlavní příčinou únavy teenagerů", "Proč teenageři večer nemůžou usnout a ráno vstát", "Melatonin: hormon, který řídí náš spánek", "Zahraniční školy začínají vyučovat později"], "ok": 1, "ans": "B", "why": "Text vysvětluje, proč dospívající nespí dost (biologický rytmus) a co s tím dělají některé školy. A je jen jedna, navíc vedlejší příčina, C je příliš úzké a D v textu vůbec není.", "text": "spanek", "pts": 1}, {"type": "mc", "topic": "text", "stem": "Které tvrzení je v textu podáno jako <b>názor<\/b>, nikoli jako zjištěný fakt?", "opts": ["Většina dospívajících spí méně, než potřebuje.", "Studenti při pozdějším začátku vyučování méně chyběli.", "Pozdější začátek vyučování jen posune večerní usínání.", "Melatonin se u dospívajících vylučuje později."], "ok": 2, "ans": "C", "why": "Je to námitka kritiků („kritici namítají“), tedy názor. Ostatní tvrzení text podává jako výsledky výzkumů a pozorování.", "text": "spanek", "pts": 1}, {"type": "mc", "topic": "text", "stem": "Výraz „jede na noční režim“ je ve výchozím textu užit:", "opts": ["v přeneseném významu", "jako odborný lékařský termín", "jako přesná citace z výzkumu", "v doslovném významu"], "ok": 0, "ans": "A", "why": "Organismus doslova „nejede“. Je to obrazné, hovorové vyjádření, proto je v uvozovkách.", "text": "spanek", "pts": 1}, {"type": "open", "topic": "text", "stem": "Vypište z první věty výchozího textu <b>podmět<\/b>.", "fields": [{"ok": ["dospívající"]}], "ans": "dospívající", "why": "Kdo potřebuje spát? <i>Dospívající.<\/i> Podmět odpovídá na otázku kdo/co a je v 1. pádě.", "text": "spanek", "pts": 1}, {"type": "tf", "topic": "pravopis", "stem": "Rozhodněte, zda je věta zapsána <b>pravopisně správně<\/b>.", "items": [["Děti si hráli na zahradě až do večera.", false], ["Mezi stromy se mihli jeleni.", true], ["Ty knihy jsme odnesli do knihovny.", true], ["Kočky se schovali pod auto.", false]], "ans": "NE (hrály), ANO, ANO, NE (schovaly)", "why": "Shoda přísudku s podmětem: <i>děti<\/i> a <i>kočky<\/i> jsou rodu ženského (děti se shodují jako ženský rod), proto -y. <i>Jeleni<\/i> jsou životní mužský rod, proto -i. Ve třetí větě je podmět <i>my<\/i> (nevyjádřený), ne „knihy“.", "text": null, "pts": 2}, {"type": "open", "topic": "pravopis", "stem": "Doplňte <b>i/í<\/b> nebo <b>y/ý<\/b>: Na b_střině se v ranním slunci třpyt_l_ kamínky.", "fields": [{"ok": ["y"], "label": "1. mezera", "w": "4em"}, {"ok": ["i"], "label": "2. mezera", "w": "4em"}, {"ok": ["y"], "label": "3. mezera", "w": "4em"}], "ans": "bystřině, třpytily", "why": "<i>Bystřina<\/i> je příbuzná s vyjmenovaným slovem <i>bystrý<\/i>. <i>Třpytit se<\/i> je přímo vyjmenované slovo (po p), pak přípona <i>-il-<\/i> a koncovka <i>-y<\/i>, protože podmět <i>kamínky<\/i> je mužský neživotný.", "text": null, "pts": 1}, {"type": "open", "topic": "pravopis", "stem": "Doplňte <b>mě<\/b> nebo <b>mně<\/b>: „Vezmi _ s sebou do kina.“ – „Dej to _, ne jemu.“", "fields": [{"ok": ["mě"], "label": "1. věta", "w": "5em"}, {"ok": ["mně"], "label": "2. věta", "w": "5em"}], "ans": "Vezmi <b>mě<\/b> s sebou. Dej to <b>mně<\/b>, ne jemu.", "why": "Zkus si dosadit <i>tebe/tobě<\/i>: Vezmi <i>tebe<\/i> → <b>mě<\/b> (4. pád). Dej to <i>tobě<\/i> → <b>mně<\/b> (3. pád). Ve 3. pádě by šlo i <i>mi<\/i>, ale ne v důrazu (ne jemu).", "text": null, "pts": 1}, {"type": "mc", "topic": "pravopis", "stem": "Ve které možnosti jsou <b>všechna<\/b> slova zapsána správně?", "opts": ["Karlův most, Národní divadlo, ulice Na Příkopě", "Karlův Most, národní divadlo, ulice na Příkopě", "karlův most, Národní Divadlo, ulice Na příkopě", "Karlův most, Národní Divadlo, ulice na příkopě"], "ok": 0, "ans": "A", "why": "U víceslovných názvů staveb a institucí se velkým písmenem píše první slovo (a vlastní jména): <i>Národní divadlo, Karlův most<\/i>. V názvech ulic s předložkou se velké písmeno píše u předložky i u následujícího slova: <i>Na Příkopě<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "pravopis", "stem": "Ve které větě je <b>pravopisná chyba<\/b>?", "opts": ["Sjeli jsme z kopce na saních.", "Zbytek dortu snědl bratr.", "Slezl ze stromu a utekl.", "Ten film jsem shlédl už dvakrát."], "ok": 3, "ans": "D", "why": "Film se <b>zhlédne<\/b> (= podívat se na něco). <i>Shlédnout<\/i> znamená podívat se shora dolů. <i>Sjet<\/i> (shora dolů) a <i>slézt<\/i> (dolů) mají předponu s-, <i>zbytek<\/i> patří ke slovům se z-.", "text": null, "pts": 1}, {"type": "open", "topic": "pravopis", "stem": "Přepište větu a doplňte <b>čárky<\/b>: Myslím že přijde ale nevím kdy.", "fields": [{"ok": ["Myslím, že přijde, ale nevím kdy."], "w": "100%"}], "ans": "Myslím, že přijde, ale nevím kdy.", "why": "Čárka před <i>že<\/i> (vedlejší věta) a před <i>ale<\/i> (odporovací poměr). Před koncovým <i>kdy<\/i> čárka není, je to zkrácená věta.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete druh vedlejší věty: „<b>Kdo jinému jámu kopá<\/b>, sám do ní padá.“", "opts": ["podmětná", "předmětná", "přívlastková", "příslovečná podmínková"], "ok": 0, "ans": "A – podmětná", "why": "Ptáme se: <i>Kdo<\/i> padá do jámy? Vedlejší věta zastupuje podmět, který v hlavní větě chybí.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete druh vedlejší věty: „Nevím, <b>kam jsem dal klíče<\/b>.“", "opts": ["podmětná", "předmětná", "příslovečná místní", "přívlastková"], "ok": 1, "ans": "B – předmětná", "why": "Ptáme se: Nevím <i>co<\/i>? Vedlejší věta je předmět slovesa <i>vědět<\/i>. Pozor na past: <i>kam<\/i> neznamená automaticky místní větu, rozhoduje otázka z věty hlavní.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jakým slovním druhem je slovo <b>kolem<\/b> ve větě „Prošel kolem domu.“?", "opts": ["příslovce", "předložka", "podstatné jméno", "spojka"], "ok": 1, "ans": "B – předložka", "why": "Pojí se s podstatným jménem ve 2. pádě (kolem <i>domu<\/i>). Ve větě „Šel kolem.“ by to bylo příslovce.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "V jakém pádě je podstatné jméno <b>pomoci<\/b> ve větě „Bez tvé pomoci bych to nezvládl.“?", "opts": ["1. pád", "2. pád", "3. pád", "6. pád"], "ok": 1, "ans": "B – 2. pád", "why": "Bez koho, čeho? Předložka <i>bez<\/i> se pojí vždy s 2. pádem.", "text": null, "pts": 1}, {"type": "tf", "topic": "mluvnice", "stem": "Rozhodněte, zda je ve větě <b>přísudek jmenný se sponou<\/b>.", "items": [["Petr je učitelem.", true], ["Petr učí na gymnáziu.", false], ["Sestra se stala lékařkou.", true], ["Musíme hned odejít.", false]], "ans": "ANO, NE, ANO, NE", "why": "Přísudek jmenný se sponou = sponové sloveso (<i>být, stát se<\/i>) + jméno: <i>je učitelem, stala se lékařkou<\/i>. <i>Musíme odejít<\/i> je přísudek slovesný (způsobové sloveso + infinitiv).", "text": null, "pts": 2}, {"type": "open", "topic": "mluvnice", "stem": "Doplňte správný tvar číslovky: „Sešli jsme se s (oba) ___ kamarády.“", "fields": [{"ok": ["oběma"], "w": "8em"}], "ans": "oběma", "why": "Číslovka <i>oba<\/i> má v 7. pádě (s kým) tvar <b>oběma<\/b>, stejně jako <i>dvěma<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Ve které větě je <b>nespisovný<\/b> tvar slova?", "opts": ["Viděl jsem to na vlastní oči.", "Šel tam se dvěma kamarády.", "Mluvil s těma lidma u vchodu.", "Čekal před dveřmi."], "ok": 2, "ans": "C", "why": "Spisovně: <i>s těmi lidmi<\/i>. Tvary <i>těma, lidma<\/i> jsou obecná čeština. <i>Dveřmi<\/i> i <i>dvěma<\/i> jsou spisovné.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jaký je významový poměr mezi větami: „Byl unavený, <b>a proto<\/b> šel brzy spát.“?", "opts": ["slučovací", "odporovací", "důsledkový", "vylučovací"], "ok": 2, "ans": "C – důsledkový", "why": "Druhá věta je důsledkem první (unavený → proto spát). Spojky důsledkového poměru: <i>proto, a proto, tudíž, a tak<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete mluvnické kategorie slovesa <b>přečetli bychom<\/b>.", "opts": ["1. os., č. množné, zp. podmiňovací, vid dokonavý", "1. os., č. množné, zp. oznamovací, vid nedokonavý", "3. os., č. množné, zp. podmiňovací, vid dokonavý", "1. os., č. jednotné, zp. podmiňovací, vid nedokonavý"], "ok": 0, "ans": "A", "why": "<i>my<\/i> → 1. osoba množného čísla; <i>bychom<\/i> → podmiňovací způsob; <i>přečíst<\/i> je děj ukončený → vid dokonavý.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo je <b>českým ekvivalentem<\/b> slova <i>eventuálně<\/i>?", "opts": ["nakonec", "popřípadě", "určitě", "neustále"], "ok": 1, "ans": "B – popřípadě", "why": "<i>Eventuálně<\/i> = popřípadě, možná. Pozor na anglické <i>eventually<\/i> (= nakonec), to je jiné slovo.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Co znamená rčení <b>mít máslo na hlavě<\/b>?", "opts": ["mít nečisté svědomí", "být hloupý", "mít velké štěstí", "být nemocný"], "ok": 0, "ans": "A", "why": "Kdo má máslo na hlavě, nemůže jít na slunce, aby se neprozradil. Tedy sám něco provedl.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Která dvojice slov jsou <b>antonyma<\/b> (slova opačného významu)?", "opts": ["skromný – domýšlivý", "rychlý – hbitý", "strom – dub", "jít – kráčet"], "ok": 0, "ans": "A", "why": "B a D jsou synonyma (podobný význam). C je slovo nadřazené a podřazené (dub je druh stromu).", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo je <b>nadřazené<\/b> slovu <i>smrk<\/i>?", "opts": ["šiška", "strom", "borovice", "les"], "ok": 1, "ans": "B – strom", "why": "Smrk je druh stromu. <i>Borovice<\/i> je slovo souřadné (taky druh stromu), <i>šiška<\/i> a <i>les<\/i> s ním souvisí jinak.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo je <b>citově zabarvené<\/b> (hanlivé)?", "opts": ["žena", "babizna", "matka", "učitelka"], "ok": 1, "ans": "B – babizna", "why": "<i>Babizna<\/i> vyjadřuje negativní postoj mluvčího. Ostatní slova jsou citově neutrální.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Kdo je <b>abstinent<\/b>?", "opts": ["člověk, který nepije alkohol", "člověk, který často chybí", "odborník na abstraktní umění", "člověk bez domova"], "ok": 0, "ans": "A", "why": "Abstinovat = zdržet se něčeho, nejčastěji alkoholu.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Jaký slohový útvar je text: „Prodám zachovalé horské kolo, velikost rámu 18“, cena dohodou. Tel. 777 123 456.“?", "opts": ["oznámení", "inzerát", "zpráva", "popis předmětu"], "ok": 1, "ans": "B – inzerát", "why": "Krátká nabídka (prodám/koupím) s kontaktem je typický inzerát.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Jakou komunikační funkci má výpověď „Nesahej na to, je to horké!“?", "opts": ["otázka", "prosba", "varování", "přání"], "ok": 2, "ans": "C – varování", "why": "Mluvčí upozorňuje na nebezpečí. Na konci je proto vykřičník.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Text, ve kterém žádáme ředitele školy o uvolnění z vyučování, je:", "opts": ["žádost", "objednávka", "oznámení", "přihláška"], "ok": 0, "ans": "A – žádost", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Seřaďte části textu tak, aby na sebe navazovaly.<br>A) Pak do ní vlož nový sáček a zavři víko.<br>B) Nejdřív otevři víko nádoby na odpad.<br>C) Nakonec plný sáček odnes do popelnice před domem.<br>D) Vyndej plný sáček a pevně ho zavaž.", "opts": ["B – D – A – C", "B – A – D – C", "D – B – A – C", "B – D – C – A"], "ok": 0, "ans": "A: B – D – A – C", "why": "Pomáhají spojovací výrazy: <i>Nejdřív<\/i> je první, <i>Nakonec<\/i> poslední. <i>Pak do ní vlož nový sáček<\/i> musí následovat až po vyndání plného.", "text": null, "pts": 1}, {"type": "match", "topic": "lit", "stem": "Přiřaďte k žánru jeho popis.", "pairs": [["bajka", "krátký příběh se zvířaty a ponaučením"], ["pověst", "vyprávění vázané ke skutečnému místu nebo osobě"], ["balada", "báseň s dějem a tragickým koncem"], ["pohádka", "boj dobra se zlem, kouzla a šťastný konec"]], "ans": "bajka – zvířata a ponaučení; pověst – skutečné místo nebo osoba; balada – báseň s tragickým koncem; pohádka – dobro vítězí.", "why": "", "pts": 2}, {"type": "mc", "topic": "lit", "stem": "Jak se nazývá literární druh, který <b>nemá děj<\/b> a vyjadřuje pocity, nálady a dojmy?", "opts": ["epika", "lyrika", "drama", "próza"], "ok": 1, "ans": "B – lyrika", "why": "Epika má děj (vyprávění), drama je určeno k hraní. Próza není literární druh, ale forma (opak poezie).", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký básnický prostředek je ve verši „Vlny si šeptaly o dávných časech.“?", "opts": ["přirovnání", "personifikace", "kontrast", "rým"], "ok": 1, "ans": "B – personifikace", "why": "Neživá věc (vlny) dostává lidskou vlastnost: šeptat a vyprávět.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký básnický prostředek je ve verši „Byl silný jako medvěd.“?", "opts": ["metafora", "personifikace", "přirovnání", "kontrast"], "ok": 2, "ans": "C – přirovnání", "why": "Přirovnání otevřeně srovnává pomocí <i>jako<\/i>. Metafora by řekla rovnou: <i>Ten medvěd zvedl celou skříň.<\/i>", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký básnický prostředek je ve verši „Ve vlasech jí už kvetl sníh.“?", "opts": ["metafora", "přirovnání", "kontrast", "personifikace"], "ok": 0, "ans": "A – metafora", "why": "Šedivé vlasy jsou pojmenované „sníh“ na základě podobnosti (bílá barva), ale bez slova <i>jako<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Básnička má rýmové schéma AABB. Jaký je to rým?", "opts": ["střídavý", "obkročný", "sdružený", "přerývaný"], "ok": 2, "ans": "C – sdružený", "why": "Sdružený AABB, střídavý ABAB, obkročný ABBA, přerývaný ABCB.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Text psaný jako rozhovor postav s poznámkami pro herce patří k:", "opts": ["lyrice", "epice", "dramatu", "publicistice"], "ok": 2, "ans": "C – dramatu", "why": "Poznámky pro herce (scénické poznámky) a dialog postav jsou typické pro divadelní hru.", "text": null, "pts": 1}, {"type": "mc", "topic": "text", "stem": "Ze které osoby je výchozí text vyprávěn?", "opts": ["z 1. osoby jednotného čísla", "z 3. osoby jednotného čísla", "z 1. osoby množného čísla", "z 2. osoby jednotného čísla"], "ok": 0, "ans": "A", "why": "Vypravěč mluví o sobě: <i>já jsem to zkoušel, mi slupka spadla, přál jsem si<\/i>. Takovému vyprávění se říká ich-forma.", "text": "jablko", "pts": 1}, {"type": "mc", "topic": "text", "stem": "Které tvrzení <b>odpovídá<\/b> výchozímu textu?", "opts": ["Vypravěči se slupka nikdy nepovedla oloupat vcelku.", "Babička tvrdila, že kdo oloupe jablko vcelku, tomu se splní přání.", "Vypravěč si přál, aby babička znovu ožila.", "Slupka se vypravěči povedla, když mu pomáhala babička."], "ok": 1, "ans": "B", "why": "A: jednou se mu to povedlo. C: přál si, aby mu <i>někdo řekl<\/i>, že se přání splní. D: babička už tehdy nežila.", "text": "jablko", "pts": 1}, {"type": "tf", "topic": "text", "stem": "Rozhodněte, zda tvrzení odpovídají výchozímu textu.", "items": [["Vypravěč zkoušel oloupat jablko vcelku mnohokrát.", true], ["Slupka mu spadla celá ještě za babiččina života.", false], ["Babička loupala jablka u okna.", true], ["Vypravěč hned věděl, co si přát.", false]], "ans": "ANO, NE, ANO, NE", "why": "„Stokrát“ = mnohokrát. Slupka se povedla, „když už babička dávno nežila“. Vypravěč „dlouho nevěděl, co si přát“.", "text": "jablko", "pts": 2}, {"type": "mc", "topic": "text", "stem": "Ke kterému literárnímu druhu patří výchozí text?", "opts": ["lyrika", "epika", "drama", "žádný, je to neumělecký text"], "ok": 1, "ans": "B – epika", "why": "Text má děj (co se stalo) a vypravěče. To je epika. Lyrika nemá děj, drama je určené k hraní.", "text": "jablko", "pts": 1}, {"type": "mc", "topic": "text", "stem": "Co vypovídá konec výchozího textu o vypravěči?", "opts": ["Babička mu chybí.", "Nevěří na splnění přání.", "Jablka nemá rád.", "Chce se naučit loupat rychleji."], "ok": 0, "ans": "A", "why": "Přeje si „aby mu někdo ještě jednou řekl“ babiččinu větu. Chybí mu ona, ne samotné přání.", "text": "jablko", "pts": 1}, {"type": "tf", "topic": "text", "stem": "Rozhodněte, zda tvrzení odpovídají údajům v tabulce.", "items": [["Autem jezdí do školy více žáků než na kole.", true], ["Pěšky chodí méně než třetina dotázaných žáků.", true], ["Autobusem jezdí nejvíce žáků.", false], ["Jinak než uvedenými způsoby se dopravuje 8 žáků.", true]], "ans": "ANO, ANO, NE, ANO", "why": "Třetina z 200 je asi 66,7, pěšky chodí 64 žáků, tedy méně. Nejvíc žáků chodí pěšky (64), ne autobusem (58).", "text": "anketa", "pts": 2}, {"type": "mc", "topic": "text", "stem": "Který nadpis by se nejlépe hodil ke zprávě o výsledcích ankety?", "opts": ["Většina žáků jezdí do školy autem", "Nejvíc deváťáků chodí do školy pěšky", "Na kole nejezdí nikdo", "Autobusy jsou přeplněné"], "ok": 1, "ans": "B", "why": "Pěšky chodí nejvíc žáků (64). A je nepravda (autem jen 40 z 200), C taky (30 žáků), D z tabulky nevyplývá.", "text": "anketa", "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký je rým ve výchozí básni?", "opts": ["sdružený (AABB)", "střídavý (ABAB)", "obkročný (ABBA)", "básnička nemá rým"], "ok": 1, "ans": "B – střídavý", "why": "zpívá – zívá (1. a 3. verš), ven – den (2. a 4. verš): ABAB.", "text": "basen", "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký básnický prostředek je ve verši „na zahradě vítr zívá“?", "opts": ["přirovnání", "personifikace", "kontrast", "rým"], "ok": 1, "ans": "B – personifikace", "why": "Vítr dostává lidskou činnost: zívat.", "text": "basen", "pts": 1}, {"type": "open", "topic": "lit", "stem": "Kolik veršů má výchozí básnička?", "fields": [{"num": 4, "label": "Veršů"}], "ans": "4", "why": "Verš = jeden řádek básně. Básnička má čtyři verše, které dohromady tvoří jednu sloku.", "text": "basen", "pts": 1}, {"type": "open", "topic": "pravopis", "stem": "Doplňte <b>i/í<\/b> nebo <b>y/ý<\/b>: Pes v_l, venku foukal v_tr a děti v_skaly.", "fields": [{"ok": ["y"], "label": "1. mezera", "w": "4em"}, {"ok": ["í"], "label": "2. mezera", "w": "4em"}, {"ok": ["ý"], "label": "3. mezera", "w": "4em"}], "ans": "vyl, vítr, výskaly", "why": "<i>Vyl<\/i> od slovesa výt (vyjmenované slovo). <i>Vítr<\/i> není vyjmenované ani příbuzné. <i>Výskat<\/i> je vyjmenované slovo.", "text": null, "pts": 1}, {"type": "tf", "topic": "pravopis", "stem": "Rozhodněte, zda je věta zapsána pravopisně správně.", "items": [["Na schůzi se sešlo mnoho lidí.", true], ["Musíme se srovnat s porážkou.", true], ["Bratr zběsile utíkal pryč.", true], ["Spozoroval jsem chybu až pozdě.", false]], "ans": "ANO, ANO, ANO, NE (zpozoroval)", "why": "Správně je <b>zpozorovat<\/b>. <i>Sejít se<\/i> a <i>srovnat se<\/i> mají předponu s- (dohromady), <i>zběsilý<\/i> se píše se z-.", "text": null, "pts": 2}, {"type": "mc", "topic": "pravopis", "stem": "Které spojení je zapsáno správně?", "opts": ["Česká republika", "česká Republika", "Česká Republika", "česká republika"], "ok": 0, "ans": "A", "why": "V oficiálním názvu státu se velké písmeno píše jen u prvního slova: <i>Česká republika, Slovenská republika<\/i>.", "text": null, "pts": 1}, {"type": "open", "topic": "pravopis", "stem": "Doplňte koncovky: Holub_ a vrabc_ seděl_ na střeše.", "fields": [{"ok": ["i"], "label": "Holub_", "w": "4em"}, {"ok": ["i"], "label": "vrabc_", "w": "4em"}, {"ok": ["i"], "label": "seděl_", "w": "4em"}], "ans": "holubi, vrabci, seděli", "why": "Holubi a vrabci jsou životná podstatná jména mužského rodu, v 1. pádě množného čísla mají -i. Přísudek se s nimi shoduje: <i>seděli<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "pravopis", "stem": "Ve které větě je čárka napsaná <b>správně<\/b>?", "opts": ["Přišel, a hned zase odešel.", "Nevím, jestli přijde.", "Petr, a Jana přišli pozdě.", "Když prší, zůstanu, doma."], "ok": 1, "ans": "B", "why": "Před <i>jestli<\/i> začíná vedlejší věta, proto čárka. Před slučovacím <i>a<\/i> (A, C) se čárka nepíše a v D je čárka navíc.", "text": null, "pts": 1}, {"type": "mc", "topic": "pravopis", "stem": "Ve které větě je pravopisná chyba?", "opts": ["Zapomněl jsem doma klíče.", "Rozumněl jsem mu každé slovo.", "Vzpomněl si na mě včas.", "Změnil na to názor."], "ok": 1, "ans": "B", "why": "Správně je <b>rozuměl<\/b> (od rozum, žádné n navíc). <i>Zapomněl, vzpomněl<\/i> mají mn, protože jsou od <i>paměť<\/i>, ve kterém je m+n.", "text": null, "pts": 1}, {"type": "mc", "topic": "pravopis", "stem": "Ve kterém slově je chyba?", "opts": ["objevit", "oběd", "obět", "objednat"], "ok": 2, "ans": "C – správně oběť", "why": "<i>Oběť<\/i> se píše s měkkým ť na konci. <i>Objevit, objednat<\/i> mají předponu ob- + j, <i>oběd<\/i> je bez j.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Doplňte přísloví: Lepší vrabec v hrsti než…", "opts": ["holub na střeše", "sýkora v lese", "kos na plotě", "dva vrabci v kleci"], "ok": 0, "ans": "A", "why": "Přísloví říká, že je lepší mít jistou menší věc než čekat na větší, nejistou.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Kdo <b>věší hlavu<\/b>, ten:", "opts": ["je smutný a sklíčený", "je unavený", "se stydí za druhé", "přemýšlí"], "ok": 0, "ans": "A", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Ve které větě má slovo <b>koruna<\/b> jiný význam než ve větě „Koruna stromu se zelenala.“?", "opts": ["Vítr ohýbal koruny topolů.", "Za jednu korunu si nic nekoupíš.", "Koruna lípy byla rozložitá.", "V koruně dubu hnízdil pták."], "ok": 1, "ans": "B", "why": "V B jde o peníze, ve všech ostatních o vrchní část stromu. Koruna je mnohoznačné slovo.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které české slovo nejlépe nahradí slovo <b>prioritní<\/b>?", "opts": ["dočasný", "přednostní", "soukromý", "pravidelný"], "ok": 1, "ans": "B – přednostní", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo <b>není<\/b> synonymem slova <i>hovořit<\/i>?", "opts": ["mluvit", "povídat", "rozmlouvat", "mlčet"], "ok": 3, "ans": "D – mlčet", "why": "Mlčet je antonymum (opak), ne synonymum.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo je <b>zdrobnělina<\/b>?", "opts": ["domeček", "domov", "domácnost", "dům"], "ok": 0, "ans": "A – domeček", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Ve kterém slově je předpona <b>pře-<\/b>?", "opts": ["přeskočit", "předmět", "pršet", "přímý"], "ok": 0, "ans": "A – pře-skočit", "why": "<i>Předmět<\/i> má předponu před-, v <i>pršet<\/i> a <i>přímý<\/i> předpona pře- není.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Které slovo <b>není<\/b> příbuzné se slovem <i>voda<\/i>?", "opts": ["vodník", "vodovod", "vodit", "zavodnit"], "ok": 2, "ans": "C – vodit", "why": "<i>Vodit<\/i> souvisí se slovesem vést, ne s vodou.", "text": null, "pts": 1}, {"type": "mc", "topic": "slova", "stem": "Kolik hlásek má slovo <b>chata<\/b>?", "opts": ["3", "4", "5", "6"], "ok": 1, "ans": "B – 4", "why": "ch-a-t-a. <i>Ch<\/i> se píše dvěma písmeny, ale je to jedna hláska.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Které slovo je ve větě „Ach, to je krása!“ citoslovce?", "opts": ["ach", "to", "je", "krása"], "ok": 0, "ans": "A – ach", "why": "Citoslovce vyjadřují pocity a zvuky: ach, au, haf, bum.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Podle kterého vzoru se skloňuje slovo <b>radost<\/b>?", "opts": ["kost", "píseň", "růže", "žena"], "ok": 0, "ans": "A – kost", "why": "2. pád: bez radosti, bez kosti.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jaký druh zájmena je <b>svůj<\/b>?", "opts": ["osobní", "ukazovací", "přivlastňovací", "tázací"], "ok": 2, "ans": "C – přivlastňovací", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Který tvar je 3. stupeň přídavného jména <b>dobrý<\/b>?", "opts": ["nejlepší", "nejdobřejší", "nejvíc dobrý", "nejlépější"], "ok": 0, "ans": "A", "why": "dobrý – lepší – nejlepší (nepravidelné stupňování).", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jaký slovesný rod je ve větě „Dům byl postaven loni.“?", "opts": ["činný", "trpný", "rozkazovací", "podmiňovací"], "ok": 1, "ans": "B – trpný", "why": "Děj se děje s podmětem (dům je stavěn), nekoná ho. Rozkazovací a podmiňovací nejsou rody, ale způsoby.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Ve které větě je podmět <b>nevyjádřený<\/b>?", "opts": ["Večer jsme šli do kina.", "Pes štěkal na pošťáka.", "Maminka vaří oběd.", "Děti si hrají venku."], "ok": 0, "ans": "A", "why": "Podmět <i>my<\/i> ve větě není, poznáme ho jen z tvaru slovesa <i>jsme šli<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jakým větným členem je slovo <b>dopis<\/b> ve větě „Napsal dlouhý dopis.“?", "opts": ["podmět", "předmět", "přívlastek", "příslovečné určení"], "ok": 1, "ans": "B – předmět", "why": "Napsal <i>co<\/i>? dopis (4. pád).", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jakým větným členem je slovo <b>brzy<\/b> ve větě „Ráno jsme vstali brzy.“?", "opts": ["příslovečné určení času", "příslovečné určení místa", "příslovečné určení způsobu", "předmět"], "ok": 0, "ans": "A", "why": "Vstali jsme <i>kdy<\/i>? brzy.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete druh vedlejší věty: „Nešel do školy, <b>protože byl nemocný<\/b>.“", "opts": ["příslovečná příčinná", "příslovečná účelová", "předmětná", "přívlastková"], "ok": 0, "ans": "A – příčinná", "why": "Proč nešel? Protože byl nemocný.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete druh vedlejší věty: „Kniha, <b>kterou jsi mi půjčil<\/b>, je skvělá.“", "opts": ["předmětná", "přívlastková", "podmětná", "příslovečná způsobová"], "ok": 1, "ans": "B – přívlastková", "why": "Která kniha? Ta, kterou jsi mi půjčil. Rozvíjí podstatné jméno.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Určete druh vedlejší věty: „Přišel, <b>aby nám pomohl<\/b>.“", "opts": ["příslovečná příčinná", "příslovečná účelová", "příslovečná časová", "předmětná"], "ok": 1, "ans": "B – účelová", "why": "Proč (za jakým účelem) přišel? Aby pomohl.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Jaký je poměr mezi větami: „Chtěl jít ven, <b>ale<\/b> pršelo.“?", "opts": ["slučovací", "odporovací", "důsledkový", "stupňovací"], "ok": 1, "ans": "B – odporovací", "why": "Druhá věta jde proti očekávání první. Typické spojky: ale, však, avšak.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Které z následujících je <b>souvětí<\/b>?", "opts": ["Když jsem přišel domů, všichni spali.", "Po příchodu domů jsem hned šel spát.", "Petr a Pavel hráli celé odpoledne fotbal.", "Za naším domem rostla stará jabloň."], "ok": 0, "ans": "A", "why": "Souvětí má dvě a více sloves v určitém tvaru (přišel, spali). Ostatní jsou věty jednoduché.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Ve které možnosti je přímá řeč zapsána správně?", "opts": ["„Půjdeš se mnou?“ zeptala se Eva.", "„Půjdeš se mnou“? zeptala se Eva.", "„Půjdeš se mnou?“, zeptala se Eva.", "„Půjdeš se mnou,“ zeptala se Eva?"], "ok": 0, "ans": "A", "why": "Otazník patří do uvozovek k přímé řeči a za uvozovkami už čárka není.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Petr řekl: „Zítra přijdu.“ Která nepřímá řeč tomu odpovídá?", "opts": ["Petr řekl, že zítra přijde.", "Petr řekl, že zítra přijdu.", "Petr řekl, ať zítra přijde.", "Petr řekl, zda zítra přijde."], "ok": 0, "ans": "A", "why": "V nepřímé řeči se mění osoba (přijdu → přijde). <i>Ať<\/i> by znamenalo příkaz, <i>zda<\/i> otázku.", "text": null, "pts": 1}, {"type": "open", "topic": "mluvnice", "stem": "Doplňte správný tvar: „Sejdeme se před (ta nová škola).“", "fields": [{"ok": ["tou novou školou"], "w": "14em"}], "ans": "před tou novou školou", "why": "Před kým, čím? 7. pád: <i>tou novou školou<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "mluvnice", "stem": "Ve které možnosti je <b>chybný<\/b> tvar?", "opts": ["bez dvou korun", "se dvěmi kamarádkami", "na obou stranách", "třemi dveřmi"], "ok": 1, "ans": "B – správně dvěma", "why": "7. pád číslovky dva je <b>dvěma<\/b> pro všechny rody. Tvar <i>dvěmi<\/i> je nespisovný.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Recept na bábovku je:", "opts": ["vypravování", "popis postupu", "charakteristika", "úvaha"], "ok": 1, "ans": "B", "why": "Popisuje kroky, jak něco udělat, v pořadí, jak jdou za sebou.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Text, který líčí vlastnosti a povahu konkrétního člověka, je:", "opts": ["charakteristika", "zpráva", "inzerát", "výklad"], "ok": 0, "ans": "A – charakteristika", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Které slovo je v úřední žádosti <b>nevhodné<\/b>? „Dobrý den, pane řediteli, chtěl bych Vás poprosit o uvolnění, protože jdu na fakt důležitý zápas.“", "opts": ["poprosit", "uvolnění", "fakt", "protože"], "ok": 2, "ans": "C – fakt", "why": "<i>Fakt důležitý<\/i> je hovorové. Do žádosti patří <i>velmi důležitý<\/i>.", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Jaký je hlavní záměr reklamního textu?", "opts": ["pobavit čtenáře", "přesvědčit ke koupi", "objektivně informovat", "vysvětlit problém"], "ok": 1, "ans": "B", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "sloh", "stem": "Kterým oslovením je vhodné začít úřední dopis neznámé osobě?", "opts": ["Vážená paní, vážený pane,", "Ahoj, milý pane,", "Zdravím vás, lidi,", "Milá paní, milý pane,"], "ok": 0, "ans": "A", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jak se nazývá krátká vtipná příhoda s nečekanou pointou?", "opts": ["anekdota", "bajka", "legenda", "báje"], "ok": 0, "ans": "A – anekdota", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Vyprávění o životě světce se nazývá:", "opts": ["pověst", "legenda", "pohádka", "epos"], "ok": 1, "ans": "B – legenda", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Rozsáhlé prozaické dílo s mnoha postavami a dějovými liniemi je:", "opts": ["povídka", "román", "bajka", "epigram"], "ok": 1, "ans": "B – román", "why": "Povídka je kratší a má obvykle jednu dějovou linii.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Divadelní hra, která má pobavit a končí šťastně, je:", "opts": ["tragédie", "komedie", "balada", "báje"], "ok": 1, "ans": "B – komedie", "why": "", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Vyprávění o bozích a hrdinech starověkého Řecka se nazývá:", "opts": ["báje", "bajka", "legenda", "pohádka"], "ok": 0, "ans": "A – báje", "why": "Pozor na záměnu: bajka je o zvířatech s ponaučením.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jak se nazývá jeden řádek básně?", "opts": ["sloka", "verš", "rým", "refrén"], "ok": 1, "ans": "B – verš", "why": "Sloka je skupina veršů, refrén je opakovaná sloka nebo verš.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Jaký prostředek je ve větě „Den byl jasný, ale v jeho duši byla tma.“?", "opts": ["kontrast", "přirovnání", "personifikace", "rým"], "ok": 0, "ans": "A – kontrast", "why": "Stojí proti sobě protiklady: jasný den × tma v duši.", "text": null, "pts": 1}, {"type": "mc", "topic": "lit", "stem": "Který z úryvků je <b>umělecký<\/b> text?", "opts": ["Lék užívejte třikrát denně vždy po jídle.", "Měsíc se kolébal nad střechami jako zapomenutá lucerna.", "Vlak do Brna odjíždí v 7.15 z druhého nástupiště.", "Prodám zachovalý kočárek, cena dohodou, volejte."], "ok": 1, "ans": "B", "why": "Umělecký text pracuje s obrazností (tady přirovnání a personifikace). Ostatní texty jen věcně informují.", "text": null, "pts": 1}];window.TEXTS={"spanek": "<p>Dospívající podle mnoha výzkumů potřebují spát osm až deset hodin denně. Většina z nich však spí výrazně méně. Na vině přitom není jen pozdní usínání u mobilu. V období dospívání se totiž posouvá vnitřní biologický rytmus: tělo začíná vylučovat spánkový hormon melatonin později než u dětí či dospělých, takže teenager večer jednoduše není ospalý. Ráno ho ale budík vytrhne ze spánku ve chvíli, kdy jeho organismus ještě „jede na noční režim“.<\/p><p>Některé školy v zahraničí proto posunuly začátek vyučování o hodinu později. Výsledky? Studenti méně chyběli, při hodinách byli pozornější a jejich známky se mírně zlepšily. Kritici namítají, že pozdější začátek jen posune i večerní usínání. Data z těchto škol to však zatím nepotvrzují.<\/p><p class=\"vt-n\">Text je napsaný pro toto procvičování.<\/p>", "jablko": "<p>Babička seděla u okna a loupala jablka. Slupka jí padala do klína v jediném dlouhém pruhu, jako by se bála přetrhnout. „Kdo oloupe jablko vcelku, tomu se splní přání,“ říkávala. Já jsem to zkoušel stokrát, ale moje slupky se vždycky lámaly po třech otáčkách.<\/p><p>Až jednou, to už babička dávno nežila, mi slupka spadla na zem celá. Dlouho jsem na ni hleděl a nevěděl, co si přát. Nakonec jsem si přál, aby mi někdo ještě jednou řekl, že se to přání splní.<\/p><p class=\"vt-n\">Text je napsaný pro toto procvičování.<\/p>", "anketa": "<p><b>Jak se žáci 9. tříd dopravují do školy<\/b> (anketa, odpovědělo 200 žáků)<\/p><table class=\"t\"><tr><th>Způsob<\/th><th>Počet žáků<\/th><\/tr><tr><td>pěšky<\/td><td>64<\/td><\/tr><tr><td>autobusem<\/td><td>58<\/td><\/tr><tr><td>autem (vezou je rodiče)<\/td><td>40<\/td><\/tr><tr><td>na kole<\/td><td>30<\/td><\/tr><tr><td>jinak<\/td><td>8<\/td><\/tr><\/table><p class=\"vt-n\">Údaje jsou vymyšlené pro toto procvičování.<\/p>", "basen": "<p>Ráno kos na plotě zpívá,<br>slunce leze z mraků ven,<br>na zahradě vítr zívá,<br>začíná nám nový den.<\/p><p class=\"vt-n\">Básnička je napsaná pro toto procvičování.<\/p>"};window.TEST_CFG={"pts": 25, "min": 30};</script>
+<script>(function(){
+  var Q = window.QUESTIONS, TOPICS = window.TOPICS;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var list = $("#qlist"), chips = $("#chips"), cur = "all", state = {}, testSet = null, tId = null, tEnd = 0, tStart = 0;
+  var CFG = window.TEST_CFG || {pts: 25, min: 30}, timer = $("#timer");
+  function fmt(ms){ ms = Math.max(0, ms); var m = Math.floor(ms / 60000), x = Math.floor(ms % 60000 / 1000); return m + ":" + (x < 10 ? "0" : "") + x; }
+  function tick(){ var left = tEnd - Date.now(); timer.innerHTML = "Cvičný test · zbývá <b>" + fmt(left) + "</b>" + (left <= 0 ? " · čas vypršel, vyhodnoť test" : ""); timer.classList.toggle("over", left <= 0); }
+  function stopTimer(){ clearInterval(tId); tId = null; }
+  function newTest(){
+    var idx = Q.map(function(q, i){ return i; }).sort(function(){ return Math.random() - .5; }), pick = [], pts = 0, texts = {};
+    idx.forEach(function(i){ if (pts >= CFG.pts) return; var q = Q[i];
+      if (q.text) { if (texts[q.text]) return; texts[q.text] = 1; Q.forEach(function(r, j){ if (r.text === q.text) { pick.push(j); pts += r.pts; } }); }
+      else { pick.push(i); pts += q.pts; } });
+    testSet = pick.sort(function(a, b){ return a - b; }); tStart = Date.now(); tEnd = tStart + CFG.min * 60000;
+    stopTimer(); timer.hidden = false; tick(); tId = setInterval(tick, 1000);
+  }
+
+  // ---------- answer normalisation ----------
+  function normText(s){
+    return String(s).toLowerCase().replace(/[„“”"]/g, '"').replace(/\s+/g, " ").replace(/\s*([,.?!])/g, "$1").trim().replace(/\.$/, "");
+  }
+  function num(s){
+    s = String(s).replace(/\s+/g, "").replace(/(km\/h|[a-zA-Zá-žÁ-Ž%°³².]+)$/, "").replace(",", ".");
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function fieldOk(f, v){
+    if (f.num !== undefined) { var x = num(v); return !isNaN(x) && Math.abs(x - f.num) <= (f.tol || 1e-9); }
+    var n = normText(v);
+    return f.ok.some(function(a){ return normText(a) === n; });
+  }
+
+  // ---------- rendering ----------
+  function head(q, i){
+    return '<div class="qh"><span class="qn">' + (i + 1) + '</span><span class="qt">' + esc(TOPICS[q.topic]) + '</span><span class="qp">' + q.pts + ' b.</span></div>';
+  }
+  function render(){
+    var shown = Q.map(function(q, i){ return [q, i]; }).filter(function(x){ return testSet ? testSet.indexOf(x[1]) >= 0 : (cur === "all" || x[0].topic === cur); });
+    var html = "", lastText = null;
+    shown.forEach(function(x, n){
+      var q = x[0], i = x[1];
+      if (q.text && q.text !== lastText) html += '<div class="vt"><div class="vt-h">Výchozí text</div>' + window.TEXTS[q.text] + '</div>';
+      lastText = q.text || null;
+      html += '<div class="q" data-i="' + i + '">' + head(q, n) + '<div class="stem">' + q.stem + '</div>' + body(q, i) +
+        '<div class="row"><button class="btn chk" type="button">Zkontrolovat</button><span class="res" aria-live="polite"></span></div>' +
+        '<div class="ex" hidden></div></div>';
+    });
+    list.innerHTML = html;
+    $("#total").hidden = true;
+  }
+  function body(q, i){
+    var h = "";
+    if (q.type === "mc") {
+      h += '<div class="opts">' + q.opts.map(function(o, k){
+        return '<label class="opt"><input type="radio" name="q' + i + '" value="' + k + '"><span class="ol">' + "ABCD"[k] + '</span><span>' + o + '</span></label>';
+      }).join("") + '</div>';
+    } else if (q.type === "tf") {
+      h += '<table class="tf"><tr><th></th><th>ANO</th><th>NE</th></tr>' + q.items.map(function(it, k){
+        return '<tr><td>' + it[0] + '</td><td><input type="radio" name="q' + i + '_' + k + '" value="1" aria-label="ano"></td><td><input type="radio" name="q' + i + '_' + k + '" value="0" aria-label="ne"></td></tr>';
+      }).join("") + '</table>';
+    } else if (q.type === "open") {
+      h += '<div class="fields">' + q.fields.map(function(f, k){
+        return '<label class="fld"><span>' + (f.label || "Odpověď") + '</span><input type="text" inputmode="' + (f.num !== undefined ? "decimal" : "text") + '" autocomplete="off" spellcheck="false" data-k="' + k + '"' + (f.w ? ' style="width:' + f.w + '"' : '') + '></label>';
+      }).join("") + '</div>';
+    } else if (q.type === "match") {
+      var opts = q.pairs.map(function(p){ return p[1]; }).slice().sort();
+      h += '<div class="match">' + q.pairs.map(function(p, k){
+        return '<label class="mrow"><span>' + p[0] + '</span><select data-k="' + k + '"><option value="">vyber…</option>' +
+          opts.map(function(o){ return '<option>' + esc(o) + '</option>'; }).join("") + '</select></label>';
+      }).join("") + '</div>';
+    }
+    return h;
+  }
+
+  // ---------- checking ----------
+  function check(box){
+    var i = +box.dataset.i, q = Q[i], pts = 0, done = true, marks = [];
+    if (q.type === "mc") {
+      var sel = box.querySelector("input:checked");
+      if (!sel) done = false; else pts = +sel.value === q.ok ? q.pts : 0;
+      box.querySelectorAll(".opt").forEach(function(l, k){ l.classList.toggle("good", k === q.ok); l.classList.toggle("bad", !!sel && +sel.value === k && k !== q.ok); });
+    } else if (q.type === "tf") {
+      var right = 0;
+      q.items.forEach(function(it, k){
+        var s = box.querySelector('input[name="q' + i + '_' + k + '"]:checked');
+        if (!s) done = false;
+        var ok = s && (+s.value === 1) === it[1]; if (ok) right++;
+        var tr = box.querySelectorAll(".tf tr")[k + 1];
+        tr.classList.toggle("good", !!ok); tr.classList.toggle("bad", !!s && !ok);
+        tr.querySelectorAll("td")[it[1] ? 1 : 2].classList.add("key");
+      });
+      pts = right === q.items.length ? q.pts : right === q.items.length - 1 ? Math.floor(q.pts / 2) : 0;
+      marks.push(right + " ze " + q.items.length + " správně");
+    } else if (q.type === "open") {
+      var all = true;
+      box.querySelectorAll(".fld input").forEach(function(inp){
+        var f = q.fields[+inp.dataset.k], v = inp.value.trim();
+        if (!v) done = false;
+        var ok = v && fieldOk(f, v); if (!ok) all = false;
+        inp.classList.toggle("good", !!ok); inp.classList.toggle("bad", !ok && !!v);
+      });
+      pts = all ? q.pts : 0;
+    } else if (q.type === "match") {
+      var r = 0;
+      box.querySelectorAll("select").forEach(function(s){
+        var p = q.pairs[+s.dataset.k];
+        if (!s.value) done = false;
+        var ok = s.value === p[1]; if (ok) r++;
+        s.classList.toggle("good", ok); s.classList.toggle("bad", !ok && !!s.value);
+      });
+      pts = r === q.pairs.length ? q.pts : r === q.pairs.length - 1 ? Math.floor(q.pts / 2) : 0;
+      marks.push(r + " ze " + q.pairs.length + " správně");
+    }
+    state[i] = pts;
+    var res = box.querySelector(".res");
+    res.textContent = (pts === q.pts ? "Správně" : pts > 0 ? "Částečně" : "Špatně") + " · " + pts + "/" + q.pts + " b." + (marks.length ? " (" + marks.join(", ") + ")" : "") + (done ? "" : " · něco jsi nevyplnil");
+    res.className = "res " + (pts === q.pts ? "good" : pts > 0 ? "part" : "bad");
+    var ex = box.querySelector(".ex");
+    ex.innerHTML = '<div class="ex-h">Řešení</div>' + q.ans + (q.why ? '<div class="ex-h">Proč</div>' + q.why : "");
+    ex.hidden = false;
+    return pts;
+  }
+
+  list.addEventListener("click", function(e){
+    var b = e.target.closest(".chk"); if (b) check(b.closest(".q"));
+  });
+  $("#all").addEventListener("click", function(){
+    var got = 0, max = 0;
+    list.querySelectorAll(".q").forEach(function(box){ got += check(box); max += Q[+box.dataset.i].pts; });
+    var used = testSet && tStart ? " Čas: " + fmt(Date.now() - tStart) + "." : ""; if (testSet) stopTimer();
+    var pct = max ? Math.round(got / max * 100) : 0, t = $("#total");
+    t.innerHTML = '<b>' + got + ' / ' + max + ' bodů (' + pct + ' %)</b> ' +
+      (pct >= 70 ? "Výborně, na přijímačkách by to bylo nadprůměrné." : pct >= 50 ? "Dobrý základ. Projdi si řešení u chyb." : "Zaměř se na úlohy, kde jsi chyboval, a zkus to znovu.") + used;
+    t.hidden = false; t.scrollIntoView({block: "nearest"});
+  });
+  $("#reset").addEventListener("click", function(){ state = {}; if (testSet) newTest(); render(); });
+
+  chips.innerHTML = ['<button type="button" class="chip on" data-t="all">Vše</button>'].concat(Object.keys(TOPICS).map(function(k){
+    var n = Q.filter(function(q){ return q.topic === k; }).length;
+    return '<button type="button" class="chip" data-t="' + k + '">' + esc(TOPICS[k]) + ' <small>' + n + '</small></button>';
+  })).concat(['<button type="button" class="chip test" data-t="test">⏱ Náhodný cvičný test</button>']).join("");
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    cur = b.dataset.t; chips.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+    if (cur === "test") newTest(); else { testSet = null; stopTimer(); timer.hidden = true; }
+    render();
+  });
+
+  // ---------- tabs ----------
+  var tabs = document.querySelectorAll(".tab");
+  function showTab(id){
+    tabs.forEach(function(t){ var on = t.dataset.p === id; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
+    document.querySelectorAll(".panel").forEach(function(p){ p.hidden = p.id !== id; });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.dataset.p); scrollTo(0, 0); }); });
+  document.querySelectorAll("[data-go]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); showTab(a.dataset.go); scrollTo(0, 0); }); });
+  render();
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#0f766e;--soft:#dff1ee;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--bad:#b3261e;--bad-soft:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#5cc8b8;--soft:#173330;--on-accent:#121512;--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}.panel{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><script id="op-data">window.OP={"tabs": ".tabs .tab", "panels": [["#p-prehled", null], ["#p-proc", "Procvičování"], ["#p-oficialni", "Oficiální testy"]]};</script><script id="op-js">(function(){
+  var C = window.OP; if (!C) return;
+  var tabs = [].slice.call(document.querySelectorAll(C.tabs));
+  if (tabs[0]) tabs[0].parentElement.classList.add("op-tabs");
+  var panels = C.panels.map(function(p, i){ var el = document.querySelector(p[0]); return el ? {el: el, title: p[1], i: i} : null; });
+  function unhide(el){ if (el.hidden) el.hidden = false; }
+  panels.forEach(function(p){
+    if (!p) return;
+    unhide(p.el);
+    new MutationObserver(function(){ unhide(p.el); }).observe(p.el, {attributes: true, attributeFilter: ["hidden"]});
+    if (p.title) {
+      p.el.classList.add("op-panel");
+      var h = document.createElement("h2"); h.className = "op-title"; h.textContent = p.title; p.el.insertBefore(h, p.el.firstChild);
+    }
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); t.classList.remove("on", "active"); t.removeAttribute("role"); t.removeAttribute("aria-current"); });
+  document.addEventListener("click", function(e){
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { var ge = document.getElementById(g.dataset.go) || document.getElementById("p-" + g.dataset.go);
+      if (ge) { e.preventDefault(); e.stopImmediatePropagation(); unhide(ge); if (window.__hubScrollTo) window.__hubScrollTo(ge); else ge.scrollIntoView(); return; } }
+    var t = e.target.closest && e.target.closest(C.tabs); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var p = panels[tabs.indexOf(t)]; if (!p) return;
+    if (p.i === 0) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(p.el); else p.el.scrollIntoView();
+  }, true);
+})();
+</script><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Přepiš větu bez pravopisných chyb: „Děti si hráli na zahradě a psy štěkali.“", "need": [["hrály (děti → -y)", ["hraly"]], ["psi štěkali (životné → -i)", ["psi stekali", "psi"]]], "model": "Děti si hrály na zahradě a psi štěkali."}, {"q": "Napiš jednou nebo dvěma větami hlavní myšlenku výchozího textu o spánku dospívajících.", "need": [["dospívající spí málo", ["spi", "spat", "spanek"]], ["příčina: posunutý biologický rytmus / melatonin", ["rytm", "melatonin", "biolog", "pozdej"]], ["řešení: pozdější začátek vyučování", ["skol", "vyucovan"]]], "model": "Dospívající spí málo, protože se jim posouvá biologický rytmus a večer nejsou ospalí. Některé školy proto posunuly začátek vyučování, což se zatím osvědčuje."}, {"q": "Nahraď nespisovné tvary spisovnými: „Mluvil s těma lidma a viděl dobrý filmy.“", "need": [["s těmi lidmi", ["temi lidmi"]], ["dobré filmy", ["dobre filmy"]]], "model": "Mluvil s těmi lidmi a viděl dobré filmy."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

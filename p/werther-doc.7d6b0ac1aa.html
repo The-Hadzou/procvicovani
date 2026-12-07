@@ -1,0 +1,496 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{--bg:#f4f5f2;--surface:#fff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#2f6b3f;--accent-soft:#e1ede3;--grid:#e8eae4;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--fg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.6;
+ padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:2rem;align-items:start}
+.wrap.notoc{grid-template-columns:minmax(0,1fr);max-width:880px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:1.2rem} .toc{position:static!important}
+ body{font-size:1.05rem!important;padding-block:1.2rem 3rem!important} section{padding:1.2rem 1rem!important} h2{font-size:1.35rem!important}}
+@media (max-width:600px){table{min-width:0!important;font-size:.9rem!important} th,td{padding:.45rem .4rem!important} th{font-size:.72rem!important}}
+.toc summary{cursor:pointer;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:1.1rem;color:var(--accent)}
+.toc[open] summary::after{content:"–"}
+.toc[open] summary{margin-bottom:.5rem}
+.toc ul a{display:block;padding:.15rem 0}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:.4rem}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.lede p{margin:.3rem 0}
+.toc{position:sticky;top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.92rem}
+.toc strong{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.toc ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.toc li+li{margin-top:0}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);text-decoration:underline}
+main{display:grid;gap:1.5rem;min-width:0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);min-width:0;scroll-margin-top:1rem}
+h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.6rem;margin:0 0 .6rem;text-wrap:balance}
+h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.12rem;margin:1.6rem 0 .5rem;color:var(--accent)}
+h4{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.02rem;margin:1.2rem 0 .4rem}
+section>h3:first-of-type{margin-top:.8rem}
+p,li{max-width:68ch}
+p{margin:0 0 .8rem}
+ul,ol{padding-left:1.3rem;margin:0 0 .9rem}
+li+li{margin-top:.25rem}
+b,strong{font-weight:600}
+a{color:var(--accent)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;background:var(--accent-soft);padding:0 .3em;border-radius:3px}
+.tbl{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:1rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+blockquote{border-left:3px solid var(--accent);padding:.3rem 0 .3rem 1rem;font-style:italic;margin:1rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+.embed{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1rem 0;border-radius:0 4px 4px 0;font-size:1rem}
+.embed::before{content:"Obrázek";display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+footer{grid-column:1/-1;color:var(--muted);font-size:.9rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem}
+</style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Čeština a literatura · výpisky</span><h1>Utrpení mladého Werthera – příprava na test</h1></header><details class="toc" open><summary>Obsah</summary><ul><li><a href="#s1">Základní údaje</a></li><li><a href="#s2">Postavy</a></li><li><a href="#s3">Děj jednoduše</a></li><li><a href="#s4">Časová osa</a></li><li><a href="#s5">Motivy a symboly</a></li><li><a href="#s6">Jak kniha vznikla</a></li><li><a href="#s7">Otázky na procvičení</a></li><li><a href="#s8">Zdroje</a></li></ul></details><script>if(matchMedia("(max-width:860px)").matches)document.querySelector("details.toc").open=false;document.querySelectorAll(".toc a").forEach(function(a){a.addEventListener("click",function(){if(matchMedia("(max-width:860px)").matches)a.closest("details").open=false;});});</script><main><section id="s1"><h2>Základní údaje</h2>
+<ul><li><strong>Autor:</strong> Johann Wolfgang Goethe (1749–1832), nejslavnější německý spisovatel</li><li><strong>Vyšlo:</strong> 1774</li><li><strong>Co to je:</strong> román v dopisech – skoro celou knihu tvoří Wertherovy dopisy příteli Vilémovi (ich-forma); na konci vypráví „vydavatel“ (er-forma)</li><li><strong>Směr:</strong> preromantismus, německé hnutí Sturm und Drang („Bouře a vzdor“) – cit je důležitější než rozum</li><li><strong>Kde a kdy:</strong> německý venkov (vesnice Wahlheim), 1771–1772</li><li><strong>O čem to je:</strong> mladý Werther se zamiluje do Lotty, která si má vzít jiného. Nedokáže se s tím smířit a nakonec se zastřelí.</li></ul>
+</section><section id="s2"><h2>Postavy</h2>
+<ul><li><strong>Werther</strong> – citlivý mladý muž; miluje přírodu, děti a knihy. Nedokáže se smířit s tím, že Lotta patří jinému.</li><li><strong>Lotta</strong> – hodná a veselá dívka; po smrti maminky se stará o osm mladších sourozenců. Má Werthera ráda, ale vezme si Alberta.</li><li><strong>Albert</strong> – Lottin snoubenec, později manžel. Klidný a rozumný úředník – pravý opak Werthera.</li><li><strong>Vilém</strong> – Wertherův přítel, kterému Werther píše dopisy.</li><li><strong>Jindřich</strong> – blázen, který se kdysi také zamiloval do Lotty. Werther v něm vidí sám sebe.</li></ul>
+</section><section id="s3"><h2>Děj jednoduše</h2>
+<ol><li><strong>Jaro 1771:</strong> Werther přijede na venkov. Je šťastný, obdivuje přírodu a rád chodí do vesnice Wahlheim, kde si čte Homéra.</li><li><strong>Seznámení s Lottou:</strong> cestou na ples ji poprvé uvidí, jak krájí chleba svým sourozencům. Zamiluje se, i když ví, že je zasnoubená s Albertem.</li><li><strong>Léto:</strong> tráví s Lottou a jejími sourozenci spoustu času. Pak přijede Albert a Werther je čím dál smutnější.</li><li><strong>Hádka o sebevraždě:</strong> Albert říká, že sebevražda je slabost. Werther tvrdí, že je to jako nemoc, které se nedá ubránit.</li><li><strong>Září 1771:</strong> Werther odjede, aby na Lottu zapomněl. Tady končí 1. díl.</li><li><strong>Na vyslanectví (2. díl):</strong> pracuje pro puntičkářského vyslance. Na večírku u hraběte musí odejít, protože šlechtici nechtějí mezi sebou občana bez šlechtického titulu. Uražený pak z práce odejde.</li><li><strong>Návrat:</strong> Lotta se mezitím vdala za Alberta. Werther se k nim vrátí, ale je mu stále hůř – místo Homéra čte smutné zpěvy Ossiana a potká šíleného Jindřicha.</li><li><strong>Před Vánoci 1772:</strong> Lotta ho prosí, ať k ní do Štědrého večera nechodí. Werther se rozhodne zemřít.</li><li><strong>Poslední návštěva:</strong> přijde za Lottou, když je sama. Čte jí Ossiana, oba pláčou, Werther ji políbí a ona uteče do vedlejšího pokoje.</li><li><strong>Konec:</strong> půjčí si od Alberta pistole – sluhovi je vydá sama Lotta – a o půlnoci se zastřelí. Umírá 23. prosince 1772 v poledne a v noci ho pohřbí bez kněze.</li></ol>
+</section><section id="s4"><h2>Časová osa</h2>
+<p>Tučně jsou delší období, pod nimi jednotlivé události. Šťastné jsou jen jaro a léto 1771, od podzimu 1772 jde všechno rychle ke konci.</p>
+</section><section id="s5"><h2>Motivy a symboly</h2>
+<ul><li><strong>Příroda</strong> ukazuje, jak se Werther cítí: v létě je šťastný, v zimě zoufalý (povodeň).</li><li><strong>Homér → Ossian:</strong> dokud je šťastný, čte klidného Homéra; když se mu hroutí svět, čte smutné zpěvy Ossiana.</li><li><strong>Modrý frak a žlutá vesta:</strong> měl je na sobě při prvním tanci s Lottou a zemřel v nich. Mladí muži pak toto oblečení napodobovali.</li><li><strong>Růžová stužka:</strong> Lotta ji měla při prvním setkání a Werther ji dostal k narozeninám; chtěl s ní být pohřben.</li><li><strong>Pistole:</strong> patří Albertovi. Nejdřív si jednu z nich Werther při hovoru jen přiloží k hlavě, na konci se jimi zastřelí.</li><li><strong>Témata:</strong> nešťastná láska, cit proti rozumu, jedinec proti společnosti.</li></ul>
+</section><section id="s6"><h2>Jak kniha vznikla</h2>
+<ul><li><strong>Autor:</strong> Goethe (1749 Frankfurt – 1832 Výmar) napsal také slavného <em>Fausta</em>. Často jezdil do Karlových Varů a Mariánských Lázní.</li><li><strong>Podle skutečnosti:</strong> Goethe se sám zamiloval do zasnoubené Charlotty Buffové. Konec knihy je podle jeho známého K. W. Jerusalema, který se v roce 1772 zastřelil půjčenou pistolí.</li><li><strong>Napsal ji rychle:</strong> asi za čtyři týdny; vyšla v roce 1774 bez jména autora.</li><li><strong>Dvě verze:</strong> v roce 1787 Goethe knihu přepsal a přidal příběh čeledína, který ze žárlivosti zabije soka. <strong>Saudkův překlad v této e-knize tuto epizodu nemá, odpovídá první verzi z roku 1774.</strong> Pokud se ve škole učíte z jiného překladu, můžou se ptát i na něj.</li><li><strong>Obrovský úspěch:</strong> mladí muži se oblékali jako Werther do modrého fraku a žluté vesty. Někteří ho bohužel napodobili i ve smrti – proto se dnes mluví o <em>Wertherově efektu</em>.</li></ul>
+</section><section id="s7"><h2>Otázky na procvičení</h2>
+<p>12 otázek, odpověď je vždy za šipkou.</p>
+<ol><li><strong>Kdo knihu napsal a kdy?</strong> → Goethe, 1774.<ul><li>✓ Uzná se i: J. W. Goethe, 1774 (první verze; přepracovaná 1787)</li><li>✗ Nestačí: Schiller · 1787 jako rok prvního vydání</li></ul></li><li><strong>Komu Werther píše dopisy?</strong> → příteli Vilémovi.<ul><li>✓ Uzná se i: Vilémovi (příteli)</li><li>✗ Nestačí: Lottě (té píše jen pár lístků) · Albertovi</li></ul></li><li><strong>Při čem poprvé uvidí Lottu?</strong> → když krájí chleba sourozencům.<ul><li>✓ Uzná se i: krájí sourozencům chléb (cestou na ples, v myslivně)</li><li>✗ Nestačí: na plese při tanci</li></ul></li><li><strong>S kým je Lotta zasnoubená?</strong> → s Albertem.<ul><li>✓ Uzná se i: s Albertem (později jeho manželka)</li><li>✗ Nestačí: s Wertherem · s hrabětem C.</li></ul></li><li><strong>O čem se Werther s Albertem přou?</strong> → o sebevraždě.<ul><li>✓ Uzná se i: o sebevraždě: Albert ji vidí jako slabost, Werther jako nemoc</li><li>✗ Nestačí: „o Lottě“: přou se kvůli pistolím o sebevraždě</li></ul></li><li><strong>Proč musí Werther odejít z večírku u hraběte?</strong> → není šlechtic.<ul><li>✓ Uzná se i: je měšťan (ne šlechtic) a šlechta ho mezi sebou nechce</li><li>✗ Nestačí: „protože se pohádal s hrabětem“: hrabě mu byl naopak nakloněn</li></ul></li><li><strong>Koho začne číst místo Homéra?</strong> → Ossiana.<ul><li>✓ Uzná se i: Ossiana (pochmurné zpěvy)</li><li>✗ Nestačí: Klopstocka · Shakespeara</li></ul></li><li><strong>Kdo je Jindřich?</strong> → blázen, který se také zamiloval do Lotty.<ul><li>✓ Uzná se i: bývalý písař Lottina otce, zešílel z lásky k Lottě; Wertherův dvojník</li><li>✗ Nestačí: Lottin bratr · Wertherův sluha</li></ul></li><li><strong>Co Werther čte Lottě při poslední návštěvě?</strong> → Ossianovy zpěvy.<ul><li>✓ Uzná se i: svůj překlad Ossianových zpěvů</li><li>✗ Nestačí: Homéra · Bibli</li></ul></li><li><strong>Kdo vydá pistole Wertherovu sluhovi?</strong> → Lotta, protože jí to řekl Albert.<ul><li>✓ Uzná se i: Lotta (na Albertův pokyn)</li><li>✗ Nestačí: Albert osobně</li></ul></li><li><strong>Kdy Werther zemře?</strong> → 23. prosince 1772 v poledne.<ul><li>✓ Uzná se i: 23. prosince 1772 v poledne (výstřel o půlnoci z 22. na 23.)</li><li>✗ Nestačí: na Štědrý večer · rok 1774 (to je vydání knihy)</li></ul></li><li><strong>Co měl na sobě, když zemřel?</strong> → modrý frak a žlutou vestu.<ul><li>✓ Uzná se i: modrý frak a žlutou vestu (oblečení z prvního tance s Lottou)</li><li>✗ Nestačí: černý oblek · jen „frak“ bez barev</li></ul></li></ol>
+</section><section id="s8"><h2>Zdroje</h2>
+<ul><li>Kniha: <a href="https://web2.mlp.cz/koweb/00/04/39/26/56/utrpeni_mladeho_werthera.pdf" target="_blank" rel="noopener">Utrpení mladého Werthera, přel. E. A. Saudek (PDF, Městská knihovna v Praze)</a></li><li>Vznik a ohlas: Wikipedie – <a href="https://de.wikipedia.org/wiki/Die_Leiden_des_jungen_Werthers" target="_blank" rel="noopener">Werther</a>, <a href="https://de.wikipedia.org/wiki/Karl_Wilhelm_Jerusalem" target="_blank" rel="noopener">K. W. Jerusalem</a>, <a href="https://en.wikipedia.org/wiki/Charlotte_Buff" target="_blank" rel="noopener">Charlotte Buff</a>, <a href="https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe" target="_blank" rel="noopener">Goethe</a>, <a href="https://de.wikipedia.org/wiki/Werther-Effekt" target="_blank" rel="noopener">Wertherův efekt</a>; <a href="https://www.inhaltsangabe.de/goethe/die-leiden-des-jungen-werthers/historischer-hintergrund-und-epoche/" target="_blank" rel="noopener">inhaltsangabe.de</a></li></ul></section></main><footer>Převedeno z dokumentu na claude.ai.</footer></div><style id="pv-css">
+.pv-tabs{grid-column:1/-1;position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin-bottom:1rem;background:var(--bg,#f4f5f2);border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#d9ddd3);background:var(--surface,#fff);color:var(--fg,#1b1f1a);cursor:pointer}
+.pv-tabs button small{opacity:.7;font-weight:500}
+.pv-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:861px){.wrap:not(.notoc)>details.toc{grid-row:3/span 3}.wrap:not(.notoc)>.pv-panel{grid-column:2;max-width:none;justify-self:stretch}}.pv-panel>h2{margin-top:0}
+.pv-panel{grid-column:1/-1;background:var(--surface,#fff);border:1px solid var(--line,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin-bottom:1.5rem;max-width:860px;width:100%;justify-self:center}
+.pv-panel[hidden]{display:none!important}
+.pv-hint{color:var(--muted,#5e665c);font-size:.95rem;margin-top:0}
+.pv-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:220px;padding:1.6rem;margin:.6rem 0 1rem;border:1px solid var(--line,#d9ddd3);border-radius:10px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);cursor:pointer;text-align:center;font:600 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.pv-card.back{background:var(--accent-soft,#eef3ec);font:400 1.1rem/1.55 "Source Serif 4",Georgia,serif}
+.pv-card.known{box-shadow:inset 0 0 0 2px var(--good,#2c7a4b)}
+.pv-side{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5e665c)}
+.pv-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.pv-count{flex:1;text-align:center;font:500 .85rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}
+.pv-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.pv-btn.ghost{background:transparent;color:var(--accent)}
+.pv-btn.ok{background:var(--good,#2c7a4b);border-color:var(--good,#2c7a4b)}
+.pv-chk{font-size:.9rem;color:var(--muted,#5e665c);display:flex;gap:6px;align-items:center}
+.pv-q{border:1px solid var(--line,#d9ddd3);border-radius:8px;padding:12px 16px;margin:.7rem 0;background:var(--surface,#fff)}
+.pv-qh{margin-bottom:.3rem}.pv-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:var(--accent);color:#fff;font:600 .78rem "IBM Plex Mono",monospace}
+.pv-stem{margin-bottom:.5rem}
+.pv-opts{display:grid;gap:6px}.pv-opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;cursor:pointer}
+.pv-opt input{margin-top:.4em}
+.pv-opt.good,.pv-tf td.key{background:var(--good-soft,#e5f4ea)}.pv-opt.good{border-color:var(--good,#2c7a4b)}
+.pv-opt.bad{background:var(--bad-soft,#fbe6e4);border-color:var(--bad,#b3261e)}
+.pv-tf{border-collapse:collapse;width:100%}.pv-tf td,.pv-tf th{padding:6px 8px;border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tf th{font:500 .72rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}.pv-tf td:nth-child(n+2),.pv-tf th:nth-child(n+2){width:56px;text-align:center}
+.pv-tf tr.good td:first-child{color:var(--good,#2c7a4b)}.pv-tf tr.bad td:first-child{color:var(--bad,#b3261e)}
+.pv-fld{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted,#5e665c)}
+.pv-fld input{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);max-width:22em}
+.pv-fld input.good{border-color:var(--good,#2c7a4b);background:var(--good-soft,#e5f4ea)}.pv-fld input.bad{border-color:var(--bad,#b3261e);background:var(--bad-soft,#fbe6e4)}
+.pv-res.good{color:var(--good,#2c7a4b)}.pv-res.bad{color:var(--bad,#b3261e)}
+.pv-ex{border-top:1px dashed var(--line,#d9ddd3);margin-top:.6rem;padding-top:.5rem;font-size:.95rem}.pv-why{color:var(--muted,#5e665c);margin-top:.2rem}
+.pv-total{background:var(--accent-soft,#eef3ec);border:1px solid var(--accent);border-radius:8px;padding:12px 16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pv-panel,:root:not([data-theme="light"]) .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}}
+:root[data-theme="dark"] .pv-panel,:root[data-theme="dark"] .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}
+@media (max-width:600px){.pv-panel{padding:1rem}.pv-card{min-height:180px;font-size:1.1rem}}
+</style><script id="pv-data">window.PV_DATA={"cards": [["Autor a rok vydání", "J. W. Goethe, 1774 (přepracováno 1787)."], ["Literární směr", "Preromantismus, hnutí Sturm und Drang („Bouře a vzdor“): cit nad rozumem."], ["Forma románu", "Román v dopisech (ich-forma) příteli Vilémovi; na konci vypráví „vydavatel“ (er-forma)."], ["Lotta", "Stará se o osm mladších sourozenců; má Werthera ráda, ale vezme si Alberta."], ["Albert", "Lottin snoubenec, později manžel; klidný a rozumný úředník, opak Werthera."], ["Jindřich", "Blázen, který se také zamiloval do Lotty; Werther v něm vidí sám sebe."], ["První setkání s Lottou", "Cestou na ples ji vidí krájet chleba sourozencům."], ["Hádka s Albertem", "O sebevraždě: Albert ji vidí jako slabost, Werther jako nemoc."], ["Homér → Ossian", "Šťastný Werther čte klidného Homéra, nešťastný smutné zpěvy Ossiana."], ["Modrý frak a žlutá vesta", "Oblečení z prvního tance s Lottou; zemřel v něm."], ["Smrt Werthera", "Zastřelí se Albertovou pistolí (vydá ji Lotta), umírá 23. prosince 1772."], ["Wertherův efekt", "Napodobování sebevraždy po vzoru postavy nebo známé osoby."], ["Předobraz", "Goethe se zamiloval do zasnoubené Charlotty Buffové; konec podle K. W. Jerusalema."]], "qs": [{"type": "mc", "stem": "Kdy vyšlo Utrpení mladého Werthera poprvé?", "opts": ["1749", "1774", "1787", "1832"], "ok": 1, "why": "1787 je přepracovaná verze."}, {"type": "mc", "stem": "Komu Werther píše dopisy?", "opts": ["Lottě", "Albertovi", "příteli Vilémovi", "Jindřichovi"], "ok": 2, "why": ""}, {"type": "mc", "stem": "Ke kterému směru kniha patří?", "opts": ["klasicismus", "preromantismus", "realismus", "romantismus"], "ok": 1, "why": ""}, {"type": "mc", "stem": "O čem se Werther přou s Albertem?", "opts": ["o Lottě", "o sebevraždě", "o práci", "o penězích"], "ok": 1, "why": ""}, {"type": "open", "stem": "Koho začne Werther číst místo Homéra?", "ok": ["Ossiana", "Ossian", "Ossianovy zpěvy"], "why": "", "label": "Odpověď"}, {"type": "mc", "stem": "Proč musí Werther odejít z večírku u hraběte?", "opts": ["pohádal se s hrabětem", "není šlechtic", "opil se", "přišla Lotta"], "ok": 1, "why": ""}, {"type": "tf", "stem": "Rozhodni, zda platí:", "items": [["Lotta se stará o osm mladších sourozenců.", true], ["Albert je vzrušivý básník.", false], ["Pistole vydá sluhovi Lotta.", true], ["Werther zemře na Štědrý večer.", false]], "why": "Albert je klidný úředník. Werther umírá 23. prosince v poledne."}, {"type": "open", "stem": "Co měl Werther na sobě, když zemřel?", "ok": ["modrý frak a žlutou vestu", "modrý frak a žlutá vesta", "modrý frak, žlutá vesta"], "why": "", "label": "Odpověď"}, {"type": "mc", "stem": "Kdo je Jindřich?", "opts": ["Lottin mladší bratr", "Wertherův věrný sluha", "blázen zamilovaný do Lotty", "vyslanec, Wertherův šéf"], "ok": 2, "why": ""}, {"type": "mc", "stem": "Jaká forma vyprávění převažuje?", "opts": ["er-forma", "ich-forma v dopisech", "drama", "deník bez adresáta"], "ok": 1, "why": ""}, {"type": "open", "stem": "Jak se jmenuje jev, kdy lidé napodobují sebevraždu postavy?", "ok": ["Wertherův efekt", "wertherův efekt"], "why": "", "label": "Odpověď"}]};</script><script id="pv-js">(function(){
+  var D = window.PV_DATA; if (!D) return;
+  var wrap = document.querySelector(".wrap"), $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function norm(s){
+    s = String(s).normalize("NFC").toLowerCase().replace(/[₀-₉]/g, function(c){ return SUB.indexOf(c); }).replace(/[⁰-⁹]/g, function(c){ return SUP.indexOf(c); })
+      .replace(/[⁰¹²³⁴-⁹]/g, function(c){ return SUP.indexOf(c); }).replace(/⁺/g, "+").replace(/⁻/g, "-").replace(/−/g, "-");
+    return s.replace(/\s+/g, "").replace(/[.]$/, "");
+  }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ---------- one page: notes, then flashcards, then test (like Prokaryota) ----------
+  var bar = document.createElement("nav"); bar.className = "pv-tabs op-tabs";
+  bar.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="cards">Kartičky <small>' + D.cards.length +
+    '</small></button><button type="button" data-v="test">Test <small>' + D.qs.length + '</small></button>';
+  var head = $("header.top", wrap); head.parentNode.insertBefore(bar, head.nextSibling);
+  var cardsEl = document.createElement("section"); cardsEl.className = "pv-panel"; cardsEl.id = "pv-cards";
+  var testEl = document.createElement("section"); testEl.className = "pv-panel"; testEl.id = "pv-test";
+  var foot = $("footer", wrap); wrap.insertBefore(cardsEl, foot); wrap.insertBefore(testEl, foot);
+  var toc = $("details.toc ul", wrap);
+  if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#pv-cards">Kartičky</a></li><li><a href="#pv-test">Test</a></li>');
+  bar.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var t = b.dataset.v === "cards" ? cardsEl : b.dataset.v === "test" ? testEl : null;
+    if (!t) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(t); else t.scrollIntoView();
+  });
+  // ---------- flashcards ----------
+  var deck = D.cards.map(function(c, i){ return i; }), pos = 0, known = {}, onlyUnknown = false;
+  cardsEl.innerHTML = '<h2>Kartičky</h2><p class="pv-hint">Klikni na kartičku a otoč ji. Šipkami listuješ, když je kartička vybraná.</p>' +
+    '<button type="button" class="pv-card" aria-live="polite"><span class="pv-side"></span><span class="pv-text"></span></button>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ghost" data-a="prev">‹ Předchozí</button><span class="pv-count"></span><button type="button" class="pv-btn ghost" data-a="next">Další ›</button></div>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ok" data-a="know">Umím</button><button type="button" class="pv-btn" data-a="dunno">Ještě ne</button>' +
+    '<button type="button" class="pv-btn ghost" data-a="shuffle">Zamíchat</button><label class="pv-chk"><input type="checkbox" data-a="only"> jen co ještě neumím</label></div>';
+  var card = $(".pv-card", cardsEl), flipped = false;
+  function curDeck(){ var d = onlyUnknown ? deck.filter(function(i){ return !known[i]; }) : deck; return d.length ? d : deck; }
+  function show(){
+    var d = curDeck(); pos = (pos + d.length) % d.length; var c = D.cards[d[pos]];
+    $(".pv-side", card).textContent = flipped ? "Odpověď" : "Otázka";
+    $(".pv-text", card).textContent = flipped ? c[1] : c[0];
+    card.classList.toggle("back", flipped); card.classList.toggle("known", !!known[d[pos]]);
+    var n = Object.keys(known).length;
+    $(".pv-count", cardsEl).textContent = (pos + 1) + " / " + d.length + " · umíš " + n + " z " + D.cards.length;
+  }
+  card.addEventListener("click", function(){ flipped = !flipped; show(); });
+  cardsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if (!b || b.tagName === "INPUT") return;
+    var a = b.dataset.a, d = curDeck();
+    if (a === "prev") pos--; if (a === "next") pos++;
+    if (a === "know") { known[d[pos]] = 1; if (!onlyUnknown) pos++; }
+    if (a === "dunno") { delete known[d[pos]]; pos++; }
+    if (a === "shuffle") { deck = shuffle(deck); pos = 0; }
+    flipped = false; show();
+  });
+  $("input[data-a=only]", cardsEl).addEventListener("change", function(e){ onlyUnknown = e.target.checked; pos = 0; flipped = false; show(); });
+  cardsEl.addEventListener("keydown", function(e){
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); pos++; flipped = false; show(); } else if (e.key === "ArrowLeft") { e.preventDefault(); pos--; flipped = false; show(); }
+  });
+  show();
+
+  // ---------- test ----------
+  var order = D.qs.map(function(q, i){ return i; });
+  function renderTest(){
+    testEl.innerHTML = '<h2>Test</h2><p class="pv-hint">' + D.qs.length + ' otázek z výpisků. U každé můžeš kliknout na Zkontrolovat, nebo dole vyhodnotit vše.</p>' +
+      order.map(function(i, n){
+        var q = D.qs[i], h = '<div class="pv-q" data-i="' + i + '"><div class="pv-qh"><span class="pv-n">' + (n + 1) + '</span></div><div class="pv-stem">' + q.stem + '</div>';
+        if (q.type === "mc") h += '<div class="pv-opts">' + q.opts.map(function(o, k){ return '<label class="pv-opt"><input type="radio" name="pq' + i + '" value="' + k + '"><span>' + o + '</span></label>'; }).join("") + '</div>';
+        if (q.type === "tf") h += '<table class="pv-tf"><tr><th></th><th>ANO</th><th>NE</th></tr>' + q.items.map(function(it, k){
+          return '<tr><td>' + it[0] + '</td><td><input type="radio" name="pq' + i + '_' + k + '" value="1" aria-label="ano"></td><td><input type="radio" name="pq' + i + '_' + k + '" value="0" aria-label="ne"></td></tr>'; }).join("") + '</table>';
+        if (q.type === "open") h += '<label class="pv-fld"><span>' + esc(q.label || "Odpověď") + '</span><input type="text" autocomplete="off" spellcheck="false"></label>';
+        return h + '<div class="pv-row"><button type="button" class="pv-btn chk">Zkontrolovat</button><span class="pv-res" aria-live="polite"></span></div><div class="pv-ex" hidden></div></div>';
+      }).join("") +
+      '<div class="pv-row pv-end"><button type="button" class="pv-btn" data-t="all">Vyhodnotit vše</button><button type="button" class="pv-btn ghost" data-t="again">Zamíchat a znovu</button></div><div class="pv-total" hidden></div>';
+  }
+  function check(box){
+    var i = +box.dataset.i, q = D.qs[i], ok = false, done = true, ans = "";
+    if (q.type === "mc") {
+      var s = box.querySelector("input:checked"); if (!s) done = false; ok = !!s && +s.value === q.ok;
+      box.querySelectorAll(".pv-opt").forEach(function(l, k){ l.classList.toggle("good", k === q.ok); l.classList.toggle("bad", !!s && +s.value === k && k !== q.ok); });
+      ans = q.opts[q.ok];
+    } else if (q.type === "tf") {
+      var r = 0;
+      q.items.forEach(function(it, k){
+        var s = box.querySelector('input[name="pq' + i + '_' + k + '"]:checked'); if (!s) done = false;
+        var good = s && (+s.value === 1) === it[1]; if (good) r++;
+        var tr = box.querySelectorAll(".pv-tf tr")[k + 1]; tr.classList.toggle("good", !!good); tr.classList.toggle("bad", !!s && !good);
+        tr.querySelectorAll("td")[it[1] ? 1 : 2].classList.add("key");
+      });
+      ok = r === q.items.length; ans = q.items.map(function(it){ return it[1] ? "ANO" : "NE"; }).join(", ");
+    } else {
+      var inp = box.querySelector("input"), v = inp.value.trim(); if (!v) done = false;
+      ok = !!v && q.ok.some(function(a){ return norm(a) === norm(v); });
+      inp.classList.toggle("good", ok); inp.classList.toggle("bad", !ok && !!v); ans = q.ok[0];
+    }
+    var res = box.querySelector(".pv-res"); res.textContent = ok ? "Správně" : done ? "Špatně" : "Nevyplněno"; res.className = "pv-res " + (ok ? "good" : "bad");
+    var ex = box.querySelector(".pv-ex"); ex.innerHTML = "<b>Správně:</b> " + ans + (q.why ? '<div class="pv-why">' + q.why + "</div>" : ""); ex.hidden = false;
+    return ok;
+  }
+  testEl.addEventListener("click", function(e){
+    var b = e.target.closest(".chk"); if (b) { check(b.closest(".pv-q")); return; }
+    var t = e.target.closest("[data-t]"); if (!t) return;
+    if (t.dataset.t === "again") { order = shuffle(order); renderTest(); if (window.__hubScrollTo) window.__hubScrollTo(testEl); return; }
+    var got = 0, boxes = testEl.querySelectorAll(".pv-q"); boxes.forEach(function(x){ if (check(x)) got++; });
+    var pct = Math.round(got / boxes.length * 100), tot = $(".pv-total", testEl);
+    tot.innerHTML = "<b>" + got + " / " + boxes.length + " správně (" + pct + " %)</b> " + (pct >= 85 ? "Výborně!" : pct >= 60 ? "Dobré, projdi si chyby." : "Vrať se k výpiskům a kartičkám a zkus to znovu.");
+    tot.hidden = false; tot.scrollIntoView({block: "nearest"});
+  });
+  renderTest();
+})();
+</script>
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--grid:#e8eae4;--accent:#8a3b8f;--accent-soft:#f3e4f3}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#d38ad8;--accent-soft:#33203a;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#d38ad8;--accent-soft:#33203a;color-scheme:dark}</style>
+
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Proč je Werther typický hrdina preromantismu (Sturm und Drang)?", "need": [["řídí se citem", ["cit"]], ["cit staví nad rozum", ["rozum"]], ["je citlivý k přírodě", ["prirod"]], ["nezapadá do společnosti", ["spolecnost", "jedinec", "vzpour", "slecht"]]], "model": "Werther se řídí citem, ne rozumem, miluje přírodu a nezapadá do společnosti (např. na večírku u hraběte). Nakonec ho nešťastná láska dovede k sebevraždě. To jsou typické znaky preromantismu."}, {"q": "Jak se mění Wertherova četba a co tím autor ukazuje?", "need": [["na začátku čte Homéra", ["homer"]], ["později čte Ossiana", ["ossian"]], ["ukazuje změnu jeho nálady (štěstí → zoufalství)", ["smut", "nalad", "zoufal", "stav", "dusev"]]], "model": "Dokud je šťastný, čte klidného Homéra. Když se mu hroutí svět, čte smutné zpěvy Ossiana. Četba tak ukazuje, jak se mění jeho duševní stav."}, {"q": "Co je Wertherův efekt?", "need": [["lidé napodobují", ["napodob"]], ["sebevraždu (postavy nebo známé osoby)", ["sebevra"]]], "model": "Wertherův efekt je napodobování sebevraždy po vzoru postavy nebo známé osoby. Po vydání knihy se někteří mladí muži zabili jako Werther."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

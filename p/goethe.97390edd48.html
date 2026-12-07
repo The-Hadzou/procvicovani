@@ -1,0 +1,1203 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Goethe a publicistika</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: jeden úzký sloupec jako list ve školním sešitě; nahoře postup testu, kartou je jen aktuální otázka.
+   Akcent je fialový školní inkoust, kontext otázky je podtržený zvýrazňovačem a ukázky vypadají jako novinové výstřižky. */
+:root {
+  --paper: #f0eff5;
+  --sheet: #ffffff;
+  --ink: #1d1a2c;
+  --ink-soft: #5b5670;
+  --rule: #d8d5e4;
+  --inkoust: #4433a6;
+  --inkoust-hover: #36288a;
+  --on-inkoust: #ffffff;
+  --marker: #e4f28a;
+  --clip: #f6f5f0;
+  --clip-rule: #b3aec6;
+  --focus: #a1780a;
+  --good: #1f7a47;
+  --good-bg: #e2f2e8;
+  --bad: #b0352e;
+  --bad-bg: #fae6e3;
+  --shadow: 0 1px 2px rgba(29, 26, 44, .06), 0 10px 28px rgba(29, 26, 44, .07);
+  --f-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --f-ui: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13121c; --sheet: #1b1a27; --ink: #eceaf5; --ink-soft: #a6a1bc; --rule: #312e45;
+    --inkoust: #ada1f2; --inkoust-hover: #c3baf6; --on-inkoust: #16122b;
+    --marker: #45501a; --clip: #22212e; --clip-rule: #4f4b68; --focus: #e2c25b;
+    --good: #72d39f; --good-bg: #16301f; --bad: #f2928a; --bad-bg: #3b1d1a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #13121c; --sheet: #1b1a27; --ink: #eceaf5; --ink-soft: #a6a1bc; --rule: #312e45;
+  --inkoust: #ada1f2; --inkoust-hover: #c3baf6; --on-inkoust: #16122b;
+  --marker: #45501a; --clip: #22212e; --clip-rule: #4f4b68; --focus: #e2c25b;
+  --good: #72d39f; --good-bg: #16301f; --bad: #f2928a; --bad-bg: #3b1d1a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+section { display: flex; flex-direction: column; gap: 22px; }
+p { margin: 0; }
+a { color: var(--inkoust); }
+
+.eyebrow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.2rem, 8vw, 3.2rem); line-height: 1.02; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 em { font-weight: 400; color: var(--inkoust); }
+h2.h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; margin: 6px 0 0; }
+.lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; }
+.title-block { display: flex; flex-direction: column; gap: 10px; }
+
+fieldset.group { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+.chip-groups { display: grid; gap: 14px; }
+.chip-group { display: flex; flex-direction: column; gap: 8px; }
+.grp { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 .95rem var(--f-ui); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.chip .n { font-family: var(--f-mono); font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--inkoust); }
+.chip[aria-pressed="true"] { border-color: var(--inkoust); background: var(--inkoust); color: var(--on-inkoust); }
+.chip[aria-pressed="true"] .n { color: var(--on-inkoust); }
+.check { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--inkoust); }
+
+.btn { font: 600 1rem var(--f-ui); border-radius: 10px; padding: 12px 20px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--inkoust); color: var(--on-inkoust); }
+.btn-primary:hover:not(:disabled) { background: var(--inkoust-hover); }
+.btn-ghost { background: transparent; color: var(--inkoust); border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--inkoust); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.best { font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.status { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--inkoust); transition: width .25s ease; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); padding: clamp(18px, 4vw, 28px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tag { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--inkoust); }
+.ctx { font-family: var(--f-display); font-style: italic; font-size: .95rem; color: var(--ink); background: var(--marker); padding: 1px 8px; border-radius: 3px; }
+.clip { margin: 0; background: var(--clip); border: 1.5px dashed var(--clip-rule); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.clip .lbl { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.clip p { font-family: var(--f-display); font-size: 1.08rem; line-height: 1.5; color: var(--ink); max-width: 62ch; }
+.question { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.3rem, 3.8vw, 1.6rem); line-height: 1.3; margin: 0; text-wrap: balance; }
+.options { display: grid; gap: 10px; }
+.opt { width: 100%; text-align: left; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); color: var(--ink); font: 400 1rem/1.4 var(--f-ui); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--inkoust); }
+.opt .k { font-family: var(--f-mono); font-size: .85rem; width: 2rem; height: 2rem; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--ink-soft); }
+.opt:disabled { cursor: default; }
+.opt.is-right { border-color: var(--good); background: var(--good-bg); }
+.opt.is-right .k { background: var(--good); border-color: var(--good); color: var(--sheet); }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.is-wrong .k { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.opt.is-dim { opacity: .55; }
+.feedback { display: flex; flex-direction: column; gap: 6px; }
+.pill { align-self: flex-start; font: 600 .8rem var(--f-ui); letter-spacing: .03em; padding: 3px 10px; border-radius: 999px; }
+.feedback.ok .pill { background: var(--good-bg); color: var(--good); }
+.feedback.no .pill { background: var(--bad-bg); color: var(--bad); }
+.feedback p { color: var(--ink); max-width: 62ch; }
+.hint { font-size: .85rem; color: var(--ink-soft); }
+
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.big { font-family: var(--f-display); font-weight: 600; font-size: clamp(3rem, 13vw, 4.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.grade-box { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 240px; }
+.grade { font-weight: 600; font-size: 1.1rem; }
+.breakdown { display: grid; gap: 10px; }
+.breakdown .grp { margin-top: 6px; }
+.row { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 3.5rem; gap: 12px; align-items: center; }
+.row .name { font-size: .95rem; }
+.track { height: 8px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--inkoust); }
+.val { font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.mistakes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.mistake { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mistake .q { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.mistake .yours { color: var(--bad); }
+.mistake .right { color: var(--good); }
+.mistake .why { color: var(--ink-soft); font-size: .95rem; }
+.allgood { color: var(--good); font-weight: 600; }
+.foot { margin-top: 36px; font-size: .85rem; color: var(--ink-soft); max-width: 62ch; }
+
+@media (max-width: 480px) {
+  .row { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3.2rem; }
+  .actions .btn { flex: 1 1 100%; }
+  #btn-next, #btn-retry { order: -1; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar > span { transition: none; }
+}
+</style>
+
+<main class="wrap">
+  <section id="start" aria-labelledby="t-start">
+    <div class="title-block">
+      <p class="eyebrow">Literatura a sloh</p>
+      <h1 id="t-start">Goethe <em>a</em> publicistika</h1>
+      <p class="lead">50 otázek o životě a díle J. W. Goetha včetně Fausta a o publicistickém stylu: jeho funkcích, jazyku a útvarech. Po každé odpovědi hned uvidíš, jestli je správně a proč.</p>
+    </div>
+    <fieldset class="group">
+      <legend>Co chceš procvičit</legend>
+      <div class="chip-groups" id="chips"></div>
+    </fieldset>
+    <label class="check" for="shuffle"><input type="checkbox" id="shuffle" checked> Zamíchat pořadí otázek</label>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-start" type="button">Začít test</button>
+      <p class="best" id="best" hidden></p>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="status"><span id="st-pos">Otázka 1 / 50</span><span id="st-score">Správně 0</span></div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <article class="sheet">
+      <div class="meta"><span class="tag" id="q-sec"></span><span class="ctx" id="q-ctx" hidden></span></div>
+      <blockquote class="clip" id="q-clip" hidden></blockquote>
+      <h2 class="question" id="q-text"></h2>
+      <div class="options" id="q-opts" role="group" aria-labelledby="q-text"></div>
+      <div class="feedback" id="q-fb" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-quit" type="button">Ukončit a vyhodnotit</button>
+        <button class="btn btn-primary" id="btn-next" type="button" hidden>Další otázka</button>
+      </div>
+    </article>
+    <p class="hint">Klávesy: 1–4 vybere odpověď, Enter pokračuje.</p>
+  </section>
+
+  <section id="result" hidden>
+    <p class="eyebrow">Výsledek testu</p>
+    <div class="score">
+      <p class="big" id="r-score">0 / 0</p>
+      <div class="grade-box">
+        <p class="grade" id="r-grade"></p>
+        <p class="lead" id="r-msg"></p>
+      </div>
+    </div>
+    <h2 class="h2">Podle témat</h2>
+    <div class="breakdown" id="r-break"></div>
+    <h2 class="h2" id="r-mis-h">Chyby k zopakování</h2>
+    <ol class="mistakes" id="r-mis"></ol>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-retry" type="button">Procvičit chyby</button>
+      <button class="btn btn-ghost" id="btn-new" type="button">Nový test</button>
+    </div>
+  </section>
+
+  <p class="foot">Otázky vycházejí z běžného středoškolského učiva. Učebnice se liší v tom, kam řadí reportáž, glosu nebo interview, proto se test na jejich zařazení do skupin neptá. Samotný román si procvičíš v testu z Werthera.</p>
+</main>
+
+<script>
+(function () {
+  var SECTIONS = [
+    { key: 'zivot', label: 'Život', grp: 'Goethe' },
+    { key: 'dila', label: 'Díla', grp: 'Goethe' },
+    { key: 'faust', label: 'Faust', grp: 'Goethe' },
+    { key: 'styl', label: 'Styl a jazyk', grp: 'Publicistika' },
+    { key: 'utvary', label: 'Útvary', grp: 'Publicistika' }
+  ];
+  var GROUPS = ['Goethe', 'Publicistika'];
+
+  /* s = téma, d = kontext (originální název, díl Fausta), x = ukázka textu, q = otázka, a = správně, w = špatně, e = vysvětlení */
+  var Q = [
+    { s: 'zivot', d: null, q: 'Kde se Johann Wolfgang Goethe narodil?', a: 've Frankfurtu', w: ['ve Výmaru', 'v Lipsku', 've Štrasburku'], e: 'Narodil se 28. srpna 1749 ve Frankfurtu nad Mohanem v zámožné měšťanské rodině. Ve Výmaru prožil přes padesát let a také tam zemřel, v Lipsku a ve Štrasburku studoval.' },
+    { s: 'zivot', d: null, q: 'Ve kterých letech Goethe žil?', a: '1749–1832', w: ['1759–1805', '1724–1803', '1770–1827'], e: 'Zemřel 22. března 1832 ve Výmaru ve věku 82 let. Ostatní data patří Schillerovi (1759–1805), Klopstockovi (1724–1803) a Beethovenovi (1770–1827).' },
+    { s: 'zivot', d: null, q: 'Co Goethe vystudoval?', a: 'práva v Lipsku a ve Štrasburku', w: ['medicínu v Praze a ve Vídni', 'teologii v Jeně', 'filozofii v Göttingenu a v Halle'], e: 'Na přání otce studoval práva, nejdřív v Lipsku (1765–1768), pak ve Štrasburku, kde studia roku 1771 dokončil. Krátce potom působil jako advokát ve Frankfurtu a ve Wetzlaru.' },
+    { s: 'zivot', d: null, q: 'Kdo Goetha ve Štrasburku přivedl k Shakespearovi, Ossianovi a lidové poezii?', a: 'Johann Gottfried Herder', w: ['Friedrich Schiller', 'Johann Peter Eckermann', 'vévoda Karel August Sasko-Výmarský'], e: 'Setkání s Herderem roku 1770 Goetha nasměrovalo k hnutí Sturm und Drang (Bouře a vzdor). Se Schillerem se sblížil až v roce 1794.' },
+    { s: 'zivot', d: null, q: 'Proč Goethe roku 1775 přesídlil do Výmaru?', a: 'pozval ho mladý vévoda Karel August', w: ['získal místo profesora na univerzitě', 'oženil se tam s Charlotte Buffovou', 'utekl z Frankfurtu před válkou'], e: 'Stal se vévodovým přítelem a rádcem a ve Výmaru zůstal až do smrti. Charlotte Buffová, předloha Lotty z Werthera, se provdala za Johanna Kestnera.' },
+    { s: 'zivot', d: null, q: 'Čím se Goethe ve Výmaru zabýval vedle psaní?', a: 'byl úředníkem a ministrem vévodství', w: ['byl dvorním lékařem vévodské rodiny', 'učil latinu a řečtinu na gymnáziu', 'velel vévodovu vojsku ve válkách'], e: 'Od roku 1776 zasedal v tajné radě, vedl komise pro doly, silnice a vojenské záležitosti a nějaký čas spravoval i finance. Roku 1782 byl povýšen do šlechtického stavu („von Goethe“) a od roku 1791 řídil výmarské divadlo.' },
+    { s: 'zivot', d: null, q: 'Kam se Goethe v letech 1786–1788 vydal na cestu, která změnila jeho tvorbu?', a: 'do Itálie', w: ['do Anglie', 'do Ruska', 'do Švédska'], e: 'Vyrazil tajně a pod cizím jménem, brzy ráno z Karlových Varů. Zážitky popsal v Italské cestě; antické umění ho přivedlo k výmarské klasice.' },
+    { s: 'zivot', d: null, q: 'S kým Goetha od roku 1794 až do roku 1805 pojilo blízké přátelství a spolupráce?', a: 's Friedrichem Schillerem', w: ['s Johannem Peterem Eckermannem', 's Ludwigem van Beethovenem', 's Gottholdem Ephraimem Lessingem'], e: 'Spolu vytvořili výmarskou klasiku. Schiller Goetha povzbudil, aby se vrátil k Faustovi, a roku 1797 oba psali balady. Přátelství ukončila až Schillerova smrt.' },
+    { s: 'zivot', d: null, q: 'Kdo byla Christiane Vulpiusová?', a: 'Goethova družka a později manželka', w: ['dvorní dáma, které Goethe psal stovky dopisů', 'předloha Lotty z Utrpení mladého Werthera', 'Goethova sestra, které věnoval Fausta'], e: 'Žili spolu od roku 1788 a vzali se 19. října 1806. Měli syna Augusta. Dvorní dámou, které Goethe psal stovky dopisů, byla Charlotte von Steinová.' },
+    { s: 'zivot', d: null, q: 'Která pozdní láska z Mariánských Lázní inspirovala Goethovu Mariánskolázeňskou elegii (1823)?', a: 'Ulrike von Levetzow', w: ['Charlotte Buffová', 'Friederike Brionová', 'Charlotte von Steinová'], e: 'Do sedmnáctileté Ulriky se dvaasedmdesátiletý Goethe zamiloval roku 1821. O ruku ji požádal přes velkovévodu Karla Augusta, ale odmítla. Elegii psal v kočáře cestou z Chebu do Výmaru a do Čech už se nevrátil.' },
+
+    { s: 'dila', d: null, q: 'Které Goethovo drama o rytíři se železnou rukou (1773) proslavilo hnutí Sturm und Drang?', a: 'Götz von Berlichingen', w: ['Egmont', 'Torquato Tasso', 'Ifigenie na Tauridě'], e: 'Hrdinou je rytíř z doby selských válek, který bojuje za svobodu a spravedlnost. Hra je psaná volně podle vzoru Shakespeara, bez klasických pravidel.' },
+    { s: 'dila', d: 'Die Leiden des jungen Werthers · 1774', q: 'Jaký žánr je Utrpení mladého Werthera?', a: 'epistolární román (román v dopisech)', w: ['veršovaná tragédie o pěti dějstvích', 'historický román z doby selských válek', 'vývojový (výchovný) román'], e: 'Kniha se skládá hlavně z Wertherových dopisů příteli Vilémovi a je vrcholem hnutí Sturm und Drang. Podrobně ji procvičíš v testu z Werthera.' },
+    { s: 'dila', d: 'Egmont · 1788', q: 'O čem je drama Egmont?', a: 'o nizozemském hraběti, který se vzepře Španělům a je popraven', w: ['o italském básníkovi, který se nedokáže sžít s dvorem ve Ferraře', 'o řecké kněžce, která v cizí zemi touží vrátit se domů', 'o rytíři, který se v době selských válek postaví knížatům'], e: 'Hrabě Egmont zemře z rozkazu španělského vévody z Alby. K dramatu složil Ludwig van Beethoven hudbu se slavnou předehrou.' },
+    { s: 'dila', d: null, q: 'Které Goethovo drama zpracovává antický námět a oslavuje lidskost (humanitu)?', a: 'Ifigenie na Tauridě', w: ['Götz von Berlichingen', 'Egmont', 'Torquato Tasso'], e: 'Ifigenie dosáhne smíru pravdou a lidskostí, ne lstí ani násilím. Veršovanou podobu Goethe dokončil během italské cesty a vydal roku 1787.' },
+    { s: 'dila', d: 'Torquato Tasso · 1790', q: 'Kdo je hlavní postavou dramatu Torquato Tasso?', a: 'italský renesanční básník', w: ['nizozemský hrabě v boji proti Španělům', 'německý rytíř ze selských válek', 'řecký hrdina Orestés'], e: 'Tasso žije na dvoře vévody ve Ferraře a hra řeší střet citlivého umělce s dvorskou společností. Toto téma Goethe dobře znal z vlastního života ve Výmaru.' },
+    { s: 'dila', d: 'Wilhelm Meisters Lehrjahre · 1795–1796', q: 'Jaký typ románu jsou Učňovská léta Viléma Meistera?', a: 'vývojový (výchovný) román', w: ['epistolární román (v dopisech)', 'historický román', 'veršovaný román (epos)'], e: 'Sledují, jak mladý Vilém, okouzlený divadlem, postupně dozrává. Kniha se stala vzorem německého vývojového románu (Bildungsroman).' },
+    { s: 'dila', d: 'Die Wahlverwandtschaften · 1809', q: 'Odkud pochází název románu Spříznění volbou?', a: 'z chemie: látky se slučují s jinými', w: ['z astronomie: planety se navzájem přitahují', 'z práva: manželství jako smlouva dvou rodin', 'z botaniky: křížení příbuzných rostlin'], e: 'V chemii se tak říkalo tomu, když se látky rozpojí a spojí s jinými. Román o manželích Eduardovi a Charlottě, kteří se zamilují do jiných lidí, přenáší tento pojem na lidské vztahy.' },
+    { s: 'dila', d: null, q: 'Jak se jmenuje Goethova balada o otci, který v noci veze na koni nemocného syna, a dítě cestou zemře?', a: 'Král duchů (Erlkönig)', w: ['Čarodějův učeň (Der Zauberlehrling)', 'Korintská nevěsta (Die Braut von Korinth)', 'Bůh a bajadéra (Der Gott und die Bajadere)'], e: 'Báseň z roku 1782 zhudebnil Franz Schubert. Čarodějův učeň, Korintská nevěsta i Bůh a bajadéra vznikly roku 1797, v „roce balad“, kdy balady psal i Schiller.' },
+    { s: 'dila', d: null, q: 'Jak se jmenuje Goethův vlastní životopis?', a: 'Báseň a pravda', w: ['Italská cesta', 'Rozhovory s Goethem', 'Západovýchodní díván'], e: 'Vycházel v letech 1811–1833 a líčí autorovo mládí. Rozhovory s Goethem sepsal jeho tajemník Johann Peter Eckermann, Italská cesta je cestopis a Západovýchodní díván sbírka básní.' },
+    { s: 'dila', d: 'West-östlicher Divan · 1819', q: 'Čím se Goethe inspiroval ve sbírce Západovýchodní díván?', a: 'perskou poezií, hlavně Háfizem', w: ['starořeckou lyrikou, hlavně Sapfó', 'skotskými lidovými baladami', 'středověkými písněmi minnesängrů'], e: 'Sbírka propojuje kulturu Západu a Východu. Goethe ji začal psát, když si přečetl Háfizovy básně v německém překladu.' },
+    { s: 'dila', d: 'Zur Farbenlehre · 1810', q: 'S kým Goethe polemizoval ve spisu Teorie barev?', a: 's Isaacem Newtonem', w: ['s Galileem Galileim', 's Mikulášem Koperníkem', 's Charlesem Darwinem'], e: 'Goethe odmítal Newtonovo fyzikální vysvětlení barev a zkoumal hlavně to, jak barvy vnímá oko. Jako přírodovědec také roku 1784 popsal u člověka mezičelistní kost.' },
+    { s: 'dila', d: null, q: 'Jak se jmenuje směr, který Goethe a Schiller rozvíjeli ve Výmaru podle antických vzorů?', a: 'výmarská klasika', w: ['Sturm und Drang', 'jenský romantismus', 'Mladé Německo'], e: 'Po bouřlivém mládí a italské cestě se Goethe obrátil k harmonii, řádu a míře antiky. K výmarské klasice patří Ifigenie na Tauridě, Torquato Tasso nebo Heřman a Dorota.' },
+
+    { s: 'faust', d: null, q: 'Jak dlouho Goethe na Faustovi pracoval?', a: 's přestávkami přes 60 let', w: ['jen čtyři týdny', 'dva roky během italské cesty', 'deset let ve stáří'], e: 'První verze (Prafaust) vznikala v letech 1772–1775, 1. díl vyšel roku 1808 a 2. díl Goethe dokončil v roce 1831, několik měsíců před smrtí. Vyšel až po autorově smrti.' },
+    { s: 'faust', d: null, q: 'Z čeho Goethe při psaní Fausta vycházel?', a: 'z lidové pověsti o učenci, který upsal duši ďáblu', w: ['z antického mýtu o Prométheovi, který ukradl oheň', 'z Homérova eposu o bloudění Odyssea', 'ze skutečného soudního případu ve Wetzlaru'], e: 'Doktor Faust skutečně žil v 16. století a jeho příběh vyšel roku 1587 jako lidová kniha; zpracoval ho i Christopher Marlowe. Příběh Markétky si ale Goethe vymyslel sám.' },
+    { s: 'faust', d: 'Faust I', q: 'O co se v Prologu v nebi sázejí Pán a Mefistofeles?', a: 'zda Mefisto svede Fausta z pravé cesty', w: ['kdo z nich nakonec získá Markétčinu duši', 'zda Faust objeví kámen mudrců a věčný život', 'kdo z nich vyhraje císařovu válku'], e: 'Pán Mefistofelovi pokus dovolí, protože člověk bloudí, dokud o něco usiluje. Faust je pro něj učenec, který neúnavně touží po poznání.' },
+    { s: 'faust', d: 'Faust I', q: 'V jaké podobě se Mefistofeles poprvé přidá k Faustovi?', a: 'jako černý pudl', w: ['jako havran', 'jako černá kočka', 'jako had'], e: 'Pudl Fausta doprovodí z velikonoční procházky domů a v pracovně se promění v Mefista oblečeného jako potulný student.' },
+    { s: 'faust', d: 'Faust I', q: 'Na čem se Faust a Mefistofeles dohodnou ve smlouvě podepsané krví?', a: 'až Faust bude chtít nějakou chvíli zastavit, propadne Mefistovi', w: ['Mefisto mu dá na sedm let mládí a pak si Fausta odvede do pekla', 'Mefisto mu prozradí, jak vyrobit zlato, a Faust mu za to dá Markétku', 'Faust bude Mefistovi sloužit, dokud nenajde kámen mudrců'], e: 'Mefisto bude Faustovi na zemi sloužit. Jakmile mu ale dopřeje chvíli tak dokonalou, že jí Faust řekne „Postůj, jsi tak krásná!“, Faust zemře a bude sloužit Mefistovi. V originále: „Verweile doch! du bist so schön!“' },
+    { s: 'faust', d: 'Faust I', q: 'Jak končí tragédie Markétky v 1. dílu?', a: 'odmítne s Faustem utéct z vězení a je spasena', w: ['uteče s Faustem a Mefistem a vezmou se v Itálii', 'na Valpuržině noci se z ní stane čarodějnice', 'odejde do kláštera a na Fausta zapomene'], e: 'Prostá dívka svedená Faustem zavinila smrt matky (uspávací nápoj), Faust zabil jejího bratra Valentina a ona utopila své dítě. Mefisto řekne „Je souzena!“, hlas z nebe odpoví „Je spasena!“' },
+    { s: 'faust', d: 'Faust II', q: 'S kým má Faust ve 2. dílu syna Euforiona?', a: 's Helenou Trojskou', w: ['s Markétkou', 'se sousedkou Martou', 's císařovou dcerou'], e: 'Euforion je krásný a divoký; jako Íkaros se vznese příliš vysoko, zřítí se a zemře. Helena pak odejde zpět do podsvětí.' },
+    { s: 'faust', d: 'Faust II', q: 'Jak 2. díl Fausta končí?', a: 'Faust zemře, ale jeho duše je spasena', w: ['Faust propadne Mefistovi a skončí v pekle', 'Faust se znovu omladí a vrátí se k Markétce', 'Mefisto činí pokání a stane se andělem'], e: 'Slepý stařec (oslepila ho Starost) sní o svobodné zemi vydobyté na moři a v té chvíli umírá. Pán vyhrál sázku, protože Faust nikdy nepřestal usilovat; přimluví se za něj i Markétka. Hra končí oslavou „věčného ženství“, které člověka táhne vzhůru.' },
+
+    { s: 'styl', d: null, q: 'Jaká je hlavní funkce publicistického stylu?', a: 'informovat a zároveň získávat pro určitý názor', w: ['přesně předávat odborné poznatky v daném oboru', 'vyvolat ve čtenáři estetický, umělecký zážitek', 'úředně upravovat vztahy občanů a institucí'], e: 'Publicistika informuje, vzdělává i baví, ale hlavně ovlivňuje veřejné mínění (funkce získávací, přesvědčovací). Ostatní možnosti popisují styl odborný, umělecký a administrativní.' },
+    { s: 'styl', d: null, q: 'Které požadavky klademe na publicistický text?', a: 'aktuálnost, stručnost, srozumitelnost, působivost', w: ['nadčasovost, obřadnost a co nejvíc archaismů', 'odbornost, úplnost a hustota odborných termínů', 'citovost, nářeční výrazy a volné, rozvláčné vyprávění'], e: 'Text má být aktuální a pravdivý, srozumitelný širokému publiku, úsporný a má čtenáře zaujmout. Proto novináři střídají ustálené výrazy s neotřelými.' },
+    { s: 'styl', d: null, q: 'Co znamená, že je zpráva napsaná podle obrácené pyramidy?', a: 'nejdůležitější informace jsou hned na začátku', w: ['text pomalu graduje a hlavní sdělení je až na konci', 'události jdou přísně od nejstarší po nejnovější', 'každý odstavec začíná otázkou a končí odpovědí'], e: 'Úvod odpoví na otázky kdo, co, kde a kdy (popř. jak a proč). Redakce pak může zprávu zkrátit od konce, aniž by zmizelo to podstatné.' },
+    { s: 'styl', d: null, q: 'Jak se nazývá krátký zvýrazněný odstavec pod titulkem, který shrnuje obsah článku?', a: 'perex', w: ['tiráž', 'rubrika', 'mezititulek'], e: 'Perex bývá vysázen tučně a má čtenáře v několika větách navnadit ke čtení. Tiráž obsahuje údaje o vydavateli a tisku, rubrika je stálá část novin (např. Sport) a mezititulek člení delší text.' },
+    { s: 'styl', d: null, x: 'Jednání proběhla v přátelské a konstruktivní atmosféře a obě strany vyjádřily vůli k další spolupráci.', q: 'Jak se nazývají otřelé, stále opakované obraty, jaké vidíš v ukázce?', a: 'klišé', w: ['aktualizace', 'archaismy', 'neologismy'], e: 'Ustálené novinářské výrazy usnadňují rychlé čtení, tomu se říká automatizace. Když se ale opakují příliš často, zevšední a stanou se z nich prázdné fráze a klišé.' },
+    { s: 'styl', d: null, x: 'Dopravní infarkt ochromil centrum Brna.', q: 'Jaký jazykový prostředek ukazuje tento titulek?', a: 'aktualizaci: nezvyklé, obrazné vyjádření', w: ['automatizaci: ustálený, neutrální a běžný výraz', 'odborný termín z lékařství, užitý přesně', 'nespisovné slovo z hovorové češtiny'], e: '„Dopravní infarkt“ přenáší pojem z medicíny na dopravní zácpu. Aktualizace text oživuje, časem se ale může ohrát a sama zevšednět.' },
+    { s: 'styl', d: null, q: 'Co jsou publicismy?', a: 'obraty typické pro jazyk novin', w: ['cizí slova převzatá hlavně z angličtiny', 'zastaralá slova z novin 19. století', 'nářeční a slangová slova z běžné mluvy'], e: 'Například „zdroje blízké vládě“, „podle nepotvrzených informací“ nebo „jednání skončila bez výsledku“. Když se publicismy opakují příliš často, stávají se z nich klišé.' },
+    { s: 'styl', d: null, q: 'Jaký má být novinový titulek?', a: 'stručný, výstižný a poutavý', w: ['co nejdelší, aby shrnul celý článek', 'vždy formulovaný jako otázka', 'psaný odborným jazykem s termíny'], e: 'Titulek má zaujmout a naznačit obsah, ale nesmí čtenáře klamat. Často jde o jmennou (neslovesnou) větu, např. „Rekordní sucho na jižní Moravě“, nebo o větu v přítomném čase.' },
+    { s: 'styl', d: null, x: '…Radnice slibuje, že se oprava mostu brzy rozjede. Jenže právě tady začínají potíže.\nPotíže, o kterých se na radnici mluví už třetí rok, mají jediné jméno: peníze.', q: 'Jak se nazývá spojení odstavců, které vidíš v ukázce?', a: 'odstavcový háček', w: ['obrácená pyramida', 'pointa', 'perex'], e: 'Konec jednoho odstavce se opakuje nebo rozvíjí na začátku dalšího, takže čtenář plynule pokračuje ve čtení.' },
+    { s: 'styl', d: null, q: 'Čím se zpravodajství liší od názorové (analytické) publicistiky?', a: 'zpráva podává fakta, analytické útvary je hodnotí', w: ['zpráva je vždy delší a podrobnější než komentář', 'zpráva se píše v ich-formě a s citovými výrazy', 'analytické útvary nesmějí uvádět žádná čísla ani fakta'], e: 'Zpráva má být objektivní, vyvážená a ověřená. Komentář, úvodník nebo recenze naopak přinášejí autorův výklad a hodnocení.' },
+
+    { s: 'utvary', d: null, x: 'Jihlava – Hasiči v neděli večer likvidovali požár skladu na okraji města. Nikdo nebyl zraněn, škodu odhadli na dva miliony korun. Příčinu požáru vyšetřuje policie.', q: 'O jaký útvar jde v ukázce?', a: 'zpráva', w: ['oznámení', 'komentář', 'fejeton'], e: 'Věcně a stručně informuje o události, která se už stala, a odpovídá na otázky kdo, co, kde a kdy. Oznámení by naopak informovalo o něčem, co teprve bude (např. pozvánka).' },
+    { s: 'utvary', d: null, q: 'Který útvar vyjadřuje oficiální stanovisko redakce k nejdůležitější události, bývá na první straně a často používá 1. osobu množného čísla?', a: 'úvodník', w: ['sloupek', 'glosa', 'recenze'], e: 'Úvodník patří k analytickým (úvahovým) útvarům. Sloupek také bývá na první straně, ale je to vtipná osobní úvaha jednoho autora.' },
+    { s: 'utvary', d: null, q: 'Ve kterém útvaru autor vysvětluje souvislosti aktuální události a otevřeně obhajuje svůj názor?', a: 'komentář', w: ['zpráva', 'oznámení', 'inzerát'], e: 'Komentář je subjektivní a argumentuje, často s řečnickými otázkami. Spolu s úvodníkem, recenzí a kritikou patří k analytickým útvarům.' },
+    { s: 'utvary', d: null, q: 'Co je recenze?', a: 'zhodnocení nového díla, např. knihy nebo filmu', w: ['rozhovor se známou osobností, např. herečkou', 'zpráva o průběhu a výsledku sportovního utkání', 'krátká kritická poznámka k výroku politika'], e: 'Recenze dílo stručně představí a ohodnotí jeho klady i nedostatky. Hlubší a podrobnější rozbor se nazývá kritika.' },
+    { s: 'utvary', d: null, q: 'Který útvar zpracovává drobné téma všedního dne s humorem, nadsázkou nebo ironií, končí pointou a dříve vycházel „pod čarou“?', a: 'fejeton', w: ['úvodník', 'zpráva', 'komentář'], e: 'Mistrem českého fejetonu byl Jan Neruda (např. Kam s ním?). Fejeton stojí na pomezí publicistiky a umělecké literatury a patří k beletristickým útvarům.' },
+    { s: 'utvary', d: null, q: 'Jak se nazývá krátká vtipná úvaha na aktuální téma, která se vejde do jednoho novinového sloupce?', a: 'sloupek', w: ['reportáž', 'interview', 'oznámení'], e: 'Sloupek proslavili ve 20. a 30. letech 20. století v Lidových novinách Karel Čapek, Karel Poláček a Eduard Bass.' },
+    { s: 'utvary', d: null, q: 'Který útvar vychází z toho, co autor sám viděl a zažil na místě události, je živý a konkrétní a stojí na pomezí zpravodajství a umělecké literatury?', a: 'reportáž', w: ['komentář', 'oznámení', 'recenze'], e: 'Reportér je očitým svědkem a píše tak, aby čtenář měl pocit, že je u toho. Slavným reportérem byl pražský rodák Egon Erwin Kisch, „zuřivý reportér“.' },
+    { s: 'utvary', d: null, q: 'Jak se nazývá písemně zpracovaný rozhovor se známou osobností?', a: 'interview', w: ['črta', 'glosa', 'referát'], e: 'Má úvod (představení osobnosti), vlastní rozhovor v podobě otázek a odpovědí a závěr. Otázky mají být věcné a konkrétní.' },
+    { s: 'utvary', d: null, q: 'Co je glosa?', a: 'krátká kritická poznámka k aktuálnímu jevu', w: ['obsáhlý rozbor nového vědeckého díla', 'oficiální stanovisko celé redakce listu', 'pozvánka na chystanou kulturní akci ve městě'], e: 'Glosa reaguje na jediný konkrétní jev, bývá stručná, vtipná a často ironická.' },
+    { s: 'utvary', d: null, q: 'Které útvary patří mezi analytické (úvahové)?', a: 'úvodník, komentář, recenze', w: ['zpráva, oznámení, inzerát', 'fejeton, sloupek, causerie', 'záhlaví, rubrika, tiráž'], e: 'Analytické útvary rozebírají a hodnotí; patří k nim i kritika. Zpráva a oznámení jsou zpravodajské útvary, fejeton, sloupek a causerie beletristické. Záhlaví, rubrika a tiráž nejsou útvary, ale stálé části novin.' }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var BEST_KEY = 'goethe-publicistika-best';
+  var selected = SECTIONS.map(function (s) { return s.key; });
+  var run = null;
+  var view = 'start';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function loadBest() { try { var v = localStorage.getItem(BEST_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, JSON.stringify(v)); } catch (e) { /* bez úložiště se jen nic neuloží */ } }
+  function sec(key) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === key) return SECTIONS[i]; return null; }
+  function label(key) { var s = sec(key); return s ? s.label : ''; }
+  function tagText(key) { var s = sec(key); return s ? s.grp + ' · ' + s.label : ''; }
+  function isSel(key) { return selected.indexOf(key) !== -1; }
+  function count(key) { return Q.filter(function (q) { return q.s === key; }).length; }
+  function plural(n) { if (n === 1) return 'otázka'; if (n >= 2 && n <= 4) return 'otázky'; return 'otázek'; }
+  function grade(p) {
+    if (p >= 0.9) return [1, 'výborně'];
+    if (p >= 0.75) return [2, 'chvalitebně'];
+    if (p >= 0.5) return [3, 'dobře'];
+    if (p >= 0.3) return [4, 'dostatečně'];
+    return [5, 'nedostatečně'];
+  }
+  function fillClip(box, text) {
+    box.textContent = '';
+    box.append(el('span', 'lbl', 'Ukázka'));
+    text.split('\n').forEach(function (p) { box.append(el('p', null, p)); });
+  }
+
+  function show(name) {
+    view = name;
+    ['start', 'quiz', 'result'].forEach(function (k) { $(k).hidden = k !== name; });
+    window.scrollTo(0, 0);
+  }
+
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    GROUPS.forEach(function (g) {
+      var group = el('div', 'chip-group');
+      var row = el('div', 'chips');
+      SECTIONS.filter(function (s) { return s.grp === g; }).forEach(function (s) {
+        var b = el('button', 'chip');
+        b.type = 'button';
+        b.id = 'chip-' + s.key;
+        b.setAttribute('aria-pressed', isSel(s.key) ? 'true' : 'false');
+        b.setAttribute('aria-label', s.grp + ', ' + s.label + ', ' + count(s.key) + ' ' + plural(count(s.key)));
+        b.append(el('span', null, s.label), el('span', 'n', String(count(s.key))));
+        b.addEventListener('click', function () {
+          if (isSel(s.key)) selected = selected.filter(function (k) { return k !== s.key; });
+          else selected = selected.concat([s.key]);
+          renderChips();
+          updateStart();
+          $('chip-' + s.key).focus();
+        });
+        row.append(b);
+      });
+      group.append(el('p', 'grp', g), row);
+      box.append(group);
+    });
+  }
+
+  function updateStart() {
+    var n = Q.filter(function (q) { return isSel(q.s); }).length;
+    var btn = $('btn-start');
+    btn.disabled = n === 0;
+    btn.textContent = n === 0 ? 'Vyber aspoň jedno téma' : 'Začít test (' + n + ' ' + plural(n) + ')';
+    var best = loadBest();
+    var b = $('best');
+    if (best && best.total) {
+      b.hidden = false;
+      b.textContent = 'Nejlepší výsledek v celém testu: ' + best.score + ' / ' + best.total + ' (' + Math.round(100 * best.score / best.total) + ' %)';
+    } else {
+      b.hidden = true;
+    }
+  }
+
+  function startRun(indices) {
+    run = {
+      items: indices.map(function (qi) {
+        var q = Q[qi];
+        var opts = shuffle([q.a].concat(q.w));
+        return { qi: qi, opts: opts, right: opts.indexOf(q.a) };
+      }),
+      i: 0,
+      answers: [],
+      full: indices.length === Q.length
+    };
+    show('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var it = run.items[run.i];
+    var q = Q[it.qi];
+    $('st-pos').textContent = 'Otázka ' + (run.i + 1) + ' / ' + run.items.length;
+    $('st-score').textContent = 'Správně ' + run.answers.filter(function (a) { return a.ok; }).length;
+    $('bar').style.width = (100 * run.i / run.items.length) + '%';
+    $('q-sec').textContent = tagText(q.s);
+    var d = $('q-ctx');
+    if (q.d) { d.hidden = false; d.textContent = q.d; } else { d.hidden = true; d.textContent = ''; }
+    var clip = $('q-clip');
+    if (q.x) { clip.hidden = false; fillClip(clip, q.x); } else { clip.hidden = true; clip.textContent = ''; }
+    $('q-text').textContent = q.q;
+    var box = $('q-opts');
+    box.textContent = '';
+    it.opts.forEach(function (o, idx) {
+      var b = el('button', 'opt');
+      b.type = 'button';
+      b.id = 'opt-' + idx;
+      b.append(el('span', 'k', LETTERS[idx]), el('span', null, o));
+      b.addEventListener('click', function () { choose(idx); });
+      box.append(b);
+    });
+    var fb = $('q-fb');
+    fb.className = 'feedback';
+    fb.textContent = '';
+    $('btn-next').hidden = true;
+    var first = box.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function choose(idx) {
+    var it = run.items[run.i];
+    if (run.answers.length > run.i) return;
+    var ok = idx === it.right;
+    run.answers.push({ qi: it.qi, chosen: it.opts[idx], ok: ok });
+    paintAnswered(idx);
+    $('st-score').textContent = 'Správně ' + run.answers.filter(function (a) { return a.ok; }).length;
+    $('bar').style.width = (100 * (run.i + 1) / run.items.length) + '%';
+    var nx = $('btn-next');
+    nx.hidden = false;
+    nx.textContent = run.i + 1 < run.items.length ? 'Další otázka' : 'Zobrazit výsledek';
+    nx.focus({ preventScroll: true });
+  }
+
+  function paintAnswered(idx) {
+    var it = run.items[run.i];
+    var q = Q[it.qi];
+    var ok = idx === it.right;
+    var btns = $('q-opts').querySelectorAll('button');
+    Array.prototype.forEach.call(btns, function (b, j) {
+      b.disabled = true;
+      if (j === it.right) b.classList.add('is-right');
+      else if (j === idx) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
+    });
+    var fb = $('q-fb');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+    fb.textContent = '';
+    fb.append(el('span', 'pill', ok ? 'Správně' : 'Špatně'), el('p', null, (ok ? '' : 'Správná odpověď: ' + q.a + '. ') + q.e));
+  }
+
+  function next() {
+    if (!run || run.answers.length <= run.i) return;
+    if (run.i + 1 < run.items.length) { run.i += 1; renderQuestion(); }
+    else finish();
+  }
+
+  function finish() {
+    if (!run || run.answers.length === 0) { run = null; show('start'); updateStart(); return; }
+    var score = run.answers.filter(function (a) { return a.ok; }).length;
+    if (run.full && run.answers.length === run.items.length) {
+      var best = loadBest();
+      if (!best || score > best.score) saveBest({ score: score, total: run.items.length });
+    }
+    show('result');
+    renderResult();
+  }
+
+  function renderResult() {
+    var answered = run.answers.length;
+    var score = run.answers.filter(function (a) { return a.ok; }).length;
+    var p = answered ? score / answered : 0;
+    var g = grade(p);
+    $('r-score').textContent = score + ' / ' + answered;
+    $('r-grade').textContent = 'Orientační známka ' + g[0] + ' (' + g[1] + ') · ' + Math.round(p * 100) + ' %';
+    var msgs = ['', 'Výborně, látku máš v malíčku.', 'Velmi dobře. Projdi si chyby níže.', 'Základ máš. Zopakuj si chyby a zkus to znovu.', 'Zopakuj si látku a zkus test znovu.', 'Zopakuj si látku a zkus test znovu.'];
+    var msg = msgs[g[0]];
+    if (answered < run.items.length) msg = 'Odpověděl jsi na ' + answered + ' z ' + run.items.length + ' otázek. ' + msg;
+    $('r-msg').textContent = msg;
+
+    var br = $('r-break');
+    br.textContent = '';
+    GROUPS.forEach(function (gname) {
+      var rows = [];
+      SECTIONS.filter(function (s) { return s.grp === gname; }).forEach(function (s) {
+        var as = run.answers.filter(function (a) { return Q[a.qi].s === s.key; });
+        if (!as.length) return;
+        var ok = as.filter(function (a) { return a.ok; }).length;
+        var row = el('div', 'row');
+        var track = el('div', 'track');
+        var fill = el('div', 'fill');
+        fill.style.width = (100 * ok / as.length) + '%';
+        track.append(fill);
+        row.append(el('span', 'name', s.label), track, el('span', 'val', ok + '/' + as.length));
+        rows.push(row);
+      });
+      if (!rows.length) return;
+      br.append(el('p', 'grp', gname));
+      rows.forEach(function (r) { br.append(r); });
+    });
+
+    var wrong = run.answers.filter(function (a) { return !a.ok; });
+    var list = $('r-mis');
+    list.textContent = '';
+    $('r-mis-h').hidden = false;
+    if (!wrong.length) list.append(el('li', 'allgood', 'Bez jediné chyby.'));
+    wrong.forEach(function (a) {
+      var q = Q[a.qi];
+      var li = el('li', 'mistake');
+      var meta = el('div', 'meta');
+      meta.append(el('span', 'tag', tagText(q.s)));
+      if (q.d) meta.append(el('span', 'ctx', q.d));
+      li.append(meta);
+      if (q.x) { var c = el('blockquote', 'clip'); fillClip(c, q.x); li.append(c); }
+      li.append(el('p', 'q', q.q), el('p', 'yours', 'Tvoje odpověď: ' + a.chosen), el('p', 'right', 'Správně: ' + q.a), el('p', 'why', q.e));
+      list.append(li);
+    });
+    var retry = $('btn-retry');
+    retry.hidden = wrong.length === 0;
+    retry.textContent = 'Procvičit chyby (' + wrong.length + ')';
+  }
+
+  $('btn-start').addEventListener('click', function () {
+    var idx = [];
+    Q.forEach(function (q, i) { if (isSel(q.s)) idx.push(i); });
+    if (!idx.length) return;
+    startRun($('shuffle').checked ? shuffle(idx) : idx);
+  });
+  $('btn-next').addEventListener('click', next);
+  $('btn-quit').addEventListener('click', finish);
+  $('btn-new').addEventListener('click', function () { run = null; show('start'); updateStart(); $('btn-start').focus(); });
+  $('btn-retry').addEventListener('click', function () {
+    var wrong = run.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.qi; });
+    if (wrong.length) startRun(shuffle(wrong));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (view !== 'quiz' || !run || e.altKey || e.ctrlKey || e.metaKey) return;
+    var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    var k = String(e.key).toLowerCase();
+    var answered = run.answers.length > run.i;
+    if (!answered && Object.prototype.hasOwnProperty.call(map, k)) {
+      e.preventDefault();
+      choose(map[k]);
+    } else if (answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+      if (document.activeElement === $('btn-quit')) return;
+      e.preventDefault();
+      next();
+    }
+  });
+
+  function boot(data) {
+    data = data || {};
+    if (Array.isArray(data.selected)) selected = data.selected.filter(function (k) { return !!sec(k); });
+    renderChips();
+    updateStart();
+    if (data.run && data.run.items && data.run.items.length) {
+      run = data.run;
+      if (data.view === 'quiz') {
+        if (run.answers.length > run.i) {
+          if (run.i + 1 < run.items.length) run.i += 1; else { show('result'); renderResult(); return; }
+        }
+        show('quiz');
+        renderQuestion();
+        return;
+      }
+      if (data.view === 'result') { show('result'); renderResult(); return; }
+    }
+    show('start');
+  }
+
+  try {
+    if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === 'function') {
+      window.claude.hot.snapshot(function () { return { selected: selected, run: run, view: view }; });
+    }
+  } catch (e) { /* bez hot reloadu */ }
+
+  if (window.claude && window.claude.hot && typeof window.claude.hot.ready === 'function') window.claude.hot.ready(boot);
+  else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--paper:#f4f5f2;--sheet:#ffffff;--ink:#1b1f1a;--ink-soft:#5e665c;--rule:#d9ddd3;--clip-rule:#d9ddd3;--inkoust:#8a3b8f;--inkoust-hover:#712f75;--on-inkoust:#ffffff;--good:#2c7a4b;--good-bg:#e5f4ea;--bad:#b3261e;--bad-bg:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--ink-soft:#9aa597;--rule:#2c332b;--clip-rule:#2c332b;--inkoust:#d38ad8;--inkoust-hover:#dea3e2;--on-inkoust:#121512;--good:#62cf85;--good-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--ink-soft:#9aa597;--rule:#2c332b;--clip-rule:#2c332b;--inkoust:#d38ad8;--inkoust-hover:#dea3e2;--on-inkoust:#121512;--good:#62cf85;--good-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}#start, article.sheet, #result{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Kde se Johann Wolfgang Goethe narodil?", "type": "mc", "opts": [["ve Frankfurtu", true, "Narodil se 28. srpna 1749 ve Frankfurtu nad Mohanem v zámožné měšťanské rodině. Ve Výmaru prožil přes padesát let a také tam zemřel, v Lipsku a ve Štrasburku studoval."], ["ve Výmaru", false, "ve Výmaru prožil přes 50 let a zemřel tam"], ["v Lipsku", false, "v Lipsku studoval práva"], ["ve Štrasburku", false, "ve Štrasburku studia dokončil a potkal Herdera"]]}, {"q": "Ve kterých letech Goethe žil?", "type": "mc", "opts": [["1749–1832", true, "Zemřel 22. března 1832 ve Výmaru ve věku 82 let. Ostatní data patří Schillerovi (1759–1805), Klopstockovi (1724–1803) a Beethovenovi (1770–1827)."], ["1759–1805", false, "1759–1805 je Schiller"], ["1724–1803", false, "1724–1803 je Klopstock"], ["1770–1827", false, "1770–1827 je Beethoven"]]}, {"q": "Co Goethe vystudoval?", "type": "mc", "opts": [["práva v Lipsku a ve Štrasburku", true, "Na přání otce studoval práva, nejdřív v Lipsku (1765–1768), pak ve Štrasburku, kde studia roku 1771 dokončil. Krátce potom působil jako advokát ve Frankfurtu a ve Wetzlaru."], ["medicínu v Praze a ve Vídni", false, "medicínu nestudoval, v Praze ani ve Vídni nebyl na studiích"], ["teologii v Jeně", false, "teologii nestudoval"], ["filozofii v Göttingenu a v Halle", false, "filozofii nestudoval"]]}, {"q": "Kdo Goetha ve Štrasburku přivedl k Shakespearovi, Ossianovi a lidové poezii?", "type": "mc", "opts": [["Johann Gottfried Herder", true, "Setkání s Herderem roku 1770 Goetha nasměrovalo k hnutí Sturm und Drang (Bouře a vzdor). Se Schillerem se sblížil až v roce 1794."], ["Friedrich Schiller", false, "Schillera poznal blíž až v roce 1794"], ["Johann Peter Eckermann", false, "Eckermann byl jeho tajemník ve stáří"], ["vévoda Karel August Sasko-Výmarský", false, "vévoda ho pozval do Výmaru, s Shakespearem to nesouvisí"]]}, {"q": "Proč Goethe roku 1775 přesídlil do Výmaru?", "type": "mc", "opts": [["pozval ho mladý vévoda Karel August", true, "Stal se vévodovým přítelem a rádcem a ve Výmaru zůstal až do smrti. Charlotte Buffová, předloha Lotty z Werthera, se provdala za Johanna Kestnera."], ["získal místo profesora na univerzitě", false, "profesorem nebyl, stal se úředníkem a ministrem"], ["oženil se tam s Charlotte Buffovou", false, "Charlotte Buffová se vdala za Kestnera"], ["utekl z Frankfurtu před válkou", false, "z Frankfurtu neutíkal"]]}, {"q": "Čím se Goethe ve Výmaru zabýval vedle psaní?", "type": "mc", "opts": [["byl úředníkem a ministrem vévodství", true, "Od roku 1776 zasedal v tajné radě, vedl komise pro doly, silnice a vojenské záležitosti a nějaký čas spravoval i finance. Roku 1782 byl povýšen do šlechtického stavu („von Goethe“) a od roku 1791 řídil výmarské divadlo."], ["byl dvorním lékařem vévodské rodiny", false, "lékařem nebyl"], ["učil latinu a řečtinu na gymnáziu", false, "učitelem nebyl"], ["velel vévodovu vojsku ve válkách", false, "vojsku nevelel"]]}, {"q": "Kam se Goethe v letech 1786–1788 vydal na cestu, která změnila jeho tvorbu?", "type": "mc", "opts": [["do Itálie", true, "Vyrazil tajně a pod cizím jménem, brzy ráno z Karlových Varů. Zážitky popsal v Italské cestě; antické umění ho přivedlo k výmarské klasice."], ["do Anglie", false, "do Anglie nejel"], ["do Ruska", false, "do Ruska nejel"], ["do Švédska", false, "do Švédska nejel"]]}, {"q": "S kým Goetha od roku 1794 až do roku 1805 pojilo blízké přátelství a spolupráce?", "type": "mc", "opts": [["s Friedrichem Schillerem", true, "Spolu vytvořili výmarskou klasiku. Schiller Goetha povzbudil, aby se vrátil k Faustovi, a roku 1797 oba psali balady. Přátelství ukončila až Schillerova smrt."], ["s Johannem Peterem Eckermannem", false, "Eckermann byl tajemník, přátelství se Schillerem je to známé"], ["s Ludwigem van Beethovenem", false, "Beethoven zhudebnil Egmonta, ale přáteli nebyli"], ["s Gottholdem Ephraimem Lessingem", false, "Lessing zemřel už 1781"]]}, {"q": "Kdo byla Christiane Vulpiusová?", "type": "mc", "opts": [["Goethova družka a později manželka", true, "Žili spolu od roku 1788 a vzali se 19. října 1806. Měli syna Augusta. Dvorní dámou, které Goethe psal stovky dopisů, byla Charlotte von Steinová."], ["dvorní dáma, které Goethe psal stovky dopisů", false, "dvorní dámou s dopisy byla Charlotte von Steinová"], ["předloha Lotty z Utrpení mladého Werthera", false, "předlohou Lotty byla Charlotte Buffová"], ["Goethova sestra, které věnoval Fausta", false, "sestra se jmenovala Cornelia a Fausta jí nevěnoval"]]}, {"q": "Která pozdní láska z Mariánských Lázní inspirovala Goethovu Mariánskolázeňskou elegii (1823)?", "type": "mc", "opts": [["Ulrike von Levetzow", true, "Do sedmnáctileté Ulriky se dvaasedmdesátiletý Goethe zamiloval roku 1821. O ruku ji požádal přes velkovévodu Karla Augusta, ale odmítla. Elegii psal v kočáře cestou z Chebu do Výmaru a do Čech už se nevrátil."], ["Charlotte Buffová", false, "Charlotte Buffová byla láska z Wetzlaru (Werther)"], ["Friederike Brionová", false, "Friederike Brionová byla láska ze Štrasburku"], ["Charlotte von Steinová", false, "Charlotte von Steinová byla dvorní dáma ve Výmaru"]]}, {"q": "Které Goethovo drama o rytíři se železnou rukou (1773) proslavilo hnutí Sturm und Drang?", "type": "mc", "opts": [["Götz von Berlichingen", true, "Hrdinou je rytíř z doby selských válek, který bojuje za svobodu a spravedlnost. Hra je psaná volně podle vzoru Shakespeara, bez klasických pravidel."], ["Egmont", false, "Egmont je nizozemský hrabě"], ["Torquato Tasso", false, "Torquato Tasso je italský básník"], ["Ifigenie na Tauridě", false, "Ifigenie je antická kněžka"]]}, {"q": "Jaký žánr je Utrpení mladého Werthera?", "type": "mc", "opts": [["epistolární román (román v dopisech)", true, "Kniha se skládá hlavně z Wertherových dopisů příteli Vilémovi a je vrcholem hnutí Sturm und Drang. Podrobně ji procvičíš v testu z Werthera."], ["veršovaná tragédie o pěti dějstvích", false, "veršovaná tragédie je např. Faust nebo Egmont"], ["historický román z doby selských válek", false, "historický román to není"], ["vývojový (výchovný) román", false, "vývojový román je Vilém Meister"]]}, {"q": "O čem je drama Egmont?", "type": "mc", "opts": [["o nizozemském hraběti, který se vzepře Španělům a je popraven", true, "Hrabě Egmont zemře z rozkazu španělského vévody z Alby. K dramatu složil Ludwig van Beethoven hudbu se slavnou předehrou."], ["o italském básníkovi, který se nedokáže sžít s dvorem ve Ferraře", false, "to je Torquato Tasso"], ["o řecké kněžce, která v cizí zemi touží vrátit se domů", false, "to je Ifigenie na Tauridě"], ["o rytíři, který se v době selských válek postaví knížatům", false, "to je Götz von Berlichingen"]]}, {"q": "Které Goethovo drama zpracovává antický námět a oslavuje lidskost (humanitu)?", "type": "mc", "opts": [["Ifigenie na Tauridě", true, "Ifigenie dosáhne smíru pravdou a lidskostí, ne lstí ani násilím. Veršovanou podobu Goethe dokončil během italské cesty a vydal roku 1787."], ["Götz von Berlichingen", false, "Götz je ze selských válek, ne z antiky"], ["Egmont", false, "Egmont je z nizozemských dějin"], ["Torquato Tasso", false, "Tasso je z renesanční Itálie"]]}, {"q": "Kdo je hlavní postavou dramatu Torquato Tasso?", "type": "mc", "opts": [["italský renesanční básník", true, "Tasso žije na dvoře vévody ve Ferraře a hra řeší střet citlivého umělce s dvorskou společností. Toto téma Goethe dobře znal z vlastního života ve Výmaru."], ["nizozemský hrabě v boji proti Španělům", false, "to je Egmont"], ["německý rytíř ze selských válek", false, "to je Götz von Berlichingen"], ["řecký hrdina Orestés", false, "Orestés je postava z Ifigenie"]]}, {"q": "Jaký typ románu jsou Učňovská léta Viléma Meistera?", "type": "mc", "opts": [["vývojový (výchovný) román", true, "Sledují, jak mladý Vilém, okouzlený divadlem, postupně dozrává. Kniha se stala vzorem německého vývojového románu (Bildungsroman)."], ["epistolární román (v dopisech)", false, "epistolární román je Werther"], ["historický román", false, "historický román to není"], ["veršovaný román (epos)", false, "veršovaný epos je Heřman a Dorota"]]}, {"q": "Odkud pochází název románu Spříznění volbou?", "type": "mc", "opts": [["z chemie: látky se slučují s jinými", true, "V chemii se tak říkalo tomu, když se látky rozpojí a spojí s jinými. Román o manželích Eduardovi a Charlottě, kteří se zamilují do jiných lidí, přenáší tento pojem na lidské vztahy."], ["z astronomie: planety se navzájem přitahují", false, "astronomie s názvem nesouvisí"], ["z práva: manželství jako smlouva dvou rodin", false, "práva se netýká"], ["z botaniky: křížení příbuzných rostlin", false, "botaniky se netýká, i když Goethe byl botanik"]]}, {"q": "Jak se jmenuje Goethova balada o otci, který v noci veze na koni nemocného syna, a dítě cestou zemře?", "type": "mc", "opts": [["Král duchů (Erlkönig)", true, "Báseň z roku 1782 zhudebnil Franz Schubert. Čarodějův učeň, Korintská nevěsta i Bůh a bajadéra vznikly roku 1797, v „roce balad“, kdy balady psal i Schiller."], ["Čarodějův učeň (Der Zauberlehrling)", false, "Čarodějův učeň je o učni, který nezvládne kouzlo"], ["Korintská nevěsta (Die Braut von Korinth)", false, "Korintská nevěsta je o mrtvé nevěstě"], ["Bůh a bajadéra (Der Gott und die Bajadere)", false, "Bůh a bajadéra je o bohu, který přijde mezi lidi"]]}, {"q": "Jak se jmenuje Goethův vlastní životopis?", "type": "mc", "opts": [["Báseň a pravda", true, "Vycházel v letech 1811–1833 a líčí autorovo mládí. Rozhovory s Goethem sepsal jeho tajemník Johann Peter Eckermann, Italská cesta je cestopis a Západovýchodní díván sbírka básní."], ["Italská cesta", false, "Italská cesta je cestopis"], ["Rozhovory s Goethem", false, "Rozhovory s Goethem napsal Eckermann"], ["Západovýchodní díván", false, "Západovýchodní díván je sbírka básní"]]}, {"q": "Čím se Goethe inspiroval ve sbírce Západovýchodní díván?", "type": "mc", "opts": [["perskou poezií, hlavně Háfizem", true, "Sbírka propojuje kulturu Západu a Východu. Goethe ji začal psát, když si přečetl Háfizovy básně v německém překladu."], ["starořeckou lyrikou, hlavně Sapfó", false, "řecká lyrika ne, inspirace je perská"], ["skotskými lidovými baladami", false, "skotské balady inspirovaly hlavně romantiky (Ossian)"], ["středověkými písněmi minnesängrů", false, "minnesängři jsou středověcí němečtí pěvci"]]}, {"q": "S kým Goethe polemizoval ve spisu Teorie barev?", "type": "mc", "opts": [["s Isaacem Newtonem", true, "Goethe odmítal Newtonovo fyzikální vysvětlení barev a zkoumal hlavně to, jak barvy vnímá oko. Jako přírodovědec také roku 1784 popsal u člověka mezičelistní kost."], ["s Galileem Galileim", false, "Galilei barvy nezkoumal"], ["s Mikulášem Koperníkem", false, "Koperník zkoumal pohyb planet"], ["s Charlesem Darwinem", false, "Darwin žil později"]]}, {"q": "Jak se jmenuje směr, který Goethe a Schiller rozvíjeli ve Výmaru podle antických vzorů?", "type": "mc", "opts": [["výmarská klasika", true, "Po bouřlivém mládí a italské cestě se Goethe obrátil k harmonii, řádu a míře antiky. K výmarské klasice patří Ifigenie na Tauridě, Torquato Tasso nebo Heřman a Dorota."], ["Sturm und Drang", false, "Sturm und Drang je bouřlivé mládí"], ["jenský romantismus", false, "jenský romantismus vedli bratři Schlegelové"], ["Mladé Německo", false, "Mladé Německo je až 30. léta 19. st."]]}, {"q": "Jak dlouho Goethe na Faustovi pracoval?", "type": "mc", "opts": [["s přestávkami přes 60 let", true, "První verze (Prafaust) vznikala v letech 1772–1775, 1. díl vyšel roku 1808 a 2. díl Goethe dokončil v roce 1831, několik měsíců před smrtí. Vyšel až po autorově smrti."], ["jen čtyři týdny", false, "4 týdny psal Werthera"], ["dva roky během italské cesty", false, "na italské cestě dokončoval jiná díla"], ["deset let ve stáří", false, "pracoval na něm celý život, ne 10 let"]]}, {"q": "Z čeho Goethe při psaní Fausta vycházel?", "type": "mc", "opts": [["z lidové pověsti o učenci, který upsal duši ďáblu", true, "Doktor Faust skutečně žil v 16. století a jeho příběh vyšel roku 1587 jako lidová kniha; zpracoval ho i Christopher Marlowe. Příběh Markétky si ale Goethe vymyslel sám."], ["z antického mýtu o Prométheovi, který ukradl oheň", false, "Prométheus je jiná Goethova báseň"], ["z Homérova eposu o bloudění Odyssea", false, "Odyssea s Faustem nesouvisí"], ["ze skutečného soudního případu ve Wetzlaru", false, "soudní případ z Wetzlaru inspiroval Werthera"]]}, {"q": "O co se v Prologu v nebi sázejí Pán a Mefistofeles?", "type": "mc", "opts": [["zda Mefisto svede Fausta z pravé cesty", true, "Pán Mefistofelovi pokus dovolí, protože člověk bloudí, dokud o něco usiluje. Faust je pro něj učenec, který neúnavně touží po poznání."], ["kdo z nich nakonec získá Markétčinu duši", false, "Markétka se objeví až později"], ["zda Faust objeví kámen mudrců a věčný život", false, "kámen mudrců to není"], ["kdo z nich vyhraje císařovu válku", false, "válka u císaře je až ve 2. díle"]]}, {"q": "V jaké podobě se Mefistofeles poprvé přidá k Faustovi?", "type": "mc", "opts": [["jako černý pudl", true, "Pudl Fausta doprovodí z velikonoční procházky domů a v pracovně se promění v Mefista oblečeného jako potulný student."], ["jako havran", false, "havran ne"], ["jako černá kočka", false, "černá kočka ne"], ["jako had", false, "had ne"]]}, {"q": "Na čem se Faust a Mefistofeles dohodnou ve smlouvě podepsané krví?", "type": "mc", "opts": [["až Faust bude chtít nějakou chvíli zastavit, propadne Mefistovi", true, "Mefisto bude Faustovi na zemi sloužit. Jakmile mu ale dopřeje chvíli tak dokonalou, že jí Faust řekne „Postůj, jsi tak krásná!“, Faust zemře a bude sloužit Mefistovi. V originále: „Verweile doch! du bist so schön!“"], ["Mefisto mu dá na sedm let mládí a pak si Fausta odvede do pekla", false, "sedm let mládí ve smlouvě není"], ["Mefisto mu prozradí, jak vyrobit zlato, a Faust mu za to dá Markétku", false, "zlato a Markétka nejsou předmět smlouvy"], ["Faust bude Mefistovi sloužit, dokud nenajde kámen mudrců", false, "kámen mudrců ve smlouvě není"]]}, {"q": "Jak končí tragédie Markétky v 1. dílu?", "type": "mc", "opts": [["odmítne s Faustem utéct z vězení a je spasena", true, "Prostá dívka svedená Faustem zavinila smrt matky (uspávací nápoj), Faust zabil jejího bratra Valentina a ona utopila své dítě. Mefisto řekne „Je souzena!“, hlas z nebe odpoví „Je spasena!“"], ["uteče s Faustem a Mefistem a vezmou se v Itálii", false, "s Faustem neuteče"], ["na Valpuržině noci se z ní stane čarodějnice", false, "čarodějnicí se nestane"], ["odejde do kláštera a na Fausta zapomene", false, "do kláštera nejde"]]}, {"q": "S kým má Faust ve 2. dílu syna Euforiona?", "type": "mc", "opts": [["s Helenou Trojskou", true, "Euforion je krásný a divoký; jako Íkaros se vznese příliš vysoko, zřítí se a zemře. Helena pak odejde zpět do podsvětí."], ["s Markétkou", false, "s Markétkou měl dítě v 1. díle, ne Euforiona"], ["se sousedkou Martou", false, "sousedka Marta je Markétčina přítelkyně"], ["s císařovou dcerou", false, "císařova dcera tam není"]]}, {"q": "Jak 2. díl Fausta končí?", "type": "mc", "opts": [["Faust zemře, ale jeho duše je spasena", true, "Slepý stařec (oslepila ho Starost) sní o svobodné zemi vydobyté na moři a v té chvíli umírá. Pán vyhrál sázku, protože Faust nikdy nepřestal usilovat; přimluví se za něj i Markétka. Hra končí oslavou „věčného ženství“, které člověka táhne vzhůru."], ["Faust propadne Mefistovi a skončí v pekle", false, "do pekla nepropadne, je spasen"], ["Faust se znovu omladí a vrátí se k Markétce", false, "neomladí se znovu a k Markétce se nevrací"], ["Mefisto činí pokání a stane se andělem", false, "Mefisto pokání nečiní"]]}, {"q": "Jaká je hlavní funkce publicistického stylu?", "type": "mc", "opts": [["informovat a zároveň získávat pro určitý názor", true, "Publicistika informuje, vzdělává i baví, ale hlavně ovlivňuje veřejné mínění (funkce získávací, přesvědčovací). Ostatní možnosti popisují styl odborný, umělecký a administrativní."], ["přesně předávat odborné poznatky v daném oboru", false, "to je funkce odborného stylu"], ["vyvolat ve čtenáři estetický, umělecký zážitek", false, "to je funkce uměleckého stylu"], ["úředně upravovat vztahy občanů a institucí", false, "to je funkce administrativního stylu"]]}, {"q": "Které požadavky klademe na publicistický text?", "type": "mc", "opts": [["aktuálnost, stručnost, srozumitelnost, působivost", true, "Text má být aktuální a pravdivý, srozumitelný širokému publiku, úsporný a má čtenáře zaujmout. Proto novináři střídají ustálené výrazy s neotřelými."], ["nadčasovost, obřadnost a co nejvíc archaismů", false, "obřadnost a archaismy publicistika nepotřebuje"], ["odbornost, úplnost a hustota odborných termínů", false, "hustota termínů je pro odborný styl"], ["citovost, nářeční výrazy a volné, rozvláčné vyprávění", false, "nářečí a rozvláčnost jsou opak stručnosti"]]}, {"q": "Co znamená, že je zpráva napsaná podle obrácené pyramidy?", "type": "mc", "opts": [["nejdůležitější informace jsou hned na začátku", true, "Úvod odpoví na otázky kdo, co, kde a kdy (popř. jak a proč). Redakce pak může zprávu zkrátit od konce, aniž by zmizelo to podstatné."], ["text pomalu graduje a hlavní sdělení je až na konci", false, "gradace k pointě je typická pro fejeton"], ["události jdou přísně od nejstarší po nejnovější", false, "přísná chronologie není princip obrácené pyramidy"], ["každý odstavec začíná otázkou a končí odpovědí", false, "otázky a odpovědi jsou spíš interview"]]}, {"q": "Jak se nazývá krátký zvýrazněný odstavec pod titulkem, který shrnuje obsah článku?", "type": "mc", "opts": [["perex", true, "Perex bývá vysázen tučně a má čtenáře v několika větách navnadit ke čtení. Tiráž obsahuje údaje o vydavateli a tisku, rubrika je stálá část novin (např. Sport) a mezititulek člení delší text."], ["tiráž", false, "tiráž jsou údaje o vydavateli"], ["rubrika", false, "rubrika je stálá část novin (Sport…)"], ["mezititulek", false, "mezititulek člení delší text"]]}, {"q": "Jak se nazývají otřelé, stále opakované obraty, jaké vidíš v ukázce?", "type": "mc", "opts": [["klišé", true, "Ustálené novinářské výrazy usnadňují rychlé čtení, tomu se říká automatizace. Když se ale opakují příliš často, zevšední a stanou se z nich prázdné fráze a klišé."], ["aktualizace", false, "aktualizace je naopak nové, neotřelé vyjádření"], ["archaismy", false, "archaismy jsou zastaralá slova"], ["neologismy", false, "neologismy jsou nová slova"]]}, {"q": "Jaký jazykový prostředek ukazuje tento titulek?", "type": "mc", "opts": [["aktualizaci: nezvyklé, obrazné vyjádření", true, "„Dopravní infarkt“ přenáší pojem z medicíny na dopravní zácpu. Aktualizace text oživuje, časem se ale může ohrát a sama zevšednět."], ["automatizaci: ustálený, neutrální a běžný výraz", false, "automatizace je běžný ustálený výraz, tady je to obrazné"], ["odborný termín z lékařství, užitý přesně", false, "termín z lékařství je tu užitý přeneseně, ne přesně"], ["nespisovné slovo z hovorové češtiny", false, "infarkt je spisovné slovo"]]}, {"q": "Co jsou publicismy?", "type": "mc", "opts": [["obraty typické pro jazyk novin", true, "Například „zdroje blízké vládě“, „podle nepotvrzených informací“ nebo „jednání skončila bez výsledku“. Když se publicismy opakují příliš často, stávají se z nich klišé."], ["cizí slova převzatá hlavně z angličtiny", false, "cizí slova jsou anglicismy apod."], ["zastaralá slova z novin 19. století", false, "zastaralá slova jsou archaismy"], ["nářeční a slangová slova z běžné mluvy", false, "nářečí a slang nejsou publicismy"]]}, {"q": "Jaký má být novinový titulek?", "type": "mc", "opts": [["stručný, výstižný a poutavý", true, "Titulek má zaujmout a naznačit obsah, ale nesmí čtenáře klamat. Často jde o jmennou (neslovesnou) větu, např. „Rekordní sucho na jižní Moravě“, nebo o větu v přítomném čase."], ["co nejdelší, aby shrnul celý článek", false, "dlouhý titulek je chyba"], ["vždy formulovaný jako otázka", false, "otázka může být, ale ne vždy"], ["psaný odborným jazykem s termíny", false, "odborný jazyk se do titulku nehodí"]]}, {"q": "Jak se nazývá spojení odstavců, které vidíš v ukázce?", "type": "mc", "opts": [["odstavcový háček", true, "Konec jednoho odstavce se opakuje nebo rozvíjí na začátku dalšího, takže čtenář plynule pokračuje ve čtení."], ["obrácená pyramida", false, "obrácená pyramida je stavba celé zprávy"], ["pointa", false, "pointa je překvapivý závěr"], ["perex", false, "perex je úvodní odstavec pod titulkem"]]}, {"q": "Čím se zpravodajství liší od názorové (analytické) publicistiky?", "type": "mc", "opts": [["zpráva podává fakta, analytické útvary je hodnotí", true, "Zpráva má být objektivní, vyvážená a ověřená. Komentář, úvodník nebo recenze naopak přinášejí autorův výklad a hodnocení."], ["zpráva je vždy delší a podrobnější než komentář", false, "délka je rozdíl nepodstatný, komentář může být delší"], ["zpráva se píše v ich-formě a s citovými výrazy", false, "zpráva se píše objektivně, bez ich-formy a citů"], ["analytické útvary nesmějí uvádět žádná čísla ani fakta", false, "analytické útvary čísla a fakta uvádět mohou"]]}, {"q": "O jaký útvar jde v ukázce?", "type": "mc", "opts": [["zpráva", true, "Věcně a stručně informuje o události, která se už stala, a odpovídá na otázky kdo, co, kde a kdy. Oznámení by naopak informovalo o něčem, co teprve bude (např. pozvánka)."], ["oznámení", false, "oznámení informuje o něčem, co teprve bude"], ["komentář", false, "komentář hodnotí"], ["fejeton", false, "fejeton je vtipný a s pointou"]]}, {"q": "Který útvar vyjadřuje oficiální stanovisko redakce k nejdůležitější události, bývá na první straně a často používá 1. osobu množného čísla?", "type": "mc", "opts": [["úvodník", true, "Úvodník patří k analytickým (úvahovým) útvarům. Sloupek také bývá na první straně, ale je to vtipná osobní úvaha jednoho autora."], ["sloupek", false, "sloupek je osobní úvaha jednoho autora"], ["glosa", false, "glosa je krátká kritická poznámka"], ["recenze", false, "recenze hodnotí dílo"]]}, {"q": "Ve kterém útvaru autor vysvětluje souvislosti aktuální události a otevřeně obhajuje svůj názor?", "type": "mc", "opts": [["komentář", true, "Komentář je subjektivní a argumentuje, často s řečnickými otázkami. Spolu s úvodníkem, recenzí a kritikou patří k analytickým útvarům."], ["zpráva", false, "zpráva nehodnotí"], ["oznámení", false, "oznámení jen informuje o akci"], ["inzerát", false, "inzerát nabízí nebo poptává"]]}, {"q": "Co je recenze?", "type": "mc", "opts": [["zhodnocení nového díla, např. knihy nebo filmu", true, "Recenze dílo stručně představí a ohodnotí jeho klady i nedostatky. Hlubší a podrobnější rozbor se nazývá kritika."], ["rozhovor se známou osobností, např. herečkou", false, "rozhovor je interview"], ["zpráva o průběhu a výsledku sportovního utkání", false, "zpráva o zápase je sportovní zpravodajství"], ["krátká kritická poznámka k výroku politika", false, "krátká kritická poznámka je glosa"]]}, {"q": "Který útvar zpracovává drobné téma všedního dne s humorem, nadsázkou nebo ironií, končí pointou a dříve vycházel „pod čarou“?", "type": "mc", "opts": [["fejeton", true, "Mistrem českého fejetonu byl Jan Neruda (např. Kam s ním?). Fejeton stojí na pomezí publicistiky a umělecké literatury a patří k beletristickým útvarům."], ["úvodník", false, "úvodník je stanovisko redakce"], ["zpráva", false, "zpráva je věcná"], ["komentář", false, "komentář argumentuje, nemá pointu pod čarou"]]}, {"q": "Jak se nazývá krátká vtipná úvaha na aktuální téma, která se vejde do jednoho novinového sloupce?", "type": "mc", "opts": [["sloupek", true, "Sloupek proslavili ve 20. a 30. letech 20. století v Lidových novinách Karel Čapek, Karel Poláček a Eduard Bass."], ["reportáž", false, "reportáž popisuje zážitek z místa"], ["interview", false, "interview je rozhovor"], ["oznámení", false, "oznámení informuje o akci"]]}, {"q": "Který útvar vychází z toho, co autor sám viděl a zažil na místě události, je živý a konkrétní a stojí na pomezí zpravodajství a umělecké literatury?", "type": "mc", "opts": [["reportáž", true, "Reportér je očitým svědkem a píše tak, aby čtenář měl pocit, že je u toho. Slavným reportérem byl pražský rodák Egon Erwin Kisch, „zuřivý reportér“."], ["komentář", false, "komentář hodnotí, nepopisuje zážitek"], ["oznámení", false, "oznámení je krátká informace"], ["recenze", false, "recenze hodnotí dílo"]]}, {"q": "Jak se nazývá písemně zpracovaný rozhovor se známou osobností?", "type": "mc", "opts": [["interview", true, "Má úvod (představení osobnosti), vlastní rozhovor v podobě otázek a odpovědí a závěr. Otázky mají být věcné a konkrétní."], ["črta", false, "črta je krátký popis prostředí nebo člověka"], ["glosa", false, "glosa je kritická poznámka"], ["referát", false, "referát je zpráva o tématu nebo knize"]]}, {"q": "Co je glosa?", "type": "mc", "opts": [["krátká kritická poznámka k aktuálnímu jevu", true, "Glosa reaguje na jediný konkrétní jev, bývá stručná, vtipná a často ironická."], ["obsáhlý rozbor nového vědeckého díla", false, "obsáhlý rozbor je kritika nebo studie"], ["oficiální stanovisko celé redakce listu", false, "stanovisko redakce je úvodník"], ["pozvánka na chystanou kulturní akci ve městě", false, "pozvánka je oznámení"]]}, {"q": "Které útvary patří mezi analytické (úvahové)?", "type": "mc", "opts": [["úvodník, komentář, recenze", true, "Analytické útvary rozebírají a hodnotí; patří k nim i kritika. Zpráva a oznámení jsou zpravodajské útvary, fejeton, sloupek a causerie beletristické. Záhlaví, rubrika a tiráž nejsou útvary, ale stálé části novin."], ["zpráva, oznámení, inzerát", false, "to jsou zpravodajské útvary"], ["fejeton, sloupek, causerie", false, "to jsou beletristické útvary"], ["záhlaví, rubrika, tiráž", false, "to jsou části novin, ne útvary"]]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="nv-css">:root{--nv-sheet:#fff;--nv-line:#d9ddd3;--nv-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}}
+:root[data-theme="dark"]{--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}
+
+.nv-head{margin:0 0 .4rem}.nv-head[hidden]{display:none!important}
+.nv-eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-head h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .4rem}
+.nv-tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin:0 0 1rem;background:var(--bg,var(--paper,#f4f5f2));border-bottom:1px solid var(--nv-line)}
+.nv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-sheet);color:inherit;cursor:pointer}
+.nv-tabs button.on{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:#fff}
+.nv-notes[hidden]{display:none!important}
+.nv-sheet{background:var(--nv-sheet);border:1px solid var(--nv-line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem;text-align:left}
+.nv-sheet h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .7rem}
+.nv-sheet h3{font:700 1.05rem "Bricolage Grotesque",system-ui,sans-serif;margin:1.1rem 0 .4rem;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-sheet ul{padding-left:1.2rem;margin:.4rem 0}.nv-sheet li{margin:.3rem 0}
+.nv-tbl{overflow-x:auto;margin:.6rem 0}.nv-sheet table{border-collapse:collapse;width:100%;font-size:.95rem}
+.nv-sheet th,.nv-sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--nv-line)}
+.nv-sheet th{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nv-mut)}
+.nv-head h1{text-decoration:none!important;border:0!important;padding:0!important}
+.nv-prac-title{margin:2rem 0 1rem!important}
+</style><script id="nv-data">window.NV={"eyebrow": "Literatura a sloh", "title": "Goethe a publicistika", "html": "<section class=\"nv-sheet\"><h2>Život J. W. Goetha (1749–1832)<\/h2><ul><li>Narodil se ve <b>Frankfurtu nad Mohanem<\/b>, zemřel ve <b>Výmaru<\/b>. Studoval <b>práva<\/b> v Lipsku a ve Štrasburku.<\/li><li>Ve Štrasburku ho <b>J. G. Herder<\/b> (1770) přivedl k Shakespearovi, Ossianovi a lidové poezii, tedy k hnutí <b>Sturm und Drang<\/b>.<\/li><li><b>1775<\/b> ho pozval do Výmaru vévoda <b>Karel August<\/b>. Byl ministrem, roku 1782 povýšen do šlechtického stavu, od 1791 řídil divadlo.<\/li><li><b>1786–1788<\/b> cesta do <b>Itálie<\/b> (vyjel z Karlových Varů) → obrat k antice, <b>výmarská klasika<\/b>.<\/li><li><b>1794–1805<\/b> přátelství a spolupráce s <b>Friedrichem Schillerem<\/b>.<\/li><li>Manželka <b>Christiane Vulpiusová<\/b>. Pozdní láska <b>Ulrike von Levetzow<\/b> → Mariánskolázeňská elegie (1823). Rád jezdil do českých lázní.<\/li><\/ul><\/section><section class=\"nv-sheet\"><h2>Dílo<\/h2><div class=\"nv-tbl\"><table><tr><th>Dílo<\/th><th>Co to je<\/th><\/tr><tr><td>Götz von Berlichingen (1773)<\/td><td>drama o rytíři se železnou rukou, Sturm und Drang<\/td><\/tr><tr><td>Utrpení mladého Werthera (1774)<\/td><td>epistolární román (v dopisech)<\/td><\/tr><tr><td>Egmont<\/td><td>drama o nizozemském hraběti popraveném Španěly (hudba Beethoven)<\/td><\/tr><tr><td>Ifigenie na Tauridě, Torquato Tasso<\/td><td>dramata výmarské klasiky (lidskost, umělec a dvůr)<\/td><\/tr><tr><td>Učňovská léta Viléma Meistera<\/td><td>vývojový (výchovný) román<\/td><\/tr><tr><td>Spříznění volbou<\/td><td>román; název z chemie<\/td><\/tr><tr><td>Král duchů (1782)<\/td><td>balada o otci a umírajícím synovi (hudba Schubert); 1797 „rok balad“<\/td><\/tr><tr><td>Z mého života. Báseň a pravda<\/td><td>vlastní životopis<\/td><\/tr><tr><td>Západovýchodní díván<\/td><td>sbírka podle perské poezie (Háfiz)<\/td><\/tr><tr><td>Teorie barev<\/td><td>spor s Newtonovým výkladem barev<\/td><\/tr><\/table><\/div><\/section><section class=\"nv-sheet\"><h2>Faust<\/h2><ul><li>Psal ho s přestávkami <b>přes 60 let<\/b>: 1. díl 1808, 2. díl dokončen 1831 a vydán po autorově smrti.<\/li><li>Námět z <b>lidové pověsti<\/b> o učenci, který upsal duši ďáblu (lidová kniha 1587, zpracoval i Marlowe).<\/li><li><b>Prolog v nebi:<\/b> Pán a Mefistofeles se sázejí, zda Mefisto svede Fausta z pravé cesty.<\/li><li>Mefisto se poprvé objeví jako <b>černý pudl<\/b>. <b>Smlouva krví:<\/b> až Faust řekne chvíli „Postůj, jsi tak krásná!“, propadne Mefistovi.<\/li><li><b>Markétka:<\/b> zaviní smrt matky, Faust zabije jejího bratra Valentina, ona utopí dítě. Odmítne utéct z vězení: „Je souzena!“ – „Je spasena!“<\/li><li><b>2. díl:<\/b> Faust a Helena Trojská mají syna Euforiona. Na konci Faust zemře, ale jeho duše je <b>spasena<\/b>, protože nikdy nepřestal usilovat.<\/li><\/ul><\/section><section class=\"nv-sheet\"><h2>Publicistický styl<\/h2><ul><li>Funkce: <b>informovat a zároveň získávat pro názor<\/b>. Požadavky: aktuálnost, stručnost, srozumitelnost, působivost.<\/li><li><b>Obrácená pyramida:<\/b> nejdůležitější informace hned na začátku (kdo, co, kde, kdy).<\/li><li><b>Perex<\/b> = zvýrazněný odstavec pod titulkem. Titulek má být stručný, výstižný a poutavý.<\/li><li><b>Publicismy<\/b> = obraty typické pro noviny; když zevšední, stanou se z nich <b>klišé<\/b>. <b>Aktualizace<\/b> = nezvyklé, obrazné vyjádření („dopravní infarkt“).<\/li><li><b>Odstavcový háček<\/b> = konec odstavce navazuje na začátek dalšího.<\/li><\/ul><div class=\"nv-tbl\"><table><tr><th>Skupina<\/th><th>Útvary<\/th><\/tr><tr><td>zpravodajské<\/td><td>zpráva (o tom, co se stalo), oznámení (o tom, co bude)<\/td><\/tr><tr><td>analytické (úvahové)<\/td><td>úvodník (stanovisko redakce), komentář, recenze, kritika<\/td><\/tr><tr><td>beletristické<\/td><td>fejeton (Jan Neruda), sloupek (Čapek, Poláček, Bass), causerie<\/td><\/tr><tr><td>na pomezí<\/td><td>reportáž (E. E. Kisch), interview, glosa (krátká kritická poznámka)<\/td><\/tr><\/table><\/div><\/section>", "practice": "Test"};</script><script id="nv-js">(function(){
+  var N = window.NV; if (!N) return;
+  var c = [].find.call(document.body.children, function(e){ return !/^(SCRIPT|STYLE|NAV|BUTTON|TITLE|META|LINK|NOSCRIPT|TEMPLATE)$/.test(e.tagName); }); if (!c) return;
+  var head = c.querySelector(":scope > header");
+  if (!head) {
+    head = document.createElement("header"); head.className = "nv-head";
+    head.innerHTML = '<span class="nv-eyebrow">' + N.eyebrow + '</span><h1>' + N.title + '</h1>';
+    c.insertBefore(head, c.firstChild);
+  }
+  var practice = [].filter.call(c.children, function(e){ return e !== head; });
+  var tabs = document.createElement("nav"); tabs.className = "nv-tabs op-tabs";
+  tabs.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="prac">' + (N.practice || "Procvičování") + '</button>';
+  var notes = document.createElement("section"); notes.className = "nv-notes"; notes.innerHTML = N.html;
+  var title = document.createElement("h2"); title.className = "op-title nv-prac-title"; title.textContent = N.practice || "Procvičování";
+  c.insertBefore(tabs, head.nextSibling); c.insertBefore(notes, tabs.nextSibling); c.insertBefore(title, notes.nextSibling);
+  practice.forEach(function(e){ e.classList.add("op-panel"); });
+  tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v === "notes") scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(title); else title.scrollIntoView();
+  });
+})();
+</script><style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Co je obrácená pyramida ve zpravodajství a proč se používá?", "need": [["nejdůležitější informace na začátku", ["dulezit", "zacat", "nejdriv"]], ["odpoví na kdo, co, kde, kdy", ["kdo", "kde", "kdy"]], ["zpráva jde zkrátit od konce", ["zkrat", "od konce", "konec"]]], "model": "Nejdůležitější informace (kdo, co, kde, kdy) jsou hned na začátku a méně důležité následují. Redakce pak může zprávu zkrátit od konce, aniž by zmizelo to podstatné."}, {"q": "Shrň sázku a smlouvu ve Faustovi.", "need": [["Pán a Mefistofeles se sázejí o Fausta", ["pan", "buh", "saz"]], ["Mefisto bude Faustovi sloužit", ["slouz", "sluz", "mefist"]], ["až Faust řekne chvíli „Postůj“", ["postuj", "zastav", "okamzik", "chvil"]], ["pak mu propadne duše", ["dus", "propadn"]]], "model": "V Prologu v nebi se Pán sází s Mefistofelem, jestli Fausta svede z pravé cesty. Ve smlouvě Mefisto slíbí Faustovi sloužit, ale až Faust řekne nějaké chvíli „Postůj, jsi tak krásná!“, propadne mu jeho duše."}, {"q": "Čím se liší komentář od zprávy?", "need": [["komentář vyjadřuje názor autora (subjektivní)", ["nazor", "hodnot", "subjekt"]], ["zpráva podává fakta objektivně", ["fakt", "objekt", "inform"]]], "model": "Zpráva objektivně podává fakta o události. Komentář vysvětluje souvislosti a otevřeně obhajuje autorův názor, je subjektivní."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

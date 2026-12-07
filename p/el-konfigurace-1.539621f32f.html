@@ -1,0 +1,519 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{--bg:#f4f5f2;--surface:#fff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#2f6b3f;--accent-soft:#e1ede3;--grid:#e8eae4;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#7cc48e;--accent-soft:#1f3324;--grid:#1b201b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--fg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
+ font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.125rem;line-height:1.6;
+ padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:2rem;align-items:start}
+.wrap.notoc{grid-template-columns:minmax(0,1fr);max-width:880px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;gap:1.2rem} .toc{position:static!important}
+ body{font-size:1.05rem!important;padding-block:1.2rem 3rem!important} section{padding:1.2rem 1rem!important} h2{font-size:1.35rem!important}}
+@media (max-width:600px){table{min-width:0!important;font-size:.9rem!important} th,td{padding:.45rem .4rem!important} th{font-size:.72rem!important}}
+.toc summary{cursor:pointer;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:1.1rem;color:var(--accent)}
+.toc[open] summary::after{content:"–"}
+.toc[open] summary{margin-bottom:.5rem}
+.toc ul a{display:block;padding:.15rem 0}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:.4rem}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.lede p{margin:.3rem 0}
+.toc{position:sticky;top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.92rem}
+.toc strong{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.toc ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.toc li+li{margin-top:0}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);text-decoration:underline}
+main{display:grid;gap:1.5rem;min-width:0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);min-width:0;scroll-margin-top:1rem}
+h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.6rem;margin:0 0 .6rem;text-wrap:balance}
+h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.12rem;margin:1.6rem 0 .5rem;color:var(--accent)}
+h4{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:600;font-size:1.02rem;margin:1.2rem 0 .4rem}
+section>h3:first-of-type{margin-top:.8rem}
+p,li{max-width:68ch}
+p{margin:0 0 .8rem}
+ul,ol{padding-left:1.3rem;margin:0 0 .9rem}
+li+li{margin-top:.25rem}
+b,strong{font-weight:600}
+a{color:var(--accent)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.9em;background:var(--accent-soft);padding:0 .3em;border-radius:3px}
+.tbl{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:1rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+blockquote{border-left:3px solid var(--accent);padding:.3rem 0 .3rem 1rem;font-style:italic;margin:1rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+.embed{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1rem 0;border-radius:0 4px 4px 0;font-size:1rem}
+.embed::before{content:"Obrázek";display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+footer{grid-column:1/-1;color:var(--muted);font-size:.9rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem}
+</style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Chemie · výpisky</span><h1>Test: elektronová konfigurace a kvantová čísla</h1></header><details class="toc" open><summary>Obsah</summary><ul><li><a href="#s1">Část A: Kvantová čísla a orbitaly (22 bodů)</a></li><li><a href="#s2">Část B: Výstavbový princip, Pauliho princip a Hundovo pravidlo (14 bodů)</a></li><li><a href="#s3">Část C: Zápis elektronové konfigurace atomů (19 bodů)</a></li><li><a href="#s4">Část D: Ionty, periodická soustava a excitovaný stav (18 bodů)</a></li><li><a href="#s5">Klíč řešení</a></li><li><a href="#s6">Uznatelné odpovědi a časté chyby</a></li></ul></details><script>if(matchMedia("(max-width:860px)").matches)document.querySelector("details.toc").open=false;document.querySelectorAll(".toc a").forEach(function(a){a.addEventListener("click",function(){if(matchMedia("(max-width:860px)").matches)a.closest("details").open=false;});});</script><main><section id="s1"><h2>Část A: Kvantová čísla a orbitaly (22 bodů)</h2>
+<p>A1: Doplň chybějící údaj (6 bodů, 1 bod za každý).</p>
+<ol><li>Hlavní kvantové číslo se značí ___ a určuje číslo sféry (u s- a p-prvků číslo periody).</li><li>Vedlejší kvantové číslo se značí ___ a určuje typ orbitalu.</li><li>Pro orbital typu s platí l = ___.</li><li>Pro orbitaly typu p, d, f platí postupně l = ___, ___, ___.</li><li>Magnetické kvantové číslo m nabývá hodnot od −l do +l. Kolik orbitalů tedy tvoří podslupku p? ___</li><li>Spinové kvantové číslo s může mít hodnoty ___ a ___.</li></ol>
+<p>A2: Pro každý orbital urči hodnotu hlavního (n) a vedlejšího (l) kvantového čísla (8 bodů, 1 bod za každé číslo).</p>
+<ol><li>3p</li><li>4d</li><li>5f</li><li>2s</li></ol>
+<p>A3: Kolik orbitalů a kolik elektronů nejvýše pojme daná podslupka nebo sféra? (4 body, 1 bod za každé správně vyplněné řádky)</p>
+<ol><li>podslupka d</li><li>podslupka f</li><li>sféra s n = 2</li><li>sféra s n = 3</li></ol>
+<p>A4: Pomocí pravidla (n + l) urci, který z orbitalů se obsazuje dříve. Pokud je součet stejný, rozhodne nižší hlavní kvantové číslo (4 body).</p>
+<ol><li>4s nebo 3d</li><li>4p nebo 5s</li><li>4f nebo 6s</li><li>5d nebo 4f</li></ol>
+</section><section id="s2"><h2>Část B: Výstavbový princip, Pauliho princip a Hundovo pravidlo (14 bodů)</h2>
+<p>B1: Který princip nebo pravidlo je v zápisu porušeno? Pojmenuj ho (4 body).</p>
+<ol><li>2s³</li><li>1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 4p² (orbitaly 3d jsou prázdné)</li><li>orbital 2s: dvě šipky stejným směrem (↑↑)</li><li>2p⁴ nakreslené jako: (↑↓) (↑↓) ( )</li></ol>
+<p>B2: Vlastními slovy vysvětli (6 bodů, 2 body za každé).</p>
+<ol><li>výstavbový princip (princip minimální energie)</li><li>Pauliho princip výlučnosti</li><li>Hundovo pravidlo</li></ol>
+<p>B3: Kolik nepárových elektronů mají atomy v základním stavu? (4 body)</p>
+<ol><li>uhlík (C)</li><li>dusík (N)</li><li>kyslík (O)</li><li>železo (Fe)</li></ol>
+</section><section id="s3"><h2>Část C: Zápis elektronové konfigurace atomů (19 bodů)</h2>
+<p>C1: Zapiš úplnú elektronovou konfiguraci pomocí symbolů (6 bodů, 1 bod za každý prvek).</p>
+<ol><li>⁸O</li><li>₁₃Al</li><li>₁₇Cl</li><li>₂₀Ca</li><li>₂₆Fe</li><li>₅₃I</li></ol>
+<p>C2: Zapiš zkrácený zápis konfigurace pomocí předchozího vzácného plynu (5 bodů).</p>
+<ol><li>₁₁Na</li><li>₁₅P</li><li>₂₅Mn</li><li>₃₅Br</li><li>₅₀Sn</li></ol>
+<p>C3: Výjimky z výstavbového principu (4 body).</p>
+<ol><li>Zapiš zkrácenou konfiguraci ₂₉Cu.</li><li>Zapiš zkrácenou konfiguraci ₂₄Cr.</li><li>Zapiš zkrácenou konfiguraci ₄₇Ag.</li><li>Proč tyto atomy odchylují od obyčejného pořadí obsazování? (1 bod)</li></ol>
+<p>C4: Nakresli diagram (rámečky a šipky) valenční vrstvy atomu v základním stavu (4 body, 2 body za každý).</p>
+<ol><li>₇N (orbitaly 2s a 2p)</li><li>₈O (orbitaly 2s a 2p)</li></ol>
+</section><section id="s4"><h2>Část D: Ionty, periodická soustava a excitovaný stav (18 bodů)</h2>
+<p>D1: Zapiš elektronovou konfiguraci iontů (5 bodů, 1 bod za každý).</p>
+<ol><li>K⁺</li><li>Cl⁻</li><li>Ca²⁺</li><li>O²⁻</li><li>N³⁻</li></ol>
+<p>D2: Který prvek má danou elektronovou konfiguraci? (4 body)</p>
+<ol><li>[Ne] 3s² 3p⁴</li><li>[Ar] 4s² 3d⁷</li><li>1s² 2s² 2p⁶ 3s¹</li><li>[Kr] 5s² 4d¹⁰ 5p⁴</li></ol>
+<p>D3: Napiš obecnou konfiguraci valenční vrstvy (3 body).</p>
+<ol><li>chalkogeny</li><li>kovy alkalických zemín</li><li>vzácné plyny (kromně helia)</li></ol>
+<p>D4: Základní a excitovaný stav (6 bodů).</p>
+<ol><li>Zapiš konfiguraci valenční vrstvy atomu uhlíku v základním stavu a v prvním excitovaném stavu a uveď počet nepárových elektronů v obou stavech (4 body).</li><li>Kolik nepárových elektronů má chlor v základním stavu a ve třetím excitovaném stavu? (2 body)</li></ol>
+</section><section id="s5"><h2>Klíč řešení</h2>
+<p>Maximální počet bodů je 73 (A 22, B 14, C 19, D 18). Návrh známkování: 1 od 66 bodů, 2 od 55, 3 od 40, 4 od 26, pod 26 bodů 5.</p>
+<div class="tbl"><table><thead><tr><th>Část</th><th>Č.</th><th>Řešení</th></tr></thead><tbody><tr><td>A1</td><td>1–6</td><td>n; l; 0; 1, 2, 3; 3 orbitaly; +½ a −½</td></tr><tr><td>A2</td><td>1–4</td><td>3p: n = 3, l = 1; 4d: n = 4, l = 2; 5f: n = 5, l = 3; 2s: n = 2, l = 0</td></tr><tr><td>A3</td><td>1–4</td><td>d: 5 orbitalů, 10 e⁻; f: 7 orbitalů, 14 e⁻; n = 2: 4 orbitaly, 8 e⁻; n = 3: 9 orbitalů, 18 e⁻</td></tr><tr><td>A4</td><td>1–4</td><td>4s (4 &lt; 5); 4p (oba součty 5, nižší n); 6s (6 &lt; 7); 4f (oba součty 7, nižší n)</td></tr><tr><td>B1</td><td>1–4</td><td>Pauliho princip (max. 2 elektrony v orbitalu); výstavbový princip (3d se obsazuje před 4p); Pauliho princip (elektrony v jednom orbitalu mají opačný spin); Hundovo pravidlo (správně ↑↓ ↑ ↑)</td></tr><tr><td>B2</td><td>1</td><td>Orbitaly se obsazují od těch s nejnižší energií (2 body: nejnižší energie + pořadí obsazování)</td></tr><tr><td>B2</td><td>2</td><td>V jednom orbitalu jsou nejvýše dva elektrony a mají opačný spin (2 body)</td></tr><tr><td>B2</td><td>3</td><td>V degenerovaných orbitalech se nejdříve obsadí každý jedním elektronem se stejným spinem, až poté se tvoří páry (2 body)</td></tr><tr><td>B3</td><td>1–4</td><td>C: 2; N: 3; O: 2; Fe: 4</td></tr><tr><td>C1</td><td>1–3</td><td>1s² 2s² 2p⁴; 1s² 2s² 2p⁶ 3s² 3p¹; 1s² 2s² 2p⁶ 3s² 3p⁵</td></tr><tr><td>C1</td><td>4–6</td><td>1s² 2s² 2p⁶ 3s² 3p⁶ 4s²; 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶; 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p⁵</td></tr><tr><td>C2</td><td>1–5</td><td>[Ne] 3s¹; [Ne] 3s² 3p³; [Ar] 4s² 3d⁵; [Ar] 4s² 3d¹⁰ 4p⁵; [Kr] 5s² 4d¹⁰ 5p²</td></tr><tr><td>C3</td><td>1–4</td><td>Cu: [Ar] 4s¹ 3d¹⁰; Cr: [Ar] 4s¹ 3d⁵; Ag: [Kr] 5s¹ 4d¹⁰; důvod: úplně nebo na půl obsazené orbitaly d mají zvýšenou stabilitu</td></tr><tr><td>C4</td><td>1</td><td>N: 2s [↑↓]; 2p [↑] [↑] [↑]</td></tr><tr><td>C4</td><td>2</td><td>O: 2s [↑↓]; 2p [↑↓] [↑] [↑]</td></tr><tr><td>D1</td><td>1–5</td><td>K⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ ([Ar]); Cl⁻: 1s² 2s² 2p⁶ 3s² 3p⁶ ([Ar]); Ca²⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ ([Ar]); O²⁻: 1s² 2s² 2p⁶ ([Ne]); N³⁻: 1s² 2s² 2p⁶ ([Ne])</td></tr><tr><td>D2</td><td>1–4</td><td>S (síra); Co (kobalt); Na (sodík); Te (tellur)</td></tr><tr><td>D3</td><td>1–3</td><td>chalkogeny: ns² np⁴; kovy alkalických zemín: ns²; vzácné plyny: ns² np⁶</td></tr><tr><td>D4</td><td>1</td><td>základní stav C: 2s² 2p², 2 nepárové elektrony; 1. excitovaný stav C*: 2s¹ 2p³, 4 nepárové elektrony</td></tr><tr><td>D4</td><td>2</td><td>Cl v základním stavu (3s² 3p⁵): 1; ve 3. excitovaném stavu (3s¹ 3p³ 3d³): 7</td></tr></tbody></table></div>
+<p>Do C1 a D1 se počítá správný zápis s pořadím orbitalů 3d před 4s i za ním (3d⁶ 4s² je rovněž správně), pokud je počet elektronů všude správně.</p>
+</section><section id="s6"><h2>Uznatelné odpovědi a časté chyby</h2>
+<ul><li><strong>A1:</strong> uzná se i „+1/2 a −1/2“ nebo „↑ a ↓“. Chyba: spin 0 nebo 1.</li><li><strong>A2:</strong> zápis „n = 3, l = 1“ i „(3; 1)“. Chyba: u 4d napsat l = 4 nebo l = 3.</li><li><strong>A3:</strong> počet orbitalů = n², elektronů = 2n². Chyba: u sféry n = 3 zapomenout orbitaly d (vyjde 4 a 8 místo 9 a 18).</li><li><strong>A4:</strong> stačí napsat orbital i bez součtu, ale se součtem se nedá splést. Chyba: 3d před 4s.</li><li><strong>B1:</strong> uzná se i „pravidlo maximální multiplicity“ (= Hundovo) a „princip minimální energie“ (= výstavbový).</li><li><strong>B2:</strong> vlastní slova stačí, když obsahují podstatu: nejnižší energie první; max. 2 elektrony s opačným spinem; nejdřív po jednom se stejným spinem.</li><li><strong>B3:</strong> Fe: 4 (3d⁶: jeden pár a čtyři samostatné). Chyba: Fe 6 nebo 2.</li><li><strong>C1:</strong> pořadí 3d před 4s i za ním se uzná. Chyba: u jódu chybí 4d¹⁰ nebo 5s².</li><li><strong>C2:</strong> uzná se i zápis s orbitaly seřazenými podle n (např. [Ar] 3d⁵ 4s² u Mn).</li><li><strong>C3:</strong> Cu [Ar] 3d¹⁰ 4s¹ i [Ar] 4s¹ 3d¹⁰. Chyba: napsat „pravidelné“ 4s² 3d⁹ a 4s² 3d⁴. Důvod: stabilita zaplněné nebo z poloviny zaplněné podslupky d.</li><li><strong>C4:</strong> šipky musí být v prázdných rámečcích nejdřív po jedné nahoru. Chyba: u kyslíku dvě dvojice a jeden prázdný rámeček.</li><li><strong>D1:</strong> uzná se i zápis přes vzácný plyn ([Ar], [Ne]). Chyba: K⁺ s 4s¹ (kation elektron ztratil).</li><li><strong>D2:</strong> stačí značka nebo název. Chyba: [Ar] 4s² 3d⁷ jako železo (to je 3d⁶).</li><li><strong>D3:</strong> uzná se i „ns² np⁴“ s konkrétním n. Chyba: vzácné plyny ns² (to je jen helium).</li><li><strong>D4:</strong> C* 2s¹ 2p³ se čtyřmi nepárovými. Chlor ve 3. excitovaném stavu 7 nepárových (3s¹ 3p³ 3d³).</li></ul></section></main><footer>Převedeno z dokumentu na claude.ai.</footer></div><style id="pv-css">
+.pv-tabs{grid-column:1/-1;position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin-bottom:1rem;background:var(--bg,#f4f5f2);border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#d9ddd3);background:var(--surface,#fff);color:var(--fg,#1b1f1a);cursor:pointer}
+.pv-tabs button small{opacity:.7;font-weight:500}
+.pv-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:861px){.wrap:not(.notoc)>details.toc{grid-row:3/span 3}.wrap:not(.notoc)>.pv-panel{grid-column:2;max-width:none;justify-self:stretch}}.pv-panel>h2{margin-top:0}
+.pv-panel{grid-column:1/-1;background:var(--surface,#fff);border:1px solid var(--line,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin-bottom:1.5rem;max-width:860px;width:100%;justify-self:center}
+.pv-panel[hidden]{display:none!important}
+.pv-hint{color:var(--muted,#5e665c);font-size:.95rem;margin-top:0}
+.pv-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.6rem;width:100%;min-height:220px;padding:1.6rem;margin:.6rem 0 1rem;border:1px solid var(--line,#d9ddd3);border-radius:10px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);cursor:pointer;text-align:center;font:600 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.pv-card.back{background:var(--accent-soft,#eef3ec);font:400 1.1rem/1.55 "Source Serif 4",Georgia,serif}
+.pv-card.known{box-shadow:inset 0 0 0 2px var(--good,#2c7a4b)}
+.pv-side{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5e665c)}
+.pv-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.pv-count{flex:1;text-align:center;font:500 .85rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}
+.pv-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.pv-btn.ghost{background:transparent;color:var(--accent)}
+.pv-btn.ok{background:var(--good,#2c7a4b);border-color:var(--good,#2c7a4b)}
+.pv-chk{font-size:.9rem;color:var(--muted,#5e665c);display:flex;gap:6px;align-items:center}
+.pv-q{border:1px solid var(--line,#d9ddd3);border-radius:8px;padding:12px 16px;margin:.7rem 0;background:var(--surface,#fff)}
+.pv-qh{margin-bottom:.3rem}.pv-n{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:var(--accent);color:#fff;font:600 .78rem "IBM Plex Mono",monospace}
+.pv-stem{margin-bottom:.5rem}
+.pv-opts{display:grid;gap:6px}.pv-opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;cursor:pointer}
+.pv-opt input{margin-top:.4em}
+.pv-opt.good,.pv-tf td.key{background:var(--good-soft,#e5f4ea)}.pv-opt.good{border-color:var(--good,#2c7a4b)}
+.pv-opt.bad{background:var(--bad-soft,#fbe6e4);border-color:var(--bad,#b3261e)}
+.pv-tf{border-collapse:collapse;width:100%}.pv-tf td,.pv-tf th{padding:6px 8px;border-bottom:1px solid var(--line,#d9ddd3)}
+.pv-tf th{font:500 .72rem "IBM Plex Mono",monospace;color:var(--muted,#5e665c)}.pv-tf td:nth-child(n+2),.pv-tf th:nth-child(n+2){width:56px;text-align:center}
+.pv-tf tr.good td:first-child{color:var(--good,#2c7a4b)}.pv-tf tr.bad td:first-child{color:var(--bad,#b3261e)}
+.pv-fld{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted,#5e665c)}
+.pv-fld input{font:16px "IBM Plex Mono",monospace;padding:8px 10px;border:1px solid var(--line,#d9ddd3);border-radius:6px;background:var(--bg,#f4f5f2);color:var(--fg,#1b1f1a);max-width:22em}
+.pv-fld input.good{border-color:var(--good,#2c7a4b);background:var(--good-soft,#e5f4ea)}.pv-fld input.bad{border-color:var(--bad,#b3261e);background:var(--bad-soft,#fbe6e4)}
+.pv-res.good{color:var(--good,#2c7a4b)}.pv-res.bad{color:var(--bad,#b3261e)}
+.pv-ex{border-top:1px dashed var(--line,#d9ddd3);margin-top:.6rem;padding-top:.5rem;font-size:.95rem}.pv-why{color:var(--muted,#5e665c);margin-top:.2rem}
+.pv-total{background:var(--accent-soft,#eef3ec);border:1px solid var(--accent);border-radius:8px;padding:12px 16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pv-panel,:root:not([data-theme="light"]) .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}}
+:root[data-theme="dark"] .pv-panel,:root[data-theme="dark"] .pv-q{--good:#62cf85;--good-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1f23}
+@media (max-width:600px){.pv-panel{padding:1rem}.pv-card{min-height:180px;font-size:1.1rem}}
+</style><script id="pv-data">window.PV_DATA={"cards": [["Hlavní kvantové číslo n", "Určuje číslo sféry (u s- a p-prvků číslo periody)."], ["Vedlejší kvantové číslo l", "Typ orbitalu: s = 0, p = 1, d = 2, f = 3."], ["Magnetické kvantové číslo m", "Od −l do +l; určuje počet orbitalů v podslupce (p: 3, d: 5, f: 7)."], ["Spinové kvantové číslo s", "+½ nebo −½."], ["Počet orbitalů a elektronů ve sféře", "orbitalů n², elektronů 2n² (n = 3: 9 orbitalů, 18 e⁻)."], ["Pravidlo n + l", "Dřív se obsazuje orbital s menším součtem n + l; při shodě ten s nižším n (4s před 3d)."], ["Výstavbový princip", "Orbitaly se obsazují od nejnižší energie."], ["Pauliho princip", "V jednom orbitalu jsou nejvýše 2 elektrony s opačným spinem."], ["Hundovo pravidlo", "Degenerované orbitaly se nejdřív obsadí po jednom elektronu se stejným spinem, pak páry."], ["Výjimky Cu a Cr", "Cu [Ar] 4s¹ 3d¹⁰, Cr [Ar] 4s¹ 3d⁵: zaplněná či z poloviny zaplněná d podslupka je stabilnější."], ["Konfigurace chalkogenů", "ns² np⁴ (O, S, Se, Te)."], ["Excitovaný uhlík C*", "2s¹ 2p³: 4 nepárové elektrony (základní 2s² 2p²: 2)."]], "qs": [{"type": "open", "stem": "Jaká je hodnota l pro orbital typu d?", "ok": ["2"], "why": "s 0, p 1, d 2, f 3.", "label": "Odpověď"}, {"type": "open", "stem": "Kolik elektronů nejvýše pojme podslupka f?", "ok": ["14"], "why": "f má 7 orbitalů × 2 elektrony = 14.", "label": "Odpověď"}, {"type": "mc", "stem": "Který orbital se obsazuje dřív?", "opts": ["4s", "3d"], "ok": 0, "why": "4s: n + l = 4, 3d: n + l = 5 → 4s dřív."}, {"type": "mc", "stem": "Který orbital se obsazuje dřív: 4p, nebo 5s?", "opts": ["4p", "5s"], "ok": 0, "why": "Oba mají n + l = 5, rozhodne nižší n → 4p."}, {"type": "mc", "stem": "V orbitalu jsou dvě šipky stejným směrem (↑↑). Co je porušeno?", "opts": ["výstavbový princip", "Pauliho princip", "Hundovo pravidlo", "nic"], "ok": 1, "why": ""}, {"type": "mc", "stem": "2p⁴ nakreslené jako (↑↓)(↑↓)( ) porušuje:", "opts": ["Hundovo pravidlo", "Pauliho princip", "výstavbový princip", "pravidlo n + l"], "ok": 0, "why": "Správně (↑↓)(↑)(↑)."}, {"type": "open", "stem": "Kolik nepárových elektronů má dusík v základním stavu?", "ok": ["3"], "why": "2p³: tři elektrony po jednom v každém p orbitalu.", "label": "Odpověď"}, {"type": "open", "stem": "Kolik nepárových elektronů má železo v základním stavu?", "ok": ["4"], "why": "3d⁶: jeden pár a čtyři samostatné.", "label": "Odpověď"}, {"type": "mc", "stem": "Zkrácená konfigurace ₂₉Cu:", "opts": ["[Ar] 4s² 3d⁹", "[Ar] 4s¹ 3d¹⁰", "[Ar] 4s² 3d¹⁰", "[Kr] 4s¹ 3d¹⁰"], "ok": 1, "why": "Výjimka: zaplněná 3d¹⁰ je stabilnější."}, {"type": "mc", "stem": "Který prvek má konfiguraci [Ne] 3s² 3p⁴?", "opts": ["síra", "chlor", "fosfor", "kyslík"], "ok": 0, "why": "Ne (10) + 6 = 16 → S."}, {"type": "mc", "stem": "Konfigurace K⁺:", "opts": ["[Ar]", "[Ar] 4s¹", "[Ne] 3s¹", "[Ar] 4s²"], "ok": 0, "why": "Kation elektron ztratil: 19 − 1 = 18 = [Ar]."}, {"type": "open", "stem": "Kolik orbitalů má sféra n = 3?", "ok": ["9"], "why": "n² = 9 (3s, tři 3p, pět 3d).", "label": "Odpověď"}]};</script><script id="pv-js">(function(){
+  var D = window.PV_DATA; if (!D) return;
+  var wrap = document.querySelector(".wrap"), $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+  var SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function norm(s){
+    s = String(s).normalize("NFC").toLowerCase().replace(/[₀-₉]/g, function(c){ return SUB.indexOf(c); }).replace(/[⁰-⁹]/g, function(c){ return SUP.indexOf(c); })
+      .replace(/[⁰¹²³⁴-⁹]/g, function(c){ return SUP.indexOf(c); }).replace(/⁺/g, "+").replace(/⁻/g, "-").replace(/−/g, "-");
+    return s.replace(/\s+/g, "").replace(/[.]$/, "");
+  }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ---------- one page: notes, then flashcards, then test (like Prokaryota) ----------
+  var bar = document.createElement("nav"); bar.className = "pv-tabs op-tabs";
+  bar.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="cards">Kartičky <small>' + D.cards.length +
+    '</small></button><button type="button" data-v="test">Test <small>' + D.qs.length + '</small></button>';
+  var head = $("header.top", wrap); head.parentNode.insertBefore(bar, head.nextSibling);
+  var cardsEl = document.createElement("section"); cardsEl.className = "pv-panel"; cardsEl.id = "pv-cards";
+  var testEl = document.createElement("section"); testEl.className = "pv-panel"; testEl.id = "pv-test";
+  var foot = $("footer", wrap); wrap.insertBefore(cardsEl, foot); wrap.insertBefore(testEl, foot);
+  var toc = $("details.toc ul", wrap);
+  if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#pv-cards">Kartičky</a></li><li><a href="#pv-test">Test</a></li>');
+  bar.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    var t = b.dataset.v === "cards" ? cardsEl : b.dataset.v === "test" ? testEl : null;
+    if (!t) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(t); else t.scrollIntoView();
+  });
+  // ---------- flashcards ----------
+  var deck = D.cards.map(function(c, i){ return i; }), pos = 0, known = {}, onlyUnknown = false;
+  cardsEl.innerHTML = '<h2>Kartičky</h2><p class="pv-hint">Klikni na kartičku a otoč ji. Šipkami listuješ, když je kartička vybraná.</p>' +
+    '<button type="button" class="pv-card" aria-live="polite"><span class="pv-side"></span><span class="pv-text"></span></button>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ghost" data-a="prev">‹ Předchozí</button><span class="pv-count"></span><button type="button" class="pv-btn ghost" data-a="next">Další ›</button></div>' +
+    '<div class="pv-row"><button type="button" class="pv-btn ok" data-a="know">Umím</button><button type="button" class="pv-btn" data-a="dunno">Ještě ne</button>' +
+    '<button type="button" class="pv-btn ghost" data-a="shuffle">Zamíchat</button><label class="pv-chk"><input type="checkbox" data-a="only"> jen co ještě neumím</label></div>';
+  var card = $(".pv-card", cardsEl), flipped = false;
+  function curDeck(){ var d = onlyUnknown ? deck.filter(function(i){ return !known[i]; }) : deck; return d.length ? d : deck; }
+  function show(){
+    var d = curDeck(); pos = (pos + d.length) % d.length; var c = D.cards[d[pos]];
+    $(".pv-side", card).textContent = flipped ? "Odpověď" : "Otázka";
+    $(".pv-text", card).textContent = flipped ? c[1] : c[0];
+    card.classList.toggle("back", flipped); card.classList.toggle("known", !!known[d[pos]]);
+    var n = Object.keys(known).length;
+    $(".pv-count", cardsEl).textContent = (pos + 1) + " / " + d.length + " · umíš " + n + " z " + D.cards.length;
+  }
+  card.addEventListener("click", function(){ flipped = !flipped; show(); });
+  cardsEl.addEventListener("click", function(e){
+    var b = e.target.closest("[data-a]"); if (!b || b.tagName === "INPUT") return;
+    var a = b.dataset.a, d = curDeck();
+    if (a === "prev") pos--; if (a === "next") pos++;
+    if (a === "know") { known[d[pos]] = 1; if (!onlyUnknown) pos++; }
+    if (a === "dunno") { delete known[d[pos]]; pos++; }
+    if (a === "shuffle") { deck = shuffle(deck); pos = 0; }
+    flipped = false; show();
+  });
+  $("input[data-a=only]", cardsEl).addEventListener("change", function(e){ onlyUnknown = e.target.checked; pos = 0; flipped = false; show(); });
+  cardsEl.addEventListener("keydown", function(e){
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); pos++; flipped = false; show(); } else if (e.key === "ArrowLeft") { e.preventDefault(); pos--; flipped = false; show(); }
+  });
+  show();
+
+  // ---------- test ----------
+  var order = D.qs.map(function(q, i){ return i; });
+  function renderTest(){
+    testEl.innerHTML = '<h2>Test</h2><p class="pv-hint">' + D.qs.length + ' otázek z výpisků. U každé můžeš kliknout na Zkontrolovat, nebo dole vyhodnotit vše.</p>' +
+      order.map(function(i, n){
+        var q = D.qs[i], h = '<div class="pv-q" data-i="' + i + '"><div class="pv-qh"><span class="pv-n">' + (n + 1) + '</span></div><div class="pv-stem">' + q.stem + '</div>';
+        if (q.type === "mc") h += '<div class="pv-opts">' + q.opts.map(function(o, k){ return '<label class="pv-opt"><input type="radio" name="pq' + i + '" value="' + k + '"><span>' + o + '</span></label>'; }).join("") + '</div>';
+        if (q.type === "tf") h += '<table class="pv-tf"><tr><th></th><th>ANO</th><th>NE</th></tr>' + q.items.map(function(it, k){
+          return '<tr><td>' + it[0] + '</td><td><input type="radio" name="pq' + i + '_' + k + '" value="1" aria-label="ano"></td><td><input type="radio" name="pq' + i + '_' + k + '" value="0" aria-label="ne"></td></tr>'; }).join("") + '</table>';
+        if (q.type === "open") h += '<label class="pv-fld"><span>' + esc(q.label || "Odpověď") + '</span><input type="text" autocomplete="off" spellcheck="false"></label>';
+        return h + '<div class="pv-row"><button type="button" class="pv-btn chk">Zkontrolovat</button><span class="pv-res" aria-live="polite"></span></div><div class="pv-ex" hidden></div></div>';
+      }).join("") +
+      '<div class="pv-row pv-end"><button type="button" class="pv-btn" data-t="all">Vyhodnotit vše</button><button type="button" class="pv-btn ghost" data-t="again">Zamíchat a znovu</button></div><div class="pv-total" hidden></div>';
+  }
+  function check(box){
+    var i = +box.dataset.i, q = D.qs[i], ok = false, done = true, ans = "";
+    if (q.type === "mc") {
+      var s = box.querySelector("input:checked"); if (!s) done = false; ok = !!s && +s.value === q.ok;
+      box.querySelectorAll(".pv-opt").forEach(function(l, k){ l.classList.toggle("good", k === q.ok); l.classList.toggle("bad", !!s && +s.value === k && k !== q.ok); });
+      ans = q.opts[q.ok];
+    } else if (q.type === "tf") {
+      var r = 0;
+      q.items.forEach(function(it, k){
+        var s = box.querySelector('input[name="pq' + i + '_' + k + '"]:checked'); if (!s) done = false;
+        var good = s && (+s.value === 1) === it[1]; if (good) r++;
+        var tr = box.querySelectorAll(".pv-tf tr")[k + 1]; tr.classList.toggle("good", !!good); tr.classList.toggle("bad", !!s && !good);
+        tr.querySelectorAll("td")[it[1] ? 1 : 2].classList.add("key");
+      });
+      ok = r === q.items.length; ans = q.items.map(function(it){ return it[1] ? "ANO" : "NE"; }).join(", ");
+    } else {
+      var inp = box.querySelector("input"), v = inp.value.trim(); if (!v) done = false;
+      ok = !!v && q.ok.some(function(a){ return norm(a) === norm(v); });
+      inp.classList.toggle("good", ok); inp.classList.toggle("bad", !ok && !!v); ans = q.ok[0];
+    }
+    var res = box.querySelector(".pv-res"); res.textContent = ok ? "Správně" : done ? "Špatně" : "Nevyplněno"; res.className = "pv-res " + (ok ? "good" : "bad");
+    var ex = box.querySelector(".pv-ex"); ex.innerHTML = "<b>Správně:</b> " + ans + (q.why ? '<div class="pv-why">' + q.why + "</div>" : ""); ex.hidden = false;
+    return ok;
+  }
+  testEl.addEventListener("click", function(e){
+    var b = e.target.closest(".chk"); if (b) { check(b.closest(".pv-q")); return; }
+    var t = e.target.closest("[data-t]"); if (!t) return;
+    if (t.dataset.t === "again") { order = shuffle(order); renderTest(); if (window.__hubScrollTo) window.__hubScrollTo(testEl); return; }
+    var got = 0, boxes = testEl.querySelectorAll(".pv-q"); boxes.forEach(function(x){ if (check(x)) got++; });
+    var pct = Math.round(got / boxes.length * 100), tot = $(".pv-total", testEl);
+    tot.innerHTML = "<b>" + got + " / " + boxes.length + " správně (" + pct + " %)</b> " + (pct >= 85 ? "Výborně!" : pct >= 60 ? "Dobré, projdi si chyby." : "Vrať se k výpiskům a kartičkám a zkus to znovu.");
+    tot.hidden = false; tot.scrollIntoView({block: "nearest"});
+  });
+  renderTest();
+})();
+</script>
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--grid:#e8eae4;--accent:#1f5fa8;--accent-soft:#e2ecf8}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#7aaef0;--accent-soft:#1a2a44;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--grid:#1b201b;--accent:#7aaef0;--accent-soft:#1a2a44;color-scheme:dark}</style>
+
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Vysvětli vlastními slovy Hundovo pravidlo.", "need": [["týká se orbitalů se stejnou energií (např. tři p)", ["degener", "stejn energi", "orbital"]], ["nejdřív se obsadí každý jedním elektronem", ["po jednom", "jednim", "nejdriv"]], ["se stejným spinem", ["stejn", "paralel"]], ["teprve pak se tvoří páry", ["par", "dvojic"]]], "model": "V orbitalech se stejnou energií (např. tři orbitaly p) se elektrony nejdřív rozmístí po jednom se stejným spinem a teprve potom se začnou párovat."}, {"q": "Proč má měď konfiguraci [Ar] 4s¹ 3d¹⁰ a ne 4s² 3d⁹?", "need": [["zcela zaplněná podslupka d", ["zaplnen", "plne", "uplne", "3d10", "10"]], ["je stabilnější (nižší energie)", ["stabil"]], ["elektron přejde ze 4s do 3d", ["4s", "presun", "prejde"]]], "model": "Úplně zaplněná podslupka 3d¹⁰ je stabilnější, proto jeden elektron ze 4s přejde do 3d."}, {"q": "Vysvětli Pauliho princip výlučnosti.", "need": [["v jednom orbitalu nejvýš dva elektrony", ["dva", "2"]], ["musí mít opačný spin", ["opacn"]]], "model": "V jednom orbitalu mohou být nejvýš dva elektrony a ty musí mít opačný spin."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

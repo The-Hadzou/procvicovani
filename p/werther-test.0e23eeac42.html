@@ -1,0 +1,1169 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Test z Werthera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: jeden úzký sloupec jako list dopisu; nahoře pruh s postupem, kartou je jen aktuální otázka.
+   Barvy podle Wertherova oblečení: modrý frak (akcent) a žlutá vesta (data dopisů, fokus). */
+:root {
+  --paper: #eef1f5;
+  --sheet: #ffffff;
+  --ink: #1a2230;
+  --ink-soft: #586377;
+  --rule: #d5dbe4;
+  --frak: #26487a;
+  --frak-hover: #1d3a64;
+  --on-frak: #ffffff;
+  --vesta: #b8860b;
+  --vesta-soft: #f5ead0;
+  --good: #1f7a47;
+  --good-bg: #e2f2e8;
+  --bad: #b0352e;
+  --bad-bg: #fae6e3;
+  --shadow: 0 1px 2px rgba(26, 34, 48, .06), 0 10px 28px rgba(26, 34, 48, .07);
+  --f-display: 'Spectral', Georgia, 'Times New Roman', serif;
+  --f-ui: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151c; --sheet: #191f28; --ink: #e5e9f0; --ink-soft: #9fa9b9; --rule: #2c3442;
+    --frak: #86a8dd; --frak-hover: #a3bee6; --on-frak: #0d1520;
+    --vesta: #e0b64a; --vesta-soft: #3a311b;
+    --good: #72d39f; --good-bg: #16301f; --bad: #f2928a; --bad-bg: #3b1d1a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151c; --sheet: #191f28; --ink: #e5e9f0; --ink-soft: #9fa9b9; --rule: #2c3442;
+  --frak: #86a8dd; --frak-hover: #a3bee6; --on-frak: #0d1520;
+  --vesta: #e0b64a; --vesta-soft: #3a311b;
+  --good: #72d39f; --good-bg: #16301f; --bad: #f2928a; --bad-bg: #3b1d1a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-ui); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; }
+section { display: flex; flex-direction: column; gap: 22px; }
+p { margin: 0; }
+a { color: var(--frak); }
+
+.eyebrow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+h2.h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.35rem; margin: 6px 0 0; }
+.lead { font-size: 1.05rem; color: var(--ink-soft); max-width: 62ch; }
+.title-block { display: flex; flex-direction: column; gap: 10px; }
+
+fieldset.group { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 .95rem var(--f-ui); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.chip .n { font-family: var(--f-mono); font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--frak); }
+.chip[aria-pressed="true"] { border-color: var(--frak); background: var(--frak); color: var(--on-frak); }
+.chip[aria-pressed="true"] .n { color: var(--on-frak); }
+.check { display: inline-flex; gap: 10px; align-items: center; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--frak); }
+
+.btn { font: 600 1rem var(--f-ui); border-radius: 10px; padding: 12px 20px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--frak); color: var(--on-frak); }
+.btn-primary:hover:not(:disabled) { background: var(--frak-hover); }
+.btn-ghost { background: transparent; color: var(--frak); border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--frak); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--vesta); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.best { font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+.status { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--frak); transition: width .25s ease; }
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); padding: clamp(18px, 4vw, 28px); display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tag { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; color: var(--frak); }
+.date { font-family: var(--f-display); font-style: italic; font-size: .95rem; color: var(--ink); background: var(--vesta-soft); padding: 2px 10px; border-radius: 6px; }
+.question { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.3rem, 3.8vw, 1.6rem); line-height: 1.3; margin: 0; text-wrap: balance; }
+.options { display: grid; gap: 10px; }
+.opt { width: 100%; text-align: left; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); color: var(--ink); font: 400 1rem/1.4 var(--f-ui); cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--frak); }
+.opt .k { font-family: var(--f-mono); font-size: .85rem; width: 2rem; height: 2rem; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--rule); color: var(--ink-soft); }
+.opt:disabled { cursor: default; }
+.opt.is-right { border-color: var(--good); background: var(--good-bg); }
+.opt.is-right .k { background: var(--good); border-color: var(--good); color: var(--sheet); }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.is-wrong .k { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.opt.is-dim { opacity: .55; }
+.feedback { display: flex; flex-direction: column; gap: 6px; }
+.pill { align-self: flex-start; font: 600 .8rem var(--f-ui); letter-spacing: .03em; padding: 3px 10px; border-radius: 999px; }
+.feedback.ok .pill { background: var(--good-bg); color: var(--good); }
+.feedback.no .pill { background: var(--bad-bg); color: var(--bad); }
+.feedback p { color: var(--ink); max-width: 62ch; }
+.hint { font-size: .85rem; color: var(--ink-soft); }
+
+.score { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.big { font-family: var(--f-display); font-weight: 600; font-size: clamp(3rem, 13vw, 4.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.grade-box { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 240px; }
+.grade { font-weight: 600; font-size: 1.1rem; }
+.breakdown { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 3.5rem; gap: 12px; align-items: center; }
+.row .name { font-size: .95rem; }
+.track { height: 8px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--frak); }
+.val { font-family: var(--f-mono); font-size: .85rem; color: var(--ink-soft); text-align: right; font-variant-numeric: tabular-nums; }
+.mistakes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.mistake { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mistake .q { font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.mistake .yours { color: var(--bad); }
+.mistake .right { color: var(--good); }
+.mistake .why { color: var(--ink-soft); font-size: .95rem; }
+.allgood { color: var(--good); font-weight: 600; }
+.foot { margin-top: 36px; font-size: .85rem; color: var(--ink-soft); }
+
+@media (max-width: 480px) {
+  .row { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3.2rem; }
+  .actions .btn { flex: 1 1 100%; }
+  #btn-next, #btn-retry { order: -1; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar > span { transition: none; }
+}
+</style>
+
+<main class="wrap">
+  <section id="start" aria-labelledby="t-start">
+    <div class="title-block">
+      <p class="eyebrow">J. W. Goethe · Utrpení mladého Werthera</p>
+      <h1 id="t-start">Test z Werthera</h1>
+      <p class="lead">50 otázek z podrobného rozboru: děj po dopisech, postavy i vznik knihy. Po každé odpovědi hned uvidíš, jestli je správně a proč.</p>
+    </div>
+    <fieldset class="group">
+      <legend>Co chceš procvičit</legend>
+      <div class="chips" id="chips"></div>
+    </fieldset>
+    <label class="check" for="shuffle"><input type="checkbox" id="shuffle" checked> Zamíchat pořadí otázek</label>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-start" type="button">Začít test</button>
+      <p class="best" id="best" hidden></p>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="status"><span id="st-pos">Otázka 1 / 50</span><span id="st-score">Správně 0</span></div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <article class="sheet">
+      <div class="meta"><span class="tag" id="q-sec"></span><span class="date" id="q-date" hidden></span></div>
+      <h2 class="question" id="q-text"></h2>
+      <div class="options" id="q-opts" role="group" aria-labelledby="q-text"></div>
+      <div class="feedback" id="q-fb" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btn-quit" type="button">Ukončit a vyhodnotit</button>
+        <button class="btn btn-primary" id="btn-next" type="button" hidden>Další otázka</button>
+      </div>
+    </article>
+    <p class="hint">Klávesy: 1–4 vybere odpověď, Enter pokračuje.</p>
+  </section>
+
+  <section id="result" hidden>
+    <p class="eyebrow">Výsledek testu</p>
+    <div class="score">
+      <p class="big" id="r-score">0 / 0</p>
+      <div class="grade-box">
+        <p class="grade" id="r-grade"></p>
+        <p class="lead" id="r-msg"></p>
+      </div>
+    </div>
+    <h2 class="h2">Podle částí knihy</h2>
+    <div class="breakdown" id="r-break"></div>
+    <h2 class="h2" id="r-mis-h">Chyby k zopakování</h2>
+    <ol class="mistakes" id="r-mis"></ol>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-retry" type="button">Procvičit chyby</button>
+      <button class="btn btn-ghost" id="btn-new" type="button">Nový test</button>
+    </div>
+  </section>
+
+  <p class="foot">Otázky vycházejí z podrobného rozboru knihy v překladu E. A. Saudka (první verze románu z roku 1774). Zkrácený <a href="https://claude.ai/code/artifact/a1ce50cc-d027-4d93-8cc2-713145170895" target="_blank" rel="noopener">rozbor k opakování</a>.</p>
+</main>
+
+<script>
+(function () {
+  var SECTIONS = [
+    { key: 'kniha', label: 'O knize' },
+    { key: 'postavy', label: 'Postavy' },
+    { key: 'dil1', label: '1. díl' },
+    { key: 'dil2', label: '2. díl' },
+    { key: 'konec', label: 'Konec' },
+    { key: 'vznik', label: 'Vznik a ohlas' }
+  ];
+
+  var Q = [
+    { s: 'kniha', d: null, q: 'Kdo napsal Utrpení mladého Werthera?', a: 'Johann Wolfgang Goethe', w: ['Friedrich Schiller', 'Gotthold Ephraim Lessing', 'Friedrich Gottlieb Klopstock'], e: 'Goethe (1749–1832) knihu napsal jako mladý muž. Schiller a Lessing jsou jeho současníci, Klopstocka zmíní Lotta na plese.' },
+    { s: 'kniha', d: null, q: 'Kdy kniha poprvé vyšla?', a: '1774', w: ['1787', '1772', '1808'], e: 'Vyšla v září 1774 na lipském veletrhu, bez jména autora. V roce 1787 vyšla přepracovaná verze; 1772 je rok skutečných událostí ve Wetzlaru.' },
+    { s: 'kniha', d: null, q: 'Jaký je to literární žánr?', a: 'román v dopisech', w: ['román v deníkových zápiscích', 'lyrickoepická báseň', 'tragédie v pěti dějstvích'], e: 'Skoro celou knihu tvoří Wertherovy dopisy, proto epistolární román.' },
+    { s: 'kniha', d: null, q: 'K jakému literárnímu hnutí kniha patří?', a: 'Sturm und Drang', w: ['výmarská klasika', 'kritický realismus', 'klasicismus'], e: 'Sturm und Drang staví cit a srdce nad rozum. K výmarské klasice se Goethe dostal až později.' },
+    { s: 'kniha', d: null, q: 'Jak je kniha rozdělená?', a: 'předmluva, dva díly a závěr vydavatele', w: ['tři díly podle ročních období a doslov', 'dvanáct kapitol podle měsíců v roce', 'předmluva a dvě části: Láska a Smrt'], e: 'Po krátké předmluvě vydavatele následují dva díly dopisů a nakonec vydavatelovo vyprávění o posledních dnech.' },
+    { s: 'kniha', d: null, q: 'Kdo v knize vypráví?', a: 'Werther v dopisech, na konci vydavatel', w: ['vševědoucí vypravěč po celou dobu', 'Lotta v deníku, na konci Albert', 'Vilém ve vzpomínkách, na konci Lotta'], e: 'Vilémovy odpovědi v knize nejsou. Poslední dny vypráví fiktivní vydavatel podle Lotty, Alberta a sluhy.' },
+
+    { s: 'postavy', d: null, q: 'Komu Werther píše většinu dopisů?', a: 'příteli Vilémovi', w: ['Lottě', 'své matce', 'Albertovi'], e: 'Vilém je adresát dopisů; Lottě a Albertovi píše jen několik lístků.' },
+    { s: 'postavy', d: null, q: 'Čí dcera je Lotta?', a: 'knížecího správce S.', w: ['faráře ve St…', 'hraběte C.', 'učitele z Wahlheimu'], e: 'Správce je vdovec s devíti dětmi a bydlí v knížecí myslivně. Učitelova dcera je matka chlapců z Wahlheimu.' },
+    { s: 'postavy', d: null, q: 'Kolik má Lotta sourozenců?', a: 'osm', w: ['tři', 'šest', 'dvanáct'], e: 'Správce má devět dětí, Lotta je z nich nejstarší.' },
+    { s: 'postavy', d: null, q: 'Proč se Lotta stará o své sourozence?', a: 'matka zemřela a Lotta jí slíbila, že jim bude matkou', w: ['otec odjel do války a nechal je samotné', 'matka se dlouhodobě léčí v lázních', 'jsou to sirotci po strýci, kteří k nim přišli'], e: 'Na smrtelném loži jí matka svěřila děti a ji samotnou svěřila Albertovi.' },
+    { s: 'postavy', d: null, q: 'Kdo je Albert?', a: 'Lottin snoubenec, později manžel', w: ['Lottin starší bratr', 'Wertherův nadřízený na vyslanectví', 'šlechtic, který Werthera vykáže'], e: 'Klidný a pořádný úředník, pravý opak Werthera. O svatbě se Werther dozví až dodatečně.' },
+    { s: 'postavy', d: null, q: 'Která Lottina sestra (asi 11 let) hlídá děti, když Lotta jede na ples?', a: 'Žofka', w: ['Málka', 'Bedřiška', 'Mariana'], e: 'Málka je mladší sestra, kterou Werther políbí u studny; Bedřiška je farářova dcera.' },
+    { s: 'postavy', d: null, q: 'Kdo je Jindřich?', a: 'bývalý písař, který zešílel z lásky k Lottě', w: ['Lottin nejmladší bratr, kterého Werther učí', 'čeledín, který zabije soka z lásky k vdově', 'Wertherův sluha, který mu přinese pistole'], e: 'Werther ho potká v zimě, jak hledá květiny pro svou „milou“. Je to jeho dvojník.' },
+    { s: 'postavy', d: null, q: 'Kdo je slečna B…?', a: 'šlechtična, kterou Werther pozná na vyslanectví', w: ['farářova dcera, se kterou Werther hraje na klavír', 'Wertherova sestřenice, která mu píše dopisy', 'Lottina přítelkyně, se kterou jede na ples'], e: 'Má Werthera ráda, ale její teta ji kvůli němu pokárá.' },
+    { s: 'postavy', d: null, q: 'Jak se jmenují chlapci z Wahlheimu, které Werther kreslí?', a: 'Filípek a Honzíček', w: ['Louis a Málka', 'Vilém a Albert', 'Jindřich a Filip'], e: 'Jsou to synové učitelovy dcery. Louis a Málka jsou Lottini sourozenci.' },
+
+    { s: 'dil1', d: 'dopis ze 4. 5. 1771', q: 'Proč Werther na začátku přijede do městečka?', a: 'kvůli matčinu dědictví', w: ['kvůli práci na vyslanectví', 'kvůli svatbě přítele Viléma', 'kvůli léčení v lázních'], e: 'Hned v prvním dopise píše, že teta není žádná „dračice“ a všechno půjde hladce.' },
+    { s: 'dil1', d: 'dopis z 26. 5. 1771', q: 'Jak se jmenuje vesnice, kam Werther rád chodí pod lípy číst Homéra?', a: 'Wahlheim', w: ['Výmar', 'Lipsko', 'Frankfurt'], e: 'Leží asi půl hodiny za městem; u hostinské pod dvěma lípami pije kávu.' },
+    { s: 'dil1', d: 'dopis z 16. 6. 1771', q: 'Při čem Werther poprvé uvidí Lottu?', a: 'krájí sourozencům chléb', w: ['hraje na klavír', 'tančí na plese', 'modlí se v kostele'], e: 'Stavil se pro ni v myslivně cestou na ples.' },
+    { s: 'dil1', d: 'dopis z 16. 6. 1771', q: 'Co měla Lotta na sobě při prvním setkání?', a: 'bílé šaty s bledě červenými stužkami', w: ['modré šaty se žlutými stužkami', 'černé šaty s bílým krajkovým límcem', 'zelený kabátek a slaměný klobouk'], e: 'Jednu z těch stužek Werther později dostane k narozeninám.' },
+    { s: 'dil1', d: 'dopis z 16. 6. 1771', q: 'Jakou hru Lotta vymyslí, když na plese začne bouřka?', a: 'hru na počítanou', w: ['hru na slepou bábu', 'hru na šarády', 'hru na schovávanou'], e: 'Werther dostane dva políčky. Lotta tak rozptýlí ostatní, i když se sama bojí.' },
+    { s: 'dil1', d: 'dopis z 16. 6. 1771', q: 'Co Lotta řekne u okna po bouřce?', a: '„Klopstock!“', w: ['„Albert!“', '„Homér!“', '„Sbohem!“'], e: 'Oběma se vybaví Klopstockova óda a Werther jí v slzách políbí ruku. Jméno Albert vyslovila na plese jiná dáma.' },
+    { s: 'dil1', d: 'dopis z 30. 7. 1771', q: 'Kdy přijede Lottin snoubenec Albert?', a: 'v létě 1771', w: ['na jaře 1771', 'na podzim 1772', 'o Vánocích 1772'], e: 'Od jeho příjezdu Werthera návštěvy u Lotty netěší a je čím dál smutnější.' },
+    { s: 'dil1', d: 'dopis z 12. 8. 1771', q: 'Jak vidí sebevraždu Albert a jak Werther?', a: 'Albert jako slabost, Werther jako nemoc', w: ['Albert jako hrdinství, Werther jako hřích', 'Albert jako hřích, Werther jako zločin', 'Albert jako nemoc, Werther jako slabost'], e: 'Spor začne Albertovými pistolemi. Werther si jednu přiloží k čelu nad pravé oko, což předznamenává konec.' },
+    { s: 'dil1', d: 'dopis z 28. 8. 1771', q: 'Co Werther dostane k narozeninám?', a: 'Lottinu růžovou stužku a kapesního Homéra', w: ['Albertovy pistole a dopis', 'Lottin portrét a prstýnek', 'modrý frak a žlutou vestu'], e: 'Balíček mu poslal Albert; stužku měla Lotta na sobě při prvním setkání.' },
+    { s: 'dil1', d: 'dopis z 10. 9. 1771', q: 'Jak končí 1. díl?', a: 'Werther bez rozloučení odjede', w: ['Lotta a Albert mají svatbu', 'Werthera vyženou šlechtici', 'Werther potká Jindřicha'], e: 'Sedí s Lottou a Albertem v zahradě za měsíčního světla a Lotta mluví o své zemřelé matce.' },
+
+    { s: 'dil2', d: 'dopis z 20. 10. 1771', q: 'Kam Werther odjede na začátku 2. dílu?', a: 'na vyslanectví', w: ['do armády', 'do Itálie', 'zpátky k matce'], e: 'Prací se pokusí zapomenout na Lottu. Do války chtěl jít až později.' },
+    { s: 'dil2', d: 'dopis z 24. 12. 1771', q: 'Jaký je vyslanec, Wertherův nadřízený?', a: 'puntičkář, který mu vrací texty', w: ['laskavý příznivec, který ho povýší', 'Lottin strýc, který ho hlídá', 'básník, který obdivuje Ossiana'], e: 'Laskavým příznivcem je naopak hrabě C.' },
+    { s: 'dil2', d: 'dopis z 20. 2. 1772', q: 'Jak se Werther dozví o Lottině svatbě?', a: 'až dodatečně', w: ['jako svědek na svatbě', 'z pozvánky předem', 'od slečny B…'], e: 'Albert mu termín zatajil. Lottinu siluetu Werther nechá dál viset na zdi.' },
+    { s: 'dil2', d: 'dopis z 15. 3. 1772', q: 'Co se Wertherovi stane u hraběte C.?', a: 'šlechtici ho jako měšťana vyženou', w: ['pozná tam poprvé Lottu', 'vyzve tam Alberta na souboj', 'hrabě mu nabídne ruku dcery'], e: 'Zpráva se roznese po celém městě a Werther pak požádá o propuštění.' },
+    { s: 'dil2', d: 'dopis z 25. 5. 1772', q: 'Co chtěl Werther udělat u knížete, ale kníže mu to rozmluvil?', a: 'jít do války', w: ['oženit se', 'odjet do Ameriky', 'stát se malířem'], e: 'Kníže je generál. Werther uzná, že to byl spíš rozmar než opravdová touha.' },
+    { s: 'dil2', d: 'dopis ze 4. 8. 1772', q: 'Co se stalo s rodinou ve Wahlheimu, když se Werther vrátí?', a: 'Honzíček zemřel a otec přišel o dědictví', w: ['odstěhovali se do města za prací', 'otec zdědil statek a koupil mlýn', 'Filípek odešel do války a padl'], e: 'Matka mu to řekne hned na uvítanou.' },
+    { s: 'dil2', d: 'dopis ze 6. 9. 1772', q: 'Proč si Werther dá ušít nový frak?', a: 'starý frak z prvního tance byl obnošený', w: ['chce se líbit slečně B… na plese', 'potřebuje ho do práce na vyslanectví', 'chce jít na Lottinu svatbu'], e: 'Nový je úplně stejný: modrý, se žlutou vestou a žlutými kalhotami.' },
+    { s: 'dil2', d: 'dopis z 15. 9. 1772', q: 'Co se stane s ořechy na faře ve St…?', a: 'nová paní farářová je dá pokácet', w: ['shoří při bouřce', 'farář je daruje Lottě', 'Werther pod nimi napíše dopis na rozloučenou'], e: 'Starý farář už zemřel a nové farářové vadilo listí na dvoře. Werther zuří.' },
+    { s: 'dil2', d: 'dopis z 12. 10. 1772', q: 'Kterého básníka začne Werther číst místo Homéra?', a: 'Ossiana', w: ['Klopstocka', 'Shakespeara', 'Lessinga'], e: 'Ossianovy zpěvy jsou pochmurné, o hrobech, bouřích a padlých hrdinech, a odpovídají Wertherově náladě.' },
+    { s: 'dil2', d: 'dopis z 8. 12. 1772', q: 'Co Werther prožije při povodni?', a: 'chce skočit do vody, ale neskočí', w: ['zachrání z vody tonoucí dítě', 'utopí se mu kůň i s vozem', 'pomáhá Albertovi stavět hráz'], e: 'Pod vodou je i místo pod vrbou, kde kdysi s Lottou odpočíval.' },
+
+    { s: 'konec', d: 'Vydavatel čtenáři · 20. 12. 1772', q: 'O co Lotta Werthera požádá v neděli před Vánoci?', a: 'aby přišel až na Štědrý večer', w: ['aby s ní utekl ještě před svátky', 'aby jí vrátil růžovou stužku', 'aby se s Albertem usmířil'], e: 'Albert chtěl, aby jeho návštěvy omezila. Lotta mu radí, ať si najde jinou dívku.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 21. 12. 1772', q: 'Co Werther čte Lottě při poslední návštěvě?', a: 'Ossianovy zpěvy', w: ['Homérovu Odysseu', 'Bibli', 'Klopstockovy ódy'], e: 'Čte zpěvy o Kolmě, Morarovi a Dauře a oba se rozpláčou.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 21. 12. 1772', q: 'Jak Lotta zareaguje, když ji Werther obejme a líbá?', a: 'zamkne se ve vedlejším pokoji', w: ['zavolá na pomoc Alberta', 'uteče s ním z domu', 'omdlí mu v náručí'], e: 'Werther se s ní pak loučí přes zavřené dveře.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 22. 12. 1772', q: 'Jakou záminkou si Werther půjčí Albertovy pistole?', a: 'na cestu', w: ['na lov', 'na souboj', 'na zloděje'], e: 'Pošle k Albertovi sluhu s lístkem. Stejnou záminku použil už v létě 1771.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 22. 12. 1772', q: 'Kdo vydá pistole Wertherovu sluhovi?', a: 'Lotta na pokyn Alberta', w: ['Albert sám, bez Lotty', 'Lottin otec, správce', 'Vilém, Wertherův přítel'], e: 'Lotta je třesoucíma se rukama sundá ze zdi a otře od prachu. Werther je šťastný, že prošly jejíma rukama.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 23. 12. 1772', q: 'Kdy Werther umírá?', a: '23. prosince 1772 v poledne', w: ['na Štědrý večer 1772', '10. září 1771', 'na Nový rok 1773'], e: 'Zastřelí se o půlnoci z 22. na 23. prosince a do poledne ještě dýchá.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 23. 12. 1772', q: 'Co leželo na Wertherově stole?', a: 'Emilie Galottiová', w: ['Ossianovy zpěvy', 'Homérova Odyssea', 'Bible'], e: 'Je to tragédie o dívce, která volí smrt kvůli cti. Stejná kniha ležela i u K. W. Jerusalema.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 23. 12. 1772', q: 'V čem Werthera našli?', a: 'v modrém fraku a žluté vestě', w: ['v nočním úboru', 've vojenské uniformě', 'v černém obleku'], e: 'Je to oblečení z prvního tance s Lottou a přál si v něm být pohřben.' },
+    { s: 'konec', d: 'Vydavatel čtenáři · 23. 12. 1772', q: 'Jak byl Werther pohřben?', a: 'v noci pod lípami, bez kněze', w: ['v rodinné hrobce, se knězem', 'v Lottině zahradě, tajně', 'v kostele ve Wahlheimu'], e: 'Rakev nesli řemeslníci a za ní šel správce se syny. Albert nepřišel.' },
+
+    { s: 'vznik', d: null, q: 'Kdo byl hlavní předlohou Lotty?', a: 'Charlotte Buffová', w: ['Ulrike von Levetzow', 'Elisabeth Herdová', 'Lotta nemá žádnou skutečnou předlohu'], e: 'Goethe se do ní zamiloval ve Wetzlaru v roce 1772, když byla zasnoubená s Kestnerem. Ulrike von Levetzow byla jeho pozdní láska.' },
+    { s: 'vznik', d: null, q: 'Čí sebevražda inspirovala konec románu?', a: 'Karla Wilhelma Jerusalema', w: ['Johanna Christiana Kestnera', 'Friedricha Schillera', 'Gottholda Ephraima Lessinga'], e: 'Goethův známý se v říjnu 1772 zastřelil pistolí půjčenou od Kestnera.' },
+    { s: 'vznik', d: null, q: 'Co byla „wertherovská horečka“?', a: 'móda a napodobování Werthera po vydání knihy', w: ['nemoc, na kterou Werther zemřel', 'název Goethovy básně', 'horečka, kterou Werther chytil při povodni'], e: 'Mladí muži nosili modrý frak a žlutou vestu; vyráběl se i wertherovský porcelán a parfém.' },
+    { s: 'vznik', d: null, q: 'Co znamená pojem „Wertherův efekt“?', a: 'napodobování sebevražd', w: ['zlepšení nálady po četbě', 'psaní románů v dopisech', 'nadšení pro cestování po Itálii'], e: 'Pojem zavedl americký sociolog David P. Phillips v roce 1974.' },
+    { s: 'vznik', d: null, q: 'Co Goethe přidal do přepracované verze z roku 1787?', a: 'příběh čeledína, který zabije soka', w: ['šťastný konec, kdy Werther přežije', 'Lottin deník z doby po Wertherově smrti', 'kapitolu o vlastním životě'], e: 'Saudkův překlad vychází z první verze z roku 1774, proto v něm čeledín chybí. Šťastný konec napsal F. Nicolai ve své parodii.' },
+    { s: 'vznik', d: null, q: 'Jak se česky překládá název hnutí Sturm und Drang?', a: 'Bouře a vzdor', w: ['Utrpení a láska', 'Rozum a cit', 'Příroda a umění'], e: 'Název pochází z dramatu F. M. Klingera z roku 1776.' }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var BEST_KEY = 'werther-test-best';
+  var selected = SECTIONS.map(function (s) { return s.key; });
+  var run = null;
+  var view = 'start';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function loadBest() { try { var v = localStorage.getItem(BEST_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function saveBest(v) { try { localStorage.setItem(BEST_KEY, JSON.stringify(v)); } catch (e) { /* bez úložiště se jen nic neuloží */ } }
+  function label(key) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === key) return SECTIONS[i].label; return ''; }
+  function isSel(key) { return selected.indexOf(key) !== -1; }
+  function plural(n) { if (n === 1) return 'otázka'; if (n >= 2 && n <= 4) return 'otázky'; return 'otázek'; }
+  function grade(p) {
+    if (p >= 0.9) return [1, 'výborně'];
+    if (p >= 0.75) return [2, 'chvalitebně'];
+    if (p >= 0.5) return [3, 'dobře'];
+    if (p >= 0.3) return [4, 'dostatečně'];
+    return [5, 'nedostatečně'];
+  }
+
+  function show(name) {
+    view = name;
+    ['start', 'quiz', 'result'].forEach(function (k) { $(k).hidden = k !== name; });
+    window.scrollTo(0, 0);
+  }
+
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    SECTIONS.forEach(function (s) {
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.id = 'chip-' + s.key;
+      b.setAttribute('aria-pressed', isSel(s.key) ? 'true' : 'false');
+      b.append(el('span', null, s.label), el('span', 'n', String(Q.filter(function (q) { return q.s === s.key; }).length)));
+      b.addEventListener('click', function () {
+        if (isSel(s.key)) selected = selected.filter(function (k) { return k !== s.key; });
+        else selected = selected.concat([s.key]);
+        renderChips();
+        updateStart();
+        $('chip-' + s.key).focus();
+      });
+      box.append(b);
+    });
+  }
+
+  function updateStart() {
+    var n = Q.filter(function (q) { return isSel(q.s); }).length;
+    var btn = $('btn-start');
+    btn.disabled = n === 0;
+    btn.textContent = n === 0 ? 'Vyber aspoň jednu část' : 'Začít test (' + n + ' ' + plural(n) + ')';
+    var best = loadBest();
+    var b = $('best');
+    if (best && best.total) {
+      b.hidden = false;
+      b.textContent = 'Nejlepší výsledek v celém testu: ' + best.score + ' / ' + best.total + ' (' + Math.round(100 * best.score / best.total) + ' %)';
+    } else {
+      b.hidden = true;
+    }
+  }
+
+  function startRun(indices) {
+    run = {
+      items: indices.map(function (qi) {
+        var q = Q[qi];
+        var opts = shuffle([q.a].concat(q.w));
+        return { qi: qi, opts: opts, right: opts.indexOf(q.a) };
+      }),
+      i: 0,
+      answers: [],
+      full: indices.length === Q.length
+    };
+    show('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var it = run.items[run.i];
+    var q = Q[it.qi];
+    $('st-pos').textContent = 'Otázka ' + (run.i + 1) + ' / ' + run.items.length;
+    $('st-score').textContent = 'Správně ' + run.answers.filter(function (a) { return a.ok; }).length;
+    $('bar').style.width = (100 * run.i / run.items.length) + '%';
+    $('q-sec').textContent = label(q.s);
+    var d = $('q-date');
+    if (q.d) { d.hidden = false; d.textContent = q.d; } else { d.hidden = true; d.textContent = ''; }
+    $('q-text').textContent = q.q;
+    var box = $('q-opts');
+    box.textContent = '';
+    it.opts.forEach(function (o, idx) {
+      var b = el('button', 'opt');
+      b.type = 'button';
+      b.id = 'opt-' + idx;
+      b.append(el('span', 'k', LETTERS[idx]), el('span', null, o));
+      b.addEventListener('click', function () { choose(idx); });
+      box.append(b);
+    });
+    var fb = $('q-fb');
+    fb.className = 'feedback';
+    fb.textContent = '';
+    $('btn-next').hidden = true;
+    var first = box.querySelector('button');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function choose(idx) {
+    var it = run.items[run.i];
+    if (run.answers.length > run.i) return;
+    var ok = idx === it.right;
+    run.answers.push({ qi: it.qi, chosen: it.opts[idx], ok: ok });
+    paintAnswered(idx);
+    $('st-score').textContent = 'Správně ' + run.answers.filter(function (a) { return a.ok; }).length;
+    $('bar').style.width = (100 * (run.i + 1) / run.items.length) + '%';
+    var nx = $('btn-next');
+    nx.hidden = false;
+    nx.textContent = run.i + 1 < run.items.length ? 'Další otázka' : 'Zobrazit výsledek';
+    nx.focus({ preventScroll: true });
+  }
+
+  function paintAnswered(idx) {
+    var it = run.items[run.i];
+    var q = Q[it.qi];
+    var ok = idx === it.right;
+    var btns = $('q-opts').querySelectorAll('button');
+    Array.prototype.forEach.call(btns, function (b, j) {
+      b.disabled = true;
+      if (j === it.right) b.classList.add('is-right');
+      else if (j === idx) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
+    });
+    var fb = $('q-fb');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+    fb.textContent = '';
+    fb.append(el('span', 'pill', ok ? 'Správně' : 'Špatně'), el('p', null, (ok ? '' : 'Správná odpověď: ' + q.a + '. ') + q.e));
+  }
+
+  function next() {
+    if (!run || run.answers.length <= run.i) return;
+    if (run.i + 1 < run.items.length) { run.i += 1; renderQuestion(); }
+    else finish();
+  }
+
+  function finish() {
+    if (!run || run.answers.length === 0) { run = null; show('start'); updateStart(); return; }
+    var score = run.answers.filter(function (a) { return a.ok; }).length;
+    if (run.full && run.answers.length === run.items.length) {
+      var best = loadBest();
+      if (!best || score > best.score) saveBest({ score: score, total: run.items.length });
+    }
+    show('result');
+    renderResult();
+  }
+
+  function renderResult() {
+    var answered = run.answers.length;
+    var score = run.answers.filter(function (a) { return a.ok; }).length;
+    var p = answered ? score / answered : 0;
+    var g = grade(p);
+    $('r-score').textContent = score + ' / ' + answered;
+    $('r-grade').textContent = 'Orientační známka ' + g[0] + ' (' + g[1] + ') · ' + Math.round(p * 100) + ' %';
+    var msgs = ['', 'Výborně, knihu znáš do detailu.', 'Velmi dobře. Projdi si chyby níže.', 'Základ máš. Zopakuj si chyby a zkus to znovu.', 'Projdi si ještě jednou rozbor a zkus test znovu.', 'Projdi si ještě jednou rozbor a zkus test znovu.'];
+    var msg = msgs[g[0]];
+    if (answered < run.items.length) msg = 'Odpověděl jsi na ' + answered + ' z ' + run.items.length + ' otázek. ' + msg;
+    $('r-msg').textContent = msg;
+
+    var br = $('r-break');
+    br.textContent = '';
+    SECTIONS.forEach(function (s) {
+      var as = run.answers.filter(function (a) { return Q[a.qi].s === s.key; });
+      if (!as.length) return;
+      var ok = as.filter(function (a) { return a.ok; }).length;
+      var row = el('div', 'row');
+      var track = el('div', 'track');
+      var fill = el('div', 'fill');
+      fill.style.width = (100 * ok / as.length) + '%';
+      track.append(fill);
+      row.append(el('span', 'name', s.label), track, el('span', 'val', ok + '/' + as.length));
+      br.append(row);
+    });
+
+    var wrong = run.answers.filter(function (a) { return !a.ok; });
+    var list = $('r-mis');
+    list.textContent = '';
+    $('r-mis-h').hidden = false;
+    if (!wrong.length) {
+      var li = el('li', 'allgood', 'Bez jediné chyby.');
+      list.append(li);
+    }
+    wrong.forEach(function (a) {
+      var q = Q[a.qi];
+      var li = el('li', 'mistake');
+      var meta = el('div', 'meta');
+      meta.append(el('span', 'tag', label(q.s)));
+      if (q.d) meta.append(el('span', 'date', q.d));
+      li.append(meta, el('p', 'q', q.q), el('p', 'yours', 'Tvoje odpověď: ' + a.chosen), el('p', 'right', 'Správně: ' + q.a), el('p', 'why', q.e));
+      list.append(li);
+    });
+    var retry = $('btn-retry');
+    retry.hidden = wrong.length === 0;
+    retry.textContent = 'Procvičit chyby (' + wrong.length + ')';
+  }
+
+  $('btn-start').addEventListener('click', function () {
+    var idx = [];
+    Q.forEach(function (q, i) { if (isSel(q.s)) idx.push(i); });
+    if (!idx.length) return;
+    startRun($('shuffle').checked ? shuffle(idx) : idx);
+  });
+  $('btn-next').addEventListener('click', next);
+  $('btn-quit').addEventListener('click', finish);
+  $('btn-new').addEventListener('click', function () { run = null; show('start'); updateStart(); $('btn-start').focus(); });
+  $('btn-retry').addEventListener('click', function () {
+    var wrong = run.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.qi; });
+    if (wrong.length) startRun(shuffle(wrong));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (view !== 'quiz' || !run || e.altKey || e.ctrlKey || e.metaKey) return;
+    var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    var k = String(e.key).toLowerCase();
+    var answered = run.answers.length > run.i;
+    if (!answered && Object.prototype.hasOwnProperty.call(map, k)) {
+      e.preventDefault();
+      choose(map[k]);
+    } else if (answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+      if (document.activeElement === $('btn-quit')) return;
+      e.preventDefault();
+      next();
+    }
+  });
+
+  function boot(data) {
+    data = data || {};
+    if (Array.isArray(data.selected)) selected = data.selected.filter(function (k) { return !!label(k); });
+    renderChips();
+    updateStart();
+    if (data.run && data.run.items && data.run.items.length) {
+      run = data.run;
+      if (data.view === 'quiz') {
+        if (run.answers.length > run.i) {
+          if (run.i + 1 < run.items.length) run.i += 1; else { show('result'); renderResult(); return; }
+        }
+        show('quiz');
+        renderQuestion();
+        return;
+      }
+      if (data.view === 'result') { show('result'); renderResult(); return; }
+    }
+    show('start');
+  }
+
+  try {
+    if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === 'function') {
+      window.claude.hot.snapshot(function () { return { selected: selected, run: run, view: view }; });
+    }
+  } catch (e) { /* bez hot reloadu */ }
+
+  if (window.claude && window.claude.hot && typeof window.claude.hot.ready === 'function') window.claude.hot.ready(boot);
+  else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--paper:#f4f5f2;--sheet:#ffffff;--ink:#1b1f1a;--ink-soft:#5e665c;--rule:#d9ddd3;--frak:#8a3b8f;--frak-hover:#712f75;--on-frak:#ffffff;--good:#2c7a4b;--good-bg:#e5f4ea;--bad:#b3261e;--bad-bg:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--ink-soft:#9aa597;--rule:#2c332b;--frak:#d38ad8;--frak-hover:#dea3e2;--on-frak:#121512;--good:#62cf85;--good-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121512;--sheet:#1d221d;--ink:#e6ebe4;--ink-soft:#9aa597;--rule:#2c332b;--frak:#d38ad8;--frak-hover:#dea3e2;--on-frak:#121512;--good:#62cf85;--good-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}#start, article.sheet, #result{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Kdo napsal Utrpení mladého Werthera?", "type": "mc", "opts": [["Johann Wolfgang Goethe", true, "Goethe (1749–1832) knihu napsal jako mladý muž. Schiller a Lessing jsou jeho současníci, Klopstocka zmíní Lotta na plese."], ["Friedrich Schiller", false, "Schiller (Loupežníci) byl Goethův pozdější přítel, Werthera nenapsal"], ["Gotthold Ephraim Lessing", false, "Lessing napsal Emilii Galottiovou, která leží na Wertherově stole"], ["Friedrich Gottlieb Klopstock", false, "Klopstocka jen zmíní Lotta u okna po bouřce"]]}, {"q": "Kdy kniha poprvé vyšla?", "type": "mc", "opts": [["1774", true, "Vyšla v září 1774 na lipském veletrhu, bez jména autora. V roce 1787 vyšla přepracovaná verze; 1772 je rok skutečných událostí ve Wetzlaru."], ["1787", false, "1787 vyšla až přepracovaná verze"], ["1772", false, "1772 se odehrály skutečné události ve Wetzlaru"], ["1808", false, "1808 vyšel 1. díl Fausta"]]}, {"q": "Jaký je to literární žánr?", "type": "mc", "opts": [["román v dopisech", true, "Skoro celou knihu tvoří Wertherovy dopisy, proto epistolární román."], ["román v deníkových zápiscích", false, "historický román popisuje minulost, tady jde o současnost autora"], ["lyrickoepická báseň", false, "balada je krátká veršovaná skladba"], ["tragédie v pěti dějstvích", false, "drama je psané pro divadlo v dialozích"]]}, {"q": "K jakému literárnímu hnutí kniha patří?", "type": "mc", "opts": [["Sturm und Drang", true, "Sturm und Drang staví cit a srdce nad rozum. K výmarské klasice se Goethe dostal až později."], ["výmarská klasika", false, "k výmarské klasice se Goethe dostal až po italské cestě"], ["kritický realismus", false, "realismus přišel až v 19. století"], ["klasicismus", false, "baroko je 17. století"]]}, {"q": "Jak je kniha rozdělená?", "type": "mc", "opts": [["předmluva, dva díly a závěr vydavatele", true, "Po krátké předmluvě vydavatele následují dva díly dopisů a nakonec vydavatelovo vyprávění o posledních dnech."], ["tři díly podle ročních období a doslov", false, "ročními obdobími se kniha nedělí, i když jaro až zima v ní odpovídá náladě"], ["dvanáct kapitol podle měsíců v roce", false, "kapitoly podle měsíců nemá, dopisy jsou jen datované"], ["předmluva a dvě části: Láska a Smrt", false, "takové názvy dílů v knize nejsou"]]}, {"q": "Kdo v knize vypráví?", "type": "mc", "opts": [["Werther v dopisech, na konci vydavatel", true, "Vilémovy odpovědi v knize nejsou. Poslední dny vypráví fiktivní vydavatel podle Lotty, Alberta a sluhy."], ["vševědoucí vypravěč po celou dobu", false, "vševědoucí vypravěč tam není, většinu tvoří dopisy"], ["Lotta v deníku, na konci Albert", false, "Lotta nevypráví a deník nepíše"], ["Vilém ve vzpomínkách, na konci Lotta", false, "Vilémovy odpovědi v knize vůbec nejsou"]]}, {"q": "Komu Werther píše většinu dopisů?", "type": "mc", "opts": [["příteli Vilémovi", true, "Vilém je adresát dopisů; Lottě a Albertovi píše jen několik lístků."], ["Lottě", false, "Lottě píše jen pár lístků a dopis na rozloučenou"], ["své matce", false, "matka je jen zmíněná přes Viléma"], ["Albertovi", false, "Albertovi napíše jen lístek kvůli pistolím"]]}, {"q": "Čí dcera je Lotta?", "type": "mc", "opts": [["knížecího správce S.", true, "Správce je vdovec s devíti dětmi a bydlí v knížecí myslivně. Učitelova dcera je matka chlapců z Wahlheimu."], ["faráře ve St…", false, "farář ve St… je starý přítel rodiny, ne její otec"], ["hraběte C.", false, "hrabě C. je Wertherův příznivec na vyslanectví"], ["učitele z Wahlheimu", false, "učitelova dcera je matka chlapců z Wahlheimu"]]}, {"q": "Kolik má Lotta sourozenců?", "type": "mc", "opts": [["osm", true, "Správce má devět dětí, Lotta je z nich nejstarší."], ["tři", false, "tři nesedí, správce má devět dětí"], ["šest", false, "šest nesedí, Lotta je nejstarší z devíti"], ["dvanáct", false, "dvanáct je přehnané"]]}, {"q": "Proč se Lotta stará o své sourozence?", "type": "mc", "opts": [["matka zemřela a Lotta jí slíbila, že jim bude matkou", true, "Na smrtelném loži jí matka svěřila děti a ji samotnou svěřila Albertovi."], ["otec odjel do války a nechal je samotné", false, "otec je doma, je to knížecí správce"], ["matka se dlouhodobě léčí v lázních", false, "matka zemřela, nebyla v lázních"], ["jsou to sirotci po strýci, kteří k nim přišli", false, "o strýci se v knize nemluví"]]}, {"q": "Kdo je Albert?", "type": "mc", "opts": [["Lottin snoubenec, později manžel", true, "Klidný a pořádný úředník, pravý opak Werthera. O svatbě se Werther dozví až dodatečně."], ["Lottin starší bratr", false, "bratra nehraje, Lottini sourozenci jsou malé děti"], ["Wertherův nadřízený na vyslanectví", false, "nadřízený na vyslanectví je vyslanec"], ["šlechtic, který Werthera vykáže", false, "vykázání se stane u hraběte C., Albert s tím nemá nic společného"]]}, {"q": "Která Lottina sestra (asi 11 let) hlídá děti, když Lotta jede na ples?", "type": "mc", "opts": [["Žofka", true, "Málka je mladší sestra, kterou Werther políbí u studny; Bedřiška je farářova dcera."], ["Málka", false, "Málku Werther políbí u studny, je mladší"], ["Bedřiška", false, "Bedřiška je farářova dcera"], ["Mariana", false, "Mariana v knize není"]]}, {"q": "Kdo je Jindřich?", "type": "mc", "opts": [["bývalý písař, který zešílel z lásky k Lottě", true, "Werther ho potká v zimě, jak hledá květiny pro svou „milou“. Je to jeho dvojník."], ["Lottin nejmladší bratr, kterého Werther učí", false, "Lottin bratr to není"], ["čeledín, který zabije soka z lásky k vdově", false, "čeledín zamilovaný do vdovy je jiná postava (přibyla v roce 1787)"], ["Wertherův sluha, který mu přinese pistole", false, "Wertherův sluha je bezejmenný"]]}, {"q": "Kdo je slečna B…?", "type": "mc", "opts": [["šlechtična, kterou Werther pozná na vyslanectví", true, "Má Werthera ráda, ale její teta ji kvůli němu pokárá."], ["farářova dcera, se kterou Werther hraje na klavír", false, "farářova dcera je Bedřiška"], ["Wertherova sestřenice, která mu píše dopisy", false, "sestřenici Werther nemá"], ["Lottina přítelkyně, se kterou jede na ples", false, "slečna B… je z vyslanectví, ne Lottina přítelkyně"]]}, {"q": "Jak se jmenují chlapci z Wahlheimu, které Werther kreslí?", "type": "mc", "opts": [["Filípek a Honzíček", true, "Jsou to synové učitelovy dcery. Louis a Málka jsou Lottini sourozenci."], ["Louis a Málka", false, "Louis a Málka jsou Lottini sourozenci"], ["Vilém a Albert", false, "Vilém a Albert jsou dospělí"], ["Jindřich a Filip", false, "Jindřich je zešílelý písař"]]}, {"q": "Proč Werther na začátku přijede do městečka?", "type": "mc", "opts": [["kvůli matčinu dědictví", true, "Hned v prvním dopise píše, že teta není žádná „dračice“ a všechno půjde hladce."], ["kvůli práci na vyslanectví", false, "na vyslanectví odjede až ve 2. díle"], ["kvůli svatbě přítele Viléma", false, "Lottu zatím nezná, pozná ji až na plese"], ["kvůli léčení v lázních", false, "lázně v knize nejsou"]]}, {"q": "Jak se jmenuje vesnice, kam Werther rád chodí pod lípy číst Homéra?", "type": "mc", "opts": [["Wahlheim", true, "Leží asi půl hodiny za městem; u hostinské pod dvěma lípami pije kávu."], ["Výmar", false, "do Výmaru odešel Goethe, ne Werther"], ["Lipsko", false, "Lipsko je Goethovo studentské město"], ["Frankfurt", false, "Frankfurt je Goethovo rodiště"]]}, {"q": "Při čem Werther poprvé uvidí Lottu?", "type": "mc", "opts": [["krájí sourozencům chléb", true, "Stavil se pro ni v myslivně cestou na ples."], ["hraje na klavír", false, "klavír hraje až později (oblíbená melodie)"], ["tančí na plese", false, "na ples ji teprve veze"], ["modlí se v kostele", false, "v kostele ji poprvé nevidí"]]}, {"q": "Co měla Lotta na sobě při prvním setkání?", "type": "mc", "opts": [["bílé šaty s bledě červenými stužkami", true, "Jednu z těch stužek Werther později dostane k narozeninám."], ["modré šaty se žlutými stužkami", false, "modré šaty má na sobě Werther (modrý frak, žlutá vesta)"], ["černé šaty s bílým krajkovým límcem", false, "smuteční šaty nemá"], ["zelený kabátek a slaměný klobouk", false, "zelený kabátek tam není"]]}, {"q": "Jakou hru Lotta vymyslí, když na plese začne bouřka?", "type": "mc", "opts": [["hru na počítanou", true, "Werther dostane dva políčky. Lotta tak rozptýlí ostatní, i když se sama bojí."], ["hru na slepou bábu", false, "slepou bábu nehráli"], ["hru na šarády", false, "šarády nehráli"], ["hru na schovávanou", false, "schovávanou nehráli"]]}, {"q": "Co Lotta řekne u okna po bouřce?", "type": "mc", "opts": [["„Klopstock!“", true, "Oběma se vybaví Klopstockova óda a Werther jí v slzách políbí ruku. Jméno Albert vyslovila na plese jiná dáma."], ["„Albert!“", false, "jméno Albert zazní na plese z úst jiné dámy"], ["„Homér!“", false, "Homéra čte Werther ve Wahlheimu"], ["„Sbohem!“", false, "„Sbohem“ neřekne, je to chvíle porozumění"]]}, {"q": "Kdy přijede Lottin snoubenec Albert?", "type": "mc", "opts": [["v létě 1771", true, "Od jeho příjezdu Werthera návštěvy u Lotty netěší a je čím dál smutnější."], ["na jaře 1771", false, "na začátku Albert vůbec není, je pryč"], ["na podzim 1772", false, "přijede už v 1. díle"], ["o Vánocích 1772", false, "Vánoce 1772 jsou konec knihy"]]}, {"q": "Jak vidí sebevraždu Albert a jak Werther?", "type": "mc", "opts": [["Albert jako slabost, Werther jako nemoc", true, "Spor začne Albertovými pistolemi. Werther si jednu přiloží k čelu nad pravé oko, což předznamenává konec."], ["Albert jako hrdinství, Werther jako hřích", false, "hrdinství ani hřích to podle nich není"], ["Albert jako hřích, Werther jako zločin", false, "ani jeden to nevidí jako zločin"], ["Albert jako nemoc, Werther jako slabost", false, "je to obráceně"]]}, {"q": "Co Werther dostane k narozeninám?", "type": "mc", "opts": [["Lottinu růžovou stužku a kapesního Homéra", true, "Balíček mu poslal Albert; stužku měla Lotta na sobě při prvním setkání."], ["Albertovy pistole a dopis", false, "pistole si půjčí jindy a ke konci"], ["Lottin portrét a prstýnek", false, "portrét nemá, má jen siluetu"], ["modrý frak a žlutou vestu", false, "modrý frak má z prvního tance"]]}, {"q": "Jak končí 1. díl?", "type": "mc", "opts": [["Werther bez rozloučení odjede", true, "Sedí s Lottou a Albertem v zahradě za měsíčního světla a Lotta mluví o své zemřelé matce."], ["Lotta a Albert mají svatbu", false, "svatba je až ve 2. díle"], ["Werthera vyženou šlechtici", false, "vyhnání ze šlechtické společnosti je ve 2. díle"], ["Werther potká Jindřicha", false, "Jindřicha potká až ve 2. díle"]]}, {"q": "Kam Werther odjede na začátku 2. dílu?", "type": "mc", "opts": [["na vyslanectví", true, "Prací se pokusí zapomenout na Lottu. Do války chtěl jít až později."], ["do armády", false, "do války chtěl až později, kníže mu to rozmluvil"], ["do Itálie", false, "do Itálie nejede (to je Goethe)"], ["zpátky k matce", false, "k matce se nevrací"]]}, {"q": "Jaký je vyslanec, Wertherův nadřízený?", "type": "mc", "opts": [["puntičkář, který mu vrací texty", true, "Laskavým příznivcem je naopak hrabě C."], ["laskavý příznivec, který ho povýší", false, "laskavý příznivec je hrabě C."], ["Lottin strýc, který ho hlídá", false, "příbuzný Lotty to není"], ["básník, který obdivuje Ossiana", false, "Ossiana obdivuje Werther, ne vyslanec"]]}, {"q": "Jak se Werther dozví o Lottině svatbě?", "type": "mc", "opts": [["až dodatečně", true, "Albert mu termín zatajil. Lottinu siluetu Werther nechá dál viset na zdi."], ["jako svědek na svatbě", false, "na svatbě nebyl"], ["z pozvánky předem", false, "pozvánku nedostal, Albert termín zatajil"], ["od slečny B…", false, "slečna B… s Lottou nemá nic společného"]]}, {"q": "Co se Wertherovi stane u hraběte C.?", "type": "mc", "opts": [["šlechtici ho jako měšťana vyženou", true, "Zpráva se roznese po celém městě a Werther pak požádá o propuštění."], ["pozná tam poprvé Lottu", false, "Lottu tam nepozná, je daleko"], ["vyzve tam Alberta na souboj", false, "souboj tam není"], ["hrabě mu nabídne ruku dcery", false, "hrabě mu nic nenabídne, musí ho požádat, aby odešel"]]}, {"q": "Co chtěl Werther udělat u knížete, ale kníže mu to rozmluvil?", "type": "mc", "opts": [["jít do války", true, "Kníže je generál. Werther uzná, že to byl spíš rozmar než opravdová touha."], ["oženit se", false, "oženit se nechtěl"], ["odjet do Ameriky", false, "Ameriku nezmiňuje"], ["stát se malířem", false, "malíř chtěl být jen ve chvílích kreslení"]]}, {"q": "Co se stalo s rodinou ve Wahlheimu, když se Werther vrátí?", "type": "mc", "opts": [["Honzíček zemřel a otec přišel o dědictví", true, "Matka mu to řekne hned na uvítanou."], ["odstěhovali se do města za prací", false, "neodstěhovali se"], ["otec zdědil statek a koupil mlýn", false, "otec se vrátil bez dědictví"], ["Filípek odešel do války a padl", false, "Filípek nikam neodešel"]]}, {"q": "Proč si Werther dá ušít nový frak?", "type": "mc", "opts": [["starý frak z prvního tance byl obnošený", true, "Nový je úplně stejný: modrý, se žlutou vestou a žlutými kalhotami."], ["chce se líbit slečně B… na plese", false, "kvůli slečně B… ne, nový frak je kopie starého"], ["potřebuje ho do práce na vyslanectví", false, "na vyslanectví už není"], ["chce jít na Lottinu svatbu", false, "na svatbě nebyl"]]}, {"q": "Co se stane s ořechy na faře ve St…?", "type": "mc", "opts": [["nová paní farářová je dá pokácet", true, "Starý farář už zemřel a nové farářové vadilo listí na dvoře. Werther zuří."], ["shoří při bouřce", false, "neshořely, pokácela je nová farářová"], ["farář je daruje Lottě", false, "farář je nedaroval"], ["Werther pod nimi napíše dopis na rozloučenou", false, "dopis na rozloučenou píše doma"]]}, {"q": "Kterého básníka začne Werther číst místo Homéra?", "type": "mc", "opts": [["Ossiana", true, "Ossianovy zpěvy jsou pochmurné, o hrobech, bouřích a padlých hrdinech, a odpovídají Wertherově náladě."], ["Klopstocka", false, "Klopstocka jmenuje Lotta po bouřce"], ["Shakespeara", false, "Shakespeara nečte"], ["Lessinga", false, "Lessinga (Emilie Galottiová) má na stole až na konci"]]}, {"q": "Co Werther prožije při povodni?", "type": "mc", "opts": [["chce skočit do vody, ale neskočí", true, "Pod vodou je i místo pod vrbou, kde kdysi s Lottou odpočíval."], ["zachrání z vody tonoucí dítě", false, "nikoho nezachraňuje"], ["utopí se mu kůň i s vozem", false, "kůň se neutopí"], ["pomáhá Albertovi stavět hráz", false, "s Albertem hráz nestaví"]]}, {"q": "O co Lotta Werthera požádá v neděli před Vánoci?", "type": "mc", "opts": [["aby přišel až na Štědrý večer", true, "Albert chtěl, aby jeho návštěvy omezila. Lotta mu radí, ať si najde jinou dívku."], ["aby s ní utekl ještě před svátky", false, "utéct s ním nechce, je vdaná"], ["aby jí vrátil růžovou stužku", false, "stužku si nechá"], ["aby se s Albertem usmířil", false, "s Albertem se nehádal, Albert jen chtěl omezit jeho návštěvy"]]}, {"q": "Co Werther čte Lottě při poslední návštěvě?", "type": "mc", "opts": [["Ossianovy zpěvy", true, "Čte zpěvy o Kolmě, Morarovi a Dauře a oba se rozpláčou."], ["Homérovu Odysseu", false, "Homéra četl na začátku, kdy byl šťastný"], ["Bibli", false, "Bibli nečte"], ["Klopstockovy ódy", false, "Klopstockovy ódy nečte"]]}, {"q": "Jak Lotta zareaguje, když ji Werther obejme a líbá?", "type": "mc", "opts": [["zamkne se ve vedlejším pokoji", true, "Werther se s ní pak loučí přes zavřené dveře."], ["zavolá na pomoc Alberta", false, "Alberta nezavolá, není doma"], ["uteče s ním z domu", false, "neuteče s ním"], ["omdlí mu v náručí", false, "neomdlí"]]}, {"q": "Jakou záminkou si Werther půjčí Albertovy pistole?", "type": "mc", "opts": [["na cestu", true, "Pošle k Albertovi sluhu s lístkem. Stejnou záminku použil už v létě 1771."], ["na lov", false, "na lov ne"], ["na souboj", false, "souboj nechystá"], ["na zloděje", false, "zloděje nezmiňuje"]]}, {"q": "Kdo vydá pistole Wertherovu sluhovi?", "type": "mc", "opts": [["Lotta na pokyn Alberta", true, "Lotta je třesoucíma se rukama sundá ze zdi a otře od prachu. Werther je šťastný, že prošly jejíma rukama."], ["Albert sám, bez Lotty", false, "Albert je jen přikáže vydat"], ["Lottin otec, správce", false, "Lottin otec u toho není"], ["Vilém, Wertherův přítel", false, "Vilém je daleko, jen dostává dopisy"]]}, {"q": "Kdy Werther umírá?", "type": "mc", "opts": [["23. prosince 1772 v poledne", true, "Zastřelí se o půlnoci z 22. na 23. prosince a do poledne ještě dýchá."], ["na Štědrý večer 1772", false, "Štědrý večer je den, kdy ho Lotta pozvala, ten už nezažije"], ["10. září 1771", false, "10. září 1771 Werther odjede (konec 1. dílu)"], ["na Nový rok 1773", false, "Nový rok 1773 nesedí"]]}, {"q": "Co leželo na Wertherově stole?", "type": "mc", "opts": [["Emilie Galottiová", true, "Je to tragédie o dívce, která volí smrt kvůli cti. Stejná kniha ležela i u K. W. Jerusalema."], ["Ossianovy zpěvy", false, "Ossiana četl Lottě"], ["Homérova Odyssea", false, "Homéra četl na začátku"], ["Bible", false, "Bible na stole nebyla"]]}, {"q": "V čem Werthera našli?", "type": "mc", "opts": [["v modrém fraku a žluté vestě", true, "Je to oblečení z prvního tance s Lottou a přál si v něm být pohřben."], ["v nočním úboru", false, "noční úbor nesedí, byl oblečený"], ["ve vojenské uniformě", false, "uniformu neměl"], ["v černém obleku", false, "černý oblek ne, chtěl být v modrém fraku"]]}, {"q": "Jak byl Werther pohřben?", "type": "mc", "opts": [["v noci pod lípami, bez kněze", true, "Rakev nesli řemeslníci a za ní šel správce se syny. Albert nepřišel."], ["v rodinné hrobce, se knězem", false, "slavný obřad nebyl, sebevrah nesměl mít kněze"], ["v Lottině zahradě, tajně", false, "v Lottině zahradě ne"], ["v kostele ve Wahlheimu", false, "ve Wahlheimu v kostele ne"]]}, {"q": "Kdo byl hlavní předlohou Lotty?", "type": "mc", "opts": [["Charlotte Buffová", true, "Goethe se do ní zamiloval ve Wetzlaru v roce 1772, když byla zasnoubená s Kestnerem. Ulrike von Levetzow byla jeho pozdní láska."], ["Ulrike von Levetzow", false, "Ulrike von Levetzow je Goethova pozdní láska (Mariánské Lázně)"], ["Elisabeth Herdová", false, "Elisabeth Herdová byla Herderova žena"], ["Lotta nemá žádnou skutečnou předlohu", false, "skutečná předloha existuje"]]}, {"q": "Čí sebevražda inspirovala konec románu?", "type": "mc", "opts": [["Karla Wilhelma Jerusalema", true, "Goethův známý se v říjnu 1772 zastřelil pistolí půjčenou od Kestnera."], ["Johanna Christiana Kestnera", false, "Kestner byl snoubenec Charlotte Buffové (předloha Alberta)"], ["Friedricha Schillera", false, "Schiller se nezastřelil"], ["Gottholda Ephraima Lessinga", false, "Lessing zemřel přirozeně"]]}, {"q": "Co byla „wertherovská horečka“?", "type": "mc", "opts": [["móda a napodobování Werthera po vydání knihy", true, "Mladí muži nosili modrý frak a žlutou vestu; vyráběl se i wertherovský porcelán a parfém."], ["nemoc, na kterou Werther zemřel", false, "Werther zemřel výstřelem"], ["název Goethovy básně", false, "básní se to nejmenuje"], ["horečka, kterou Werther chytil při povodni", false, "při povodni horečku nechytil"]]}, {"q": "Co znamená pojem „Wertherův efekt“?", "type": "mc", "opts": [["napodobování sebevražd", true, "Pojem zavedl americký sociolog David P. Phillips v roce 1974."], ["zlepšení nálady po četbě", false, "zlepšení nálady je opak"], ["psaní románů v dopisech", false, "psaní za 4 týdny se týká vzniku knihy, ne efektu"], ["nadšení pro cestování po Itálii", false, "není to módní trend, ale napodobování sebevražd"]]}, {"q": "Co Goethe přidal do přepracované verze z roku 1787?", "type": "mc", "opts": [["příběh čeledína, který zabije soka", true, "Saudkův překlad vychází z první verze z roku 1774, proto v něm čeledín chybí. Šťastný konec napsal F. Nicolai ve své parodii."], ["šťastný konec, kdy Werther přežije", false, "šťastný konec napsal F. Nicolai v parodii"], ["Lottin deník z doby po Wertherově smrti", false, "Lotta deník nepíše"], ["kapitolu o vlastním životě", false, "kapitolu o sobě Goethe nepřidal"]]}, {"q": "Jak se česky překládá název hnutí Sturm und Drang?", "type": "mc", "opts": [["Bouře a vzdor", true, "Název pochází z dramatu F. M. Klingera z roku 1776."], ["Utrpení a láska", false, "Utrpení je z názvu knihy"], ["Rozum a cit", false, "Rozum a cit je román Jane Austenové"], ["Příroda a umění", false, "Příroda a umění je téma, ne název hnutí"]]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="nv-css">:root{--nv-sheet:#fff;--nv-line:#d9ddd3;--nv-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}}
+:root[data-theme="dark"]{--nv-sheet:#1d221d;--nv-line:#2c332b;--nv-mut:#9aa597}
+
+.nv-head{margin:0 0 .4rem}.nv-head[hidden]{display:none!important}
+.nv-eyebrow{font:500 .75rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-head h1{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:.3rem 0 .4rem}
+.nv-tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;flex-wrap:wrap;padding:10px 0;margin:0 0 1rem;background:var(--bg,var(--paper,#f4f5f2));border-bottom:1px solid var(--nv-line)}
+.nv-tabs button{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid var(--nv-line);background:var(--nv-sheet);color:inherit;cursor:pointer}
+.nv-tabs button.on{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:#fff}
+.nv-notes[hidden]{display:none!important}
+.nv-sheet{background:var(--nv-sheet);border:1px solid var(--nv-line);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem;text-align:left}
+.nv-sheet h2{font:700 1.35rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .7rem}
+.nv-sheet h3{font:700 1.05rem "Bricolage Grotesque",system-ui,sans-serif;margin:1.1rem 0 .4rem;color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))}
+.nv-sheet ul{padding-left:1.2rem;margin:.4rem 0}.nv-sheet li{margin:.3rem 0}
+.nv-tbl{overflow-x:auto;margin:.6rem 0}.nv-sheet table{border-collapse:collapse;width:100%;font-size:.95rem}
+.nv-sheet th,.nv-sheet td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--nv-line)}
+.nv-sheet th{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--nv-mut)}
+.nv-head h1{text-decoration:none!important;border:0!important;padding:0!important}
+.nv-prac-title{margin:2rem 0 1rem!important}
+</style><script id="nv-data">window.NV={"eyebrow": "J. W. Goethe · Utrpení mladého Werthera", "title": "Utrpení mladého Werthera", "html": "<section class=\"nv-sheet\"><h2>Základní údaje<\/h2>\n<ul><li><strong>Autor:<\/strong> Johann Wolfgang Goethe (1749–1832), nejslavnější německý spisovatel<\/li><li><strong>Vyšlo:<\/strong> 1774<\/li><li><strong>Co to je:<\/strong> román v dopisech – skoro celou knihu tvoří Wertherovy dopisy příteli Vilémovi (ich-forma); na konci vypráví „vydavatel“ (er-forma)<\/li><li><strong>Směr:<\/strong> preromantismus, německé hnutí Sturm und Drang („Bouře a vzdor“) – cit je důležitější než rozum<\/li><li><strong>Kde a kdy:<\/strong> německý venkov (vesnice Wahlheim), 1771–1772<\/li><li><strong>O čem to je:<\/strong> mladý Werther se zamiluje do Lotty, která si má vzít jiného. Nedokáže se s tím smířit a nakonec se zastřelí.<\/li><\/ul>\n<\/section><section class=\"nv-sheet\"><h2>Postavy<\/h2>\n<ul><li><strong>Werther<\/strong> – citlivý mladý muž; miluje přírodu, děti a knihy. Nedokáže se smířit s tím, že Lotta patří jinému.<\/li><li><strong>Lotta<\/strong> – hodná a veselá dívka; po smrti maminky se stará o osm mladších sourozenců. Má Werthera ráda, ale vezme si Alberta.<\/li><li><strong>Albert<\/strong> – Lottin snoubenec, později manžel. Klidný a rozumný úředník – pravý opak Werthera.<\/li><li><strong>Vilém<\/strong> – Wertherův přítel, kterému Werther píše dopisy.<\/li><li><strong>Jindřich<\/strong> – blázen, který se kdysi také zamiloval do Lotty. Werther v něm vidí sám sebe.<\/li><\/ul>\n<\/section><section class=\"nv-sheet\"><h2>Děj jednoduše<\/h2>\n<ol><li><strong>Jaro 1771:<\/strong> Werther přijede na venkov. Je šťastný, obdivuje přírodu a rád chodí do vesnice Wahlheim, kde si čte Homéra.<\/li><li><strong>Seznámení s Lottou:<\/strong> cestou na ples ji poprvé uvidí, jak krájí chleba svým sourozencům. Zamiluje se, i když ví, že je zasnoubená s Albertem.<\/li><li><strong>Léto:<\/strong> tráví s Lottou a jejími sourozenci spoustu času. Pak přijede Albert a Werther je čím dál smutnější.<\/li><li><strong>Hádka o sebevraždě:<\/strong> Albert říká, že sebevražda je slabost. Werther tvrdí, že je to jako nemoc, které se nedá ubránit.<\/li><li><strong>Září 1771:<\/strong> Werther odjede, aby na Lottu zapomněl. Tady končí 1. díl.<\/li><li><strong>Na vyslanectví (2. díl):<\/strong> pracuje pro puntičkářského vyslance. Na večírku u hraběte musí odejít, protože šlechtici nechtějí mezi sebou občana bez šlechtického titulu. Uražený pak z práce odejde.<\/li><li><strong>Návrat:<\/strong> Lotta se mezitím vdala za Alberta. Werther se k nim vrátí, ale je mu stále hůř – místo Homéra čte smutné zpěvy Ossiana a potká šíleného Jindřicha.<\/li><li><strong>Před Vánoci 1772:<\/strong> Lotta ho prosí, ať k ní do Štědrého večera nechodí. Werther se rozhodne zemřít.<\/li><li><strong>Poslední návštěva:<\/strong> přijde za Lottou, když je sama. Čte jí Ossiana, oba pláčou, Werther ji políbí a ona uteče do vedlejšího pokoje.<\/li><li><strong>Konec:<\/strong> půjčí si od Alberta pistole – sluhovi je vydá sama Lotta – a o půlnoci se zastřelí. Umírá 23. prosince 1772 v poledne a v noci ho pohřbí bez kněze.<\/li><\/ol>\n<\/section><section class=\"nv-sheet\"><h2>Motivy a symboly<\/h2>\n<ul><li><strong>Příroda<\/strong> ukazuje, jak se Werther cítí: v létě je šťastný, v zimě zoufalý (povodeň).<\/li><li><strong>Homér → Ossian:<\/strong> dokud je šťastný, čte klidného Homéra; když se mu hroutí svět, čte smutné zpěvy Ossiana.<\/li><li><strong>Modrý frak a žlutá vesta:<\/strong> měl je na sobě při prvním tanci s Lottou a zemřel v nich. Mladí muži pak toto oblečení napodobovali.<\/li><li><strong>Růžová stužka:<\/strong> Lotta ji měla při prvním setkání a Werther ji dostal k narozeninám; chtěl s ní být pohřben.<\/li><li><strong>Pistole:<\/strong> patří Albertovi. Nejdřív si jednu z nich Werther při hovoru jen přiloží k hlavě, na konci se jimi zastřelí.<\/li><li><strong>Témata:<\/strong> nešťastná láska, cit proti rozumu, jedinec proti společnosti.<\/li><\/ul>\n<\/section><section class=\"nv-sheet\"><h2>Jak kniha vznikla<\/h2>\n<ul><li><strong>Autor:<\/strong> Goethe (1749 Frankfurt – 1832 Výmar) napsal také slavného <em>Fausta<\/em>. Často jezdil do Karlových Varů a Mariánských Lázní.<\/li><li><strong>Podle skutečnosti:<\/strong> Goethe se sám zamiloval do zasnoubené Charlotty Buffové. Konec knihy je podle jeho známého K. W. Jerusalema, který se v roce 1772 zastřelil půjčenou pistolí.<\/li><li><strong>Napsal ji rychle:<\/strong> asi za čtyři týdny; vyšla v roce 1774 bez jména autora.<\/li><li><strong>Dvě verze:<\/strong> v roce 1787 Goethe knihu přepsal a přidal příběh čeledína, který ze žárlivosti zabije soka. <strong>Saudkův překlad v této e-knize tuto epizodu nemá, odpovídá první verzi z roku 1774.<\/strong> Pokud se ve škole učíte z jiného překladu, můžou se ptát i na něj.<\/li><li><strong>Obrovský úspěch:<\/strong> mladí muži se oblékali jako Werther do modrého fraku a žluté vesty. Někteří ho bohužel napodobili i ve smrti – proto se dnes mluví o <em>Wertherově efektu<\/em>.<\/li><\/ul>\n<\/section>", "practice": "Test"};</script><script id="nv-js">(function(){
+  var N = window.NV; if (!N) return;
+  var c = [].find.call(document.body.children, function(e){ return !/^(SCRIPT|STYLE|NAV|BUTTON|TITLE|META|LINK|NOSCRIPT|TEMPLATE)$/.test(e.tagName); }); if (!c) return;
+  var head = c.querySelector(":scope > header");
+  if (!head) {
+    head = document.createElement("header"); head.className = "nv-head";
+    head.innerHTML = '<span class="nv-eyebrow">' + N.eyebrow + '</span><h1>' + N.title + '</h1>';
+    c.insertBefore(head, c.firstChild);
+  }
+  var practice = [].filter.call(c.children, function(e){ return e !== head; });
+  var tabs = document.createElement("nav"); tabs.className = "nv-tabs op-tabs";
+  tabs.innerHTML = '<button type="button" data-v="notes">Výpisky</button><button type="button" data-v="prac">' + (N.practice || "Procvičování") + '</button>';
+  var notes = document.createElement("section"); notes.className = "nv-notes"; notes.innerHTML = N.html;
+  var title = document.createElement("h2"); title.className = "op-title nv-prac-title"; title.textContent = N.practice || "Procvičování";
+  c.insertBefore(tabs, head.nextSibling); c.insertBefore(notes, tabs.nextSibling); c.insertBefore(title, notes.nextSibling);
+  practice.forEach(function(e){ e.classList.add("op-panel"); });
+  tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.v === "notes") scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(title); else title.scrollIntoView();
+  });
+})();
+</script><style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Proč je Werther typický hrdina preromantismu (Sturm und Drang)?", "need": [["řídí se citem", ["cit"]], ["cit staví nad rozum", ["rozum"]], ["je citlivý k přírodě", ["prirod"]], ["nezapadá do společnosti", ["spolecnost", "jedinec", "vzpour", "slecht"]]], "model": "Werther se řídí citem, ne rozumem, miluje přírodu a nezapadá do společnosti (např. na večírku u hraběte). Nakonec ho nešťastná láska dovede k sebevraždě. To jsou typické znaky preromantismu."}, {"q": "Jak se mění Wertherova četba a co tím autor ukazuje?", "need": [["na začátku čte Homéra", ["homer"]], ["později čte Ossiana", ["ossian"]], ["ukazuje změnu jeho nálady (štěstí → zoufalství)", ["smut", "nalad", "zoufal", "stav", "dusev"]]], "model": "Dokud je šťastný, čte klidného Homéra. Když se mu hroutí svět, čte smutné zpěvy Ossiana. Četba tak ukazuje, jak se mění jeho duševní stav."}, {"q": "Co je Wertherův efekt?", "need": [["lidé napodobují", ["napodob"]], ["sebevraždu (postavy nebo známé osoby)", ["sebevra"]]], "model": "Wertherův efekt je napodobování sebevraždy po vzoru postavy nebo známé osoby. Po vydání knihy se někteří mladí muži zabili jako Werther."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

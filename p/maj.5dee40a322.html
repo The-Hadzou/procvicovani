@@ -1,0 +1,1072 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cvičný test z Máje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column on a misty lake-blue ground; tabs on top; each question is a quiet card, verses set in an italic display serif */
+:root{
+  --bg:#eef1f6; --surface:#fbfcfe; --ink:#18202f; --muted:#586377; --line:#d3d9e5;
+  --accent:#34479a; --accent-ink:#ffffff; --moon:#8a630f; --soft:#e2e7f2;
+  --ok:#1d7446; --ok-bg:#e1f2e8; --bad:#b0302a; --bad-bg:#f8e4e2;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131d; --surface:#161d2b; --ink:#e5e8ef; --muted:#9ca5b8; --line:#2b3448;
+    --accent:#9fb1ff; --accent-ink:#0e131d; --moon:#e2c178; --soft:#1d2638;
+    --ok:#72d39f; --ok-bg:#14301f; --bad:#ff8c82; --bad-bg:#3b1c1a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131d; --surface:#161d2b; --ink:#e5e8ef; --muted:#9ca5b8; --line:#2b3448;
+  --accent:#9fb1ff; --accent-ink:#0e131d; --moon:#e2c178; --soft:#1d2638;
+  --ok:#72d39f; --ok-bg:#14301f; --bad:#ff8c82; --bad-bg:#3b1c1a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px}
+.epi{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--moon);margin:0}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2.2rem,6vw,3.1rem);line-height:1.05;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:4px 0 0;max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+nav button{font:600 15px var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-family:var(--display);font-weight:600;font-size:1.9rem;margin:0;line-height:1.1;text-wrap:balance}
+h3{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
+.stack{display:grid;gap:14px}
+.secnav{display:flex;flex-wrap:wrap;gap:6px}
+.secnav button{font:600 14px var(--body);padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.secnav button[aria-selected="true"]{background:var(--soft);color:var(--ink);border-color:var(--accent)}
+.hint{color:var(--muted);margin:0;font-size:15px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.q.ok{border-color:var(--ok)} .q.bad{border-color:var(--bad)}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.kind{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.qt{margin:0;font-weight:600}
+.cite{font-family:var(--display);font-style:italic;font-size:1.28rem;line-height:1.35;margin:0;padding-left:14px;border-left:2px solid var(--moon)}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+select{font:16px var(--body);padding:7px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.fill{font-family:var(--display);font-style:italic;font-size:1.28rem;line-height:2;margin:0}
+.fill input{font:600 16px var(--body);font-style:normal;width:8.5em;max-width:40vw;padding:2px 8px;border:none;border-bottom:2px solid var(--accent);background:var(--soft);color:var(--ink);border-radius:4px 4px 0 0}
+.fill input.good{border-color:var(--ok);background:var(--ok-bg)} .fill input.no{border-color:var(--bad);background:var(--bad-bg)}
+.fb{font-size:15px;padding:9px 12px;border-radius:6px;background:var(--soft)}
+.q.ok .fb{background:var(--ok-bg)} .q.bad .fb{background:var(--bad-bg)}
+.fb b{display:block}
+.model{font-size:15.5px;padding:10px 14px;border-radius:6px;background:var(--soft)}
+.model p{margin:0 0 6px} .model ul{margin:0;padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 15px var(--body);padding:10px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 12px;font-size:14px}
+.result{font-weight:700;font-size:1.05rem}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:16px 18px}
+.grade{font-family:var(--display);font-weight:600;font-size:3.4rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+/* cheat sheet */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0}
+.fact dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fact dd{margin:2px 0 0;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:520px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:none}
+.list{margin:0;padding-left:20px;display:grid;gap:6px}
+.it{font-family:var(--display);font-style:italic;font-size:1.12em}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion: no-preference){.q{transition:border-color .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="epi">Byl pozdní večer – první máj –</p>
+    <h1>Cvičný test z Máje</h1>
+    <p class="lead">Karel Hynek Mácha, 1836. Nevíš, jak bude test vypadat, tak tady jsou všechny běžné typy otázek: výběr z možností, pravda/nepravda, kdo co říká, místa děje, básnické prostředky, doplňování veršů i otevřené otázky.</p>
+  </header>
+
+  <nav role="tablist" aria-label="Režim">
+    <button id="tab-tahak" role="tab" data-tab="tahak">Výpisky</button>
+    <button id="tab-cvic" role="tab" data-tab="cvic">Procvičování</button>
+    <button id="tab-test" role="tab" data-tab="test">Náhodný test</button>
+  </nav>
+
+  <!-- TAHÁK -->
+  <section id="p-tahak" class="stack">
+    <h2>Co si zapamatovat</h2>
+    <dl class="facts">
+      <div class="fact"><dt>Autor</dt><dd>Karel Hynek Mácha (1810–1836)</dd></div>
+      <div class="fact"><dt>Vydáno</dt><dd>1836, vlastním nákladem</dd></div>
+      <div class="fact"><dt>Směr</dt><dd>romantismus (byronismus)</dd></div>
+      <div class="fact"><dt>Druh</dt><dd>lyrickoepický</dd></div>
+      <div class="fact"><dt>Žánr</dt><dd>lyrickoepická báseň (poéma)</dd></div>
+      <div class="fact"><dt>Verš</dt><dd>převážně jamb, rýmovaný</dd></div>
+      <div class="fact"><dt>Místo</dt><dd>jezero u Doks, Bezděz</dd></div>
+      <div class="fact"><dt>Čas</dt><dd>1. a 2. máj; IV. zpěv asi o 7 let později</dd></div>
+      <div class="fact"><dt>Kritika</dt><dd>odmítavá; Tyl: povídka <i>Rozervanec</i></dd></div>
+      <div class="fact"><dt>Zemřel</dt><dd>Litoměřice, 25 let; 1939 převezen na Vyšehrad</dd></div>
+      <div class="fact"><dt>Další díla</dt><dd><i>Cikáni</i>, <i>Křivoklad</i>, <i>Marinka</i></dd></div>
+      <div class="fact"><dt>Odkaz</dt><dd>podle Máje se jmenují májovci (Neruda, Hálek)</dd></div>
+    </dl>
+
+    <h3>Kompozice: 4 zpěvy a 2 intermezza</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Část</th><th>Kdy</th><th>Kde</th><th>Co se děje</th></tr></thead>
+      <tbody>
+        <tr><td>I. zpěv</td><td>večer 1. máje</td><td>skála s dubem na břehu jezera</td><td>Jarmila čeká 20. den; plavec oznámí, že Vilém zabil jejího svůdce, svého otce, a ráno bude popraven. Jarmila se utopí.</td></tr>
+        <tr><td>II. zpěv</td><td>noc</td><td>vězení v bílé věži u jezera</td><td>Vilém ve vězení: vzpomínky (vyhnán otcem, loupežník), otázka viny, strach z nicoty. Zpověď vyslechne strážce.</td></tr>
+        <tr><td>Intermezzo I</td><td>půlnoc</td><td>popraviště (pahorek s kůlem a kolem)</td><td>Duchové a příroda chystají Vilémovi pohřeb. Psáno jako drama.</td></tr>
+        <tr><td>III. zpěv</td><td>ráno a den</td><td>městečko na ostrově → kaple na vrchu → popraviště</td><td>Loučení s krajinou, pozdrav zemi po oblacích, stětí mečem, tělo v kole. Končí „druhý máj… Viléme!“</td></tr>
+        <tr><td>Intermezzo II</td><td>noc</td><td>úval mezi horami, les pod duby</td><td>Loupežníci v lese truchlí: „Vůdce zhynul!“</td></tr>
+        <tr><td>IV. zpěv</td><td>po 7 letech</td><td>popraviště; město s hospodou</td><td>Autor (ich-forma) u popraviště, ztotožní se s Vilémem. „Hynku! – Viléme!! – Jarmilo!!!“</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list">
+      <li><b>Rámcová kompozice:</b> začíná i končí májovým večerem.</li>
+      <li><b>In medias res</b> a <b>retrospektiva:</b> minulost se dozvídáme zpětně.</li>
+      <li><b>Refrén</b> s gradací vykřičníků: Jarmilo! → Viléme! → Hynku, Viléme, Jarmilo!</li>
+      <li><b>Místo:</b> vše v jedné krajině kolem jezera, ale každá část jinde. Doksy ani Bezděz nejsou v textu jmenovány, odvozují se (vrch se dvěma vrcholy a kaplí = Bezděz).</li>
+    </ul>
+
+    <h3>Postavy</h3>
+    <ul class="list">
+      <li><b>Vilém</b>, „strašný lesů pán“: vůdce loupežníků, rozervanec. Nevědomky zabil otce, bojí se nicoty.</li>
+      <li><b>Jarmila</b>, „anjel padlý“: svedená Vilémovým otcem, utopí se.</li>
+      <li><b>Plavec</b>: přinese zprávu a Jarmilu prokleje („měj kletbu mou!“).</li>
+      <li><b>Otec</b>: přímo nevystupuje. Syna vyhnal a svedl Jarmilu.</li>
+      <li><b>Strážce</b>: slyší zpověď, nikdy ji neprozradí a už se nikdy neusměje.</li>
+      <li><b>Autor (Hynek)</b>: vypravěč IV. zpěvu.</li>
+    </ul>
+
+    <h3>Básnické prostředky s příklady z textu</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Prostředek</th><th>Příklad</th></tr></thead>
+      <tbody>
+        <tr><td>personifikace</td><td class="it">kvetoucí strom lhal lásky žel; o lásce šeptal tichý mech</td></tr>
+        <tr><td>epiteton</td><td class="it">jezero hladké, tichý mech, bledá tvář</td></tr>
+        <tr><td>přirovnání</td><td class="it">co Amaranth na jaro svadlý</td></tr>
+        <tr><td>metafora</td><td class="it">anjel padlý; ohromná ptáka peruť dlouhá (mrak)</td></tr>
+        <tr><td>oxymóron / chiasmus</td><td class="it">tak bledě jasná jasně bledá</td></tr>
+        <tr><td>apostrofa</td><td class="it">Vy, jenž dalekosáhlým během svým… (oblaka)</td></tr>
+        <tr><td>řečnická otázka</td><td class="it">Kdo ví? – Ach žádný neví.</td></tr>
+        <tr><td>gradace</td><td class="it">Jarmilo! Jarmilo!! Jarmilo!!!</td></tr>
+        <tr><td>aposiopeze</td><td class="it">tam dívku uplakanou –</td></tr>
+        <tr><td>antiteze (kontrast)</td><td class="it">Sok – otec můj! Vrah – jeho syn</td></tr>
+      </tbody>
+    </table></div>
+    <div class="row"><button class="btn" data-go="cvic">Začít procvičovat</button><button class="btn ghost" data-go="test">Rovnou náhodný test</button></div>
+  </section>
+
+  <!-- PROCVIČOVÁNÍ -->
+  <section id="p-cvic" class="stack" hidden>
+    <h2>Procvičování podle typu otázky</h2>
+    <div class="secnav" id="secnav" role="tablist" aria-label="Typ otázek"></div>
+    <p class="hint" id="sechint"></p>
+    <div class="stack" id="seclist"></div>
+    <div class="row">
+      <button class="btn" id="seccheck">Vyhodnotit</button>
+      <button class="btn ghost" id="secreset">Zamíchat a znovu</button>
+      <span class="result" id="secres" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- TEST -->
+  <section id="p-test" class="stack" hidden>
+    <h2>Náhodný test</h2>
+    <p class="hint">15 bodovaných otázek namíchaných ze všech typů a jedna otevřená otázka na konec. Vyplň vše a pak vyhodnoť, dostaneš body i známku.</p>
+    <div class="stack" id="testlist"></div>
+    <div class="row">
+      <button class="btn" id="testcheck">Vyhodnotit test</button>
+      <button class="btn ghost" id="testnew">Nový test</button>
+    </div>
+    <div id="testscore" aria-live="polite"></div>
+  </section>
+
+  <footer>Citace podle vydání F. Bačkovského (1905), z PDF Městské knihovny v Praze.</footer>
+</div>
+
+<script>
+const PROS = ["personifikace","epiteton","přirovnání","metafora","oxymóron","apostrofa","řečnická otázka","gradace","aposiopeze","antiteze"];
+const KDO = ["Jarmila","Vilém","plavec","duchové (Intermezzo I)","loupežníci (Intermezzo II)","autor (Hynek)"];
+const ZPEV = ["I. zpěv","II. zpěv","Intermezzo I","III. zpěv","Intermezzo II","IV. zpěv"];
+const MISTA = ["skála s dubem u jezera","vězení v bílé věži","popraviště na pahorku","městečko na ostrově","kaple na vrchu","úval v lese pod duby"];
+
+/* mc: first option is the correct one (shuffled on render) */
+const BANK = {
+mc: [
+ {q:"V jakém roce Máj vyšel?", o:["1836","1832","1840","1848"], w:"Vyšel v roce 1836 vlastním nákladem, několik měsíců před Máchovou smrtí."},
+ {q:"Ke kterému literárnímu směru Máj patří?", o:["romantismus","klasicismus","realismus","národní obrození jako osvícenská poezie"], w:"Máj je vrchol českého romantismu."},
+ {q:"Jaký je literární druh Máje?", o:["lyrickoepický","lyrický","epický","dramatický"], w:"Má děj (epika) i rozsáhlé citové pasáže (lyrika)."},
+ {q:"Jaký je žánr Máje?", o:["lyrickoepická báseň","lyrická balada","veršovaný román","oslavná óda"], w:"Poéma inspirovaná Byronovou básnickou povídkou."},
+ {q:"Kolik má Máj zpěvů a intermezz?", o:["4 zpěvy a 2 intermezza","3 zpěvy a 2 intermezza","4 zpěvy a 1 intermezzo","5 zpěvů a 2 intermezza"], w:"I., II., Intermezzo I, III., Intermezzo II, IV."},
+ {q:"Proč je Vilém ve vězení?", o:["Zabil svůdce Jarmily, který byl jeho otcem","Vyloupil město a vypálil kostel","Zradil svou loupežnickou družinu","Zabil Jarmilu ze žárlivosti"], w:"„on svůdce tvého / vraždě zavraždil otce svého.“"},
+ {q:"Kolikátý den čeká Jarmila na Viléma?", o:["dvacátý","sedmý","třicátý","první"], w:"„Tak zašel dnes dvacátý den“ (I. zpěv)."},
+ {q:"Kdo Jarmile přinese zprávu o Vilémovi?", o:["plavec","strážce","Vilémův otec","Hynek"], w:"Plavec připluje v člunu. Jarmila si ho podle šatů nejdřív splete s Vilémem."},
+ {q:"Jak Jarmila zemře?", o:["utopí se v jezeře","je popravena","zemře žalem v klášteře","zabije ji Vilémův otec"], w:"„nad vodou se bílých skví šatů stín“: smrt je jen naznačená."},
+ {q:"Kdo vyslechne Vilémovu zpověď?", o:["strážce","kněz","plavec","loupežníci"], w:"Strážce ji nikdy neprozradil a už se nikdy neusmál."},
+ {q:"Kdo vypráví IV. zpěv?", o:["autor (Hynek)","Vilém","strážce","starý hospodský"], w:"IV. zpěv je v ich-formě. Hospodský autorovi jen převyprávěl příběh."},
+ {q:"Kolik let po popravě přichází autor k popravišti?", o:["asi 7","asi 1","asi 20","asi 50"], w:"„Byl asi sedmý rok, poslední v roce den“."},
+ {q:"Které intermezzo má formu dramatického dialogu?", o:["Intermezzo I","Intermezzo II","obě","žádné"], w:"V Intermezzu I mluví role: sbor duchů, lebka, měsíc, krtek, čas…"},
+ {q:"Kde se příběh odehrává?", o:["u jezera u Doks","u řeky na Šumavě","pod Sněžkou v Krkonoších","na Vltavě v Praze"], w:"Dnešní Máchovo jezero; v textu bílá věž na ostrově a kaple na vrchu."},
+ {q:"Kdo zareagoval na Máchu povídkou Rozervanec?", o:["J. K. Tyl","K. J. Erben","F. L. Čelakovský","Jan Neruda"], w:"Tyl v ní Máchu zesměšnil jako nevlasteneckého snílka."},
+ {q:"Jaký veršový rytmus v Máji převažuje?", o:["jamb","trochej","daktyl","volný verš"], w:"Typický je čtyřstopý jamb: „Byl poz-dní ve-čer – prv-ní máj“."},
+ {q:"Jak se jmenuje kompozice, kdy dílo začíná i končí stejným motivem?", o:["rámcová","řetězová","chronologická","paralelní"], w:"Májový večer na začátku I. a IV. zpěvu."},
+ {q:"Kterým básníkem byl Mácha nejvíc ovlivněn?", o:["G. G. Byron","J. W. Goethe","F. Schiller","V. Hugo"], w:"Odtud byronismus a typ hrdiny rozervance."},
+ {q:"Kde Mácha zemřel?", o:["v Litoměřicích","v Praze","v Doksech","ve Vídni"], w:"Zemřel roku 1836, krátce před svatbou s Lori Šomkovou."},
+ {q:"Která generace básníků se pojmenovala podle Máje?", o:["májovci","ruchovci","lumírovci","Česká moderna"], w:"Almanach Máj (1858): Neruda, Hálek, Světlá…"},
+ {q:"Čeho se Vilém v noci před popravou nejvíc bojí?", o:["nicoty po smrti","bolesti při popravě","Božího soudu","pomsty loupežníků"], w:"„to smrtelný je mysle sen, / Toť co se „nic“ nazývá.“"},
+ {q:"Jak je Vilém popraven?", o:["stětím mečem","oběšením na šibenici","upálením na hranici","lámáním kolem"], w:"„v kolo tne meč…“ a pak „Po údu lámán úd… u kolo vpleteno“."},
+ {q:"Koho Vilém před smrtí prosí, aby pozdravoval zemi?", o:["oblaka","lid","kata","strážce"], w:"„Vy, jenž dalekosáhlým během svým… pozdravujte zemi.“"},
+ {q:"Kde je Vilém vězněn?", o:["v bílé věži u jezera","na hradě Bezdězu","v Praze","v jeskyni loupežníků"], w:"„Tam při jezeru vížka ční“, „Kol bílé věže větry hrají“."},
+ {q:"Odkud se Vilém naposledy dívá na celou krajinu?", o:["od kaple na vrchu","z okna vězení","z člunu na jezeře","ze skály s dubem"], w:"Před popravou ho vyvedou „na horu… před bílé kaple stín“."},
+ {q:"Kde se odehrává Intermezzo II?", o:["v lesním úvalu","na popravišti u kola","ve vězení v bílé věži","na loďce na jezeře"], w:"„V hlubokém úvalu klínu, / ve stověkých dubů stínu“ sedí loupežníci."},
+ {q:"Jsou v textu Máje jmenovány Doksy nebo Bezděz?", o:["ne, ani jedno","ano, obě místa","jen Bezděz","jen Doksy"], w:"Mácha místa nejmenuje. Vrch se dvěma vrcholy a kaplí odpovídá Bezdězu."},
+ {q:"Odkud vychází průvod s Vilémem na popravu?", o:["z městečka na ostrově","z hradu nad jezerem","z lesa pod duby","z kaple na vrchu"], w:"„a valný zástup se z bran mala města valí“."}
+],
+tf: [
+ {q:"Vilém věděl, že svůdce Jarmily je jeho otec.", a:false, w:"Nevěděl, v textu „zavraždí otce neznámého“."},
+ {q:"Dobová kritika přijala Máj nadšeně.", a:false, w:"Odmítla ho jako nevlastenecký a „nemravný“."},
+ {q:"Děj začíná in medias res.", a:true, w:"Vražda už se stala, minulost se dozvídáme zpětně."},
+ {q:"Hlavní děj (bez IV. zpěvu) proběhne za necelé dva dny.", a:true, w:"Od večera 1. máje do noci po popravě."},
+ {q:"IV. zpěv je napsán v ich-formě.", a:true, w:"Mluví sám autor: „Mého to koně krok.“"},
+ {q:"Jarmilu svedl Vilémův otec.", a:true, w:"Proto ho Vilém zabil."},
+ {q:"Strážce Vilémovu zpověď později všem vyprávěl.", a:false, w:"„co slyšel nikdy nezjevil“."},
+ {q:"Máj je psán převážně trochejem.", a:false, w:"Převažuje jamb. Trochej je jen místy (např. Intermezzo II)."},
+ {q:"Mácha zemřel ve věku 25 let.", a:true, w:"Narodil se 16. 11. 1810 a zemřel 6. 11. 1836, deset dní před 26. narozeninami."},
+ {q:"Refrén na konci III. zpěvu volá jméno Viléma.", a:true, w:"„Je pozdní večer – druhý máj… Viléme! Viléme!! Viléme!!!“"},
+ {q:"Vilém byl jako dítě vyhnán z domu vlastním otcem.", a:true, w:"„Od svého otce v svět vyhnán / v loupežnickém tam roste zboru.“"},
+ {q:"Sbírku Kytice napsal také Mácha.", a:false, w:"Kytici napsal K. J. Erben."},
+ {q:"Intermezzo II popisuje, jak duchové chystají pohřeb.", a:false, w:"To je Intermezzo I. Ve II. truchlí loupežníci."},
+ {q:"Všechny části Máje se odehrávají na stejném místě.", a:false, w:"Jde o jednu krajinu u jezera, ale místa se střídají: skála, věž, popraviště, městečko, kaple, lesní úval."},
+ {q:"Popraviště stojí na pahorku u jezera.", a:true, w:"„Na břehu jezera malý pahorek stojí, / na něm se dlouhý kůl, na kůlu kolo zdvíhá.“"},
+ {q:"Jarmila čeká na Viléma ve vězení pod věží.", a:false, w:"Čeká na skále pod dubem na břehu jezera."}
+],
+kdo: [
+ {c:"On nejde! – již se nevrátí! – / Svedenou žel tu zachvátí!", a:"Jarmila", w:"Jarmila čeká na skále (I. zpěv)."},
+ {c:"Za hanu jeho, za vinu svou, / měj hanu světa, měj kletbu mou!", a:"plavec", w:"Plavec Jarmilu prokleje (I. zpěv)."},
+ {c:"Sok – otec můj! Vrah – jeho syn, / on svůdce dívky mojí!", a:"Vilém", w:"Vilém ve vězení (II. zpěv)."},
+ {c:"Teď pravý čas! – připravte stán – / neb zítra strašný lesů pán / mezi nás bude uveden.", a:"duchové (Intermezzo I)", w:"„Jeden hlas“ ze sboru duchů."},
+ {c:"Vůdce zhynul! – vůdce zhynul!", a:"loupežníci (Intermezzo II)", w:"Vilémova družina truchlí v lese."},
+ {c:"Bez konce láska je! – Zklamánať láska má!", a:"autor (Hynek)", w:"Autorova osobní zpověď (IV. zpěv)."},
+ {c:"Kdo ví? – Ach žádný neví.", a:"Vilém", w:"Vilémova úvaha o tom, co přijde po smrti (II. zpěv)."},
+ {c:"Kde Vilém můj?", a:"Jarmila", w:"Když zjistí, že v člunu není Vilém."},
+ {c:"Nynější ale čas / jinošství mého – je, co tato báseň, máj.", a:"autor (Hynek)", w:"Autor přirovnává své mládí k básni (IV. zpěv)."},
+ {c:"Ach – ona, ona! Anjel můj! / Proč klesla dřív, než jsem ji znal?", a:"Vilém", w:"Vilém vzpomíná na Jarmilu (II. zpěv)."}
+],
+zpev: [
+ {c:"Tak zašel dnes dvacátý den, / v krajinu tichou kráčí sen.", a:"I. zpěv", w:"Jarmila čeká."},
+ {c:"Hluboká noc! Ty rouškou svou / teď přikrýváš dědinu mou", a:"II. zpěv", w:"Vilém ve vězení."},
+ {c:"Já zatím hrob mu vyryji.", a:"Intermezzo I", w:"Mluví krtek pod zemí."},
+ {c:"Obnažil vězeň krk, obnažil ňadra bílé, / poklekl k zemi", a:"III. zpěv", w:"Poprava."},
+ {c:"Stojí hory proti sobě, / z jedné k druhé mrak přepnutý", a:"Intermezzo II", w:"Úvod II. intermezza."},
+ {c:"Byl asi sedmý rok, poslední v roce den", a:"IV. zpěv", w:"Autor přijíždí na Silvestra."},
+ {c:"Je pozdní večer – druhý máj – / večerní máj – je lásky čas", a:"III. zpěv", w:"Refrén na konci III. zpěvu."},
+ {c:"Klesla hvězda s nebes výše, / mrtvá hvězda sinný svit", a:"II. zpěv", w:"Úvod II. zpěvu."}
+],
+pros: [
+ {c:"tak bledě jasná jasně bledá", a:"oxymóron", w:"Spojení protikladů. Navíc chiasmus, protože se slova zrcadlově prohodí."},
+ {c:"kvetoucí strom lhal lásky žel", a:"personifikace", w:"Strom „lže“ jako člověk."},
+ {c:"co Amaranth na jaro svadlý", a:"přirovnání", w:"„co“ = jako."},
+ {c:"Dívčina krásná, anjel padlý", a:"metafora", w:"Jarmila je pojmenována jako padlý anděl."},
+ {c:"Jezero hladké v křovích stinných", a:"epiteton", w:"Ozdobné přívlastky: hladké, stinných."},
+ {c:"Kdo ví? – Ach žádný neví.", a:"řečnická otázka", w:"Otázka, na kterou se nečeká odpověď."},
+ {c:"Jarmilo! Jarmilo!! Jarmilo!!!", a:"gradace", w:"Stupňování (i počtem vykřičníků)."},
+ {c:"Vy, jenž dalekosáhlým během svým… / vy hvězdy rozplynulé, stíny modra nebe", a:"apostrofa", w:"Vilém oslovuje oblaka."},
+ {c:"A až běh váš onu skálu uhlídá, / kde v břehu jezera – tam dívku uplakanou –", a:"aposiopeze", w:"Nedokončená výpověď, Viléma přeruší pláč."},
+ {c:"Sok – otec můj! Vrah – jeho syn", a:"antiteze", w:"Kontrast, postavení protikladů proti sobě."},
+ {c:"O lásce šeptal tichý mech", a:"personifikace", w:"Mech „šeptá“. (Tichý je navíc epiteton.)"},
+ {c:"ohromná ptáka peruť dlouhá (o mraku)", a:"metafora", w:"Mrak pojmenován jako ptačí křídlo."}
+],
+misto: [
+ {c:"pod dubem sličná děva sedí, / se skály v břehu jezera / daleko přes jezero hledí.", a:"skála s dubem u jezera", w:"Jarmila čeká (I. zpěv)."},
+ {c:"Vzhůru po skále lehký krok / uzounkou stezkou plavce vede.", a:"skála s dubem u jezera", w:"Plavec stoupá k Jarmile (I. zpěv)."},
+ {c:"Sloup sloupu kolem rameno si podává / temnotou noční.", a:"vězení v bílé věži", w:"Sklepení věže (II. zpěv)."},
+ {c:"Strážného zbudil strašný hřmot, / jejž řetězů činí padání", a:"vězení v bílé věži", w:"Vilém ve vězení (II. zpěv)."},
+ {c:"Na něm se sloup, s tím kolo zdvíhá, / nad tím se bílá lebka míhá, / kol kola duchů dav se rojí", a:"popraviště na pahorku", w:"Intermezzo I."},
+ {c:"S západem slunce jsem tam na pahorku seděl, / nade mnou kolo – kůl – kostlivec – lebka bledá", a:"popraviště na pahorku", w:"Autor u popraviště (IV. zpěv)."},
+ {c:"náramný křik a hřmot mladým se jitrem zmáhá, / a valný zástup se z bran mala města valí.", a:"městečko na ostrově", w:"Začátek průvodu (III. zpěv)."},
+ {c:"na horu vyveden, před bílé kaple stín, / nebe i světů všech pánovi svůj vzdal vděk.", a:"kaple na vrchu", w:"Vilém se modlí a loučí s krajinou (III. zpěv)."},
+ {c:"V hlubokém úvalu klínu, / ve stověkých dubů stínu, / sbor u velkém kole sedí", a:"úval v lese pod duby", w:"Loupežníci truchlí (Intermezzo II)."}
+],
+fill: [
+ {p:["Byl pozdní večer – první ",["máj"]," – / večerní máj – byl ",["lásky"]," čas. / Hrdliččin zval ku lásce ",["hlas"],", / kde ",["borový"]," zaváněl háj."], w:"Úvod I. zpěvu, nejčastěji citované verše."},
+ {p:["Je pozdní večer – první máj – / večerní máj – je lásky čas; / hrdliččin zve ku lásce hlas: / „Hynku! – ",["Viléme"],"!! – ",["Jarmilo"],"!!!“"], w:"Závěr celé básně."},
+ {p:["Bez konce ticho – žádný hlas – / Bez konce místo – noc – i čas – / to smrtelný je mysle sen, / Toť co se „",["nic"],"“ nazývá."], w:"Vilémova představa smrti jako nicoty."},
+ {p:["Tak skoná strašný ",["lesů"]," pán!"], w:"Plavcova slova o Vilémovi."},
+ {p:["Večerní jako máj ve lůně pustých skal; / na tváři lehký smích, hluboký v srdci ",["žal"],"."], w:"Autor o svém mládí (IV. zpěv)."},
+ {p:["Dívčina krásná, anjel ",["padlý"],", / co Amaranth na jaro ",["svadlý"]], w:"Popis Jarmily."}
+],
+open: [
+ {q:"Vysvětli pojem rozervanec. Proč je jím Vilém?", m:"<p>Romantický hrdina, který je v rozporu se společností, s Bohem i sám se sebou. Je osamělý, vzdorný, zklamaný a neklidný.</p><ul><li>Vilém je vyděděnec: vyhnal ho otec a stal se loupežníkem.</li><li>Zabije otce a necítí se plně vinen („Ne vinou svou!“).</li><li>Nevěří v posmrtný život, bojí se nicoty.</li><li>Inspirace: Byronovi hrdinové.</li></ul>"},
+ {q:"Proč dobová kritika Máj odmítla?", m:"<ul><li>Neodpovídal obrozeneckému požadavku vlastenecké a výchovné literatury.</li><li>Hrdina je zločinec a otcovrah, chybí morální poučení.</li><li>Pochybnosti o posmrtném životě, tedy „bezbožnost“.</li><li>Kritika: Chmelenský; Tyl Máchu zesměšnil v povídce Rozervanec.</li><li>Ocenila ho až další generace (májovci).</li></ul>"},
+ {q:"Jaký význam má IV. zpěv?", m:"<ul><li>Vystupuje autor (ich-forma), asi 7 let po popravě.</li><li>Ztotožní se s Vilémem: oba ztratili dětství a „krásný věk“.</li><li>Báseň se tím stává osobní zpovědí, Máj = autorovo mládí.</li><li>Předtucha vlastní smrti (poutník za obzorem). Závěr „Hynku! – Viléme!! – Jarmilo!!!“ ho řadí k mrtvým.</li></ul>"},
+ {q:"Jak Mácha pracuje s kontrastem? Uveď příklady.", m:"<ul><li>Krásná májová příroda × lidská tragédie (poprava, sebevražda).</li><li>„byl lásky čas“ × hrdlička volá mrtvé.</li><li>Den × noc, světlo × tma.</li><li>Jazykově: oxymóron „bledě jasná jasně bledá“, antiteze „Sok – otec můj! Vrah – jeho syn“.</li></ul>"},
+ {q:"Popiš kompozici Máje.", m:"<ul><li>4 zpěvy a 2 intermezza.</li><li>Rámcová: začíná i končí májovým večerem.</li><li>Nechronologická: in medias res, minulost se dozvídáme retrospektivou.</li><li>Zpěvy končí refrénem s voláním jmen, gradace vykřičníků.</li><li>Zrcadlení: stejný pohled na jezero Jarmily (I.) i Viléma (III.).</li></ul>"},
+ {q:"Srovnej Máj s Erbenovou Kyticí.", m:"<ul><li>Oba patří k romantismu, oba lyrickoepické, motivy viny a trestu.</li><li>Erben: lidová slovesnost, balady, mravní poučení, svět řízený Bohem a řádem.</li><li>Mácha: individualismus, filozofické otázky, pochybnost o smyslu a posmrtném životě, žádné poučení.</li></ul>"},
+ {q:"Jak Vilém chápe smrt?", m:"<ul><li>Jako „nic“: věčnou tmu bez času, světla a cíle.</li><li>„Bez konce ticho – žádný hlas… Toť co se „nic“ nazývá.“</li><li>Neutěšuje ho víra v posmrtný život, jen se loučí s krásou země.</li></ul>"},
+ {q:"V čem je Vilémova tragédie? Je vinen?", m:"<ul><li>Otec ho vyhnal, a tím z něj udělal zločince.</li><li>Otec svedl Jarmilu, Vilém ho nevědomky zabil, takže se stal otcovrahem.</li><li>Ptá se, zda nebyl jen nástrojem osudu („byl jsem já snad jen vyváben, / bych strestal jeho vinu?“).</li><li>Vina se tu dědí z otce na syna.</li></ul>"}
+]};
+
+const KIND = {
+ mc:{label:"Výběr z možností", hint:"Vyber jednu správnou odpověď."},
+ tf:{label:"Pravda / nepravda", hint:"Rozhodni, jestli tvrzení platí."},
+ kdo:{label:"Kdo to říká?", hint:"Přiřaď citát k postavě."},
+ zpev:{label:"Ze kterého zpěvu?", hint:"Urči, ze které části díla úryvek je."},
+ pros:{label:"Básnický prostředek", hint:"Urči hlavní básnický prostředek v ukázce."},
+ misto:{label:"Kde se to odehrává?", hint:"Urči místo děje podle úryvku."},
+ fill:{label:"Doplň verše", hint:"Doplň chybějící slova. Na diakritice ani velikosti písmen nezáleží."},
+ open:{label:"Otevřená otázka", hint:"Odpověz nahlas nebo na papír, pak si porovnej se vzorem. Nebodováno."}
+};
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let uid = 0;
+
+function makeQ(kind, item, num){
+  const el = h("div", "q");
+  const head = h("div", "qhead");
+  head.append(h("span", "num", num + "."), h("span", "kind", KIND[kind].label));
+  el.append(head);
+  let check;
+
+  if (kind === "mc" || kind === "tf"){
+    el.append(h("p", "qt", esc(item.q)));
+    const opts = kind === "mc"
+      ? shuffle(item.o.map((t, i) => ({t, ok: i === 0})))
+      : [{t:"Pravda", ok:item.a}, {t:"Nepravda", ok:!item.a}];
+    const name = "r" + (++uid);
+    const box = h("div", "opts");
+    const labels = opts.map((o, i) => {
+      const lab = h("label", "opt");
+      const inp = document.createElement("input");
+      inp.type = "radio"; inp.name = name; inp.value = i; inp.id = name + "_" + i;
+      lab.append(inp, h("span", null, esc(o.t)));
+      box.append(lab); return lab;
+    });
+    el.append(box);
+    check = () => {
+      const sel = el.querySelector("input:checked");
+      const ok = !!sel && opts[+sel.value].ok;
+      labels.forEach((l, i) => { if (opts[i].ok) l.classList.add("correct"); else if (sel && +sel.value === i) l.classList.add("wrong"); });
+      return finish(el, ok ? 1 : 0, 1, ok, (ok ? "" : "Správně: " + opts.find(o => o.ok).t + ". ") + item.w);
+    };
+  } else if (kind === "kdo" || kind === "zpev" || kind === "pros" || kind === "misto"){
+    const list = {kdo:KDO, zpev:ZPEV, pros:PROS, misto:MISTA}[kind];
+    el.append(h("p", "qt", {kdo:"Kdo tato slova říká?", zpev:"Ze které části díla úryvek pochází?", pros:"Jaký básnický prostředek je v ukázce?", misto:"Kde se úryvek odehrává?"}[kind]));
+    el.append(h("p", "cite", esc(item.c).replace(/ \/ /g, "<br>")));
+    const s = document.createElement("select"); s.id = "s" + (++uid);
+    s.setAttribute("aria-label", "Odpověď");
+    s.append(new Option("— vyber —", ""));
+    list.forEach(v => s.append(new Option(v, v)));
+    el.append(s);
+    check = () => {
+      const ok = s.value === item.a;
+      return finish(el, ok ? 1 : 0, 1, ok, (ok ? "" : "Správně: " + item.a + ". ") + item.w);
+    };
+  } else if (kind === "fill"){
+    el.append(h("p", "qt", "Doplň chybějící slova:"));
+    const p = h("p", "fill"); const inputs = [];
+    item.p.forEach(part => {
+      if (Array.isArray(part)){
+        const inp = document.createElement("input"); inp.type = "text"; inp.id = "f" + (++uid);
+        inp.autocomplete = "off"; inp.setAttribute("aria-label", "Chybějící slovo"); inp._a = part;
+        inputs.push(inp); p.append(inp);
+      } else {
+        const parts = part.split(" / ");
+        parts.forEach((t, i) => { if (i) p.append(document.createElement("br")); p.append(document.createTextNode(t)); });
+      }
+    });
+    el.append(p);
+    check = () => {
+      let good = 0;
+      inputs.forEach(inp => {
+        const ok = inp._a.some(a => norm(a) === norm(inp.value));
+        inp.classList.add(ok ? "good" : "no");
+        if (ok) good++; else inp.value = inp.value ? inp.value + " → " + inp._a[0] : inp._a[0];
+      });
+      const sc = good / inputs.length;
+      return finish(el, sc, 1, good === inputs.length, (good === inputs.length ? "" : "Správně " + good + " z " + inputs.length + ". ") + item.w);
+    };
+  } else if (kind === "open"){
+    el.append(h("p", "qt", esc(item.q)));
+    const model = h("div", "model", "<b>Vzorová odpověď by měla obsahovat:</b>" + item.m); model.hidden = true;
+    const b = h("button", "btn ghost small", "Ukázat vzorovou odpověď"); b.type = "button";
+    b.onclick = () => { model.hidden = !model.hidden; b.textContent = model.hidden ? "Ukázat vzorovou odpověď" : "Skrýt vzorovou odpověď"; };
+    el.append(b, model);
+    check = () => { model.hidden = false; b.textContent = "Skrýt vzorovou odpověď"; return {s:0, m:0}; };
+  }
+  return {el, check};
+}
+
+function finish(el, s, m, ok, text){
+  el.classList.add(ok ? "ok" : "bad");
+  el.querySelectorAll("input,select").forEach(i => i.disabled = true);
+  const fb = h("div", "fb", "<b>" + (ok ? "Správně" : (s > 0 ? "Částečně" : "Špatně")) + "</b>" + esc(text));
+  el.append(fb);
+  return {s, m};
+}
+
+/* practice */
+const ORDER = ["mc","tf","kdo","zpev","misto","pros","fill","open"];
+let curSec = "mc", secQs = [];
+const secnav = document.getElementById("secnav");
+ORDER.forEach(k => {
+  const b = h("button", null, KIND[k].label); b.type = "button"; b.dataset.k = k; b.id = "sec-" + k; b.setAttribute("role", "tab");
+  b.onclick = () => { curSec = k; save(); renderSec(); };
+  secnav.append(b);
+});
+function renderSec(){
+  secnav.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === curSec));
+  document.getElementById("sechint").textContent = KIND[curSec].hint + " (" + BANK[curSec].length + " otázek)";
+  const list = document.getElementById("seclist"); list.innerHTML = "";
+  secQs = shuffle(BANK[curSec]).map((it, i) => makeQ(curSec, it, i + 1));
+  secQs.forEach(q => list.append(q.el));
+  document.getElementById("secres").textContent = "";
+  document.getElementById("seccheck").hidden = false;
+}
+document.getElementById("seccheck").onclick = () => {
+  let s = 0, m = 0; secQs.forEach(q => { const r = q.check(); s += r.s; m += r.m; });
+  document.getElementById("secres").textContent = m ? "Výsledek: " + fmt(s) + " / " + m + " bodů (" + Math.round(100 * s / m) + " %)" : "Porovnej své odpovědi se vzorem.";
+  document.getElementById("seccheck").hidden = true;
+};
+document.getElementById("secreset").onclick = renderSec;
+
+/* random test */
+let testQs = [];
+function newTest(){
+  const plan = [["mc",4],["tf",3],["kdo",2],["zpev",1],["misto",2],["pros",2],["fill",1]];
+  let picks = [];
+  plan.forEach(([k, n]) => shuffle(BANK[k]).slice(0, n).forEach(it => picks.push([k, it])));
+  picks = shuffle(picks);
+  picks.push(["open", shuffle(BANK.open)[0]]);
+  const list = document.getElementById("testlist"); list.innerHTML = "";
+  testQs = picks.map(([k, it], i) => makeQ(k, it, i + 1));
+  testQs.forEach(q => list.append(q.el));
+  document.getElementById("testscore").innerHTML = "";
+  document.getElementById("testcheck").hidden = false;
+}
+const fmt = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
+function grade(p){ return p >= .9 ? 1 : p >= .75 ? 2 : p >= .5 ? 3 : p >= .3 ? 4 : 5; }
+document.getElementById("testcheck").onclick = () => {
+  let s = 0, m = 0; testQs.forEach(q => { const r = q.check(); s += r.s; m += r.m; });
+  const p = s / m;
+  const box = h("div", "score");
+  box.append(h("div", "grade", String(grade(p))), h("div", null, "<div class=\"result\">" + fmt(s) + " / " + m + " bodů · " + Math.round(100 * p) + " %</div><div class=\"hint\">Známka: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4. Otevřenou otázku si ohodnoť sám podle vzoru.</div>"));
+  const sc = document.getElementById("testscore"); sc.innerHTML = ""; sc.append(box);
+  document.getElementById("testcheck").hidden = true;
+  box.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
+};
+document.getElementById("testnew").onclick = () => { newTest(); window.scrollTo({top: document.getElementById("p-test").offsetTop - 10}); };
+
+/* tabs */
+let tab = "tahak";
+function save(){ try { localStorage.setItem("maj-state", JSON.stringify({tab, curSec})); } catch(e){} }
+function show(t){
+  tab = t; save();
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  ["tahak","cvic","test"].forEach(id => document.getElementById("p-" + id).hidden = id !== t);
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => show(b.dataset.tab));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { show(b.dataset.go); window.scrollTo({top:0}); });
+try { const st = JSON.parse(localStorage.getItem("maj-state") || "{}"); if (st.tab) tab = st.tab; if (st.curSec && BANK[st.curSec]) curSec = st.curSec; } catch(e){}
+renderSec(); newTest(); show(tab);
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--ink:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#8a3b8f;--soft:#f3e4f3;--accent-ink:#ffffff;--ok:#2c7a4b;--ok-bg:#e5f4ea;--bad:#b3261e;--bad-bg:#fbe6e4}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#d38ad8;--soft:#33203a;--accent-ink:#121512;--ok:#62cf85;--ok-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--ink:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#d38ad8;--soft:#33203a;--accent-ink:#121512;--ok:#62cf85;--ok-bg:#173326;--bad:#ff8a80;--bad-bg:#3a1f23;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}#p-tahak, #p-cvic, #p-test{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "V jakém roce Máj vyšel?", "type": "mc", "opts": [["1836", true, "Vyšel v roce 1836 vlastním nákladem, několik měsíců před Máchovou smrtí."], ["1832", false, "1832 ještě nebyl napsaný"], ["1840", false, "1840 už byl Mácha 4 roky mrtvý"], ["1848", false, "1848 je revoluční rok, Mácha zemřel 1836"]]}, {"q": "Ke kterému literárnímu směru Máj patří?", "type": "mc", "opts": [["romantismus", true, "Máj je vrchol českého romantismu."], ["klasicismus", false, "klasicismus = řád a rozum, Máj je o citu a vzdoru"], ["realismus", false, "realismus přišel až ve 2. polovině 19. st."], ["národní obrození jako osvícenská poezie", false, "obrozenecká poezie byla vlastenecká a výchovná, Máj byl za to kritizován"]]}, {"q": "Jaký je literární druh Máje?", "type": "mc", "opts": [["lyrickoepický", true, "Má děj (epika) i rozsáhlé citové pasáže (lyrika)."], ["lyrický", false, "jen lyrický není, má děj"], ["epický", false, "jen epický není, má rozsáhlé citové pasáže"], ["dramatický", false, "dramatický není, není psán pro divadlo"]]}, {"q": "Jaký je žánr Máje?", "type": "mc", "opts": [["lyrickoepická báseň", true, "Poéma inspirovaná Byronovou básnickou povídkou."], ["lyrická balada", false, "balada je kratší a lidovější (Erben)"], ["veršovaný román", false, "román ve verších je např. Evžen Oněgin"], ["oslavná óda", false, "óda je oslavná báseň"]]}, {"q": "Kolik má Máj zpěvů a intermezz?", "type": "mc", "opts": [["4 zpěvy a 2 intermezza", true, "I., II., Intermezzo I, III., Intermezzo II, IV."], ["3 zpěvy a 2 intermezza", false, "zpěvy jsou čtyři"], ["4 zpěvy a 1 intermezzo", false, "intermezza jsou dvě"], ["5 zpěvů a 2 intermezza", false, "pět zpěvů nemá"]]}, {"q": "Proč je Vilém ve vězení?", "type": "mc", "opts": [["Zabil svůdce Jarmily, který byl jeho otcem", true, "„on svůdce tvého / vraždě zavraždil otce svého.“"], ["Vyloupil město a vypálil kostel", false, "loupí jako vůdce loupežníků, ale uvězněn je za vraždu"], ["Zradil svou loupežnickou družinu", false, "zradu v textu nikdo nezmiňuje"], ["Zabil Jarmilu ze žárlivosti", false, "Jarmilu nezabil, utopila se sama"]]}, {"q": "Kolikátý den čeká Jarmila na Viléma?", "type": "mc", "opts": [["dvacátý", true, "„Tak zašel dnes dvacátý den“ (I. zpěv)."], ["sedmý", false, "sedmý rok je v IV. zpěvu (autor u popraviště)"], ["třicátý", false, "třicátý nesedí"], ["první", false, "první nesedí"]]}, {"q": "Kdo Jarmile přinese zprávu o Vilémovi?", "type": "mc", "opts": [["plavec", true, "Plavec připluje v člunu. Jarmila si ho podle šatů nejdřív splete s Vilémem."], ["strážce", false, "strážce hlídá Viléma ve vězení"], ["Vilémův otec", false, "otec je mrtvý, Vilém ho zabil"], ["Hynek", false, "Hynek je autor v IV. zpěvu"]]}, {"q": "Jak Jarmila zemře?", "type": "mc", "opts": [["utopí se v jezeře", true, "„nad vodou se bílých skví šatů stín“: smrt je jen naznačená."], ["je popravena", false, "popraven je Vilém"], ["zemře žalem v klášteře", false, "do kláštera neodchází"], ["zabije ji Vilémův otec", false, "Vilémův otec je mrtvý"]]}, {"q": "Kdo vyslechne Vilémovu zpověď?", "type": "mc", "opts": [["strážce", true, "Strážce ji nikdy neprozradil a už se nikdy neusmál."], ["kněz", false, "kněz v Máji zpověď nevyslechne"], ["plavec", false, "plavec mluví jen s Jarmilou"], ["loupežníci", false, "loupežníci truchlí až v Intermezzu II"]]}, {"q": "Kdo vypráví IV. zpěv?", "type": "mc", "opts": [["autor (Hynek)", true, "IV. zpěv je v ich-formě. Hospodský autorovi jen převyprávěl příběh."], ["Vilém", false, "Vilém mluví ve II. a III. zpěvu"], ["strážce", false, "strážce zpověď nikdy nevyprávěl"], ["starý hospodský", false, "hospodský autorovi příběh jen převyprávěl"]]}, {"q": "Kolik let po popravě přichází autor k popravišti?", "type": "mc", "opts": [["asi 7", true, "„Byl asi sedmý rok, poslední v roce den“."], ["asi 1", false, "rok nesedí, je to „sedmý rok“"], ["asi 20", false, "20 let nesedí"], ["asi 50", false, "50 let nesedí"]]}, {"q": "Které intermezzo má formu dramatického dialogu?", "type": "mc", "opts": [["Intermezzo I", true, "V Intermezzu I mluví role: sbor duchů, lebka, měsíc, krtek, čas…"], ["Intermezzo II", false, "Intermezzo II je o truchlících loupežnících, bez dialogu rolí"], ["obě", false, "jen jedno"], ["žádné", false, "jedno ano"]]}, {"q": "Kde se příběh odehrává?", "type": "mc", "opts": [["u jezera u Doks", true, "Dnešní Máchovo jezero; v textu bílá věž na ostrově a kaple na vrchu."], ["u řeky na Šumavě", false, "Šumava není"], ["pod Sněžkou v Krkonoších", false, "Krkonoše nejsou"], ["na Vltavě v Praze", false, "Praha není, je to krajina u jezera"]]}, {"q": "Kdo zareagoval na Máchu povídkou Rozervanec?", "type": "mc", "opts": [["J. K. Tyl", true, "Tyl v ní Máchu zesměšnil jako nevlasteneckého snílka."], ["K. J. Erben", false, "Erben napsal Kytici"], ["F. L. Čelakovský", false, "Čelakovský psal ohlasy písní"], ["Jan Neruda", false, "Neruda je májovec, Máchu obdivoval"]]}, {"q": "Jaký veršový rytmus v Máji převažuje?", "type": "mc", "opts": [["jamb", true, "Typický je čtyřstopý jamb: „Byl poz-dní ve-čer – prv-ní máj“."], ["trochej", false, "trochej je jen místy (např. Intermezzo II)"], ["daktyl", false, "daktyl je tříslabičná stopa, v Máji se nepoužívá"], ["volný verš", false, "volný verš je až moderní poezie"]]}, {"q": "Jak se jmenuje kompozice, kdy dílo začíná i končí stejným motivem?", "type": "mc", "opts": [["rámcová", true, "Májový večer na začátku I. a IV. zpěvu."], ["řetězová", false, "řetězová kompozice navazuje část na část"], ["chronologická", false, "chronologická jde popořadě, Máj začíná in medias res"], ["paralelní", false, "paralelní vede dva děje vedle sebe"]]}, {"q": "Kterým básníkem byl Mácha nejvíc ovlivněn?", "type": "mc", "opts": [["G. G. Byron", true, "Odtud byronismus a typ hrdiny rozervance."], ["J. W. Goethe", false, "Goethe Máchu tolik neovlivnil"], ["F. Schiller", false, "Schiller ne"], ["V. Hugo", false, "Hugo ne"]]}, {"q": "Kde Mácha zemřel?", "type": "mc", "opts": [["v Litoměřicích", true, "Zemřel roku 1836, krátce před svatbou s Lori Šomkovou."], ["v Praze", false, "v Praze se narodil"], ["v Doksech", false, "Doksy jsou místo děje Máje"], ["ve Vídni", false, "ve Vídni nebyl"]]}, {"q": "Která generace básníků se pojmenovala podle Máje?", "type": "mc", "opts": [["májovci", true, "Almanach Máj (1858): Neruda, Hálek, Světlá…"], ["ruchovci", false, "ruchovci jsou pozdější (almanach Ruch, 1868)"], ["lumírovci", false, "lumírovci se jmenují podle časopisu Lumír"], ["Česká moderna", false, "Česká moderna je konec 19. st."]]}, {"q": "Čeho se Vilém v noci před popravou nejvíc bojí?", "type": "mc", "opts": [["nicoty po smrti", true, "„to smrtelný je mysle sen, / Toť co se „nic“ nazývá.“"], ["bolesti při popravě", false, "bolesti se nebojí, mluví o nicotě"], ["Božího soudu", false, "Boží soud nezmiňuje, neví, co bude"], ["pomsty loupežníků", false, "loupežníci jsou jeho věrní"]]}, {"q": "Jak je Vilém popraven?", "type": "mc", "opts": [["stětím mečem", true, "„v kolo tne meč…“ a pak „Po údu lámán úd… u kolo vpleteno“."], ["oběšením na šibenici", false, "oběšen není"], ["upálením na hranici", false, "upálen není"], ["lámáním kolem", false, "zastřelen není (střelné zbraně tu nejsou)"]]}, {"q": "Koho Vilém před smrtí prosí, aby pozdravoval zemi?", "type": "mc", "opts": [["oblaka", true, "„Vy, jenž dalekosáhlým během svým… pozdravujte zemi.“"], ["lid", false, "lid nikoho nepozdravuje, jen přihlíží"], ["kata", false, "kata neoslovuje"], ["strážce", false, "strážce ne, to byl ten, kdo slyšel zpověď"]]}, {"q": "Kde je Vilém vězněn?", "type": "mc", "opts": [["v bílé věži u jezera", true, "„Tam při jezeru vížka ční“, „Kol bílé věže větry hrají“."], ["na hradě Bezdězu", false, "Bezděz se v textu nejmenuje"], ["v Praze", false, "Praha ne"], ["v jeskyni loupežníků", false, "loupežníci jsou v lese, ne ve vězení"]]}, {"q": "Odkud se Vilém naposledy dívá na celou krajinu?", "type": "mc", "opts": [["od kaple na vrchu", true, "Před popravou ho vyvedou „na horu… před bílé kaple stín“."], ["z okna vězení", false, "z okna vězení vidí jen kousek"], ["z člunu na jezeře", false, "v člunu je plavec, ne Vilém"], ["ze skály s dubem", false, "skála s dubem je místo Jarmily"]]}, {"q": "Kde se odehrává Intermezzo II?", "type": "mc", "opts": [["v lesním úvalu", true, "„V hlubokém úvalu klínu, / ve stověkých dubů stínu“ sedí loupežníci."], ["na popravišti u kola", false, "popraviště je v Intermezzu I"], ["ve vězení v bílé věži", false, "vězení je ve II. zpěvu"], ["na loďce na jezeře", false, "na jezeře je plavec v I. zpěvu"]]}, {"q": "Jsou v textu Máje jmenovány Doksy nebo Bezděz?", "type": "mc", "opts": [["ne, ani jedno", true, "Mácha místa nejmenuje. Vrch se dvěma vrcholy a kaplí odpovídá Bezdězu."], ["ano, obě místa", false, "jmenována nejsou"], ["jen Bezděz", false, "ani jedno"], ["jen Doksy", false, "ani jedno"]]}, {"q": "Odkud vychází průvod s Vilémem na popravu?", "type": "mc", "opts": [["z městečka na ostrově", true, "„a valný zástup se z bran mala města valí“."], ["z hradu nad jezerem", false, "hrad na vrchu nesedí, z vrchu se jen dívá"], ["z lesa pod duby", false, "z lesa ne"], ["z kaple na vrchu", false, "ke kapli průvod teprve jde"]]}, {"q": "Vilém věděl, že svůdce Jarmily je jeho otec.", "type": "tf", "val": false, "why": "Nevěděl, v textu „zavraždí otce neznámého“.", "trap": "Otec svedl Jarmilu, Vilém ho zabil, ale nevěděl, kdo to je."}, {"q": "Dobová kritika přijala Máj nadšeně.", "type": "tf", "val": false, "why": "Odmítla ho jako nevlastenecký a „nemravný“.", "trap": "Dnes je Máj vrchol české poezie, ale dobová kritika ho odmítla."}, {"q": "Děj začíná in medias res.", "type": "tf", "val": true, "why": "Vražda už se stala, minulost se dozvídáme zpětně.", "trap": "In medias res = do prostřed věcí, vražda se stala před začátkem."}, {"q": "Hlavní děj (bez IV. zpěvu) proběhne za necelé dva dny.", "type": "tf", "val": true, "why": "Od večera 1. máje do noci po popravě.", "trap": "IV. zpěv se odehraje až o 7 let později."}, {"q": "IV. zpěv je napsán v ich-formě.", "type": "tf", "val": true, "why": "Mluví sám autor: „Mého to koně krok.“", "trap": "Ostatní zpěvy vypráví vypravěč, IV. je osobní zpověď autora."}, {"q": "Jarmilu svedl Vilémův otec.", "type": "tf", "val": true, "why": "Proto ho Vilém zabil.", "trap": "Vilém se to dozvídá až z vyprávění."}, {"q": "Strážce Vilémovu zpověď později všem vyprávěl.", "type": "tf", "val": false, "why": "„co slyšel nikdy nezjevil“.", "trap": "Strážce mlčel a „už se nikdy neusmál“."}, {"q": "Máj je psán převážně trochejem.", "type": "tf", "val": false, "why": "Převažuje jamb. Trochej je jen místy (např. Intermezzo II).", "trap": "Typický verš „Byl pozdní večer – první máj“ je jamb."}, {"q": "Mácha zemřel ve věku 25 let.", "type": "tf", "val": true, "why": "Narodil se 16. 11. 1810 a zemřel 6. 11. 1836, deset dní před 26. narozeninami.", "trap": "Pozor: zemřel 10 dní před 26. narozeninami, tedy ve 25 letech."}, {"q": "Refrén na konci III. zpěvu volá jméno Viléma.", "type": "tf", "val": true, "why": "„Je pozdní večer – druhý máj… Viléme! Viléme!! Viléme!!!“", "trap": "Refrén v I. zpěvu volá Jarmilu, ve III. Viléma."}, {"q": "Vilém byl jako dítě vyhnán z domu vlastním otcem.", "type": "tf", "val": true, "why": "„Od svého otce v svět vyhnán / v loupežnickém tam roste zboru.“", "trap": "Proto se stal loupežníkem."}, {"q": "Sbírku Kytice napsal také Mácha.", "type": "tf", "val": false, "why": "Kytici napsal K. J. Erben.", "trap": "Kytice je Erbenova, Mácha napsal Máj."}, {"q": "Intermezzo II popisuje, jak duchové chystají pohřeb.", "type": "tf", "val": false, "why": "To je Intermezzo I. Ve II. truchlí loupežníci.", "trap": "Duchové chystají pohřeb v Intermezzu I."}, {"q": "Všechny části Máje se odehrávají na stejném místě.", "type": "tf", "val": false, "why": "Jde o jednu krajinu u jezera, ale místa se střídají: skála, věž, popraviště, městečko, kaple, lesní úval.", "trap": "Krajina je jedna, ale místa se mění."}, {"q": "Popraviště stojí na pahorku u jezera.", "type": "tf", "val": true, "why": "„Na břehu jezera malý pahorek stojí, / na něm se dlouhý kůl, na kůlu kolo zdvíhá.“", "trap": "Kolo s kostrou na pahorku vidí autor i v IV. zpěvu."}, {"q": "Jarmila čeká na Viléma ve vězení pod věží.", "type": "tf", "val": false, "why": "Čeká na skále pod dubem na břehu jezera.", "trap": "Ve vězení pod věží je Vilém, Jarmila čeká na skále."}, {"q": "On nejde! – již se nevrátí! – / Svedenou žel tu zachvátí!", "type": "pool", "opts": [["Jarmila", true, "Jarmila čeká na skále (I. zpěv)."], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Za hanu jeho, za vinu svou, / měj hanu světa, měj kletbu mou!", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", true, "Plavec Jarmilu prokleje (I. zpěv)."], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Sok – otec můj! Vrah – jeho syn, / on svůdce dívky mojí!", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", true, "Vilém ve vězení (II. zpěv)."], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Teď pravý čas! – připravte stán – / neb zítra strašný lesů pán / mezi nás bude uveden.", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", true, "„Jeden hlas“ ze sboru duchů."], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Vůdce zhynul! – vůdce zhynul!", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", true, "Vilémova družina truchlí v lese."], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Bez konce láska je! – Zklamánať láska má!", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", true, "Autorova osobní zpověď (IV. zpěv)."]]}, {"q": "Kdo ví? – Ach žádný neví.", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", true, "Vilémova úvaha o tom, co přijde po smrti (II. zpěv)."], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Kde Vilém můj?", "type": "pool", "opts": [["Jarmila", true, "Když zjistí, že v člunu není Vilém."], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Nynější ale čas / jinošství mého – je, co tato báseň, máj.", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", false, "mluví ve vězení (II. zpěv) a před popravou (III. zpěv)"], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", true, "Autor přirovnává své mládí k básni (IV. zpěv)."]]}, {"q": "Ach – ona, ona! Anjel můj! / Proč klesla dřív, než jsem ji znal?", "type": "pool", "opts": [["Jarmila", false, "čeká na skále na Viléma, mluví v I. zpěvu"], ["Vilém", true, "Vilém vzpomíná na Jarmilu (II. zpěv)."], ["plavec", false, "přináší zprávu o Vilémovi a proklíná Jarmilu (I. zpěv)"], ["duchové (Intermezzo I)", false, "sbor duchů, lebka, měsíc, krtek chystají pohřeb"], ["loupežníci (Intermezzo II)", false, "Vilémova družina truchlí v lese"], ["autor (Hynek)", false, "osobní zpověď v IV. zpěvu"]]}, {"q": "Tak zašel dnes dvacátý den, / v krajinu tichou kráčí sen.", "type": "pool", "opts": [["I. zpěv", true, "Jarmila čeká."], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Hluboká noc! Ty rouškou svou / teď přikrýváš dědinu mou", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", true, "Vilém ve vězení."], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Já zatím hrob mu vyryji.", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", true, "Mluví krtek pod zemí."], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Obnažil vězeň krk, obnažil ňadra bílé, / poklekl k zemi", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", true, "Poprava."], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Stojí hory proti sobě, / z jedné k druhé mrak přepnutý", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", true, "Úvod II. intermezza."], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Byl asi sedmý rok, poslední v roce den", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", true, "Autor přijíždí na Silvestra."]]}, {"q": "Je pozdní večer – druhý máj – / večerní máj – je lásky čas", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", false, "Vilém ve vězení, noc před popravou, zpověď strážci"], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", true, "Refrén na konci III. zpěvu."], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "Klesla hvězda s nebes výše, / mrtvá hvězda sinný svit", "type": "pool", "opts": [["I. zpěv", false, "Jarmila čeká, plavec přináší zprávu, Jarmila se utopí"], ["II. zpěv", true, "Úvod II. zpěvu."], ["Intermezzo I", false, "o půlnoci duchové chystají pohřeb (dialog rolí)"], ["III. zpěv", false, "průvod, poprava, refrén „Viléme!“"], ["Intermezzo II", false, "loupežníci v lese truchlí pro vůdce"], ["IV. zpěv", false, "autor po 7 letech u popraviště"]]}, {"q": "tak bledě jasná jasně bledá", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", true, "Spojení protikladů. Navíc chiasmus, protože se slova zrcadlově prohodí."], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "kvetoucí strom lhal lásky žel", "type": "pool", "opts": [["personifikace", true, "Strom „lže“ jako člověk."], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "co Amaranth na jaro svadlý", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", true, "„co“ = jako."], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Dívčina krásná, anjel padlý", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", true, "Jarmila je pojmenována jako padlý anděl."], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Jezero hladké v křovích stinných", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", true, "Ozdobné přívlastky: hladké, stinných."], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Kdo ví? – Ach žádný neví.", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", true, "Otázka, na kterou se nečeká odpověď."], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Jarmilo! Jarmilo!! Jarmilo!!!", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", true, "Stupňování (i počtem vykřičníků)."], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Vy, jenž dalekosáhlým během svým… / vy hvězdy rozplynulé, stíny modra nebe", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", true, "Vilém oslovuje oblaka."], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "A až běh váš onu skálu uhlídá, / kde v břehu jezera – tam dívku uplakanou –", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", true, "Nedokončená výpověď, Viléma přeruší pláč."], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "Sok – otec můj! Vrah – jeho syn", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", true, "Kontrast, postavení protikladů proti sobě."]]}, {"q": "O lásce šeptal tichý mech", "type": "pool", "opts": [["personifikace", true, "Mech „šeptá“. (Tichý je navíc epiteton.)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", false, "přenesení pojmenování na základě podobnosti, bez „jako“"], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "ohromná ptáka peruť dlouhá (o mraku)", "type": "pool", "opts": [["personifikace", false, "neživé věci jednají jako člověk (strom lže, mech šeptá)"], ["epiteton", false, "ozdobný přívlastek (hladké jezero)"], ["přirovnání", false, "srovnání pomocí jako / co"], ["metafora", true, "Mrak pojmenován jako ptačí křídlo."], ["oxymóron", false, "spojení slov s protikladným významem"], ["apostrofa", false, "oslovení nepřítomné osoby nebo věci"], ["řečnická otázka", false, "otázka, na kterou se nečeká odpověď"], ["gradace", false, "stupňování"], ["aposiopeze", false, "nedokončená výpověď (…)"], ["antiteze", false, "postavení protikladů proti sobě ve větě"]]}, {"q": "pod dubem sličná děva sedí, / se skály v břehu jezera / daleko přes jezero hledí.", "type": "pool", "opts": [["skála s dubem u jezera", true, "Jarmila čeká (I. zpěv)."], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "Vzhůru po skále lehký krok / uzounkou stezkou plavce vede.", "type": "pool", "opts": [["skála s dubem u jezera", true, "Plavec stoupá k Jarmile (I. zpěv)."], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "Sloup sloupu kolem rameno si podává / temnotou noční.", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", true, "Sklepení věže (II. zpěv)."], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "Strážného zbudil strašný hřmot, / jejž řetězů činí padání", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", true, "Vilém ve vězení (II. zpěv)."], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "Na něm se sloup, s tím kolo zdvíhá, / nad tím se bílá lebka míhá, / kol kola duchů dav se rojí", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", true, "Intermezzo I."], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "S západem slunce jsem tam na pahorku seděl, / nade mnou kolo – kůl – kostlivec – lebka bledá", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", true, "Autor u popraviště (IV. zpěv)."], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "náramný křik a hřmot mladým se jitrem zmáhá, / a valný zástup se z bran mala města valí.", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", true, "Začátek průvodu (III. zpěv)."], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "na horu vyveden, před bílé kaple stín, / nebe i světů všech pánovi svůj vzdal vděk.", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", true, "Vilém se modlí a loučí s krajinou (III. zpěv)."], ["úval v lese pod duby", false, "loupežníci (Intermezzo II)"]]}, {"q": "V hlubokém úvalu klínu, / ve stověkých dubů stínu, / sbor u velkém kole sedí", "type": "pool", "opts": [["skála s dubem u jezera", false, "kde Jarmila čeká (I. zpěv)"], ["vězení v bílé věži", false, "kde je Vilém (II. zpěv)"], ["popraviště na pahorku", false, "Intermezzo I a IV. zpěv"], ["městečko na ostrově", false, "odtud vychází průvod (III. zpěv)"], ["kaple na vrchu", false, "Vilém se loučí s krajinou (III. zpěv)"], ["úval v lese pod duby", true, "Loupežníci truchlí (Intermezzo II)."]]}, {"q": "Byl pozdní večer – první ", "type": "open", "ok": ["máj · lásky · hlas · borový", "Na diakritice ani velkých písmenech nezáleží"], "no": ["„večer“ místo „máj“", "„borovy“ místo „borový“ se uzná, „březový“ ne"]}, {"q": "Je pozdní večer – první máj – / večerní máj – je lásky čas; / hrdliččin zve ku lásce hlas: / „Hynku! – ", "type": "open", "ok": ["Viléme · Jarmilo", "Pořadí jmen: Hynek, Vilém, Jarmila (autor, hrdina, hrdinka)"], "no": ["Prohodit Viléma a Jarmilu"]}, {"q": "Bez konce ticho – žádný hlas – / Bez konce místo – noc – i čas – / to smrtelný je mysle sen, / Toť co se „", "type": "open", "ok": ["nic"], "no": ["„smrt“ nebo „konec“: Mácha píše právě „nic“ (nicota)"]}, {"q": "Tak skoná strašný ", "type": "open", "ok": ["lesů (strašný lesů pán = Vilém, vůdce loupežníků)"], "no": ["„hor“ nebo „lesa“"]}, {"q": "Večerní jako máj ve lůně pustých skal; / na tváři lehký smích, hluboký v srdci ", "type": "open", "ok": ["žal"], "no": ["„bol“ nebo „smutek“ dávají smysl, ale verš má „žal“ (rým na skal)"]}, {"q": "Dívčina krásná, anjel ", "type": "open", "ok": ["padlý · svadlý"], "no": ["„svatý“ místo „padlý“: Jarmila je padlý anděl (svedená)"]}, {"q": "Vysvětli pojem rozervanec. Proč je jím Vilém?", "type": "open", "ok": ["Romantický hrdina v rozporu se společností, Bohem i sebou; Vilém: vyhnaný otcem, loupežník, otcovrah, bojí se nicoty", "Stačí: osamělý, vzdorný, zklamaný člověk + dva důvody, proč Vilém"], "no": ["Jen „rozervaný člověk“ bez vysvětlení", "Nezmínit Viléma vůbec"]}, {"q": "Proč dobová kritika Máj odmítla?", "type": "open", "ok": ["Nebyl vlastenecký ani výchovný, hrdina je zločinec, pochybnosti o posmrtném životě; Tyl – Rozervanec", "Uznal by se i důvod „nemravný a bezbožný“"], "no": ["„Byl moc dlouhý“ nebo „špatně napsaný“"]}, {"q": "Jaký význam má IV. zpěv?", "type": "open", "ok": ["Autor (ich-forma) po 7 letech u popraviště, ztotožní se s Vilémem, osobní zpověď, předtucha smrti"], "no": ["„Popisuje popravu“ (to je III. zpěv)"]}, {"q": "Jak Mácha pracuje s kontrastem? Uveď příklady.", "type": "open", "ok": ["Příroda × tragédie, den × noc, světlo × tma, oxymóron, antiteze s příklady z textu", "Stačí 2–3 dvojice protikladů s ukázkou"], "no": ["Jen „je tam kontrast“ bez příkladu"]}, {"q": "Popiš kompozici Máje.", "type": "open", "ok": ["4 zpěvy a 2 intermezza, rámcová, in medias res a retrospektiva, refrény", "Stačí: počet částí + rámcová kompozice + nechronologický děj"], "no": ["„3 zpěvy“ nebo „1 intermezzo“"]}, {"q": "Srovnej Máj s Erbenovou Kyticí.", "type": "open", "ok": ["Společné: romantismus, lyrickoepické, vina a trest; Erben: lidovost, poučení, Boží řád; Mácha: individualismus, pochybnosti, bez poučení"], "no": ["„Obojí napsal Mácha“", "Jen podobnosti bez rozdílů"]}, {"q": "Jak Vilém chápe smrt?", "type": "open", "ok": ["Smrt = nicota, „nic“, věčná tma bez času; víra ho neutěšuje, loučí se s krásou země"], "no": ["„Těší se na nebe“ (je to naopak)"]}, {"q": "V čem je Vilémova tragédie? Je vinen?", "type": "open", "ok": ["Vyhnán otcem → loupežník; nevědomky zabije otce (svůdce Jarmily); otázka osudu a zděděné viny", "Uznat lze i názor „je vinen i nevinen zároveň“, pokud je zdůvodněný"], "no": ["Jen „ano, zabil ho“ bez zdůvodnění"]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><script id="op-data">window.OP={"tabs": "nav[role=tablist] button, nav.op-tabs button", "panels": [["#p-tahak", null], ["#p-cvic", "Procvičování"], ["#p-test", "Náhodný test"]]};</script><script id="op-js">(function(){
+  var C = window.OP; if (!C) return;
+  var tabs = [].slice.call(document.querySelectorAll(C.tabs));
+  if (tabs[0]) tabs[0].parentElement.classList.add("op-tabs");
+  var panels = C.panels.map(function(p, i){ var el = document.querySelector(p[0]); return el ? {el: el, title: p[1], i: i} : null; });
+  function unhide(el){ if (el.hidden) el.hidden = false; }
+  panels.forEach(function(p){
+    if (!p) return;
+    unhide(p.el);
+    new MutationObserver(function(){ unhide(p.el); }).observe(p.el, {attributes: true, attributeFilter: ["hidden"]});
+    if (p.title) {
+      p.el.classList.add("op-panel");
+      var h = document.createElement("h2"); h.className = "op-title"; h.textContent = p.title; p.el.insertBefore(h, p.el.firstChild);
+    }
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); t.classList.remove("on", "active"); t.removeAttribute("role"); t.removeAttribute("aria-current"); });
+  document.addEventListener("click", function(e){
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { var ge = document.getElementById(g.dataset.go) || document.getElementById("p-" + g.dataset.go);
+      if (ge) { e.preventDefault(); e.stopImmediatePropagation(); unhide(ge); if (window.__hubScrollTo) window.__hubScrollTo(ge); else ge.scrollIntoView(); return; } }
+    var t = e.target.closest && e.target.closest(C.tabs); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var p = panels[tabs.indexOf(t)]; if (!p) return;
+    if (p.i === 0) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(p.el); else p.el.scrollIntoView();
+  }, true);
+})();
+</script><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

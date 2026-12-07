@@ -1,0 +1,1003 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Syntéza DNA – příprava</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single study column; sticky tab bar switches Shrnutí / Kartičky / Procvičování / Test */
+:root{
+  --bg:#f6f8f7; --surface:#ffffff; --fg:#17201d; --muted:#5b6b66; --line:#d9e2df;
+  --accent:#0f7a6a; --accent-soft:#dff1ed;
+  --A:#2f7d32; --T:#c0392b; --G:#b7791f; --C:#2563a8; --U:#8e44ad;
+  --ok:#1e7d3c; --bad:#b3261e;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#161f1c; --fg:#e4ece9; --muted:#93a59f; --line:#2a3733;
+  --accent:#4cc3ad; --accent-soft:#173a33;
+  --A:#6cc46f; --T:#f07a6c; --G:#e6b450; --C:#6ea8ef; --U:#c08ae0;
+  --ok:#5fcf80; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#161f1c; --fg:#e4ece9; --muted:#93a59f; --line:#2a3733;
+  --accent:#4cc3ad; --accent-soft:#173a33;
+  --A:#6cc46f; --T:#f07a6c; --G:#e6b450; --C:#6ea8ef; --U:#c08ae0;
+  --ok:#5fcf80; --bad:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.45rem;margin-bottom:.6rem}
+h3{font-size:1.05rem;margin:1.1rem 0 .35rem}
+p{margin:.4rem 0}
+.lede{color:var(--muted);margin-top:.4rem}
+.strand{font-family:var(--mono);font-weight:600;letter-spacing:.18em;font-size:1.05rem;margin-top:14px;overflow-x:auto;white-space:nowrap}
+.b-A{color:var(--A)}.b-T{color:var(--T)}.b-G{color:var(--G)}.b-C{color:var(--C)}.b-U{color:var(--U)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding-block:12px;margin-top:20px;border-bottom:1px solid var(--line)}
+nav button{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding-top:24px}
+.block{border-top:1px solid var(--line);padding-block:18px}
+.block:first-of-type{border-top:0}
+ul{margin:.3rem 0;padding-left:1.2rem}
+li{margin:.15rem 0}
+.key{background:var(--accent-soft);border-radius:4px;padding:0 .3em;font-weight:600}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);width:38%}
+.compare th{width:auto}
+.pair td{font:600 1.1rem var(--mono)}
+code{font-family:var(--mono);font-weight:600}
+.tip{border-left:3px solid var(--G);padding:8px 12px;background:var(--surface);margin:.6rem 0;font-size:.95rem}
+.tip b{color:var(--G)}
+.operon{display:flex;gap:4px;margin:.8rem 0;font:600 .82rem var(--mono);overflow-x:auto}
+.operon span{padding:8px 10px;border-radius:4px;color:#fff;white-space:nowrap}
+.op-p{background:#5b6b66}.op-o{background:var(--T)}.op-s{background:var(--C);flex:1;text-align:center}.op-t{background:#5b6b66}
+.extra{font-size:.8rem;font-weight:600;color:var(--U);letter-spacing:.06em;text-transform:uppercase}
+/* flashcards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:190px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer;text-align:center}
+.card .q{font:600 1.2rem var(--display)}
+.card .a{color:var(--fg)}
+.card .hint{font-size:.8rem;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{font:500 .95rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums;margin-left:auto}
+/* drill */
+.drill{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.drill label{display:block;font-size:.85rem;color:var(--muted);margin-top:12px;text-transform:uppercase;letter-spacing:.06em}
+.drill input{width:100%;font:600 1.05rem var(--mono);letter-spacing:.15em;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-transform:uppercase}
+.fb{font-size:.92rem;min-height:1.4em;margin-top:4px}
+.good{color:var(--ok)}.wrong{color:var(--bad)}
+/* quiz */
+.qz{border-top:1px solid var(--line);padding-block:16px}
+.qz:first-child{border-top:0}
+.qz p.qt{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;font:400 .97rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 12px;border-radius:8px;cursor:pointer}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opts button.picked-wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.expl{font-size:.9rem;color:var(--muted);margin-top:6px}
+.score{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Syntéza DNA</h1>
+    <p class="lede">Příprava na test podle prezentace: nukleotidy, replikace, transkripce, proteosyntéza, genetický kód a regulace.</p>
+    <div class="strand" aria-hidden="true"><span class="b-A">A</span><span class="b-T">T</span><span class="b-G">G</span><span class="b-C">C</span><span class="b-C">C</span><span class="b-A">A</span><span class="b-T">T</span><span class="b-T">T</span><span class="b-G">G</span><span class="b-A">A</span><span class="b-C">C</span><span class="b-G">G</span><span class="b-T">T</span><span class="b-A">A</span><span class="b-A">A</span></div>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="sum" aria-selected="true">Výpisky</button>
+    <button role="tab" data-tab="cards" aria-selected="false">Kartičky</button>
+    <button role="tab" data-tab="drill" aria-selected="false">Přepis vláken</button>
+    <button role="tab" data-tab="quiz" aria-selected="false">Test</button>
+  </nav>
+
+  <!-- SHRNUTÍ -->
+  <section id="sum">
+    <div class="block">
+      <h2>Nukleotidy</h2>
+      <p>Základní stavební jednotka nukleových kyselin (NK). Každý nukleotid má 3 části:</p>
+      <ul>
+        <li><b>dusíkatá báze</b>: <span class="b-A">A</span>denin, <span class="b-G">G</span>uanin, <span class="b-C">C</span>ytosin, <span class="b-T">T</span>hymin (v RNA místo T <span class="b-U">U</span>racil)</li>
+        <li><b>sacharid</b>: deoxyribóza (DNA), ribóza (RNA)</li>
+        <li><b>zbytek kyseliny fosforečné</b></li>
+      </ul>
+      <p>Nukleotidy tvoří polynukleotidové řetězce. <span class="key">DNA = 2 řetězce</span>, <span class="key">RNA = 1 řetězec</span>.</p>
+      <div class="tip"><b>Párování bází (komplementarita):</b> A–T a G–C v DNA; v RNA A–U. Vlákna drží u sebe vodíkové můstky.</div>
+      <div class="tbl"><table class="compare">
+        <tr><th></th><th>DNA</th><th>RNA</th></tr>
+        <tr><td>Cukr</td><td>deoxyribóza</td><td>ribóza</td></tr>
+        <tr><td>Báze</td><td>A, G, C, T</td><td>A, G, C, U</td></tr>
+        <tr><td>Řetězce</td><td>2</td><td>1</td></tr>
+      </table></div>
+    </div>
+
+    <div class="block">
+      <h2>Syntéza DNA (replikace)</h2>
+      <p>Probíhá <b>v jádře</b>. Je to <b>zdvojení už existující molekuly DNA</b>.</p>
+      <h3>Potřeba</h3>
+      <ul><li>nukleotidy</li><li>„stará“ DNA jako <b>matrice</b></li><li>ATP (energie)</li><li>enzym <b>DNA-polymeráza</b></li><li>další látky</li></ul>
+      <h3>Průběh</h3>
+      <ul>
+        <li>2 vlákna spojená vodíkovými můstky jsou enzymaticky oddálena.</li>
+        <li>Ke každému starému vláknu se podle komplementarity přiřadí nové.</li>
+        <li>Výsledek: <b>přesná kopie genetické informace</b>.</li>
+      </ul>
+      <p class="extra">Navíc, může se hodit</p>
+      <p>Replikace je <b>semikonzervativní</b>: každá nová DNA má jedno staré a jedno nové vlákno. Vlákna rozplétá enzym helikáza.</p>
+    </div>
+
+    <div class="block">
+      <h2>Syntéza RNA (transkripce)</h2>
+      <p>Probíhá <b>v jádře podle DNA</b> (také v mitochondriích a chloroplastech).</p>
+      <h3>Potřeba</h3>
+      <ul><li>nukleotidy</li><li>DNA</li><li>ATP</li><li>enzym <b>RNA-polymeráza</b></li></ul>
+      <h3>Průběh</h3>
+      <ul>
+        <li>Vlákna DNA se od sebe oddělí.</li>
+        <li>Podle <b>jednoho</b> z nich se řazením doplňkových nukleotidů vytvoří <b>1vláknová RNA</b> („otisk“ DNA).</li>
+        <li>Nadbytečné úseky, <span class="key">introny</span>, jsou vystřiženy.</li>
+        <li>Funkční úseky, <span class="key">exony</span>, se spojí v hotovou RNA.</li>
+        <li>U některých virů je popsána i syntéza RNA podle RNA.</li>
+      </ul>
+      <div class="tip"><b>Přepis DNA → RNA:</b> A→U, T→A, G→C, C→G. Celá tabulka i s komplementární DNA je v záložce Přepis vláken.</div>
+      <div class="tip"><b>Pomůcka:</b> <b>ex</b>ony = <b>ex</b>primují se (zůstanou), <b>in</b>trony = <b>in</b>terní vata (vystřihnou se).</div>
+    </div>
+
+    <div class="block">
+      <h2>Proteosyntéza (translace)</h2>
+      <p>Probíhá <b>na ribozomech</b>. Je to <b>překlad</b> genetické informace z pořadí nukleotidů v RNA do pořadí aminokyselin (AMK) v bílkovině.</p>
+      <p>Vlastnosti bílkoviny závisí na <b>pořadí AMK</b> v řetězci, a to pořadí je dáno <b>sledem nukleotidů v m-RNA</b>.</p>
+      <h3>Tři druhy RNA</h3>
+      <div class="tbl"><table>
+        <tr><th>m-RNA (mediátorová)</th><td>vzniká při transkripci, „posel“ informace z jádra</td></tr>
+        <tr><th>t-RNA (transferová)</th><td>transportní funkce, přináší AMK k ribozomu</td></tr>
+        <tr><th>r-RNA (ribozomální)</th><td>podílí se na stavbě ribozomu</td></tr>
+      </table></div>
+      <h3>Translace jako továrna</h3>
+      <div class="tbl"><table>
+        <tr><th>Místo</th><td>ribozom</td></tr>
+        <tr><th>Vzor (matrice)</th><td>vlákno m-RNA</td></tr>
+        <tr><th>Materiál</th><td>aminokyseliny</td></tr>
+        <tr><th>Dělníci</th><td>enzymy v ribozomu</td></tr>
+        <tr><th>Pomocníci</th><td>t-RNA</td></tr>
+        <tr><th>Energie</th><td>ATP</td></tr>
+      </table></div>
+      <h3>Průběh</h3>
+      <ol>
+        <li>m-RNA opustí jádro a naváže se na ribozom.</li>
+        <li>K ribozomu přicházejí t-RNA, každá nese jednu AMK.</li>
+        <li><b>Antikodon</b> t-RNA se páruje s <b>kodonem</b> m-RNA.</li>
+        <li>Na druhém konci t-RNA je AMK, ty se spojují do bílkovinného řetězce.</li>
+        <li>Určitý triplet proteosyntézu <b>zahajuje</b> (start) nebo <b>ukončuje</b> (stop).</li>
+      </ol>
+      <p class="extra">Navíc, může se hodit</p>
+      <p>Start kodon je <b>AUG</b> (methionin), stop kodony jsou <b>UAA, UAG, UGA</b>.</p>
+    </div>
+
+    <div class="block">
+      <h2>Genetický kód</h2>
+      <p>Pravidlo, podle kterého se informace v m-RNA (pořadí nukleotidů) překládá do pořadí AMK v bílkovinách.</p>
+      <ul>
+        <li>Bílkoviny se staví z <b>20 AMK</b>, ale m-RNA má jen <b>4 nukleotidy</b>.</li>
+        <li>Proto je kód <b>tripletový</b>: trojice nukleotidů (triplet, kodon) určuje jednu AMK.</li>
+        <li>Existuje <span class="key">4³ = 64 tripletů</span>.</li>
+        <li>Kód je <b>univerzální</b> (stejný téměř u všech organismů).</li>
+      </ul>
+      <div class="tip"><b>Proč ne dvojice?</b> 4² = 16 kombinací by na 20 AMK nestačilo. 64 tripletů je víc než 20, takže jednu AMK může kódovat i víc tripletů.</div>
+    </div>
+
+    <div class="block">
+      <h2>Regulace</h2>
+      <p>Hlavní význam má <b>regulace transkripce</b>. Informace na DNA je rozdělena na úseky, <b>geny</b>:</p>
+      <ul><li>a) geny strukturní (nesou informaci pro bílkovinu)</li><li>b) geny regulační (řídí činnost jiných genů)</li><li>c) geny pro syntézu (RNA, např. t-RNA a r-RNA)</li></ul>
+      <h3>Operon</h3>
+      <div class="operon" aria-label="Schéma operonu"><span class="op-p">promotor</span><span class="op-o">operátor</span><span class="op-s">strukturní geny</span><span class="op-t">terminátor</span></div>
+      <ul>
+        <li>Podle <b>regulačního genu (regulátoru)</b> se syntetizuje bílkovina <b>represor</b>.</li>
+        <li>Represor se naváže na <b>operátor</b> → transkripce neproběhne = <span class="key">represe</span>.</li>
+        <li>Když je potřeba tvořit enzymy, <b>induktor</b> se naváže na represor, ten uvolní operátor → <b>transkripce proběhne</b>.</li>
+      </ul>
+      <div class="tip"><b>Představ si:</b> operátor je zámek na dveřích, represor je závora. Induktor závoru odsune a RNA-polymeráza může začít číst.</div>
+    </div>
+  </section>
+
+  <!-- KARTIČKY -->
+  <section id="cards" hidden>
+    <h2>Kartičky</h2>
+    <p class="lede">Klikni na kartu pro odpověď. Pořadí se dá zamíchat.</p>
+    <div class="card" id="card" tabindex="0" role="button" aria-live="polite">
+      <div class="q" id="cardQ"></div>
+      <div class="a" id="cardA" hidden></div>
+      <div class="hint" id="cardHint">klikni pro odpověď</div>
+    </div>
+    <div class="row">
+      <button class="btn" id="prev">Předchozí</button>
+      <button class="btn primary" id="next">Další</button>
+      <button class="btn" id="shuffle">Zamíchat</button>
+      <span class="count" id="cardCount"></span>
+    </div>
+  </section>
+
+  <!-- PŘEPIS -->
+  <section id="drill" hidden>
+    <h2>Přepis vláken</h2>
+    <p class="lede">Máš úsek DNA (matrici). Napiš komplementární vlákno DNA a pak m-RNA, která podle této matrice vznikne při transkripci.</p>
+    <div class="drill">
+      <label>Matrice DNA</label>
+      <div class="strand" id="tpl"></div>
+      <label for="inDna">Komplementární DNA</label>
+      <input id="inDna" autocomplete="off" spellcheck="false">
+      <div class="fb" id="fbDna"></div>
+      <label for="inRna">m-RNA</label>
+      <input id="inRna" autocomplete="off" spellcheck="false">
+      <div class="fb" id="fbRna"></div>
+      <div class="row">
+        <button class="btn primary" id="check">Zkontrolovat</button>
+        <button class="btn" id="newSeq">Nový úsek</button>
+        <button class="btn" id="showSol">Ukázat řešení</button>
+      </div>
+    </div>
+    <h3>Tabulka přepisu</h3>
+    <div class="tbl"><table class="compare pair">
+      <tr><th>Matrice DNA</th><th>Komplementární DNA</th><th>m-RNA</th></tr>
+      <tr><td class="b-A">A</td><td class="b-T">T</td><td class="b-U">U</td></tr>
+      <tr><td class="b-T">T</td><td class="b-A">A</td><td class="b-A">A</td></tr>
+      <tr><td class="b-G">G</td><td class="b-C">C</td><td class="b-C">C</td></tr>
+      <tr><td class="b-C">C</td><td class="b-G">G</td><td class="b-G">G</td></tr>
+    </table></div>
+    <div class="tip"><b>Pozor na A:</b> v DNA k němu patří T, ale v RNA U, protože RNA thymin nemá. Jinak jsou komplementární DNA a m-RNA stejné. Příklad: matrice <code>TAC</code> → DNA <code>ATG</code>, m-RNA <code>AUG</code>. Počet tripletů = délka / 3.</div>
+  </section>
+
+  <!-- TEST -->
+  <section id="quiz" hidden>
+    <h2>Zkušební test</h2>
+    <p class="lede">Každá otázka má jednu správnou odpověď. Po kliknutí uvidíš vysvětlení.</p>
+    <div id="qzList"></div>
+    <div class="score"><span id="scoreTxt">0 / 0</span><button class="btn" id="resetQuiz">Začít znovu</button></div>
+  </section>
+</div>
+
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['sum','cards','drill','quiz'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab);
+  window.scrollTo({top:0});
+}));
+
+/* ---- kartičky ---- */
+const cards=[
+ ["Ze kterých 3 částí se skládá nukleotid?","dusíkatá báze, sacharid (ribóza/deoxyribóza), zbytek kyseliny fosforečné"],
+ ["Které báze má DNA a které RNA?","DNA: A, G, C, T. RNA: A, G, C, U (uracil místo thyminu)"],
+ ["Kolik řetězců má DNA a kolik RNA?","DNA 2 polynukleotidové řetězce, RNA 1"],
+ ["Kde probíhá replikace DNA?","v jádře"],
+ ["Co je potřeba k syntéze DNA?","nukleotidy, stará DNA jako matrice, ATP, DNA-polymeráza, další látky"],
+ ["Čím jsou spojena 2 vlákna DNA?","vodíkovými můstky"],
+ ["Co je transkripce?","syntéza RNA podle DNA (přepis)"],
+ ["Kde probíhá transkripce?","v jádře, také v mitochondriích a chloroplastech"],
+ ["Který enzym provádí transkripci?","RNA-polymeráza"],
+ ["Introny vs. exony","introny se vystřihnou (nadbytečné), exony se spojí v hotovou RNA (funkční)"],
+ ["Kde probíhá proteosyntéza?","na ribozomech"],
+ ["Co je translace?","překlad genetické informace z pořadí nukleotidů v m-RNA do pořadí AMK v bílkovině"],
+ ["Funkce m-RNA, t-RNA, r-RNA","m-RNA = posel (vzor), t-RNA = přenáší AMK, r-RNA = stavba ribozomu"],
+ ["Co je potřeba k proteosyntéze?","AMK, m-RNA, t-RNA, ATP"],
+ ["Kodon vs. antikodon","kodon = triplet na m-RNA, antikodon = komplementární triplet na t-RNA"],
+ ["Co je genetický kód?","pravidlo, podle kterého se pořadí nukleotidů v m-RNA překládá do pořadí AMK"],
+ ["Kolik existuje tripletů a proč?","64 = 4³ (4 nukleotidy, trojice)"],
+ ["Z kolika AMK se staví bílkoviny?","z 20"],
+ ["Co znamená, že kód je univerzální?","je stejný (téměř) u všech organismů"],
+ ["Části operonu","promotor, operátor, strukturní geny, terminátor"],
+ ["Co dělá represor?","naváže se na operátor a zablokuje transkripci (represe)"],
+ ["Co dělá induktor?","naváže se na represor, ten uvolní operátor a transkripce proběhne"],
+ ["Která fáze má v regulaci hlavní význam?","transkripce"],
+ ["Translace jako továrna: místo, vzor, materiál, pomocníci, energie","ribozom, m-RNA, aminokyseliny, t-RNA, ATP"]
+];
+let order=cards.map((_,i)=>i), ci=0;
+const cQ=document.getElementById('cardQ'),cA=document.getElementById('cardA'),cH=document.getElementById('cardHint'),card=document.getElementById('card');
+function showCard(){const [q,a]=cards[order[ci]];cQ.textContent=q;cA.textContent=a;cA.hidden=true;cH.hidden=false;document.getElementById('cardCount').textContent=(ci+1)+' / '+cards.length}
+function flip(){cA.hidden=!cA.hidden;cH.hidden=!cA.hidden}
+card.addEventListener('click',flip);
+card.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+document.getElementById('next').onclick=()=>{ci=(ci+1)%cards.length;showCard()};
+document.getElementById('prev').onclick=()=>{ci=(ci-1+cards.length)%cards.length;showCard()};
+document.getElementById('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}ci=0;showCard()};
+showCard();
+
+/* ---- přepis ---- */
+const dnaC={A:'T',T:'A',G:'C',C:'G'}, rnaC={A:'U',T:'A',G:'C',C:'G'};
+let tpl='TACGGATTC';
+const colorize=s=>[...s].map(c=>`<span class="b-${c}">${c}</span>`).join('');
+function newSeq(){const n=3*(3+Math.floor(Math.random()*2));tpl=Array.from({length:n},()=> 'ATGC'[Math.floor(Math.random()*4)]).join('');render()}
+function render(){document.getElementById('tpl').innerHTML=colorize(tpl);['inDna','inRna'].forEach(i=>document.getElementById(i).value='');['fbDna','fbRna'].forEach(i=>{const f=document.getElementById(i);f.textContent='';f.className='fb'})}
+function chk(inp,fb,map){const v=document.getElementById(inp).value.toUpperCase().replace(/[^A-Z]/g,'');const want=[...tpl].map(c=>map[c]).join('');const f=document.getElementById(fb);
+  if(!v){f.textContent='';return}
+  if(v===want){f.textContent='Správně.';f.className='fb good'}
+  else{let k=[...want].findIndex((c,i)=>v[i]!==c);f.textContent=(v.length!==want.length?'Špatná délka (má být '+want.length+'). ':'')+'První chyba na pozici '+(k+1)+'.';f.className='fb wrong'}}
+document.getElementById('check').onclick=()=>{chk('inDna','fbDna',dnaC);chk('inRna','fbRna',rnaC)};
+document.getElementById('newSeq').onclick=newSeq;
+document.getElementById('showSol').onclick=()=>{document.getElementById('inDna').value=[...tpl].map(c=>dnaC[c]).join('');document.getElementById('inRna').value=[...tpl].map(c=>rnaC[c]).join('');chk('inDna','fbDna',dnaC);chk('inRna','fbRna',rnaC)};
+render();
+
+/* ---- test ---- */
+const Q=[
+ ["Která báze je jen v RNA?",["thymin","uracil","guanin","adenin"],1,"V RNA je uracil místo thyminu."],
+ ["Jaký cukr obsahuje DNA?",["ribózu","glukózu","deoxyribózu","fruktózu"],2,"DNA = deoxyribonukleová kyselina."],
+ ["Kde probíhá replikace DNA?",["na ribozomech","v jádře","v cytoplazmě na t-RNA","v Golgiho aparátu"],1,"Replikace i transkripce probíhají v jádře."],
+ ["Který enzym syntetizuje DNA?",["RNA-polymeráza","DNA-polymeráza","represor","ATP"],1,"DNA-polymeráza; RNA-polymeráza dělá transkripci."],
+ ["Co slouží jako matrice při replikaci?",["m-RNA","t-RNA","„stará“ DNA","ribozom"],2,"Podle starého vlákna se tvoří nové."],
+ ["Transkripce je:",["syntéza bílkoviny podle m-RNA","syntéza RNA podle DNA","zdvojení DNA","vystřižení exonů"],1,"Transkripce = přepis DNA do RNA."],
+ ["Co se při úpravě RNA vystřihuje?",["exony","introny","kodony","promotory"],1,"Introny jsou nadbytečné, exony se spojí."],
+ ["Kde probíhá proteosyntéza?",["v jádře","na ribozomech","v mitochondriální DNA","na operátoru"],1,"Translace probíhá na ribozomech."],
+ ["Která RNA přináší aminokyseliny k ribozomu?",["m-RNA","r-RNA","t-RNA","žádná"],2,"t-RNA = transferová, transportní funkce."],
+ ["Co je vzorem (matricí) při translaci?",["DNA","m-RNA","t-RNA","r-RNA"],1,"Pořadí AMK je dáno sledem nukleotidů v m-RNA."],
+ ["Antikodon se nachází na:",["m-RNA","t-RNA","DNA","r-RNA"],1,"Kodon je na m-RNA, antikodon na t-RNA."],
+ ["Kolik existuje tripletů?",["20","16","64","4"],2,"4 nukleotidy, trojice: 4³ = 64."],
+ ["Proč je genetický kód tripletový?",["nukleotid se skládá ze 3 částí","dvojice bází by daly jen 16 kombinací","ribozom má 3 vazebná místa pro tRNA","existují 3 druhy RNA: mRNA, tRNA, rRNA"],1,"Dvojice by daly jen 16 kombinací."],
+ ["Genetický kód je univerzální, to znamená:",["každý triplet kóduje všechny AMK","je stejný téměř u všech organismů","mění se během života","platí jen pro člověka"],1,""],
+ ["Komplementární vlákno k DNA úseku ATGC je:",["TACG","UACG","ATGC","GCAT"],0,"A↔T, G↔C."],
+ ["m-RNA vzniklá podle matrice DNA TAC je:",["ATG","AUG","UAC","TAC"],1,"T→A, A→U, C→G: AUG (start kodon)."],
+ ["Regulace genové exprese se uplatňuje hlavně při:",["replikaci","transkripci","štěpení ATP","úpravě bílkoviny"],1,""],
+ ["Co se stane, když se represor naváže na operátor?",["transkripce proběhne","transkripce neproběhne","vznikne nový induktor","DNA se začne zdvojovat"],1,""],
+ ["Úloha induktoru:",["váže se na operátor a blokuje ho","váže se na represor a uvolní operátor","je to druh t-RNA","ukončuje translaci"],1,"Pak RNA-polymeráza může přepisovat strukturní geny."],
+ ["Které pořadí částí operonu je správné?",["operátor, promotor, terminátor, strukturní geny","promotor, operátor, strukturní geny, terminátor","strukturní geny, promotor, operátor, terminátor","terminátor, operátor, promotor, strukturní geny"],1,""]
+];
+let answered=0, correct=0;
+const list=document.getElementById('qzList');
+function buildQuiz(){list.innerHTML='';answered=0;correct=0;updScore();
+ Q.forEach(([q,opts,ok,ex],qi)=>{const d=document.createElement('div');d.className='qz';
+  d.innerHTML=`<p class="qt">${qi+1}. ${q}</p><div class="opts"></div><div class="expl" hidden></div>`;
+  const o=d.querySelector('.opts'), e=d.querySelector('.expl');
+  opts.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+    [...o.children].forEach((x,j)=>{x.disabled=true;if(j===ok)x.classList.add('right')});
+    if(i!==ok)b.classList.add('picked-wrong');else correct++;
+    answered++;updScore();
+    e.textContent=(i===ok?'Správně. ':'Špatně. ')+ex;e.className='expl '+(i===ok?'good':'wrong');e.hidden=false};
+   o.appendChild(b)});
+  list.appendChild(d)})}
+function updScore(){document.getElementById('scoreTxt').textContent=`Správně ${correct} z ${answered} (celkem ${Q.length} otázek)`}
+document.getElementById('resetQuiz').onclick=()=>{buildQuiz();window.scrollTo({top:0})};
+buildQuiz();
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style id="hub-look">
+:root{--hub-grid:#e8eae4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-grid:#1b201b}}
+:root[data-theme="dark"]{--hub-grid:#1b201b}
+body{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important;
+ background-image:linear-gradient(var(--hub-grid) 1px,transparent 1px),linear-gradient(90deg,var(--hub-grid) 1px,transparent 1px)!important;
+ background-size:24px 24px!important}
+h1,h2,h3,h4,h5,h6,button,.btn,select,nav,th,summary,legend,label>b{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif!important}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2,h3,h4{font-weight:600!important}
+input,textarea{font-family:"Source Serif 4",Georgia,"Times New Roman",serif!important}
+code,kbd,pre,samp,.mono,.kicker,.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+th{text-transform:uppercase;letter-spacing:.04em;font-size:.85em!important}
+</style>
+
+<style id="hub-theme">:root:root:root{--bg:#f4f5f2;--surface:#ffffff;--fg:#1b1f1a;--muted:#5e665c;--line:#d9ddd3;--accent:#2f7d4f;--accent-soft:#e2f0e6;--ok:#2c7a4b;--bad:#b3261e}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#6cc490;--accent-soft:#1d3326;--ok:#62cf85;--bad:#ff8a80;color-scheme:dark}}:root:root:root[data-theme="dark"]{--bg:#121512;--surface:#1d221d;--fg:#e6ebe4;--muted:#9aa597;--line:#2c332b;--accent:#6cc490;--accent-soft:#1d3326;--ok:#62cf85;--bad:#ff8a80;color-scheme:dark}</style>
+<style id="hub-sheets">:root{--hub-sheet:#fff;--hub-sheet-line:#d9ddd3}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}}:root[data-theme="dark"]{--hub-sheet:#1d221d;--hub-sheet-line:#2c332b}#sum .block, #cards, #drill, #quiz{background:var(--hub-sheet)!important;border:1px solid var(--hub-sheet-line)!important;border-radius:6px!important;box-shadow:none!important;padding:1.6rem clamp(1rem,3vw,2.2rem)!important;margin-bottom:1.5rem}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+
+<style id="hub-enrich">.enr{--enr-bg:#f6f7f3;--enr-line:#d9ddd3;--enr-fg:#1b1f1a;--enr-mut:#5e665c;--enr-ok:#2c7a4b;--enr-no:#b3261e;--enr-okbg:#e5f4ea;--enr-nobg:#fbe6e4;
+  margin:12px 0 4px;padding:12px 14px;border:1px solid var(--enr-line);border-left:3px solid var(--enr-mut);border-radius:6px;background:var(--enr-bg);color:var(--enr-fg);
+  font:400 .95rem/1.5 "Source Serif 4",Georgia,serif;text-align:left;clear:both}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}}
+:root[data-theme="dark"] .enr{--enr-bg:#181d18;--enr-line:#2c332b;--enr-fg:#e6ebe4;--enr-mut:#9aa597;--enr-ok:#62cf85;--enr-no:#ff8a80;--enr-okbg:#173326;--enr-nobg:#3a1f23}
+.enr[hidden]{display:none!important}
+.enr-h{font:500 .7rem "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--enr-mut);margin:8px 0 6px}
+.enr-h:first-child{margin-top:0}
+.enr ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.enr li{display:grid;grid-template-columns:1.3em 1fr;gap:6px;align-items:baseline;margin:0;max-width:none}
+.enr li b{font-weight:600}
+.enr .enr-m{font-weight:700;text-align:center}
+.enr li.ok .enr-m{color:var(--enr-ok)} .enr li.no .enr-m{color:var(--enr-no)}
+.enr li.ok b{color:var(--enr-ok)}
+.enr p{margin:0 0 6px;max-width:none}
+.enr .enr-trap b{color:var(--enr-no)}
+</style>
+<script>window.__ENRICH__={"items": [{"q": "Která báze je jen v RNA?", "type": "mc", "opts": [["thymin", false, "thymin je naopak jen v DNA, v RNA ho nahrazuje uracil"], ["uracil", true, "V RNA je uracil místo thyminu."], ["guanin", false, "guanin je v DNA i v RNA"], ["adenin", false, "adenin je v DNA i v RNA"]]}, {"q": "Jaký cukr obsahuje DNA?", "type": "mc", "opts": [["ribózu", false, "ribózu má RNA (ribonukleová kyselina)"], ["glukózu", false, "glukóza v nukleotidech není, je to cukr pro energii"], ["deoxyribózu", true, "DNA = deoxyribonukleová kyselina."], ["fruktózu", false, "fruktóza v nukleových kyselinách není"]]}, {"q": "Kde probíhá replikace DNA?", "type": "mc", "opts": [["na ribozomech", false, "na ribozomech probíhá proteosyntéza (translace), ne replikace"], ["v jádře", true, "Replikace i transkripce probíhají v jádře."], ["v cytoplazmě na t-RNA", false, "t-RNA jen přináší aminokyseliny při translaci"], ["v Golgiho aparátu", false, "Golgiho aparát upravuje a třídí bílkoviny, s DNA nepracuje"]]}, {"q": "Který enzym syntetizuje DNA?", "type": "mc", "opts": [["RNA-polymeráza", false, "RNA-polymeráza dělá transkripci (syntézu RNA)"], ["DNA-polymeráza", true, "DNA-polymeráza; RNA-polymeráza dělá transkripci."], ["represor", false, "represor je bílkovina, která brzdí transkripci"], ["ATP", false, "ATP dodává energii, ale není enzym"]]}, {"q": "Co slouží jako matrice při replikaci?", "type": "mc", "opts": [["m-RNA", false, "m-RNA je vzor při translaci, ne při replikaci"], ["t-RNA", false, "t-RNA přenáší aminokyseliny"], ["„stará“ DNA", true, "Podle starého vlákna se tvoří nové."], ["ribozom", false, "ribozom je místo translace"]]}, {"q": "Transkripce je:", "type": "mc", "opts": [["syntéza bílkoviny podle m-RNA", false, "to je translace (proteosyntéza)"], ["syntéza RNA podle DNA", true, "Transkripce = přepis DNA do RNA."], ["zdvojení DNA", false, "to je replikace"], ["vystřižení exonů", false, "vystřihují se introny, exony naopak zůstávají"]]}, {"q": "Co se při úpravě RNA vystřihuje?", "type": "mc", "opts": [["exony", false, "exony jsou funkční úseky, ty se spojí v hotovou RNA"], ["introny", true, "Introny jsou nadbytečné, exony se spojí."], ["kodony", false, "kodony jsou trojice nukleotidů na m-RNA, nestříhají se"], ["promotory", false, "promotor je úsek DNA, kde začíná transkripce"]]}, {"q": "Kde probíhá proteosyntéza?", "type": "mc", "opts": [["v jádře", false, "v jádře probíhá replikace a transkripce"], ["na ribozomech", true, "Translace probíhá na ribozomech."], ["v mitochondriální DNA", false, "mitochondrie mají vlastní DNA, ale proteosyntéza se ptá na ribozomy"], ["na operátoru", false, "operátor je úsek DNA v operonu"]]}, {"q": "Která RNA přináší aminokyseliny k ribozomu?", "type": "mc", "opts": [["m-RNA", false, "m-RNA nese informaci (vzor)"], ["r-RNA", false, "r-RNA tvoří ribozomy"], ["t-RNA", true, "t-RNA = transferová, transportní funkce."], ["žádná", false, "t-RNA je právě ta, která aminokyseliny nosí"]]}, {"q": "Co je vzorem (matricí) při translaci?", "type": "mc", "opts": [["DNA", false, "DNA je vzor při transkripci, ne při translaci"], ["m-RNA", true, "Pořadí AMK je dáno sledem nukleotidů v m-RNA."], ["t-RNA", false, "t-RNA je pomocník, přináší aminokyseliny"], ["r-RNA", false, "r-RNA je součást ribozomu"]]}, {"q": "Antikodon se nachází na:", "type": "mc", "opts": [["m-RNA", false, "na m-RNA je kodon"], ["t-RNA", true, "Kodon je na m-RNA, antikodon na t-RNA."], ["DNA", false, "na DNA jsou triplety, antikodon ne"], ["r-RNA", false, "r-RNA tvoří ribozom"]]}, {"q": "Kolik existuje tripletů?", "type": "mc", "opts": [["20", false, "20 je počet aminokyselin, ne tripletů"], ["16", false, "16 by bylo pro dvojice (4²)"], ["64", true, "4 nukleotidy, trojice: 4³ = 64."], ["4", false, "4 je počet různých nukleotidů"]]}, {"q": "Proč je genetický kód tripletový?", "type": "mc", "opts": [["nukleotid se skládá ze 3 částí", false, "DNA nemá 3 části; 3 části má nukleotid, s kódem to nesouvisí"], ["dvojice bází by daly jen 16 kombinací", true, "Dvojice by daly jen 16 kombinací."], ["ribozom má 3 vazebná místa pro tRNA", false, "ribozom má 2 podjednotky a s kódem to nesouvisí"], ["existují 3 druhy RNA: mRNA, tRNA, rRNA", false, "3 druhy RNA s délkou kódu nesouvisejí"]]}, {"q": "Genetický kód je univerzální, to znamená:", "type": "mc", "opts": [["každý triplet kóduje všechny AMK", false, "každý triplet kóduje nejvýš jednu aminokyselinu"], ["je stejný téměř u všech organismů", true, "stejný triplet znamená stejnou aminokyselinu u bakterie i u člověka"], ["mění se během života", false, "kód se během života nemění"], ["platí jen pro člověka", false, "platí pro skoro všechny organismy, ne jen pro člověka"]]}, {"q": "Komplementární vlákno k DNA úseku ATGC je:", "type": "mc", "opts": [["TACG", true, "A↔T, G↔C."], ["UACG", false, "U je jen v RNA, v DNA se k A píše T"], ["ATGC", false, "to je stejné vlákno, ne komplementární"], ["GCAT", false, "to je jen otočené pořadí, ne doplněk"]]}, {"q": "m-RNA vzniklá podle matrice DNA TAC je:", "type": "mc", "opts": [["ATG", false, "ATG by bylo komplementární vlákno DNA, RNA má místo T uracil"], ["AUG", true, "T→A, A→U, C→G: AUG (start kodon)."], ["UAC", false, "UAC vznikne, když se T jen přepíše na U, bez párování"], ["TAC", false, "TAC je původní matrice"]]}, {"q": "Regulace genové exprese se uplatňuje hlavně při:", "type": "mc", "opts": [["replikaci", false, "replikace se nereguluje tímhle způsobem"], ["transkripci", true, "hlavní význam má regulace transkripce (operon)"], ["štěpení ATP", false, "štěpení ATP je zdroj energie, ne místo regulace"], ["úpravě bílkoviny", false, "úprava bílkoviny přichází až po translaci"]]}, {"q": "Co se stane, když se represor naváže na operátor?", "type": "mc", "opts": [["transkripce proběhne", false, "transkripce proběhne, jen když je operátor volný"], ["transkripce neproběhne", true, "represor zablokuje operátor, RNA-polymeráza nemůže číst geny"], ["vznikne nový induktor", false, "induktor nevzniká, přichází zvenku a váže se na represor"], ["DNA se začne zdvojovat", false, "s replikací to nesouvisí"]]}, {"q": "Úloha induktoru:", "type": "mc", "opts": [["váže se na operátor a blokuje ho", false, "na operátor se váže represor, ne induktor"], ["váže se na represor a uvolní operátor", true, "Pak RNA-polymeráza může přepisovat strukturní geny."], ["je to druh t-RNA", false, "induktor není RNA, je to látka (např. cukr laktóza)"], ["ukončuje translaci", false, "translaci ukončuje stop kodon"]]}, {"q": "Které pořadí částí operonu je správné?", "type": "mc", "opts": [["operátor, promotor, terminátor, strukturní geny", false, "promotor je vždy první, před operátorem"], ["promotor, operátor, strukturní geny, terminátor", true, "promotor (start), operátor (vypínač), strukturní geny, terminátor (konec)"], ["strukturní geny, promotor, operátor, terminátor", false, "strukturní geny jsou až za operátorem"], ["terminátor, operátor, promotor, strukturní geny", false, "terminátor je na konci"]]}]};</script>
+<script id="hub-enrich-js">(function(){
+  var D = window.__ENRICH__; if (!D || !D.items || !D.items.length) return;
+  function norm(s){
+    return String(s||"").replace(/<[^>]+>/g," ").replace(/ /g," ").replace(/\s+/g," ").trim()
+      .replace(/^(\d+|[a-z])\s*[\.\/\)]\s*/i,"").replace(/\s*\(\d+(,\d+)?\s*b\.?\)\s*$/,"").toLowerCase();
+  }
+  var byKey = {};
+  D.items.forEach(function(it){ var k = norm(it.m || it.q); if (!k) return; (byKey[k] = byKey[k] || []).push(it); });
+  var keys = Object.keys(byKey);
+  var longKeys = keys.filter(function(k){ return k.length > 40; });
+  function lookup(t){
+    if (!t || t.length < 3) return null;
+    if (byKey[t]) return t;
+    if (t.length > 40) for (var i = 0; i < longKeys.length; i++) {
+      var k = longKeys[i];
+      if (t.slice(0, 40) === k.slice(0, 40) && Math.abs(t.length - k.length) < 80) return k;
+    }
+    return null;
+  }
+  var esc = function(s){ return String(s).replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); };
+  var INTER = "button,input,textarea,select,details,summary,[role=button],[role=radio]";
+  var revealedAt = {}, armedAt = {};
+
+  function panelHTML(it){
+    var h = "";
+    if (it.type === "mc" || it.type === "pool") {
+      h += '<div class="enr-h">' + (it.type === "pool" ? "Všechny nabízené možnosti" : "Všechny možnosti") + '</div><ul>';
+      it.opts.forEach(function(o){
+        h += '<li class="' + (o[1] ? "ok" : "no") + '"><span class="enr-m">' + (o[1] ? "✓" : "✗") + '</span><span><b>' + esc(o[0]) + '</b>' +
+             (o[2] ? ' – ' + o[2] : '') + '</span></li>';
+      });
+      h += '</ul>';
+    } else if (it.type === "tf") {
+      h += '<div class="enr-h">Proč ' + (it.val ? "pravda" : "nepravda") + '</div><p>' + it.why + '</p>';
+      if (it.trap) h += '<p class="enr-trap"><b>Chyták:</b> ' + it.trap + '</p>';
+    } else if (it.type === "open") {
+      if (it.ok && it.ok.length) h += '<div class="enr-h">Uznatelné odpovědi</div><ul>' + it.ok.map(function(x){ return '<li class="ok"><span class="enr-m">✓</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+      if (it.no && it.no.length) h += '<div class="enr-h">Nestačí nebo je špatně</div><ul>' + it.no.map(function(x){ return '<li class="no"><span class="enr-m">✗</span><span>' + x + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function containerFor(node){
+    var el = node.nodeType === 3 ? node.parentElement : node, c = el;
+    for (var i = 0; i < 5 && c && c !== document.body; i++) {
+      if (c.querySelector(INTER) && !c.closest(".enr")) return c;
+      c = c.parentElement;
+    }
+    return el;
+  }
+
+  function attach(node, key, idx){
+    var it = byKey[key][Math.min(idx, byKey[key].length - 1)];
+    var box = containerFor(node);
+    if (!box || box.__enr || box.closest(".enr")) return;
+    if (!box.querySelector(INTER)) return; // plain text (e.g. examples in notes), not a question
+    var own = node.nodeType === 3 ? node.parentElement : node;
+    if (own.closest("td,th")) return; // a table cell (examples in notes)
+    if ([].filter.call(box.querySelectorAll("h1,h2"), function(h){ return !h.contains(own); }).length >= 2) return; // a whole tab or page
+    box.__enr = true; box.classList.add("enr-box"); box.setAttribute("data-enr-key", key);
+    var p = document.createElement("div");
+    p.className = "enr"; p.hidden = true; p.innerHTML = panelHTML(it);
+    box.appendChild(p);
+    var show = function(){ if (p.hidden) { p.hidden = false; revealedAt[key] = Date.now(); } };
+    var now = Date.now();
+    // page re-rendered the same question right after an answer (quiz runners): show at once
+    if ((revealedAt[key] && now - revealedAt[key] < 5000) || (armedAt[key] && now - armedAt[key] < 3000)) show();
+    var armed = false;
+    var arm = function(e){
+      if (p.contains(e.target)) return;
+      var t = e.target.closest && e.target.closest("button,[role=button],[role=radio],label,li,.opt,.option");
+      if (!t) return;
+      armed = true;
+      if (t.tagName === "BUTTON" || t.getAttribute("role")) armedAt[key] = Date.now();
+    };
+    box.addEventListener("pointerdown", arm, true);
+    box.addEventListener("click", arm, true);
+    box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") arm(e); }, true);
+    box.addEventListener("toggle", function(e){ if (e.target.open && !p.contains(e.target)) show(); }, true);
+    new MutationObserver(function(ms){
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (p.contains(m.target) || m.target === p) continue;
+        if (m.type === "childList") {
+          for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== p && m.addedNodes[j].nodeType === 1) { show(); return; }
+        } else if (m.attributeName === "disabled" && m.target.disabled) { show(); return; }
+        else if (m.attributeName === "hidden" && !m.target.hidden && armed) { show(); return; }
+        else if (m.attributeName === "open" && m.target.open) { show(); return; }
+      }
+    }).observe(box, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "disabled", "open"]});
+    boxes.push({box: box, show: show});
+  }
+
+  // one shared listener for "check all" buttons outside the questions
+  var boxes = [];
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (!b || b.closest(".enr-box") || !/zkontrol|vyhodno|ukázat (vše|řešení)|zobrazit (vše|všechna)|odevzd/i.test(b.textContent)) return;
+    setTimeout(function(){
+      boxes = boxes.filter(function(x){ return document.contains(x.box); });
+      boxes.forEach(function(x){ if (x.box.offsetParent !== null) x.show(); }); // only the visible tab
+    }, 30);
+  }, true);
+
+  var SKIP = ".enr,.hub-toc,.hub-toc-btn,script,style,textarea";
+  function scanIn(root){
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var hits = [];
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.data; if (t.length < 3 || !/\S/.test(t)) continue;
+      var k = lookup(norm(t));
+      if (k && !(n.parentElement && n.parentElement.closest(SKIP))) hits.push([n, k]);
+    }
+    var els = [root].concat([].slice.call(root.querySelectorAll("p,h1,h2,h3,h4,legend,label,li,td,summary,div,span")));
+    els.forEach(function(el){
+      if (el.children.length > 6) return;
+      var raw = el.textContent; if (raw.length > 900) return;
+      var k = lookup(norm(raw));
+      if (!k || el.closest(SKIP)) return;
+      for (var i = 0; i < hits.length; i++) if (el.contains(hits[i][0])) return;
+      for (var j = 0; j < el.children.length; j++) if (lookup(norm(el.children[j].textContent)) === k) return;
+      hits.push([el, k]);
+    });
+    hits.forEach(function(h){
+      var k = h[1], idx = 0;
+      if (byKey[k].length > 1) idx = document.querySelectorAll('[data-enr-key="' + k.replace(/["\\]/g, "\\$&") + '"]').length;
+      attach(h[0], k, idx);
+    });
+  }
+  function scan(){ scanIn(document.body); }
+  window.__enrScan = scan;
+  var pending = [], timer = null;
+  function flush(){
+    timer = null;
+    var roots = pending; pending = [];
+    roots.forEach(function(r){ if (document.contains(r)) scanIn(r); });
+  }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var add = ms[i].addedNodes;
+      for (var j = 0; j < add.length; j++) {
+        var a = add[j], el = a.nodeType === 1 ? a : a.parentElement;
+        if (!el || (el.closest && el.closest(SKIP))) continue;
+        // a changed text node: rescan its parent block (question text may be split)
+        if (a.nodeType !== 1) el = el.parentElement || el;
+        if (pending.indexOf(el) < 0) pending.push(el);
+      }
+    }
+    if (pending.length && !timer) timer = setTimeout(flush, 80);
+  }).observe(document.body, {subtree: true, childList: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
+})();
+</script>
+
+<style id="hub-look2">:root{--hub-on:#fff;--hub-hl:#f3dc8a;--hub-l:#d9ddd3;--hub-sh:#fff;--hub-mut:#5e665c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}}
+:root[data-theme="dark"]{--hub-on:#121512;--hub-hl:#5c4d17;--hub-l:#2c332b;--hub-sh:#1d221d;--hub-mut:#9aa597}
+/* key terms like Prokaryota */
+.key,.k,.term{font-weight:600!important;color:inherit!important;background:linear-gradient(transparent 60%,var(--hub-hl) 60%)!important;padding:0!important;border:0!important;border-radius:0!important}
+/* tables like Prokaryota */
+table:not(.pv-tf):not(.tf){border-collapse:collapse!important}
+table:not(.pv-tf):not(.tf) th,table:not(.pv-tf):not(.tf) td{border-bottom:1px solid var(--hub-l)!important;padding:.55rem .7rem!important;text-align:left;vertical-align:top}
+table:not(.pv-tf):not(.tf) th{font-family:"Bricolage Grotesque",system-ui,sans-serif!important;font-size:.85rem!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--hub-mut)!important;font-weight:600!important;background:none!important}
+table:not(.pv-tf):not(.tf) td:first-child{font-weight:600}
+/* square buttons everywhere */
+button,.btn,a.btn,.chip,.tab,[role=tab],input[type=button],input[type=submit],select{border-radius:4px!important}
+/* tab bars become jump buttons like Prokaryota */
+.op-tabs{border-bottom:0!important;background:transparent!important;position:static!important;padding:0!important;margin:.8rem 0 1.4rem!important;gap:8px!important;display:flex!important;flex-wrap:wrap!important}
+.op-tabs button,.op-tabs a{font:600 .95rem/1.4 "Bricolage Grotesque",system-ui,sans-serif!important;border:1px solid var(--hub-l)!important;background:var(--hub-sh)!important;color:inherit!important;
+  padding:.45rem .9rem!important;border-radius:4px!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.op-tabs button:first-child,.op-tabs a:first-child{background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important;color:var(--hub-on)!important}
+.op-tabs button:hover,.op-tabs a:hover{border-color:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))))!important}
+.op-title{font:700 1.5rem/1.2 "Bricolage Grotesque",system-ui,sans-serif!important;margin:0 0 1rem!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+.pv-btn:not(.ghost),.pv-n{color:var(--hub-on)!important}
+</style><script id="op-data">window.OP={"tabs": "nav[role=tablist] button, nav.op-tabs button", "panels": [["#sum", null], ["#cards", "Kartičky"], ["#drill", "Přepis vláken"], ["#quiz", "Test"]]};</script><script id="op-js">(function(){
+  var C = window.OP; if (!C) return;
+  var tabs = [].slice.call(document.querySelectorAll(C.tabs));
+  if (tabs[0]) tabs[0].parentElement.classList.add("op-tabs");
+  var panels = C.panels.map(function(p, i){ var el = document.querySelector(p[0]); return el ? {el: el, title: p[1], i: i} : null; });
+  function unhide(el){ if (el.hidden) el.hidden = false; }
+  panels.forEach(function(p){
+    if (!p) return;
+    unhide(p.el);
+    new MutationObserver(function(){ unhide(p.el); }).observe(p.el, {attributes: true, attributeFilter: ["hidden"]});
+    if (p.title) {
+      p.el.classList.add("op-panel");
+      var h = document.createElement("h2"); h.className = "op-title"; h.textContent = p.title; p.el.insertBefore(h, p.el.firstChild);
+    }
+  });
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); t.classList.remove("on", "active"); t.removeAttribute("role"); t.removeAttribute("aria-current"); });
+  document.addEventListener("click", function(e){
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { var ge = document.getElementById(g.dataset.go) || document.getElementById("p-" + g.dataset.go);
+      if (ge) { e.preventDefault(); e.stopImmediatePropagation(); unhide(ge); if (window.__hubScrollTo) window.__hubScrollTo(ge); else ge.scrollIntoView(); return; } }
+    var t = e.target.closest && e.target.closest(C.tabs); if (!t) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var p = panels[tabs.indexOf(t)]; if (!p) return;
+    if (p.i === 0) scrollTo(0, 0); else if (window.__hubScrollTo) window.__hubScrollTo(p.el); else p.el.scrollIntoView();
+  }, true);
+})();
+</script><style id="hub-toc-css">.hub-toc{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;--t-mut:#5e665c;
+  position:sticky;top:16px;z-index:5;width:220px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--t-bg);border:1px solid var(--t-line);border-radius:6px;padding:1rem;
+  font:500 .9rem/1.35 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--t-fg);box-sizing:border-box}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub-toc,:root:not([data-theme="light"]) .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}}
+:root[data-theme="dark"] .hub-toc,:root[data-theme="dark"] .hub-toc-btn{--t-bg:#1d221d;--t-line:#2c332b;--t-fg:#e6ebe4;--t-mut:#9aa597}
+.hub-toc[hidden],.hub-toc-btn[hidden]{display:none!important}
+.hub-toc-h{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut);margin-bottom:.5rem;font-weight:600}
+.hub-toc ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem}
+.hub-toc li{margin:0;max-width:none;color:var(--t-mut)}
+.hub-toc a{color:var(--t-fg);text-decoration:none}
+.hub-toc a:hover,.hub-toc a:focus-visible{text-decoration:underline}
+.hub-toc li.on>a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hub-grid{max-width:1120px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;display:grid!important;
+  grid-template-columns:220px minmax(0,1fr)!important;column-gap:2rem!important;align-items:start!important;justify-items:stretch!important}
+.hub-grid>*{grid-column:2;min-width:0}
+.hub-grid>.hub-head{grid-column:1/-1}
+.hub-grid>.hub-toc{grid-column:1;grid-row:span 60;align-self:start}
+.hub-toc.float{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));
+  width:auto;max-height:60vh;box-shadow:0 10px 40px rgba(0,0,0,.25);z-index:50}
+.hub-toc-btn{--t-bg:#fff;--t-line:#d9ddd3;--t-fg:#1b1f1a;
+  position:fixed;z-index:51;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  font:600 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--t-line);
+  background:var(--t-bg);color:var(--t-fg);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer}
+</style>
+<script id="hub-toc-js">(function(){
+  if (document.querySelector("nav.toc, .toc")) return; // page has its own contents (Prokaryota layout already)
+  var MIN = 3, WIDE = 1000;
+  var box = document.createElement("nav");
+  box.className = "hub-toc"; box.setAttribute("aria-label", "Obsah"); box.hidden = true;
+  box.innerHTML = '<div class="hub-toc-h">Obsah</div><ol></ol>';
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "hub-toc-btn"; btn.textContent = "Obsah"; btn.hidden = true;
+  btn.setAttribute("aria-expanded", "false");
+  document.body.appendChild(btn);
+  var list = box.querySelector("ol"), entries = [], sig = "", topOff = 0, cont = null;
+
+  function visible(el){ return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+  function clean(t){ return t.replace(/\s+/g, " ").trim(); }
+  function label(el){
+    var t = clean(el.innerText || el.textContent).replace(/^\s*\d+\s*[\/\.\)]\s*/, "");
+    return t.length > 60 ? t.slice(0, 58).replace(/\s+\S*$/, "") + "…" : t;
+  }
+  function collect(){
+    var skip = function(el){ return el.closest(".hub-toc,.enr,header,.card,figure,dialog,#hub-lb,.nv-head") || (el.closest(".op-panel") && !el.classList.contains("op-title")); };
+    var h2 = [].filter.call(document.querySelectorAll("h2"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    if (h2.length >= MIN) return h2;
+    var h3 = [].filter.call(document.querySelectorAll("h2,h3"), function(e){ return !skip(e) && visible(e) && clean(e.textContent); });
+    return h3.length >= MIN ? h3 : [];
+  }
+  function isPractice(){
+    return [].filter.call(document.querySelectorAll(".enr-box"), function(e){ return visible(e); }).length >= 2;
+  }
+  // the page's main column: the body child that holds the title
+  function container(){
+    var h1 = document.querySelector("h1"); if (!h1) return null;
+    var c = h1; while (c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    return c.parentElement === document.body ? c : null;
+  }
+  function markHead(c){
+    var kids = [].slice.call(c.children), head = true;
+    kids.forEach(function(k){
+      if (k === box) return;
+      if (head && (k.matches("section,main,article,.panel,.block,.pv-panel,.nv-notes,.op-title") || (k.querySelector("h2") && !k.querySelector("h1")))) head = false;
+      k.classList.toggle("hub-head", head);
+    });
+  }
+  function build(){
+    var found = collect();
+    var items = found.map(function(x){ return {el: x, text: label(x)}; });
+    var s = items.map(function(x){ return x.text; }).join("|");
+    if (s !== sig) {
+      sig = s; entries = items; list.innerHTML = "";
+      items.forEach(function(x){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#"; a.textContent = x.text;
+        a.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          if (window.__hubScrollTo) window.__hubScrollTo(x.el); else x.el.scrollIntoView({behavior: "instant", block: "start"});
+          setOpen(false);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+    }
+    topOff = window.__hubTopOffset ? window.__hubTopOffset() : 0;
+    layout(); spy();
+  }
+  function layout(){
+    var has = entries.length >= MIN, wide = innerWidth >= WIDE;
+    cont = cont && document.contains(cont) ? cont : container();
+    if (has && wide && cont) {
+      markHead(cont);
+      var heads = cont.querySelectorAll(":scope > .hub-head"), after = heads.length ? heads[heads.length - 1] : null;
+      if (box.parentNode !== cont || box.previousElementSibling !== after) cont.insertBefore(box, after ? after.nextSibling : cont.firstChild);
+      cont.classList.add("hub-grid"); box.classList.remove("float", "open"); box.style.top = (topOff + 16) + "px";
+      box.hidden = false; btn.hidden = true;
+    } else {
+      if (cont) cont.classList.remove("hub-grid");
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+      box.classList.add("float"); box.style.top = "";
+      box.hidden = !has || !box.classList.contains("open"); btn.hidden = !has;
+    }
+  }
+  function setOpen(o){
+    if (cont && cont.classList.contains("hub-grid")) return;
+    box.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); layout();
+  }
+  btn.addEventListener("click", function(){ setOpen(!box.classList.contains("open")); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+  function spy(){
+    var cur = -1, lim = topOff + 40;
+    entries.forEach(function(x, i){ if (x.el.getBoundingClientRect().top < lim) cur = i; });
+    [].forEach.call(list.children, function(li, i){ li.classList.toggle("on", i === Math.max(cur, 0)); });
+  }
+  var raf = 0;
+  function soon(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; build(); }); }
+  new MutationObserver(function(ms){
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i], n = m.target;
+      if (n.closest && n.closest(".hub-toc,.enr")) continue;
+      if (m.type === "childList") {
+        var el = false;
+        for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1 && m.addedNodes[j] !== box) el = true;
+        for (var k = 0; k < m.removedNodes.length; k++) if (m.removedNodes[k].nodeType === 1 && m.removedNodes[k] !== box) el = true;
+        if (!el) continue;
+      }
+      soon(); return;
+    }
+  }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"]});
+  document.addEventListener("click", function(e){ if (!box.contains(e.target)) setTimeout(soon, 0); }, true);
+  var sraf = 0;
+  addEventListener("scroll", function(){ if (!sraf) sraf = requestAnimationFrame(function(){ sraf = 0; spy(); }); }, {passive: true});
+  addEventListener("resize", soon);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  addEventListener("load", soon);
+})();
+</script>
+<style id="tq-css">.tq-panel{background:var(--hub-sh,#fff);border:1px solid var(--hub-l,#d9ddd3);border-radius:6px;padding:1.6rem clamp(1rem,3vw,2.2rem);margin:0 0 1.5rem}
+.tq-hint{color:var(--hub-mut,#5e665c);font-size:.95rem}
+.tq-q{border-top:1px solid var(--hub-l,#d9ddd3);padding:1rem 0}
+.tq-stem{display:flex;gap:10px;align-items:baseline;margin-bottom:.5rem}
+.tq-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:4px;background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);font:600 .78rem "IBM Plex Mono",monospace}
+.tq-pts{margin-left:auto;flex:none;font:500 .78rem "IBM Plex Mono",monospace;color:var(--hub-mut,#5e665c)}
+.tq-q textarea{width:100%;box-sizing:border-box;font:1rem/1.5 "Source Serif 4",Georgia,serif;padding:.6rem .7rem;border:1px solid var(--hub-l,#d9ddd3);border-radius:4px;background:transparent;color:inherit;resize:vertical}
+.tq-row{display:flex;gap:12px;align-items:center;margin-top:.5rem}
+.tq-btn{font:600 .92rem "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));background:var(--accent,var(--pen,var(--inkoust,var(--frak,#2f7d4f))));color:var(--hub-on,#fff);cursor:pointer}
+.tq-res.good{color:#2c7a4b}.tq-res.part{color:#a06a00}.tq-res.bad{color:#b3261e}
+:root[data-theme="dark"] .tq-res.good{color:#62cf85}:root[data-theme="dark"] .tq-res.part{color:#f0c060}:root[data-theme="dark"] .tq-res.bad{color:#ff8a80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tq-res.good{color:#62cf85}:root:not([data-theme="light"]) .tq-res.part{color:#f0c060}:root:not([data-theme="light"]) .tq-res.bad{color:#ff8a80}}
+.tq-ex{margin-top:.6rem;font-size:.95rem}.tq-ex ul{list-style:none;padding:0;margin:.3rem 0}.tq-ex li{display:flex;gap:8px;margin:.2rem 0}
+.tq-ex li.ok span{color:#2c7a4b}.tq-ex li.no span{color:#b3261e}
+.tq-h{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hub-mut,#5e665c);margin-top:.6rem}
+@media (min-width:861px){.wrap:not(.notoc)>.tq-panel{grid-column:2}}
+.wrap.notoc>.tq-panel,.wrap>.tq-panel.pv-panel{max-width:none}
+</style><script id="tq-data">window.TQ=[{"q": "Popiš, jak probíhá replikace DNA.", "need": [["probíhá v jádře", ["jadr", "jader"]], ["vlákna DNA se od sebe oddělí", ["rozplet", "rozpoj", "oddel", "rozdel", "roz"]], ["podle starého vlákna jako matrice se tvoří nové", ["matric", "podle", "vzor"]], ["enzym DNA-polymeráza", ["polymeraz"]], ["semikonzervativně: jedno staré a jedno nové vlákno", ["semikonzerv", "stare+nove", "puvodn"]]], "model": "Replikace probíhá v jádře. Dvoušroubovice se rozplete a vlákna se oddělí. DNA-polymeráza podle každého starého vlákna (matrice) doplní nové podle párování bází. Každá nová DNA má jedno staré a jedno nové vlákno (semikonzervativně)."}, {"q": "Vysvětli rozdíl mezi kodonem a antikodonem.", "need": [["kodon je na mRNA", ["mrna+kodon", "kodon je na mrna", "mrna"]], ["antikodon je na tRNA", ["trna"]], ["obojí je trojice bází", ["trojic", "3 baz", "tri baz", "triplet"]]], "model": "Kodon je trojice bází na mRNA, která určuje aminokyselinu. Antikodon je doplňková trojice bází na tRNA, která se s kodonem spáruje a přinese správnou aminokyselinu."}, {"q": "Proč říkáme, že genetický kód je degenerovaný?", "need": [["jedna aminokyselina má víc kodonů", ["vic", "vice", "nekolik"]], ["kodonů je 64, aminokyselin jen 20", ["64", "20"]]], "model": "Kodonů je 64, ale aminokyselin jen 20, takže jednu aminokyselinu může určovat víc různých kodonů."}];</script><script id="tq-js">(function(){
+  var T = window.TQ; if (!T || !T.length) return;
+  function norm(s){ return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[₀-₉]/g, function(c){ return "₀₁₂₃₄₅₆₇₈₉".indexOf(c); })
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).replace(/[⁺]/g, "+").replace(/[⁻−]/g, "-").replace(/\s+/g, " "); }
+  function hit(text, alts){ var n = norm(text), m = n.replace(/\s/g, ""); return alts.some(function(a){ return a.split("+").every(function(p){ p = norm(p); return n.indexOf(p) >= 0 || m.indexOf(p.replace(/\s/g, "")) >= 0; }); }); }
+  var sec = document.createElement("section"); sec.className = "tq-panel op-panel"; sec.id = "tq";
+  sec.innerHTML = '<h2 class="op-title">Odpověz vlastními slovy</h2><p class="tq-hint">Napiš odpověď celými větami. Po kontrole uvidíš, které klíčové body jsi zmínil, a vzorovou odpověď. ' +
+    'Kontrola hledá klíčová slova, takže odpověď si porovnej i se vzorem.</p>' +
+    T.map(function(q, i){ return '<div class="tq-q" data-i="' + i + '"><div class="tq-stem"><span class="tq-n">' + (i + 1) + '</span>' + q.q + '<span class="tq-pts">' + q.need.length + ' b.</span></div>' +
+      '<textarea rows="4" spellcheck="true" aria-label="Tvoje odpověď"></textarea><div class="tq-row"><button type="button" class="tq-btn">Zkontrolovat</button><span class="tq-res" aria-live="polite"></span></div><div class="tq-ex" hidden></div></div>'; }).join("");
+  var pv = document.getElementById("pv-test"), after = document.querySelector("[data-tq-after]");
+  if (!pv && after) after.parentNode.insertBefore(sec, after.nextSibling);
+  else if (pv) { pv.parentNode.insertBefore(sec, pv.nextSibling); sec.classList.add("pv-panel");
+    var toc = document.querySelector("details.toc ul"); if (toc) toc.insertAdjacentHTML("beforeend", '<li><a href="#tq">Odpověz vlastními slovy</a></li>'); }
+  else {
+    var h1 = document.querySelector("h1"), c = h1; while (c && c.parentElement && c.parentElement !== document.body) c = c.parentElement;
+    if (!c || c === document.body) c = document.body;
+    var foot = c.querySelector(":scope > footer, :scope > p.foot"); c.insertBefore(sec, foot || null);
+  }
+  sec.addEventListener("click", function(e){
+    var b = e.target.closest(".tq-btn"); if (!b) return;
+    var box = b.closest(".tq-q"), q = T[+box.dataset.i], v = box.querySelector("textarea").value, got = 0;
+    var li = q.need.map(function(g){ var ok = v.trim() && hit(v, g[1]); if (ok) got++; return '<li class="' + (ok ? "ok" : "no") + '"><span>' + (ok ? "✓" : "✗") + '</span>' + g[0] + '</li>'; }).join("");
+    var r = box.querySelector(".tq-res"); r.textContent = v.trim() ? got + " / " + q.need.length + " b." : "Nejdřív něco napiš."; r.className = "tq-res " + (got === q.need.length ? "good" : got ? "part" : "bad");
+    var ex = box.querySelector(".tq-ex"); ex.innerHTML = '<div class="tq-h">Klíčové body</div><ul>' + li + '</ul><div class="tq-h">Vzorová odpověď</div><p>' + q.model + '</p>'; ex.hidden = false;
+  });
+})();
+</script><style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>

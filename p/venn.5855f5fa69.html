@@ -1,0 +1,1116 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vennovy diagramy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: one reading column on a microscope-slide grid; sidebar contents on wide screens; colours from the Gram stain (crystal violet + safranin) */
+:root {
+  --paper: #f4f3f7;
+  --sheet: #ffffff;
+  --grid: #e6e3ee;
+  --ink: #1f1b2b;
+  --muted: #615b72;
+  --accent: #5b3fa8;      /* crystal violet */
+  --accent-soft: #eee8fa;
+  --on-accent: #ffffff;
+  --mark: #c23a62;        /* safranin */
+  --mark-soft: #fbe9ef;
+  --good: #2c7a4b;
+  --good-soft: #e5f4ea;
+  --hl: #ffeaa0;
+  --line: #d9d4e4;
+           /* prokaryota column */
+  
+  
+  
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+    --ink: #ebe7f4; --muted: #a59db8;
+    --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+    --mark: #ff8aae; --mark-soft: #3b1f2a;
+    --good: #6fd39a; --good-soft: #1b3326;
+    --hl: #5c4a12; --line: #322c40;
+       
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+  --ink: #ebe7f4; --muted: #a59db8;
+  --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+  --mark: #ff8aae; --mark-soft: #3b1f2a;
+  --good: #6fd39a; --good-soft: #1b3326;
+  --hl: #5c4a12; --line: #322c40;
+     
+}
+th.pro, td.pro { background: var(--pro-soft); }
+th.pro { color: var(--pro); }
+th.eu { color: var(--accent); }
+.gram { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 560px) { .gram { grid-template-columns: 1fr; } }
+.gram > div { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; }
+.gram .dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.gram .plus .dot { background: var(--accent); }
+.gram .minus .dot { background: var(--mark); }
+.gram h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.gram ul { margin: 0; font-size: 1rem; }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: var(--mark); font-weight: 600; }
+.eq { font-family: var(--f-mono); font-size: .95rem; background: var(--accent-soft); padding: .5rem .8rem; border-radius: 4px; display: inline-block; max-width: 100%; overflow-x: auto; }
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static !important; } }
+
+header.top { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; font-family: var(--f-display); font-size: .92rem; }
+nav.toc strong { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+main { display: grid; gap: 1.5rem; min-width: 0; }
+section { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem clamp(1rem, 3vw, 2.2rem); }
+h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0 0 .2rem; text-wrap: balance; }
+.src { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
+h3 { font-family: var(--f-display); font-size: 1.12rem; margin: 1.6rem 0 .5rem; color: var(--accent); }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 1.3rem; }
+li + li { margin-top: .25rem; }
+b, strong { font-weight: 600; }
+.term { font-weight: 600; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.quote { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1rem; font-style: italic; margin: 1rem 0; }
+.quote cite { display: block; font-style: normal; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+.add { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: .7rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+.add::before { content: "Doplnění"; display: block; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: .2rem; }
+.add.warn::before { content: "Pozor / ověř"; }
+.add p, .add ul { margin: .2rem 0; }
+
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: .8rem 0; }
+.pair { border: 1px solid var(--line); border-radius: 4px; padding: .7rem .9rem; }
+.pair .k { font-family: var(--f-display); font-weight: 600; }
+.pair .v { color: var(--muted); font-size: 1rem; }
+.cz { font-family: var(--f-mono); font-size: .68rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .35rem; border-radius: 3px; margin-left: .3rem; vertical-align: middle; }
+
+.tbl { overflow-x: auto; margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .8rem 0; font-family: var(--f-display); }
+.flow span { border: 1px solid var(--line); padding: .3rem .7rem; border-radius: 4px; }
+.flow i { color: var(--muted); font-style: normal; }
+
+.ladder { display: grid; gap: 4px; margin: 1rem 0; max-width: 560px; }
+.ladder div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .9rem; border-radius: 4px; background: var(--accent-soft); font-family: var(--f-display); }
+.ladder div small { font-family: var(--f-body); color: var(--muted); font-size: .9rem; text-align: right; }
+.ladder div:nth-child(1) { margin: 0 24%; } .ladder div:nth-child(2) { margin: 0 16%; } .ladder div:nth-child(3) { margin: 0 8%; }
+@media (max-width: 520px) { .ladder div { margin: 0 !important; flex-direction: column; } .ladder div small { text-align: left; } }
+
+ol.rank { counter-reset: r; list-style: none; padding: 0; display: grid; gap: .35rem; }
+ol.rank li { counter-increment: r; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: baseline; }
+ol.rank li::before { content: counter(r) "."; font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+ol.rank li em { color: var(--muted); font-size: .95rem; }
+
+.powers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 640px) { .powers { grid-template-columns: 1fr; } }
+.powers > div { border-top: 3px solid var(--accent); padding-top: .5rem; }
+.powers h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.powers ul { margin: 0; font-size: 1rem; }
+footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+
+/* --- controls --- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .5rem; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .9rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.4; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: .95rem; }
+body.hide-terms main .notes .term:not(.shown) { color: transparent; background: var(--accent-soft); border-radius: 3px; cursor: pointer; user-select: none; }
+body.hide-terms main .notes .term:not(.shown):hover { outline: 1px dashed var(--accent); }
+
+/* --- practice --- */
+#procvicovani { border-color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin: 1rem 0 1.2rem; }
+.tab { font-family: var(--f-display); font-weight: 600; border: 0; background: none; color: var(--muted); padding: .55rem .8rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 1rem; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); }
+.best { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-left: .25rem; font-weight: 400; }
+.panel { display: grid; gap: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.meter { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select { font-family: var(--f-display); font-size: .95rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); max-width: 100%; }
+
+.card { perspective: 1000px; height: 230px; cursor: pointer; max-width: 600px; width: 100%; border: 0; padding: 0; background: none; text-align: center; color: var(--ink); font: inherit; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.card-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.face.back { transform: rotateY(180deg); background: var(--accent-soft); }
+.face .small { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+.face .big { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; text-wrap: balance; line-height: 1.25; }
+.face .body { font-size: 1.1rem; text-wrap: pretty; }
+
+.q { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; text-wrap: balance; margin: 0; max-width: 640px; }
+.opts { display: grid; gap: .5rem; max-width: 640px; }
+.opt { text-align: left; font-family: var(--f-body); font-size: 1.05rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .65rem .9rem; border-radius: 4px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.opt:disabled { cursor: default; }
+.explain { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .9rem; font-size: 1rem; max-width: 640px; margin: 0; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 640px; }
+.progress > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 2.6rem; max-width: 640px; }
+.chip { font-family: var(--f-display); font-size: .98rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .75rem; border-radius: 4px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.answer { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; max-width: 600px; counter-reset: a; }
+ol.answer li { counter-increment: a; display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; border: 1px dashed var(--line); border-radius: 4px; padding: .35rem .7rem; font-family: var(--f-display); min-height: 2.5rem; margin: 0; max-width: none; }
+ol.answer li::before { content: counter(a) "."; font-family: var(--f-mono); color: var(--accent); font-size: .85rem; }
+ol.answer li.filled { border-style: solid; }
+ol.answer li.ok { border-color: var(--good); background: var(--good-soft); }
+ol.answer li.bad { border-color: var(--mark); background: var(--mark-soft); }
+ol.answer li button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 .3rem; }
+ol.answer li button:focus-visible { outline: 2px solid var(--accent); }
+
+.sort-term { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; text-align: center; max-width: 600px; text-wrap: balance; }
+.sort-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; max-width: 600px; }
+.feedback { font-size: 1rem; min-height: 1.6em; max-width: 600px; margin: 0; }
+.feedback.ok { color: var(--good); }
+.feedback.bad { color: var(--mark); }
+.result { font-family: var(--f-display); font-size: 1.25rem; font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .card-inner, .progress > i { transition: none; } }
+
+/* --- cvičná písemka (scoped) --- */
+#pisemka { border: 2px solid var(--ink); display: grid; gap: 2rem; }
+#pisemka .p-head { display: grid; gap: .5rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+#pisemka .p-head h2 { margin: 0; }
+#pisemka .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .meta b { color: var(--ink); font-weight: 500; }
+#pisemka .intro { margin: 0; color: var(--muted); }
+#pisemka .task { display: grid; gap: .9rem; }
+#pisemka .task-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+#pisemka .task-h h3 { margin: 0; color: var(--ink); font-size: 1.2rem; text-wrap: balance; }
+#pisemka .pts { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#pisemka .pts.scored { color: var(--accent); font-weight: 500; }
+#pisemka .instr { margin: 0; color: var(--muted); font-size: 1rem; }
+#pisemka ol.items { margin: 0; padding-left: 1.6rem; display: grid; gap: .7rem; }
+#pisemka ol.items > li { padding-left: .2rem; max-width: none; margin: 0; }
+#pisemka ol.items > li::marker { font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+#pisemka input[type="text"], #pisemka select, #pisemka textarea { font-size: 1rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: .3rem .5rem; max-width: 100%; }
+#pisemka input[type="text"] { border-width: 0 0 2px; border-radius: 0; border-color: var(--muted); padding: .1rem .3rem; width: 11em; font-family: var(--f-display); }
+#pisemka input:focus-visible, #pisemka select:focus-visible, #pisemka textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pisemka textarea { width: 100%; min-height: 5.5rem; resize: vertical; font-family: var(--f-body); }
+#pisemka select { font-family: var(--f-display); }
+#pisemka .ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+#pisemka .bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+#pisemka .fix { font-family: var(--f-display); font-size: .9rem; color: var(--mark); margin-left: .4rem; }
+#pisemka .fix::before { content: "→ "; }
+#pisemka .p-opts { display: grid; gap: .3rem; margin-top: .35rem; }
+#pisemka .p-opts label { display: flex; gap: .55rem; align-items: baseline; padding: .3rem .55rem; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+#pisemka .p-opts label:hover { border-color: var(--line); }
+#pisemka .p-opts input, #pisemka .tf input { accent-color: var(--accent); }
+#pisemka .letter { font-family: var(--f-mono); color: var(--muted); font-size: .9rem; }
+#pisemka .match { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .5rem 1rem; align-items: center; }
+#pisemka .match .k { font-family: var(--f-display); font-weight: 600; }
+#pisemka .match select { width: 100%; }
+@media (max-width: 560px) { #pisemka .match { grid-template-columns: 1fr; gap: .2rem; } #pisemka .match select { margin-bottom: .6rem; } }
+#pisemka .figure { display: grid; gap: 1rem; }
+#pisemka .figure svg { width: 100%; max-width: 640px; height: auto; display: block; }
+#pisemka .fill-cap { fill: var(--cap); stroke: var(--muted); stroke-width: 1.5; }
+#pisemka .wall { fill: none; stroke: var(--accent); stroke-width: 7; }
+#pisemka .memb { fill: var(--cyto); stroke: var(--mark); stroke-width: 2; }
+#pisemka .dna { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .ribo { fill: var(--muted); }
+#pisemka .plas { fill: none; stroke: var(--good); stroke-width: 2.5; }
+#pisemka .flag, #pisemka .fimb { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .lead { stroke: var(--ink); stroke-width: 1.3; }
+#pisemka .tip { fill: var(--ink); stroke: var(--sheet); stroke-width: 1.5; }
+#pisemka .num circle { fill: var(--accent); }
+#pisemka .num text { fill: var(--on-accent); font-family: var(--f-mono); font-size: 14px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+#pisemka .labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1rem; }
+#pisemka .labels label { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+#pisemka .labels .n { font-family: var(--f-mono); background: var(--accent); color: var(--on-accent); border-radius: 50%; width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+#pisemka .labels select { flex: 1; min-width: 0; }
+#pisemka table { min-width: 420px; }
+#pisemka td { vertical-align: middle; }
+#pisemka .tf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
+#pisemka .tf .s { flex: 1 1 22rem; min-width: 0; }
+#pisemka .tf .choice { display: flex; gap: .4rem; }
+#pisemka .tf .choice label { font-family: var(--f-display); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .6rem; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center; }
+#pisemka .open { display: grid; gap: .5rem; }
+#pisemka .model { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .6rem .9rem; border-radius: 0 4px 4px 0; font-size: 1rem; display: grid; gap: .4rem; }
+#pisemka .model .lab { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+#pisemka .model ul { margin: 0; padding-left: 1.2rem; }
+#pisemka .self { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--f-display); font-size: .95rem; }
+#pisemka .result-box { border: 2px solid var(--ink); border-radius: 6px; padding: 1rem 1.2rem; display: grid; gap: .5rem; }
+#pisemka .grade-row { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+#pisemka .grade { font-family: var(--f-display); font-size: 3rem; font-weight: 700; line-height: 1; color: var(--mark); }
+#pisemka .score { font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pisemka .note { font-size: .95rem; color: var(--muted); margin: 0; }
+#pisemka .breakdown { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* maths pages: number lines, Venn canvases, answer boxes */
+:root { --c0: var(--accent); --c1: var(--mark); --c2: var(--good); --c3: #c2700c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c3: #f0a850; } }
+:root[data-theme="dark"] { --c3: #f0a850; }
+.nl { width: 100%; max-width: 640px; height: auto; display: block; margin: .4rem 0; }
+.nl .ax { stroke: var(--ink); stroke-width: 1.5; }
+.nl .axh { fill: var(--ink); }
+.nl .tl { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.nl .nm { font: 700 14px var(--f-display); }
+.nl .seg { stroke-width: 4; stroke-linecap: butt; }
+.nl .drop { stroke-width: 1; stroke-dasharray: 3 3; }
+.nl .end { stroke-width: 2.2; fill: var(--sheet); }
+.nl .c0 { stroke: var(--c0); fill: var(--c0); } .nl .c1 { stroke: var(--c1); fill: var(--c1); } .nl .c2 { stroke: var(--c2); fill: var(--c2); } .nl .c3 { stroke: var(--c3); fill: var(--c3); }
+.nl .seg, .nl .drop { fill: none; }
+.nl .end:not(.full) { fill: var(--sheet); }
+.nl text.nm.c0, .nl text.nm.c1, .nl text.nm.c2, .nl text.nm.c3 { stroke: none; }
+.nl .arr { stroke: none; }
+canvas.venn { width: 100%; max-width: 360px; height: auto; display: block; border-radius: 4px; touch-action: manipulation; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
+.vgrid figure { margin: 0; }
+.vgrid figcaption { font-family: var(--f-display); font-weight: 600; text-align: center; font-size: 1rem; }
+.vgrid figcaption small { display: block; font-family: var(--f-body); font-weight: 400; color: var(--muted); font-size: .9rem; }
+.vfig { margin-top: .6rem; max-width: 300px; }
+.ans-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; max-width: 640px; }
+.ans-row input, .ptask input[type=text] { flex: 1 1 14rem; min-width: 0; font: 500 1.1rem var(--f-mono); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.ans-row input:focus-visible, .ptask input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+.bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+.fb, .sol { border-left: 3px solid var(--accent); padding: .45rem .9rem; max-width: 640px; font-size: 1rem; margin: 0; }
+.fb.good, .sol.good { border-color: var(--good); }
+.fb.bad, .sol.bad { border-color: var(--mark); }
+.fb.warn { border-color: var(--muted); color: var(--muted); }
+.how { margin-top: .35rem; color: var(--ink); }
+.qfig:empty { display: none; }
+.qfig { max-width: 640px; }
+ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; columns: 2 14rem; }
+.ex { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.ex > b:first-child { font-family: var(--f-display); color: var(--accent); }
+.ex .sol-s { border-top: 1px dashed var(--line); margin-top: .6rem; padding-top: .5rem; }
+.ex .sol-s > summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; color: var(--accent); }
+.ex .sol-s > summary:focus-visible { outline: 2px solid var(--accent); }
+.m { font-family: var(--f-mono); font-size: .95em; white-space: nowrap; }
+#pisemka .items { list-style: none; padding: 0; }
+#pisemka .ptask { display: grid; gap: .6rem; margin: 0; max-width: none; }
+#pisemka .ptask + .ptask { margin-top: 1.4rem; }
+#pisemka .ptask ul.data { margin: .3rem 0; }
+.pts.scored { color: var(--accent); font-weight: 500; }
+.panel > p.q, .panel > p.hint, .panel > .meter, .panel > .qfig { margin: 0; }
+.panel { gap: .8rem; }
+.kg { width: 100%; max-width: 340px; height: auto; display: block; margin: .4rem 0; }
+.kg .ax { stroke: var(--ink); stroke-width: 1.5; } .kg .axh { fill: var(--ink); }
+.kg .gl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.kg .tl, .kg .an { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.kg .an { font: 700 14px var(--f-display); fill: var(--accent); }
+.kg .pt { fill: var(--muted); } .kg .pt.on { fill: var(--accent); }
+.kgrid { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; }
+.kgrid figure { margin: 0; flex: 1 1 260px; max-width: 340px; }
+.kgrid figcaption { font-size: .95rem; color: var(--muted); }
+
+main > section, main > * { min-width: 0; }
+</style>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Matematika</span>
+    <h1>Množiny a Vennovy diagramy</h1>
+    <p class="lede">Operace s množinami, vybarvování oblastí, zjednodušování zápisů a slovní úlohy. Podle výpisků a pracovního listu z hodiny, s vyřešenými postupy.</p>
+    <div class="toolbar">
+      <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
+      <a class="btn primary" href="#procvicovani">Procvičovat</a>
+      <a class="btn" href="#pisemka">Cvičná písemka</a>
+      <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#mnoziny">Množiny</a></li><li><a href="#operace">Operace a jak vypadají</a></li><li><a href="#pravidla">Pravidla pro zjednodušování</a></li><li><a href="#pocet">Počet prvků</a></li><li><a href="#postup">Slovní úlohy: postup</a></li><li><a href="#priklady">Vyřešené úlohy</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <main>
+    <section id="mnoziny" class="notes">
+      <h2>Množiny</h2>
+
+      <p><span class="term">Množina</span> je soubor prvků. Značí se velkým písmenem, prvky se píšou do složených závorek: A = {1, 2, 3}.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">x ∈ A</div><div class="v">x je prvkem A (x ∉ A: není prvkem)</div></div>
+        <div class="pair"><div class="k">A ⊂ B</div><div class="v"><span class="term">podmnožina</span>: každý prvek A je i v B</div></div>
+        <div class="pair"><div class="k">∅ nebo { }</div><div class="v"><span class="term">prázdná množina</span>, nemá žádný prvek</div></div>
+        <div class="pair"><div class="k">U</div><div class="v"><span class="term">základní množina</span>: všechno, o čem v úloze mluvíme</div></div>
+        <div class="pair"><div class="k">|A|</div><div class="v">počet prvků množiny A</div></div>
+        <div class="pair"><div class="k">A ∩ B = ∅</div><div class="v">množiny jsou <span class="term">disjunktní</span> (nemají společný prvek)</div></div>
+      </div>
+      <p><span class="term">Vennův diagram</span> kreslí základní množinu jako obdélník a množiny jako kruhy (ovály) uvnitř. Překryv kruhů je prvek, který patří do obou.</p>
+    </section>
+    <section id="operace" class="notes">
+      <h2>Operace a jak vypadají</h2>
+
+      <div class="vgrid"><figure><div data-venn="A ∩ B" data-n="2"></div><figcaption>A ∩ B<small>průnik: v A i v B</small></figcaption></figure><figure><div data-venn="A ∪ B" data-n="2"></div><figcaption>A ∪ B<small>sjednocení: v A nebo v B</small></figcaption></figure><figure><div data-venn="A \ B" data-n="2"></div><figcaption>A \ B<small>rozdíl: v A, ale ne v B</small></figcaption></figure><figure><div data-venn="B \ A" data-n="2"></div><figcaption>B \ A<small>rozdíl: v B, ale ne v A</small></figcaption></figure><figure><div data-venn="A′" data-n="2"></div><figcaption>A′<small>doplněk (negace): mimo A</small></figcaption></figure><figure><div data-venn="(A ∪ B)′" data-n="2"></div><figcaption>(A ∪ B)′<small>mimo obě</small></figcaption></figure></div>
+      <div class="add"><p><b>Doplněk, nebo negace?</b> V hodině se A′ říká <b>negace</b>, v učebnicích a v testech Cermatu <b>doplněk</b>. Myslí se tím totéž: všechno (ze základní množiny), co do A nepatří. Název negace pochází z výroků: x patří do A′ právě tehdy, když platí negace výroku „x patří do A“.</p></div>
+      <h3>Tři množiny</h3>
+      <p>Tři kruhy rozdělí obdélník na <b>8 oblastí</b>. Ukázky:</p>
+      <div class="vgrid"><figure><div data-venn="A ∩ B ∩ C" data-n="3"></div><figcaption>A ∩ B ∩ C<small></small></figcaption></figure><figure><div data-venn="(A ∪ B) ∩ C" data-n="3"></div><figcaption>(A ∪ B) ∩ C<small></small></figcaption></figure><figure><div data-venn="A \ (B ∪ C)" data-n="3"></div><figcaption>A \ (B ∪ C)<small></small></figcaption></figure><figure><div data-venn="(A ∩ B) ∪ C" data-n="3"></div><figcaption>(A ∩ B) ∪ C<small></small></figcaption></figure></div>
+    </section>
+    <section id="pravidla" class="notes">
+      <h2>Pravidla pro zjednodušování</h2>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Pravidlo</th><th>Proč to platí</th></tr></thead>
+        <tbody>
+          <tr><td>A ∪ A = A, A ∩ A = A</td><td>se sebou samou se nic nezmění</td></tr>
+          <tr><td>A ∪ ∅ = A, A ∩ ∅ = ∅</td><td>prázdná množina nic nepřidá, s ničím nemá společné prvky</td></tr>
+          <tr><td>A ∪ A′ = U, A ∩ A′ = ∅</td><td>každý prvek je buď v A, nebo v doplňku</td></tr>
+          <tr><td>A ∪ (A ∩ B) = A</td><td>A ∩ B leží celé uvnitř A (absorpce)</td></tr>
+          <tr><td>A ∩ (A ∪ B) = A</td><td>A leží celé uvnitř A ∪ B (absorpce)</td></tr>
+          <tr><td>(A ∪ B)′ = A′ ∩ B′</td><td>De Morgan: „mimo A nebo B“ = „mimo A i mimo B“</td></tr>
+          <tr><td>(A ∩ B)′ = A′ ∪ B′</td><td>De Morgan</td></tr>
+          <tr><td>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</td><td>roznásobení jako u čísel (distributivita)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="ex"><b>Příklad.</b> Zjednoduš [C ∪ (A ∩ C)] ∪ [A ∪ [B ∩ (A ∪ B)]].
+        <details class="sol-s"><summary>Řešení</summary>
+        <p>C ∪ (A ∩ C) = C, protože A ∩ C leží uvnitř C. B ∩ (A ∪ B) = B, protože B leží uvnitř A ∪ B. Zbude C ∪ [A ∪ B] = <b>A ∪ B ∪ C</b>.</p></details></div>
+      <p>Když si nejsi jistý, nakresli obě strany do Vennova diagramu. Pokud vyjdou stejné oblasti, rovnost platí.</p>
+    </section>
+    <section id="pocet" class="notes">
+      <h2>Počet prvků</h2>
+
+      <p class="eq">|A ∪ B| = |A| + |B| − |A ∩ B|</p>
+      <p>Průnik se v |A| i |B| počítá dvakrát, proto se jednou odečte. Pro tři množiny:</p>
+      <p class="eq">|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|</p>
+      <p>Ve slovních úlohách je ale jednodušší vyplňovat přímo <b>oblasti</b> diagramu.</p>
+    </section>
+    <section id="postup" class="notes">
+      <h2>Slovní úlohy: postup</h2>
+
+      <ol>
+        <li>Nakresli obdélník (všichni) a kruh pro každou vlastnost.</li>
+        <li>Oblasti označ písmeny: <b>a</b> = jen A, <b>b</b> = A i B, <b>c</b> = jen B, <b>d</b> = ani jedno.</li>
+        <li>Každou větu zadání přepiš na rovnici: „12 má A“ znamená a + b = 12 (ne a = 12!), „celkem 25“ znamená a + b + c + d = 25.</li>
+        <li>Začni tím, co víš nejjistěji (často průnik nebo „ani jedno“) a dopočítej zbytek.</li>
+        <li>Na konci zkontroluj, že součet všech oblastí sedí na celkový počet.</li>
+      </ol>
+      <div data-venn="" data-n="2" data-nums='{"1":"a","3":"b","2":"c","0":"d"}' class="vfig done"></div>
+      <div class="add warn"><p>Nejčastější chyba: číslo „kolik má A“ zapsat jen do oblasti „jen A“. Do A patří i průnik.</p></div>
+    </section>
+    <section id="priklady" class="notes no-pdf">
+      <h2>Vyřešené úlohy</h2>
+
+      <div class="ex"><b>1. Průkazy.</b> Firma má 25 zaměstnanců, 12 má řidičský průkaz, 8 svářečský a 10 nemá žádný. Kolik má oba?
+        <details class="sol-s"><summary>Řešení</summary>
+        <p>a + b = 12, b + c = 8, d = 10, a + b + c + d = 25 → a + b + c = 15. Sečtu první dvě: a + 2b + c = 20, odečtu 15: <b>b = 5</b>. Pak a = 7, c = 3.</p>
+        <div data-venn="" data-n="2" data-nums='{"1":7,"3":5,"2":3,"0":10}' data-names='["Ř","S"]' class="vfig done"></div></details></div>
+      <div class="ex"><b>2. Hudební škola.</b> 200 žáků; 80 hraje na housle nebo na klavír; 189 hraje nejvýše na jeden z nástrojů; na klavír hraje o 13 víc než na housle. Kolik hraje na oba a kolik klavíristů nehraje na housle?
+        <details class="sol-s"><summary>Řešení</summary>
+        <p>„Nejvýše jeden“ = všichni kromě těch, kdo hrají oba: 200 − b = 189 → <b>b = 11</b>. „Housle nebo klavír“ = a + b + c = 80 → a + c = 69, nikdo d = 200 − 80 = 120.
+        Klavír (a + b) je o 13 víc než housle (b + c) → a = c + 13. Pak 2c + 13 = 69 → c = 28, <b>a = 41</b>. Na oba hraje 11 žáků, jen klavír 41.</p>
+        <div data-venn="" data-n="2" data-nums='{"1":41,"3":11,"2":28,"0":120}' data-names='["K","H"]' class="vfig done"></div></details></div>
+      <div class="ex"><b>3. Autosalon.</b> Prodali 61 aut. Aut s klimatizací bylo 3× víc než škodovek. Škodovek bez klimatizace bylo o 6 méně než škodovek s klimatizací. Aut jiné značky bez klimatizace bylo o 3 víc než škodovek bez klimatizace. Kolik prodali škodovek a kolik klimatizovaných aut jiné značky?
+        <details class="sol-s"><summary>Řešení</summary>
+        <p>Š = škoda, K = klimatizace. a = Škoda bez klimy, b = Škoda s klimou, c = jiná s klimou, d = jiná bez klimy.</p>
+        <p>a = b − 6, tedy b = a + 6; d = a + 3; klima <b>b + c</b> = 3 · (a + b) → c = 3(2a + 6) − (a + 6) = 5a + 12.<br>
+        a + (a + 6) + (5a + 12) + (a + 3) = 61 → 8a + 21 = 61 → <b>a = 5</b>, b = 11, c = 37, d = 8.</p>
+        <p>Škodovek se prodalo <b>16</b>, klimatizovaných aut jiné značky <b>37</b>. Kontrola: s klimou 11 + 37 = 48 = 3 · 16. ✓</p>
+        <div class="add warn"><p>Pozor: „3× víc než škodovek“ je <b>celá</b> klimatizace (b + c), ne jen c.</p></div>
+        <div data-venn="" data-n="2" data-nums='{"1":5,"3":11,"2":37,"0":8}' data-names='["Š","K"]' class="vfig done"></div></details></div>
+      <div class="ex"><b>4. Kroužky (tři množiny).</b> Třída má 30 žáků. Hudební školu navštěvuje 6, modelářský kroužek o 5 víc (11), dramatický o 3 méně než modelářský (8). Modelářský i hudební mají 2 žáci, nikdo nechodí zároveň do dramatického a modelářského. 10 žáků nechodí nikam. Kolik žáků má dvě činnosti?
+        <details class="sol-s"><summary>Řešení</summary>
+        <p>Do kroužků chodí 30 − 10 = 20 žáků. Protože D ∩ M = ∅, nikdo nemá všechny tři. Podle vzorce: 20 = 6 + 11 + 8 − 2 − |H ∩ D| − 0 → |H ∩ D| = 3.</p>
+        <p>Dvě činnosti: H i M = 2, H i D = 3 → <b>5 žáků</b>.</p>
+        <div data-venn="" data-n="3" data-nums='{"1":1,"2":9,"4":5,"3":2,"5":3,"6":0,"7":0,"0":10}' data-names='["H","M","D"]' class="vfig done"></div></details></div>
+    </section>
+
+    <section id="procvicovani">
+      <h2>Procvičování</h2>
+      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-shade">Vybarvi</button><button class="tab" type="button" data-p="d-word">Slovní úlohy</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-shade" hidden></div><div class="panel" id="d-word" hidden></div><div class="panel" id="d-quiz" hidden></div>
+    </section>
+    <section id="pisemka" data-tq-after>
+      <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
+      <ol class="items"></ol>
+      <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
+        <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
+      <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
+    </section>
+  </main>
+  <footer>Podle výpisků z hodiny matematiky a pracovního listu se slovními úlohami (zadání přepsané). Příklady v procvičování jsou generované.</footer>
+</div>
+<script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
+var M = (function () {
+  "use strict";
+  var M = {};
+  M.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  M.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  M.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  M.esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  M.el = function (html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
+  M.grade = function (p) { return p >= .9 ? 1 : p >= .75 ? 2 : p >= .5 ? 3 : p >= .3 ? 4 : 5; };
+
+  /* ---------- tabs inside #procvicovani ---------- */
+  M.tabs = function (root) {
+    var tabs = [].slice.call(root.querySelectorAll(".tab"));
+    function show(t) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); document.getElementById(x.dataset.p).hidden = !on; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t); }); });
+    show(tabs[0]);
+  };
+
+  /* ---------- flash cards ---------- */
+  M.cards = function (root, data) {
+    var order = [], i = 0;
+    root.innerHTML = '<div class="row"><span class="meter"></span><button class="btn" data-a="mix" type="button">Zamíchat</button></div>' +
+      '<button class="card" type="button" aria-label="Kartička, otoč kliknutím"><span class="card-inner"><span class="face front"><span class="small">Pojem</span><span class="big"></span></span>' +
+      '<span class="face back"><span class="small">Vysvětlení</span><span class="body"></span></span></span></button>' +
+      '<div class="row"><button class="btn" data-a="prev" type="button">← Předchozí</button><button class="btn primary" data-a="next" type="button">Další →</button></div>';
+    var card = root.querySelector(".card");
+    function draw() {
+      var c = data[order[i]]; card.classList.remove("flipped");
+      card.querySelector(".big").innerHTML = c[0]; card.querySelector(".body").innerHTML = c[1];
+      root.querySelector(".meter").textContent = (i + 1) + " / " + data.length;
+    }
+    function mix() { order = M.shuffle(data.map(function (_, k) { return k; })); i = 0; draw(); }
+    card.addEventListener("click", function () { card.classList.toggle("flipped"); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { i = (i + 1) % data.length; draw(); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { i = (i - 1 + data.length) % data.length; draw(); e.preventDefault(); }
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "mix") mix();
+      if (b.dataset.a === "next") { i = (i + 1) % data.length; draw(); }
+      if (b.dataset.a === "prev") { i = (i - 1 + data.length) % data.length; draw(); }
+    });
+    order = data.map(function (_, k) { return k; }); draw();
+  };
+
+  /* ---------- multiple choice quiz: items {q, opts:[[text, correct, why]], fig?} ---------- */
+  M.quiz = function (root, items, n) {
+    var list, i, score;
+    function start() {
+      list = M.shuffle(items).slice(0, Math.min(n || 10, items.length)); i = 0; score = 0; ask();
+    }
+    function ask() {
+      if (i >= list.length) {
+        var g = M.grade(score / list.length);
+        root.innerHTML = '<p class="result">Výsledek: ' + score + ' / ' + list.length + ' (známka ' + g + ')</p>' +
+          '<div class="row"><button class="btn primary" type="button" data-a="again">Začít znovu</button></div>';
+        return;
+      }
+      var it = typeof list[i] === "function" ? list[i]() : list[i];
+      list[i] = it;
+      root.innerHTML = '<div class="progress"><i style="width:' + (100 * i / list.length) + '%"></i></div>' +
+        '<span class="meter">Otázka ' + (i + 1) + ' / ' + list.length + ' · správně ' + score + '</span>' +
+        '<p class="q">' + it.q + '</p>' + (it.fig ? '<div class="qfig"></div>' : '') + '<div class="opts"></div><p class="explain" hidden></p>' +
+        '<div class="row"><button class="btn primary" type="button" data-a="next" hidden>Další otázka →</button></div>';
+      if (it.fig) it.fig(root.querySelector(".qfig"));
+      var box = root.querySelector(".opts");
+      M.shuffle(it.opts).forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = o[0];
+        b.addEventListener("click", function () {
+          [].forEach.call(box.children, function (x) { x.disabled = true; if (x._ok) x.classList.add("ok"); });
+          if (o[1]) score++; else b.classList.add("bad");
+          var ex = root.querySelector(".explain"); ex.hidden = false;
+          var right = it.opts.filter(function (x) { return x[1]; })[0];
+          ex.innerHTML = (o[1] ? "<b>Správně.</b> " : "<b>Špatně.</b> " + (o[2] ? o[2] + ". " : "")) + (right[2] || "");
+          root.querySelector('[data-a="next"]').hidden = false;
+        });
+        b._ok = o[1]; box.appendChild(b);
+      });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "next") { i++; ask(); }
+      if (b.dataset.a === "again") start();
+    });
+    start();
+  };
+
+  /* ---------- endless drill: gen() -> {q, fig?(el), input?:placeholder, check(v)->true|false|"msg", ans, how} ---------- */
+  M.drill = function (root, gen, hint) {
+    var cur, ok = 0, all = 0;
+    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="qfig"></div>' +
+      '<form class="ans-row"><input type="text" autocomplete="off" spellcheck="false" aria-label="Odpověď"><button class="btn primary" type="submit">Zkontrolovat</button></form>' +
+      (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      '<div class="fb" hidden></div><div class="row"><button class="btn" type="button" data-a="new">Další příklad →</button></div>';
+    var inp = root.querySelector("input"), fb = root.querySelector(".fb"), form = root.querySelector("form");
+    function next() {
+      cur = gen(); fb.hidden = true; inp.value = ""; inp.className = ""; inp.disabled = false;
+      root.querySelector(".q").innerHTML = cur.q;
+      var f = root.querySelector(".qfig"); f.innerHTML = ""; if (cur.fig) cur.fig(f);
+      inp.placeholder = cur.input || "";
+      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (inp.disabled) { next(); inp.focus(); return; }
+      var r = cur.check(inp.value);
+      if (typeof r === "string") { fb.hidden = false; fb.className = "fb warn"; fb.innerHTML = r; return; }
+      all++; if (r) ok++;
+      inp.disabled = true; inp.className = r ? "ok-f" : "bad-f";
+      fb.hidden = false; fb.className = "fb " + (r ? "good" : "bad");
+      fb.innerHTML = (r ? "<b>Správně!</b> " : "<b>Špatně.</b> Správně: <b>" + cur.ans + "</b>") + (cur.how ? '<div class="how">' + cur.how + '</div>' : "");
+      root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+      root.querySelector('[data-a="new"]').focus();
+    });
+    root.querySelector('[data-a="new"]').addEventListener("click", function () { next(); inp.focus(); });
+    next();
+  };
+
+  /* ---------- practice paper: tasks() -> [{q, fig?, input?, opts?, check, ans, how, pts?}] ---------- */
+  M.paper = function (root, make, minutes) {
+    var tasks;
+    function build() {
+      tasks = make();
+      var total = tasks.reduce(function (s, t) { return s + (t.pts || 1); }, 0);
+      root.querySelector(".meta").innerHTML = '<span>Úloh: <b>' + tasks.length + '</b></span><span>Bodů: <b>' + total + '</b></span><span>Čas: <b>' + minutes + ' min</b></span>';
+      var ol = root.querySelector(".items"); ol.innerHTML = "";
+      tasks.forEach(function (t, k) {
+        var li = document.createElement("li"); li.className = "ptask";
+        li.innerHTML = '<div class="task-h"><h3>' + (k + 1) + '. ' + t.q + '</h3><span class="pts">' + (t.pts || 1) + ' b.</span></div><div class="qfig"></div>' +
+          (t.opts ? '<div class="p-opts">' + t.opts.map(function (o, j) { return '<label><input type="radio" name="pq' + k + '" value="' + j + '"><span class="letter">' + "abcd"[j] + ')</span> <span>' + o + '</span></label>'; }).join("") + '</div>'
+                  : '<input type="text" autocomplete="off" spellcheck="false" placeholder="' + (t.input || "") + '" aria-label="Odpověď na úlohu ' + (k + 1) + '">') +
+          '<div class="sol" hidden></div>';
+        if (t.fig) t.fig(li.querySelector(".qfig"));
+        ol.appendChild(li);
+      });
+      root.querySelector(".result-box").hidden = true;
+      root.querySelector('[data-a="submit"]').disabled = false;
+    }
+    function submit() {
+      var got = 0, total = 0;
+      [].forEach.call(root.querySelectorAll(".ptask"), function (li, k) {
+        var t = tasks[k], p = t.pts || 1, v, r; total += p;
+        if (t.opts) { var c = li.querySelector("input:checked"); v = c ? +c.value : -1; r = v === t.right; }
+        else { var inp = li.querySelector("input"); v = inp.value; r = v.trim() ? t.check(v) === true : false; inp.className = r ? "ok-f" : "bad-f"; inp.disabled = true; }
+        if (r) got += p;
+        li.querySelector(".pts").textContent = (r ? p : 0) + " / " + p + " b."; li.querySelector(".pts").classList.add("scored");
+        var s = li.querySelector(".sol"); s.hidden = false; s.className = "sol " + (r ? "good" : "bad");
+        s.innerHTML = (r ? "<b>Správně.</b> " : "<b>Správně je:</b> " + t.ans + ". ") + (t.how ? '<div class="how">' + t.how + '</div>' : "");
+        [].forEach.call(li.querySelectorAll("input[type=radio]"), function (x) { x.disabled = true; });
+      });
+      var box = root.querySelector(".result-box"); box.hidden = false;
+      box.querySelector(".grade").textContent = M.grade(got / total);
+      box.querySelector(".score").textContent = got + " / " + total + " bodů (" + Math.round(100 * got / total) + " %)";
+      root.querySelector('[data-a="submit"]').disabled = true;
+      box.scrollIntoView({ block: "nearest" });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "submit") submit();
+      if (b.dataset.a === "again") { build(); root.scrollIntoView({ block: "start" }); }
+    });
+    build();
+  };
+
+  /* ---------- "hide terms" toggle in the header ---------- */
+  M.hideTerms = function () {
+    var b = document.getElementById("hideToggle"), h = document.getElementById("hideHint"); if (!b) return;
+    b.addEventListener("click", function () {
+      var on = !document.body.classList.contains("hide-terms");
+      document.body.classList.toggle("hide-terms", on); b.setAttribute("aria-pressed", on); h.hidden = !on;
+      b.textContent = on ? "Ukázat pojmy" : "Skrýt pojmy";
+      [].forEach.call(document.querySelectorAll(".term.shown"), function (t) { t.classList.remove("shown"); });
+    });
+    document.addEventListener("click", function (e) { var t = e.target.closest("main .notes .term"); if (t && document.body.classList.contains("hide-terms")) t.classList.add("shown"); });
+  };
+  return M;
+})();
+</script>
+<script>/* Venn diagrams: canvas drawing, shading exercise, word problem generators. */
+(function () {
+  "use strict";
+  var R = M.rnd, pick = M.pick;
+  var GEO = {
+    2: { c: [[140, 135, 85], [220, 135, 85]], lab: [[78, 52], [282, 52]],
+         pos: { 1: [100, 135], 3: [180, 135], 2: [260, 135], 0: [36, 232] } },
+    3: { c: [[140, 105, 72], [220, 105, 72], [180, 170, 72]], lab: [[64, 46], [296, 46], [262, 236]],
+         pos: { 1: [108, 84], 2: [252, 84], 4: [180, 212], 3: [180, 74], 5: [144, 152], 6: [216, 152], 7: [180, 124], 0: [36, 232] } }
+  };
+  var NAMES = ["A", "B", "C"];
+  function code(n, x, y) {
+    var g = GEO[n], k = 0;
+    g.c.forEach(function (c, i) { var dx = x - c[0], dy = y - c[1]; if (dx * dx + dy * dy <= c[2] * c[2]) k |= 1 << i; });
+    return k;
+  }
+  function cssv(el, v, fb) { return getComputedStyle(el).getPropertyValue(v).trim() || fb; }
+  function rgb(ctx, col) { ctx.fillStyle = "#000"; ctx.fillStyle = col; var s = ctx.fillStyle; if (s[0] === "#") return [parseInt(s.substr(1, 2), 16), parseInt(s.substr(3, 2), 16), parseInt(s.substr(5, 2), 16)]; var m = s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2]] : [0, 0, 0]; }
+
+  /* draw(el, n, {fill(code) -> null|"sel"|"ok"|"bad"|"miss", nums:{code:value}, names, onClick(code)}) */
+  function venn(el, n, opt) {
+    opt = opt || {};
+    var W = 360, H = 260, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cv = el.querySelector("canvas.venn");
+    if (!cv) {
+      cv = document.createElement("canvas"); cv.className = "venn"; cv.width = W * dpr; cv.height = H * dpr;
+      cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Vennův diagram");
+      el.appendChild(cv);
+      if (opt.onClick) {
+        cv.style.cursor = "pointer";
+        cv.addEventListener("click", function (e) {
+          var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+          if (x < 10 || x > W - 10 || y < 10 || y > H - 10) return;
+          cv._opt.onClick(code(n, x, y));
+        });
+      }
+    }
+    cv._opt = opt; cv._n = n;
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    var ink = cssv(el, "--ink", "#1b1f1a"), sheet = cssv(el, "--sheet", "#fff"), acc = cssv(el, "--accent", "#4338ca"),
+        good = cssv(el, "--good", "#2c7a4b"), mark = cssv(el, "--mark", "#c23a62"), muted = cssv(el, "--muted", "#666");
+    var COL = { sel: rgb(ctx, acc), ok: rgb(ctx, good), bad: rgb(ctx, mark), miss: rgb(ctx, mark) }, BG = rgb(ctx, sheet);
+    var img = ctx.createImageData(cv.width, cv.height), d = img.data, cache = {};
+    for (var py = 0; py < cv.height; py++) for (var px = 0; px < cv.width; px++) {
+      var x = px / dpr, y = py / dpr, o = (py * cv.width + px) * 4, f = null;
+      if (x >= 10 && x <= W - 10 && y >= 10 && y <= H - 10 && opt.fill) { var k = code(n, x, y); f = k in cache ? cache[k] : (cache[k] = opt.fill(k)); }
+      var c = BG, a = 1;
+      if (f) { c = COL[f]; a = f === "miss" ? .0 : f === "sel" ? .42 : .5; }
+      var striped = f === "miss" && ((px + py) / dpr) % 10 < 4;
+      if (striped) { c = COL.miss; a = .55; }
+      d[o] = Math.round(BG[0] * (1 - a) + c[0] * a); d[o + 1] = Math.round(BG[1] * (1 - a) + c[1] * a); d[o + 2] = Math.round(BG[2] * (1 - a) + c[2] * a); d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(10, 10, W - 20, H - 20);
+    GEO[n].c.forEach(function (c) { ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, 7); ctx.stroke(); });
+    ctx.fillStyle = ink; ctx.font = "600 20px 'Bricolage Grotesque', system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var names = opt.names || NAMES;
+    GEO[n].lab.forEach(function (p, i) { ctx.fillText(names[i], p[0], p[1]); });
+    ctx.font = "500 15px 'IBM Plex Mono', monospace"; ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.fillText(opt.u || "U", W - 18, 24);
+    if (opt.nums) {
+      ctx.font = "600 16px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.fillStyle = ink;
+      Object.keys(opt.nums).forEach(function (k) { var p = GEO[n].pos[k]; if (p) ctx.fillText(opt.nums[k], p[0], p[1]); });
+    }
+    return cv;
+  }
+
+  var E2 = [
+    ["A ∩ B", function (a, b) { return a && b; }], ["A ∪ B", function (a, b) { return a || b; }],
+    ["A \\ B", function (a, b) { return a && !b; }], ["B \\ A", function (a, b) { return b && !a; }],
+    ["A′", function (a) { return !a; }], ["B′", function (a, b) { return !b; }],
+    ["(A ∪ B)′", function (a, b) { return !(a || b); }], ["(A ∩ B)′", function (a, b) { return !(a && b); }],
+    ["(A \\ B) ∪ (B \\ A)", function (a, b) { return a !== b; }], ["A ∪ B′", function (a, b) { return a || !b; }],
+    ["A′ ∩ B", function (a, b) { return !a && b; }]
+  ];
+  var E3 = [
+    ["A ∩ B ∩ C", function (a, b, c) { return a && b && c; }], ["A ∪ B ∪ C", function (a, b, c) { return a || b || c; }],
+    ["(A ∪ B) ∩ C", function (a, b, c) { return (a || b) && c; }], ["(A ∩ B) ∪ C", function (a, b, c) { return (a && b) || c; }],
+    ["A \\ (B ∪ C)", function (a, b, c) { return a && !b && !c; }], ["(A ∩ B) \\ C", function (a, b, c) { return a && b && !c; }],
+    ["A ∩ (B ∪ C)", function (a, b, c) { return a && (b || c); }], ["(A ∪ B ∪ C)′", function (a, b, c) { return !(a || b || c); }],
+    ["C \\ (A ∩ B)", function (a, b, c) { return c && !(a && b); }], ["A′ ∩ B ∩ C", function (a, b, c) { return !a && b && c; }],
+    ["(A \\ B) ∪ C", function (a, b, c) { return (a && !b) || c; }], ["A ∪ (B ∩ C)", function (a, b, c) { return a || (b && c); }],
+    ["(A ∩ B) ∪ (A ∩ C) ∪ (B ∩ C)", function (a, b, c) { return (a && b) || (a && c) || (b && c); }]
+  ];
+  function truth(n, f) { var t = []; for (var k = 0; k < (1 << n); k++) t.push(!!f(!!(k & 1), !!(k & 2), !!(k & 4))); return t; }
+  function key(n, f) { return truth(n, f).map(Number).join(""); }
+
+  /* ---------- shading exercise ---------- */
+  function shadeTask(root) {
+    var n, ex, sel, done, ok = 0, all = 0;
+    root.innerHTML = '<span class="meter"></span><p class="q"></p><p class="hint">Klikáním do oblastí vybarvi množinu. Druhým kliknutím barvu zrušíš.</p><div class="qfig"></div>' +
+      '<div class="row"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="new">Další →</button>' +
+      '<label class="hint"><input type="checkbox" data-a="three"> jen 3 množiny</label></div><div class="fb" hidden></div>';
+    var fig = root.querySelector(".qfig"), fb = root.querySelector(".fb");
+    function draw() {
+      var t = truth(n, ex[1]);
+      venn(fig, n, { onClick: function (k) { if (done) return; sel[k] = !sel[k]; draw(); },
+        fill: function (k) { if (!done) return sel[k] ? "sel" : null; return t[k] && sel[k] ? "ok" : t[k] ? "miss" : sel[k] ? "bad" : null; } });
+    }
+    function next() {
+      var only3 = root.querySelector('[data-a="three"]').checked;
+      n = only3 || Math.random() < .55 ? 3 : 2; ex = pick(n === 2 ? E2 : E3); sel = {}; done = false; fb.hidden = true;
+      fig.innerHTML = "";
+      root.querySelector(".q").innerHTML = "Vybarvi: <b>" + ex[0] + "</b>";
+      draw();
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-a]"); if (!b) return;
+      if (b.dataset.a === "new") next();
+      if (b.dataset.a === "check" && !done) {
+        var t = truth(n, ex[1]), right = t.every(function (v, k) { return v === !!sel[k]; });
+        done = true; all++; if (right) ok++;
+        fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
+        fb.innerHTML = right ? "<b>Správně!</b>" : "<b>Není to ono.</b> Zeleně jsou správně vybarvené oblasti, červeně vybarvené navíc, šrafovaně ty, které chyběly.";
+        root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+        draw();
+      }
+    });
+    next();
+  }
+
+  /* "which expression is shaded" multiple choice */
+  function whichShaded() {
+    var n = Math.random() < .5 ? 2 : 3, L = n === 2 ? E2 : E3, ex = pick(L), k0 = key(n, ex[1]), seen = {}; seen[k0] = 1;
+    var wrong = M.shuffle(L).filter(function (e) { var k = key(n, e[1]); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 3);
+    return { q: "Která množina je vybarvená?", fig: function (el) { var t = truth(n, ex[1]); venn(el, n, { fill: function (k) { return t[k] ? "sel" : null; } }); },
+      opts: [[ex[0], true, "Vybarvené je " + ex[0] + "."]].concat(wrong.map(function (w) { return [w[0], false, ""]; })) };
+  }
+
+  /* ---------- word problems ---------- */
+  var CTX = [
+    { g: "Ve třídě je {T} žáků.", u: "žáků", A: "hraje fotbal", B: "hraje florbal", both: "hraje fotbal i florbal", none: "nehraje ani fotbal, ani florbal", oA: "hraje jen fotbal", oB: "hraje jen florbal", tot: "Kolik žáků je ve třídě?", nA: "F", nB: "Fl" },
+    { g: "Firma má {T} zaměstnanců.", u: "zaměstnanců", A: "má řidičský průkaz", B: "má svářečský průkaz", both: "má řidičský i svářečský průkaz", none: "nemá ani jeden z průkazů", oA: "má jen řidičský průkaz", oB: "má jen svářečský průkaz", tot: "Kolik zaměstnanců má firma?", nA: "Ř", nB: "S" },
+    { g: "V ročníku je {T} žáků.", u: "žáků", A: "umí anglicky", B: "umí německy", both: "umí anglicky i německy", none: "neumí ani anglicky, ani německy", oA: "umí jen anglicky", oB: "umí jen německy", tot: "Kolik žáků je v ročníku?", nA: "AJ", nB: "NJ" },
+    { g: "Anketu vyplnilo {T} lidí.", u: "lidí", A: "má psa", B: "má kočku", both: "má psa i kočku", none: "nemá ani psa, ani kočku", oA: "má jen psa", oB: "má jen kočku", tot: "Kolik lidí anketu vyplnilo?", nA: "P", nB: "K" },
+    { g: "Hudební škola má {T} žáků.", u: "žáků", A: "hraje na klavír", B: "hraje na housle", both: "hraje na klavír i na housle", none: "nehraje ani na klavír, ani na housle", oA: "hraje jen na klavír", oB: "hraje jen na housle", tot: "Kolik žáků má hudební škola?", nA: "K", nB: "H" }
+  ];
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+  function word2() {
+    var c = pick(CTX), a = R(5, 15), b = R(5, 12), cc = R(5, 15), d = R(5, 12), T = a + b + cc + d, nA = a + b, nB = b + cc;
+    var t = R(0, 3), q, ans, step;
+    var head = fill(c.g, { T: T });
+    if (t === 0) { q = head + " Z nich " + nA + " " + c.A + " a " + nB + " " + c.B + ". " + d + " " + c.u + " " + c.none + ". Kolik " + c.u + " " + c.both + "?"; ans = b;
+      step = "Aspoň jedno: " + T + " − " + d + " = " + (T - d) + ". Oboje: " + nA + " + " + nB + " − " + (T - d) + " = <b>" + b + "</b> (průnik jsme sečetli dvakrát)."; }
+    else if (t === 1) { q = head + " Z nich " + nA + " " + c.A + ", " + nB + " " + c.B + " a " + b + " " + c.both + ". Kolik " + c.u + " " + c.none + "?"; ans = d;
+      step = "Aspoň jedno: " + nA + " + " + nB + " − " + b + " = " + (T - d) + ". Ani jedno: " + T + " − " + (T - d) + " = <b>" + d + "</b>."; }
+    else if (t === 2) { q = head + " Z nich " + nA + " " + c.A + ", " + b + " " + c.both + " a " + d + " " + c.none + ". Kolik " + c.u + " " + c.oB + "?"; ans = cc;
+      step = "Jen B = celkem − A − ani jedno = " + T + " − " + nA + " − " + d + " = <b>" + cc + "</b>."; }
+    else { q = nA + " " + c.u + " " + c.A + ", " + nB + " " + c.B + ", " + b + " " + c.both + " a " + d + " " + c.none + ". " + c.tot; ans = T;
+      step = "Celkem = " + nA + " + " + nB + " − " + b + " + " + d + " = <b>" + T + "</b>."; }
+    var nums = { 1: a, 3: b, 2: cc, 0: d };
+    return { q: q, input: "číslo", ans: String(ans), check: numCheck(ans),
+      how: "Oblasti: jen " + c.nA + " = " + a + ", oboje = " + b + ", jen " + c.nB + " = " + cc + ", ani jedno = " + d + ". " + step + '<div class="vfig" data-n="2" data-nums=\'' + JSON.stringify(nums) + '\' data-names=\'' + JSON.stringify([c.nA, c.nB]) + '\'></div>' };
+  }
+  function word3() {
+    var r = [R(3, 10), R(0, 6), R(0, 6), R(0, 5), R(0, 6), R(0, 5), R(0, 5), R(0, 4)];
+    // r[k] = region with code k (bit0 A, bit1 B, bit2 C); r[1], r[2], r[4] = only one
+    r[1] = R(2, 9); r[2] = R(2, 9); r[4] = R(2, 9);
+    var nm = pick([["hudba", "výtvarka", "sport", "H", "V", "S", "kroužků", "Do kroužků chodí žáci jedné třídy"], ["angličtina", "němčina", "španělština", "A", "N", "Š", "jazyků", "Žáci ročníku se učí jazyky"]]);
+    var size = function (bit) { var s = 0; for (var k = 0; k < 8; k++) if (k & bit) s += r[k]; return s; };
+    var pair = function (m) { var s = 0; for (var k = 0; k < 8; k++) if ((k & m) === m) s += r[k]; return s; };
+    var T = r.reduce(function (x, y) { return x + y; }, 0);
+    var two = r[3] + r[5] + r[6], one = r[1] + r[2] + r[4];
+    var list = "<ul class='data'><li>" + nm[0] + ": " + size(1) + "</li><li>" + nm[1] + ": " + size(2) + "</li><li>" + nm[2] + ": " + size(4) + "</li>" +
+      "<li>" + nm[0] + " i " + nm[1] + ": " + pair(3) + "</li><li>" + nm[0] + " i " + nm[2] + ": " + pair(5) + "</li><li>" + nm[1] + " i " + nm[2] + ": " + pair(6) + "</li>" +
+      "<li>všechny tři: " + r[7] + "</li><li>nic z toho: " + r[0] + "</li></ul>";
+    var asks = [["Kolik je žáků celkem?", T], ["Kolik žáků má právě dvě z těchto aktivit?", two], ["Kolik žáků má právě jednu z těchto aktivit?", one], ["Kolik žáků patří jen do skupiny „" + nm[0] + "“?", r[1]]];
+    var A = pick(asks);
+    var nums = {}; for (var k = 0; k < 8; k++) nums[k] = r[k];
+    return { q: nm[7] + " (údaje „X i Y“ zahrnují i ty, kdo mají všechny tři):" + list + A[0], input: "číslo", ans: String(A[1]), check: numCheck(A[1]),
+      how: "Vyplňuj od středu: všechny tři = " + r[7] + ", pak dvojice bez středu (" + r[3] + ", " + r[5] + ", " + r[6] + "), pak „jen jedna“ (" + r[1] + ", " + r[2] + ", " + r[4] + "), nakonec nic = " + r[0] + "." +
+        '<div class="vfig" data-n="3" data-nums=\'' + JSON.stringify(nums) + '\' data-names=\'' + JSON.stringify(nm.slice(3, 6)) + '\'></div>' };
+  }
+  function numCheck(n) { return function (v) { v = String(v).replace(/\s/g, "").replace(",", "."); if (!/^-?\d+(\.\d+)?$/.test(v)) return "Napiš jedno číslo."; return +v === n; }; }
+  function wordGen() { return Math.random() < .65 ? word2() : word3(); }
+  // draw the region diagrams that appear inside explanations
+  new MutationObserver(function () {
+    [].forEach.call(document.querySelectorAll(".vfig:not(.done)"), function (el) {
+      if (el.closest("[hidden]")) return; el.classList.add("done");
+      venn(el, +el.dataset.n, { nums: JSON.parse(el.dataset.nums), names: JSON.parse(el.dataset.names) });
+    });
+  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
+
+  /* ---------- quiz ---------- */
+  var QUIZ = [
+    { q: "Zjednoduš: [C ∪ (A ∩ C)] ∪ [A ∪ [B ∩ (A ∪ B)]]", opts: [["A ∪ B ∪ C", 1, "C ∪ (A ∩ C) = C a B ∩ (A ∪ B) = B, zbude C ∪ A ∪ B."], ["A ∩ B ∩ C", 0], ["C", 0], ["A ∪ C", 0, "B nezmizí"]] },
+    { q: "A ∪ (A ∩ B) =", opts: [["A", 1, "A ∩ B leží celé uvnitř A, sjednocením nic nepřibude."], ["B", 0], ["A ∩ B", 0], ["A ∪ B", 0]] },
+    { q: "A ∩ (A ∪ B) =", opts: [["A", 1, "A je celé uvnitř A ∪ B, průnik je tedy A."], ["A ∪ B", 0], ["B", 0], ["∅", 0]] },
+    { q: "(A ∪ B)′ =", opts: [["A′ ∩ B′", 1, "De Morganův zákon: doplněk sjednocení = průnik doplňků."], ["A′ ∪ B′", 0, "to je (A ∩ B)′"], ["A ∩ B", 0], ["A′ ∪ B", 0]] },
+    { q: "(A ∩ B)′ =", opts: [["A′ ∪ B′", 1, "De Morganův zákon: doplněk průniku = sjednocení doplňků."], ["A′ ∩ B′", 0, "to je (A ∪ B)′"], ["A ∪ B", 0], ["∅", 0]] },
+    { q: "A ∩ ∅ =", opts: [["∅", 1], ["A", 0], ["U", 0], ["A′", 0]] },
+    { q: "A ∪ A′ =", opts: [["U (základní množina)", 1, "Každý prvek patří buď do A, nebo do doplňku."], ["∅", 0, "to je A ∩ A′"], ["A", 0], ["A′", 0]] },
+    { q: "|A| = 12, |B| = 8, |A ∩ B| = 5. Kolik je |A ∪ B|?", opts: [["15", 1, "12 + 8 − 5 = 15"], ["20", 0, "průnik se počítá dvakrát, musí se odečíst"], ["25", 0], ["5", 0]] },
+    { q: "25 zaměstnanců, 12 má řidičák, 8 svářečák, 10 nemá žádný. Kolik má oba?", opts: [["5", 1, "Aspoň jeden má 25 − 10 = 15; 12 + 8 − 15 = 5."], ["0", 0], ["10", 0], ["2", 0]] },
+    { q: "Co znamená A \\ B?", opts: [["Prvky A, které nepatří do B", 1], ["Prvky B, které nepatří do A", 0, "to je B \\ A"], ["Prvky, které patří do A i do B", 0, "to je průnik"], ["Prvky mimo A i B", 0]] },
+    { q: "Množiny A a B jsou disjunktní, když:", opts: [["A ∩ B = ∅", 1, "Nemají žádný společný prvek."], ["A ∪ B = ∅", 0], ["A = B", 0], ["A ⊂ B", 0]] },
+    { q: "Kolik oblastí (včetně oblasti mimo všechny kruhy) má Vennův diagram tří množin?", opts: [["8", 1, "2³ = 8"], ["7", 0, "zapomněl jsi oblast mimo kruhy"], ["6", 0], ["9", 0]] },
+    { q: "Ve slovní úloze o dvou množinách označíme oblasti a (jen A), b (obojí), c (jen B), d (ani jedno). Co je |A|?", opts: [["a + b", 1], ["a", 0, "a je jen A"], ["a + b + c", 0, "to je A ∪ B"], ["b", 0]] },
+    { q: "Když A ⊂ B, potom A ∪ B =", opts: [["B", 1], ["A", 0], ["∅", 0], ["A ∩ B", 0]] },
+    whichShaded, whichShaded, whichShaded, whichShaded
+  ];
+  QUIZ = QUIZ.map(function (q) { if (typeof q === "function") return q; q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); return q; });
+
+  var CARDS = [
+    ["Množina", "Soubor prvků. Zapisuje se velkým písmenem, prvky do složených závorek: A = {1, 2, 3}."],
+    ["x ∈ A", "x je prvkem množiny A. (x ∉ A = není prvkem)"],
+    ["A ⊂ B", "A je podmnožina B: každý prvek A je i v B."],
+    ["∅", "Prázdná množina, nemá žádný prvek."],
+    ["Základní množina U", "Všechny prvky, o kterých v úloze mluvíme. Ve Vennově diagramu obdélník."],
+    ["A ∩ B", "Průnik: prvky, které jsou v A <b>i</b> v B."],
+    ["A ∪ B", "Sjednocení: prvky, které jsou v A <b>nebo</b> v B (aspoň v jedné)."],
+    ["A \\ B", "Rozdíl: prvky A, které nejsou v B."],
+    ["A′", "Doplněk, v hodině negace: prvky základní množiny U, které nejsou v A."],
+    ["Disjunktní množiny", "Nemají společný prvek: A ∩ B = ∅."],
+    ["|A ∪ B|", "|A| + |B| − |A ∩ B| (průnik bychom jinak počítali dvakrát)."],
+    ["De Morganovy zákony", "(A ∪ B)′ = A′ ∩ B′ a (A ∩ B)′ = A′ ∪ B′."],
+    ["Absorpce", "A ∪ (A ∩ B) = A a A ∩ (A ∪ B) = A."],
+    ["Postup slovní úlohy", "Nakresli diagram, oblasti označ a, b, c, d, z textu sestav rovnice a začni vyplňovat od průniku."],
+    ["Tři množiny", "Diagram má 8 oblastí. Vyplňuj od středu (všechny tři) směrem ven."]
+  ];
+
+  function paper() {
+    var t = [word2(), word2(), word3()];
+    var mk = function (it) { if (typeof it === "function") it = it(); var o = M.shuffle(it.opts); return { q: it.q, fig: it.fig, opts: o.map(function (x) { return x[0]; }), right: o.findIndex(function (x) { return x[1]; }), ans: o.filter(function (x) { return x[1]; })[0][0], how: o.filter(function (x) { return x[1]; })[0][2] }; };
+    t.push(mk(whichShaded), mk(whichShaded));
+    M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 3).forEach(function (q) { t.push(mk(q)); });
+    t[2].pts = 2;
+    return t;
+  }
+
+  /* notes figures */
+  [].forEach.call(document.querySelectorAll("[data-venn]"), function (el) {
+    var n = +el.dataset.n || 2, L = n === 2 ? E2 : E3, ex = L.filter(function (e) { return e[0] === el.dataset.venn; })[0];
+    var t = ex ? truth(n, ex[1]) : [];
+    venn(el, n, { fill: function (k) { return t[k] ? "sel" : null; }, nums: el.dataset.nums ? JSON.parse(el.dataset.nums) : null, names: el.dataset.names ? JSON.parse(el.dataset.names) : null });
+  });
+  // redraw canvases when the colour scheme changes
+  function redrawAll() { [].forEach.call(document.querySelectorAll("canvas.venn"), function (cv) { venn(cv.parentNode, cv._n, cv._opt); }); }
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+
+  M.hideTerms();
+  M.tabs(document.getElementById("procvicovani"));
+  M.cards(document.getElementById("d-cards"), CARDS);
+  shadeTask(document.getElementById("d-shade"));
+  M.drill(document.getElementById("d-word"), wordGen, "Odpověz jedním číslem. Po kontrole uvidíš celý postup i s diagramem.");
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
+  M.paper(document.getElementById("pisemka"), paper, 30);
+  window.__VENN = { E2: E2, E3: E3, truth: truth, word2: word2, word3: word3, code: code };
+})();
+</script>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>
