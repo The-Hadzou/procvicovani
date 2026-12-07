@@ -219,7 +219,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Mapa → Měřítko:</b> napiš měřítko (doporučeno 1 : 5 000, pak se okruh 400 m vejde do pole). Měřítko jde kdykoli změnit i nahoře v liště, kresba se sama přepočítá kolem školy.</li>
     <li><b>Mapa → Souřadnice školy:</b> vlož je z mapy.cz (pravé tlačítko na školu). Z nich se spočítá rovnoběžka a poledník se stupni v rámu.</li>
     <li><b>Kreslení:</b> vyber značku vlevo a kresli. Školu dej doprostřed mapového pole; okruh 400 m si můžeš ověřit nástrojem 📏 Měřit.</li>
-    <li>Ulicím napiš název (klikni na ulici → Název ulice).</li>
+    <li>Ulicím napiš název (klikni na ulici → Název ulice). Posuvníkem „Poloha názvu podél ulice“ ho posuneš kamkoli po délce ulice.</li>
     <li><b>Mapa → Název a tiráž:</b> název bez slova „mapa“, s tím co, kde a kdy; tiráž = autor, místo, rok.</li>
     <li><b>Kontrola:</b> projde zadání a ukáže, co chybí.</li>
     <li><b>Stáhnout:</b> hotovou mapu jako PDF, PNG nebo JPG. Rozdělanou mapu ulož jako <b>kód mapy</b> a později ji nahraj zpátky.</li>
@@ -506,9 +506,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         run.forEach(function (f) {
           if (!f.name) return;
           var pts = f.pts.slice(), a = m2mm(pts[0]), b = m2mm(pts[pts.length - 1]);
-          if ((a[0] > b[0]) !== !!f.flip) pts.reverse();
+          // poloha názvu podél ulice: f.lpos v % od prvního bodu ulice (výchozí 50 = uprostřed)
+          var rev = (a[0] > b[0]) !== !!f.flip, lp = f.lpos == null ? 50 : f.lpos; if (rev) { pts.reverse(); lp = 100 - lp; }
           o.push('<path id="tp-' + f.id + '" d="' + pathL(pts) + '" fill="none" stroke="none"/>');
-          o.push('<text font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a" font-style="italic" pointer-events="none"><textPath href="#tp-' + f.id + '" startOffset="50%" text-anchor="middle" dominant-baseline="central">' + esc(f.name) + "</textPath></text>");
+          o.push('<text font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a" font-style="italic" pointer-events="none"><textPath href="#tp-' + f.id + '" startOffset="' + n2(lp) + '%" text-anchor="middle" dominant-baseline="central">' + esc(f.name) + "</textPath></text>");
         });
       } else {
         var q = m2mm(f.pts[0]), lab = t.height ? (f.val || "") : (f.name || "");
@@ -941,7 +942,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (t.height) h += field("Nadmořská výška (m)", '<input id="p-val" data-p="val" inputmode="numeric" value="' + esc(f.val || "") + '">');
       else h += field(t.street ? "Název ulice (napíše se podél čáry)" : t.kind === "line" ? "Popisek podél čáry (nepovinný)" : t.kind === "area" ? "Popisek do plochy (nepovinný)" : "Popisek vedle značky (nepovinný)", '<input id="p-name" data-p="name" value="' + esc(f.name || "") + '">');
       h += field("Velikost písma (mm)", '<input type="number" data-p="fs" min="1.5" max="8" step="0.1" value="' + (f.fs || 2.4) + '">');
-      if (t.kind === "line") h += '<label class="ck"><input type="checkbox" data-p="flip"' + (f.flip ? " checked" : "") + "> otočit popisek</label>";
+      if (t.kind === "line") h += field("Poloha názvu podél ulice (od začátku ke konci)", '<input type="range" data-p="lpos" min="3" max="97" step="1" value="' + (f.lpos == null ? 50 : f.lpos) + '">') +
+        '<label class="ck"><input type="checkbox" data-p="flip"' + (f.flip ? " checked" : "") + "> otočit popisek</label>";
       if (t.kind === "line") h += '<p class="meas">Délka: <b>' + fmtM(plen(f.pts, false)) + "</b></p>";
       if (t.kind === "area") { var rc = f.pts.length === 4 && Math.abs(f.pts[0][1] - f.pts[1][1]) < 0.01 && Math.abs(f.pts[1][0] - f.pts[2][0]) < 0.01; h += '<p class="meas">' + (rc ? "Rozměry: <b>" + fmtM(dist(f.pts[0], f.pts[1])) + " × " + fmtM(dist(f.pts[1], f.pts[2])) + "</b><br>" : "") + "Obvod: <b>" + fmtM(plen(f.pts, true)) + "</b> · plocha: <b>" + fmtA(parea(f.pts)) + "</b></p>"; }
       if (t.kind !== "point") h += '<p class="note">Body tvaru posuneš tažením bílých koleček. Délky úseků vidíš přímo v mapě.</p>';
