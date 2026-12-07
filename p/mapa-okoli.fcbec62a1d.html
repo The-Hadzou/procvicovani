@@ -232,7 +232,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Plocha:</b> buď mnohoúhelník (body jako u čáry, aspoň 3), nebo <b>Obdélník</b> (dva protější rohy) – na bloky domů.</li>
     <li>U každé strany vidíš její délku ve skutečnosti. Tlačítko <b>Délky</b> zapne/vypne délky u všech hotových objektů.</li>
     <li><b>📏 Měřit:</b> dva body ukážou vzdálenost v metrech i v cm na papíře.</li>
-    <li><b>Mřížka:</b> pomocná mřížka po metrech, body se k ní přichytávají. Konce čar se přichytí i k bodům jiných čar.</li>
+    <li><b>Mřížka:</b> pomocná mřížka po metrech (přichytávání k ní se zapíná v záložce Mapa).</li>
+    <li><b>Napojování ulic:</b> bod se sám přichytí k bodu nebo kamkoli na úsek jiné čáry (napojení do T). Když novou ulici začneš nebo skončíš na konci ulice stejné značky, spojí se s ní do jedné souvislé ulice (s jedním názvem a plynulými zatáčkami).</li>
     <li><b>Rohy:</b> hranaté = cesta se v bodě ostře zlomí; kulaté = cesta se v každém ohybu plynule stočí obloukem (poloměr zatáčky nastavíš v záložce Mapa). Klávesa <kbd>C</kbd>. Konce čar jsou vždy přesně v bodě, kam jsi je položil.</li>
     <li><b>Pořadí:</b> vybraný prvek posuneš dopředu nebo dozadu (co leží nad čím) tlačítky v panelu vlevo nebo v záložce Prvky → Podle pořadí.</li>
     <li><b>Prvky</b> (záložka): seznam všeho nakresleného. 👁 skryje nebo zobrazí celou značku (třeba všechny budovy) nebo jeden prvek. Skryté prvky nebudou ani ve stažené mapě a legendě.</li>
@@ -676,6 +677,16 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     S.feats.forEach(function (f) { if (f.id === skip || f.k === "text" || !vis(f)) return; var t = typeOf(f); if (!t || t.kind === "point") return;
       f.pts.forEach(function (p) { var q = m2mm(p), d = Math.hypot(q[0] - mm[0], q[1] - mm[1]); if (d < bd) { bd = d; best = p.slice(); } }); });
     if (best) return best;
+    // jinak kamkoli na úsek čáry nebo obrysu plochy (napojení do T)
+    var bs = null, bsd = hitMm() * 0.5;
+    S.feats.forEach(function (f) { if (f.id === skip || f.k === "text" || !vis(f)) return; var t = typeOf(f); if (!t || t.kind === "point") return;
+      var q = f.pts.map(m2mm), n = t.kind === "area" ? q.length : q.length - 1;
+      for (var i = 0; i < n; i++) {
+        var a = q[i], b = q[(i + 1) % q.length], dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy; if (L2 < 1e-9) continue;
+        var u = Math.max(0, Math.min(1, ((mm[0] - a[0]) * dx + (mm[1] - a[1]) * dy) / L2)), x = a[0] + u * dx, y = a[1] + u * dy, d = Math.hypot(mm[0] - x, mm[1] - y);
+        if (d < bsd) { bsd = d; bs = mm2m([x, y]); }
+      } });
+    if (bs) return bs;
     var m = mm2m(mm);
     if (S.show.mgrid && S.show.snap) { var st = sstep(); m = [Math.round(m[0] / st) * st, Math.round(m[1] / st) * st]; }
     return m;
@@ -770,9 +781,38 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (!draft) return; var t = tById(draft.t), need = t.kind === "area" ? 3 : 2;
     // dvojklik přidá dva stejné body
     var p = draft.pts; while (p.length > 1 && Math.hypot(p[p.length - 1][0] - p[p.length - 2][0], p[p.length - 1][1] - p[p.length - 2][1]) * kOf() < 0.3) p.pop();
-    if (p.length >= need) { var f = { id: uid(), t: t.id, pts: p }; addF(f); sel = f.id; commit(); }
+    var merged = false;
+    if (p.length >= need) {
+      var f = { id: uid(), t: t.id, pts: p };
+      if (t.kind === "line") { var g = joinLine(f); if (g) { sel = g.id; merged = true; commit(); } }
+      if (!merged) { addF(f); sel = f.id; commit(); }
+    }
     draft = null; hover = null; render(); drawBar(); refreshSide();
+    if (merged) $("#meas").textContent = "Napojeno na existující čáru – je z nich jedna.";
     if (sel && t.street) setTimeout(function () { var i = $("#p-name"); if (i) i.focus(); }, 50);
+  }
+  // nová čára, která začíná nebo končí na konci čáry stejné značky, se s ní spojí do jedné (až na obou koncích)
+  function joinLine(f) {
+    var eps = 0.6, base = null;
+    function same(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) < eps; }
+    for (var round = 0; round < 2; round++) {
+      var cur = base || f, hit = null;
+      S.feats.forEach(function (g) {
+        if (hit || g === cur || g.t !== f.t || !vis(g) || g.pts.length < 2) return;
+        if (cur.name && g.name && cur.name.trim().toLowerCase() !== g.name.trim().toLowerCase()) return;
+        var a = cur.pts, b = g.pts, A0 = a[0], A1 = a[a.length - 1], B0 = b[0], B1 = b[b.length - 1], np = null;
+        if (same(B1, A0)) np = b.concat(a.slice(1));
+        else if (same(B1, A1)) np = b.concat(a.slice(0, -1).reverse());
+        else if (same(B0, A1)) np = a.concat(b.slice(1));
+        else if (same(B0, A0)) np = a.slice().reverse().concat(b.slice(1));
+        if (np) hit = [g, np];
+      });
+      if (!hit) break;
+      var g = hit[0]; g.pts = hit[1]; if (!g.name && cur.name) g.name = cur.name;
+      if (base && base !== g) { S.feats = S.feats.filter(function (x) { return x !== base; }); }
+      base = g;
+    }
+    return base;
   }
   function addF(f) { S.oc = (S.oc || 1) + 1; f.o = kb(f) + S.oc; S.feats.push(f); }
   // pořadí: dopředu/dozadu (prohození s vedlejším), úplně dopředu/dozadu
