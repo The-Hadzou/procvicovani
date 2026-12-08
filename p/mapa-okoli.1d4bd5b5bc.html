@@ -28,6 +28,7 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 .box{border:1px solid var(--ac);border-radius:9px;padding:6px 12px 12px;margin:10px 0;background:#fbfdfb}
 .prev{float:right;margin-top:-26px}
 .fl{display:flex;flex-direction:column;gap:3px;margin:8px 0;font-size:13px;color:var(--muted)}
+.fl textarea{font:15px system-ui,sans-serif;padding:7px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:#fff;width:100%;resize:vertical}
 .fl input:not([type=checkbox]):not([type=range]):not([type=color]),.fl select{font:15px system-ui,sans-serif;padding:7px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:#fff;width:100%}
 .fl input[type=color]{width:60px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff}
 .ck{display:flex;gap:8px;align-items:center;margin:7px 0;font-size:14px}
@@ -220,6 +221,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Mapa → Souřadnice školy:</b> vlož je z mapy.cz (pravé tlačítko na školu). Z nich se spočítá rovnoběžka a poledník se stupni v rámu.</li>
     <li><b>Kreslení:</b> vyber značku vlevo a kresli. Školu dej doprostřed mapového pole; okruh 400 m si můžeš ověřit nástrojem 📏 Měřit.</li>
     <li>Ulicím napiš název (klikni na ulici → Název ulice). Posuvníkem „Poloha názvu podél ulice“ ho posuneš kamkoli po délce ulice.</li>
+    <li>Texty a popisky ploch a bodových značek můžou mít víc řádků (Enter v políčku). Popisek v ploše posuneš posuvníky vodorovně/svisle, u bodové značky zvolíš stranu (vpravo, vlevo, nahoře, dole).</li>
     <li><b>Mapa → Název a tiráž:</b> název bez slova „mapa“, s tím co, kde a kdy; tiráž = autor, místo, rok.</li>
     <li><b>Kontrola:</b> projde zadání a ukáže, co chybí.</li>
     <li><b>Stáhnout:</b> hotovou mapu jako PDF, PNG nebo JPG. Rozdělanou mapu ulož jako <b>kód mapy</b> a později ji nahraj zpátky.</li>
@@ -239,7 +241,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>👁 Náhled:</b> ukáže mapu přesně tak, jak se stáhne (bez pomůcek), a otevře záložku Prvky, kde můžeš zapnout jen některé části mapy a prvky. Žlutý pruh nad mapou vždy vypíše, co se do stažené mapy nedostane.</li>
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
     <li><b>Úpravy:</b> v režimu Vybrat klikni na prvek; tažením ho posuneš, bílými kolečky měníš tvar, vlevo změníš značku, název nebo ho smažeš.</li>
-    <li>Značky můžeš upravit (✎) nebo přidat vlastní. Legenda se skládá sama z použitých značek.</li>
+    <li>Značky můžeš upravit (✎): barvu, tvar, šířku čáry, barvu a <b>šířku lemu</b>, u ploch barvu a šířku obrysu. Můžeš přidat i vlastní. Legenda se skládá sama z použitých značek.</li>
   </ul>
   <h4>Klávesy</h4>
   <ul>
@@ -440,9 +442,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   // S.round: kulaté konce a rohy, jinak hranaté (přepíná tlačítko Rohy nebo klávesa C)
   // konce vždy přesně v položeném bodě (butt); rohy: hranaté = ostrý zlom, kulaté = oblouk (viz pathL)
   function cap() { return S.round ? ' stroke-linecap="butt" stroke-linejoin="round"' : ' stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"'; }
-  function lineCasing(t, d) { return t.casing ? '<path d="' + d + '" fill="none" stroke="' + t.casing + '" stroke-width="' + n2(+t.width + 0.5) + '"' + cap() + "/>" : ""; }
+  function lineCasing(t, d) { return t.casing ? '<path d="' + d + '" fill="none" stroke="' + t.casing + '" stroke-width="' + n2(+t.width + 2 * cwOf(t)) + '"' + cap() + "/>" : ""; }
+  function cwOf(t) { return t.cw == null ? 0.25 : +t.cw; }   // šířka lemu na každé straně čáry (mm)
   function lineMain(t, d) { return '<path d="' + d + '" fill="none" stroke="' + t.color + '" stroke-width="' + t.width + '"' + (t.dash ? (S.round ? ' stroke-linejoin="round"' : ' stroke-linejoin="miter" stroke-miterlimit="3"') + ' stroke-dasharray="' + t.dash + '"' : cap()) + "/>"; }
-  function areaSym(t, d) { return '<path d="' + d + '" fill="' + t.fill + '" stroke="' + t.stroke + '" stroke-width="0.3" stroke-linejoin="' + (S.round ? "round" : "miter") + '"/>'; }
+  function areaSym(t, d) { return '<path d="' + d + '" fill="' + t.fill + '" stroke="' + t.stroke + '" stroke-width="' + (t.sw == null ? 0.3 : t.sw) + '" stroke-linejoin="' + (S.round ? "round" : "miter") + '"/>'; }
 
   /* ---------------------------------------------------------------- stránka A4 jako SVG */
   function vis(f) { return !f.hid && !(f.t && S.hideT && S.hideT[f.t]); }
@@ -479,6 +482,19 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     o.push("</g>");
     return o.join("");
   }
+  // popisek bodové značky: strana f.side = r (vpravo), l, t (nahoře), b (dole)
+  function plabel(q, t, f, lab) {
+    var fs = f.fs || 2.4, g = t.size / 2 + 0.8, sd = f.side || "r", at = ' fill="#1a1a1a"';
+    if (sd === "l") return mtext(q[0] - g, q[1], lab, fs, "end", "c", at);
+    if (sd === "t") return mtext(q[0], q[1] - g, lab, fs, "middle", "b", at);
+    if (sd === "b") return mtext(q[0], q[1] + g, lab, fs, "middle", "t", at);
+    return mtext(q[0] + g, q[1], lab, fs, "start", "c", at);
+  }
+  // víceřádkový text: valign c = na střed, t = pod bod, b = nad bod
+  function mtext(x, y, txt, fs, anchor, valign, extra) {
+    var L = String(txt).split(/\r?\n/), lh = fs * 1.2, y0 = valign === "t" ? y + fs * 0.5 : valign === "b" ? y - (L.length - 1) * lh - fs * 0.5 : y - (L.length - 1) * lh / 2;
+    return '<text font-size="' + n2(fs) + '" text-anchor="' + anchor + '"' + (extra || "") + ">" + L.map(function (l, i) { return '<tspan x="' + n2(x) + '" y="' + n2(y0 + i * lh) + '" dy="0.35em">' + (esc(l) || " ") + "</tspan>"; }).join("") + "</text>";
+  }
   /* exp = true: celé SVG k exportu; jinak jen obsah nad podkladem (pro editor) */
   function build(exp) {
     var PV = exp || preview;   // náhled = přesně to, co se stáhne
@@ -492,12 +508,15 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       var f = items[ii], t = typeOf(f);
       if (f.k === "text") {
         var qt = m2mm(f.pts[0]);
-        o.push('<g data-id="' + f.id + '"><text x="' + n2(qt[0]) + '" y="' + n2(qt[1]) + '" dy="0.35em" text-anchor="middle" font-size="' + (f.fs || 3) + '" fill="' + (f.color || "#1a1a1a") + '"' + (f.it ? ' font-style="italic"' : "") + (f.rot ? ' transform="rotate(' + f.rot + " " + n2(qt[0]) + " " + n2(qt[1]) + ')"' : "") + ">" + esc(f.text || "text") + "</text></g>");
+        o.push('<g data-id="' + f.id + '">' + mtext(qt[0], qt[1], f.text || "text", f.fs || 3, f.al || "middle", "c", ' fill="' + (f.color || "#1a1a1a") + '"' + (f.it ? ' font-style="italic"' : "") + (f.b ? ' font-weight="700"' : "") + (f.rot ? ' transform="rotate(' + f.rot + " " + n2(qt[0]) + " " + n2(qt[1]) + ')"' : "")) + "</g>");
       } else if (t.kind === "area") {
         if (f.pts.length < 3) continue;
         o.push('<g data-id="' + f.id + '">' + areaSym(t, pathD(f.pts, true)) + "</g>");
-        if (f.name) { var cx = 0, cy = 0; f.pts.forEach(function (p) { var q = m2mm(p); cx += q[0]; cy += q[1]; });
-          o.push('<text x="' + n2(cx / f.pts.length) + '" y="' + n2(cy / f.pts.length) + '" dy="0.35em" text-anchor="middle" font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a" pointer-events="none">' + esc(f.name) + "</text>"); }
+        if (f.name) {
+          // poloha popisku v ploše: f.lx, f.ly v % rozměru plochy (50/50 = střed)
+          var qs = f.pts.map(m2mm), x0 = Math.min.apply(null, qs.map(function (q) { return q[0]; })), x1 = Math.max.apply(null, qs.map(function (q) { return q[0]; })), y0 = Math.min.apply(null, qs.map(function (q) { return q[1]; })), y1 = Math.max.apply(null, qs.map(function (q) { return q[1]; }));
+          o.push(mtext(x0 + (x1 - x0) * (f.lx == null ? 50 : f.lx) / 100, y0 + (y1 - y0) * (f.ly == null ? 50 : f.ly) / 100, f.name, f.fs || 2.4, "middle", "c", ' fill="#1a1a1a" pointer-events="none"'));
+        }
       } else if (t.kind === "line") {
         // souvislý úsek čar: nejdřív lemy, pak čáry, pak popisy (křižovatky pak vypadají čistě)
         var run = []; while (ii < items.length && items[ii].k !== "text" && typeOf(items[ii]).kind === "line") { if (items[ii].pts.length > 1) run.push(items[ii]); ii++; } ii--;
@@ -509,12 +528,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
           // poloha názvu podél ulice: f.lpos v % od prvního bodu ulice (výchozí 50 = uprostřed)
           var rev = (a[0] > b[0]) !== !!f.flip, lp = f.lpos == null ? 50 : f.lpos; if (rev) { pts.reverse(); lp = 100 - lp; }
           o.push('<path id="tp-' + f.id + '" d="' + pathL(pts) + '" fill="none" stroke="none"/>');
-          o.push('<text font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a" font-style="italic" pointer-events="none"><textPath href="#tp-' + f.id + '" startOffset="' + n2(lp) + '%" text-anchor="middle" dominant-baseline="central">' + esc(f.name) + "</textPath></text>");
+          o.push('<text font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a" font-style="italic" pointer-events="none"><textPath href="#tp-' + f.id + '" startOffset="' + n2(lp) + '%" text-anchor="middle" dominant-baseline="central">' + esc(String(f.name).replace(/\s*\n\s*/g, " ")) + "</textPath></text>");
         });
       } else {
         var q = m2mm(f.pts[0]), lab = t.height ? (f.val || "") : (f.name || "");
         o.push('<g data-id="' + f.id + '">' + (PV ? "" : '<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(Math.max(t.size * 0.7, hitMm() / 2)) + '" fill="rgba(0,0,0,0)"/>') + pointSym(t, q[0], q[1]) +
-          (lab ? '<text x="' + n2(q[0] + t.size / 2 + 0.8) + '" y="' + n2(q[1]) + '" dy="0.35em" font-size="' + (f.fs || 2.4) + '" fill="#1a1a1a">' + esc(lab) + "</text>" : "") + "</g>");
+          (lab ? plabel(q, t, f, lab) : "") + "</g>");
       }
     }
     // zeměpisná síť
@@ -553,7 +572,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       var col = Math.floor(i / rows), row = i % rows, x = LX + col * cw, y = LY + 10 + row * rh, d, tt = t;
       if (t.kind === "point") o.push(pointSym(t, x + 5, y, Math.min(t.size, rh * 0.85)));
       else if (t.kind === "line") {
-        if (+t.width + (t.casing ? 0.5 : 0) > rh * 0.7) { tt = JSON.parse(JSON.stringify(t)); tt.width = n2(Math.max(0.3, rh * 0.7 - (t.casing ? 0.5 : 0))); }
+        var cx2 = t.casing ? 2 * cwOf(t) : 0;
+        if (+t.width + cx2 > rh * 0.7) { tt = JSON.parse(JSON.stringify(t)); tt.width = n2(Math.max(0.3, rh * 0.7 - cx2)); }
         d = "M" + (x + 0.8) + "," + n2(y) + "H" + n2(x + 0.8 + sw); o.push(lineCasing(tt, d) + lineMain(tt, d));
       }
       else { var ah = Math.min(4, rh * 0.75); o.push(areaSym(t, "M" + (x + 1) + "," + n2(y - ah / 2) + "h" + n2(sw - 0.4) + "v" + n2(ah) + "h" + n2(-(sw - 0.4)) + "z")); }
@@ -906,10 +926,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     } else if (t.kind === "line") {
       h += field("Barva", '<input type="color" data-k="color" value="' + t.color + '">') + field("Šířka (mm)", '<input type="number" data-k="width" min="0.2" max="5" step="0.1" value="' + t.width + '">');
       h += field("Styl", '<select data-k="dash">' + [["", "plná"], ["2 1", "čárkovaná"], ["0.5 0.8", "tečkovaná"], ["3 1 0.6 1", "čerchovaná"], ["3 3", "střídavá (železnice)"], ["1.6 1", "krátké čárky"]].map(function (o) { return '<option value="' + o[0] + '"' + (t.dash === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
-      h += '<label class="ck"><input type="checkbox" data-k="casing-on"' + (t.casing ? " checked" : "") + "> lem (obrys) čáry</label>" + field("Barva lemu", '<input type="color" data-k="casing" value="' + (t.casing || "#555555") + '"' + (t.casing ? "" : " disabled") + ">");
+      h += '<label class="ck"><input type="checkbox" data-k="casing-on"' + (t.casing ? " checked" : "") + "> lem (obrys) čáry</label>" + field("Barva lemu", '<input type="color" data-k="casing" value="' + (t.casing || "#555555") + '"' + (t.casing ? "" : " disabled") + ">") +
+        field("Šířka lemu na každé straně (mm)", '<input type="number" data-k="cw" min="0.05" max="3" step="0.05" value="' + cwOf(t) + '">');
       h += '<label class="ck"><input type="checkbox" data-k="street"' + (t.street ? " checked" : "") + "> je to ulice (musí mít popsaný název)</label>";
     } else {
-      h += field("Výplň", '<input type="color" data-k="fill" value="' + t.fill + '">') + field("Obrys", '<input type="color" data-k="stroke" value="' + t.stroke + '">');
+      h += field("Výplň", '<input type="color" data-k="fill" value="' + t.fill + '">') + field("Obrys", '<input type="color" data-k="stroke" value="' + t.stroke + '">') +
+        field("Šířka obrysu (mm)", '<input type="number" data-k="sw" min="0" max="3" step="0.05" value="' + (t.sw == null ? 0.3 : t.sw) + '">');
     }
     var used = S.feats.some(function (f) { return f.t === id; });
     h += '<div class="row"><button type="button" class="btn" data-a="close">Hotovo</button>' + (used ? '<span class="note">Značka je použitá v mapě, smazat nejde.</span>' : '<button type="button" class="btn danger" data-a="del">Smazat značku</button>') + "</div></div>";
@@ -934,13 +956,17 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (!f) { box.innerHTML = '<p class="note">Vyber značku vlevo a kresli do mapy, nebo klikni na nakreslený prvek a uprav ho.</p>'; return; }
     var t = typeOf(f), h = "<h3>Vybraný prvek</h3>";
     if (f.k === "text") {
-      h += field("Text", '<input id="p-text" data-p="text" value="' + esc(f.text) + '">') + field("Velikost (mm)", '<input type="number" data-p="fs" min="1.5" max="12" step="0.1" value="' + (f.fs || 3) + '">') +
+      h += field("Text (Enter = nový řádek)", '<textarea id="p-text" data-p="text" rows="3">' + esc(f.text) + "</textarea>") +
+        field("Zarovnání řádků", '<select data-p="al">' + [["middle", "na střed"], ["start", "vlevo"], ["end", "vpravo"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.al || "middle") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>") +
+        '<label class="ck"><input type="checkbox" data-p="b"' + (f.b ? " checked" : "") + "> tučně</label>" + field("Velikost (mm)", '<input type="number" data-p="fs" min="1.5" max="12" step="0.1" value="' + (f.fs || 3) + '">') +
         field("Otočení (°)", '<input type="range" data-p="rot" min="-90" max="90" step="1" value="' + (f.rot || 0) + '">') + field("Barva", '<input type="color" data-p="color" value="' + (f.color || "#1a1a1a") + '">') +
         '<label class="ck"><input type="checkbox" data-p="it"' + (f.it ? " checked" : "") + "> kurzíva</label>";
     } else {
       h += field("Značka", '<select data-p="t">' + S.types.filter(function (x) { return x.kind === t.kind; }).map(function (x) { return '<option value="' + x.id + '"' + (x.id === f.t ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("") + "</select>");
       if (t.height) h += field("Nadmořská výška (m)", '<input id="p-val" data-p="val" inputmode="numeric" value="' + esc(f.val || "") + '">');
-      else h += field(t.street ? "Název ulice (napíše se podél čáry)" : t.kind === "line" ? "Popisek podél čáry (nepovinný)" : t.kind === "area" ? "Popisek do plochy (nepovinný)" : "Popisek vedle značky (nepovinný)", '<input id="p-name" data-p="name" value="' + esc(f.name || "") + '">');
+      else h += field(t.street ? "Název ulice (napíše se podél čáry)" : t.kind === "line" ? "Popisek podél čáry (nepovinný)" : t.kind === "area" ? "Popisek do plochy (nepovinný, Enter = nový řádek)" : "Popisek vedle značky (nepovinný, Enter = nový řádek)", t.kind === "line" ? '<input id="p-name" data-p="name" value="' + esc(f.name || "") + '">' : '<textarea id="p-name" data-p="name" rows="2">' + esc(f.name || "") + "</textarea>");
+      if (t.kind === "area") h += '<div class="two">' + field("Popisek vodorovně", '<input type="range" data-p="lx" min="0" max="100" step="1" value="' + (f.lx == null ? 50 : f.lx) + '">') + field("Popisek svisle", '<input type="range" data-p="ly" min="0" max="100" step="1" value="' + (f.ly == null ? 50 : f.ly) + '">') + "</div>";
+      if (t.kind === "point") h += field("Popisek u značky", '<select data-p="side">' + [["r", "vpravo"], ["l", "vlevo"], ["t", "nahoře"], ["b", "dole"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.side || "r") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
       h += field("Velikost písma (mm)", '<input type="number" data-p="fs" min="1.5" max="8" step="0.1" value="' + (f.fs || 2.4) + '">');
       if (t.kind === "line") h += field("Poloha názvu podél ulice (od začátku ke konci)", '<input type="range" data-p="lpos" min="3" max="97" step="1" value="' + (f.lpos == null ? 50 : f.lpos) + '">') +
         '<label class="ck"><input type="checkbox" data-p="flip"' + (f.flip ? " checked" : "") + "> otočit popisek</label>";
