@@ -63,6 +63,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .seg2 .btn{border-radius:0;margin-left:-1px} .seg2 .btn:first-child{border-radius:7px 0 0 7px} .seg2 .btn:last-child{border-radius:0 7px 7px 0}
 .seg2 .btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .zrow{display:grid;grid-template-columns:1fr 1fr;gap:4px} .zrow .btn{padding:6px 6px;font-size:12.5px}
+.za{display:inline-flex;gap:0;margin-left:2px} .za .eye{width:24px;height:26px;font-size:13px} .fi .eye[data-zf]{width:24px;font-size:13px;color:var(--muted)}
 .ticon{display:inline-block;width:30px;text-align:center;font:700 13px system-ui;color:var(--muted)}
 .fg{border:1px solid var(--line);border-radius:8px;margin:8px 0;overflow:hidden}
 .fg.off .fh{opacity:.55}
@@ -237,6 +238,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Napojování ulic:</b> bod se sám přichytí k bodu nebo kamkoli na úsek jiné čáry (napojení do T). Když novou ulici začneš nebo skončíš na konci ulice stejné značky, spojí se s ní do jedné souvislé ulice (s jedním názvem a plynulými zatáčkami).</li>
     <li><b>Rohy:</b> hranaté = cesta se v bodě ostře zlomí; kulaté = cesta se v každém ohybu plynule stočí obloukem (poloměr zatáčky nastavíš v záložce Mapa). Klávesa <kbd>C</kbd>. Konce čar jsou vždy přesně v bodě, kam jsi je položil.</li>
     <li><b>Pořadí:</b> plochy (park, areál, voda…) se samy dávají úplně dozadu, budovy nad ně, pak čáry a nahoře body. Vybraný prvek posuneš dopředu nebo dozadu (co leží nad čím) tlačítky v panelu vlevo nebo v záložce Prvky → Podle pořadí.</li>
+    <li><b>Vrstvy:</b> v záložce Prvky → Podle značek jsou kategorie seřazené odshora (co leží navrchu). Šipky ⤒ ↑ ↓ ⤓ u kategorie posunou všechny její prvky najednou (třeba všechny budovy nad ulice), malé šipky ↑ ↓ u prvku posunou jen ten jeden. Podle pořadí ukáže všechny prvky v jednom seznamu.</li>
     <li><b>Prvky</b> (záložka): seznam všeho nakresleného. 👁 skryje nebo zobrazí celou značku (třeba všechny budovy) nebo jeden prvek. Skryté prvky nebudou ani ve stažené mapě a legendě.</li>
     <li><b>👁 Náhled:</b> ukáže mapu přesně tak, jak se stáhne (bez pomůcek), a otevře záložku Prvky, kde můžeš zapnout jen některé části mapy a prvky. Žlutý pruh nad mapou vždy vypíše, co se do stažené mapy nedostane.</li>
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
@@ -838,6 +840,26 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   function addF(f) { S.oc = (S.oc || 1) + 1; f.o = kb(f) + S.oc; S.feats.push(f); }
   // pořadí: dopředu/dozadu (prohození s vedlejším), úplně dopředu/dozadu
+  function catKey(f) { return f.k === "text" ? "_text" : f.t; }
+  // celou kategorii (všechny prvky jedné značky) posune nad/pod sousední kategorii, vnitřní pořadí zůstane
+  function moveCat(key, how) {
+    var G = S.feats.filter(function (f) { return catKey(f) === key; }).sort(function (a, b) { return a.o - b.o; }), R = S.feats.filter(function (f) { return catKey(f) !== key; });
+    if (!G.length || !R.length) return;
+    var gmax = G[G.length - 1].o, gmin = G[0].o, lo = null, hi = null;
+    function os(k) { return S.feats.filter(function (f) { return catKey(f) === k; }).map(function (f) { return f.o; }); }
+    if (how === "top") lo = Math.max.apply(null, R.map(function (f) { return f.o; }));
+    else if (how === "bottom") hi = Math.min.apply(null, R.map(function (f) { return f.o; }));
+    else if (how === "up") {
+      var A = R.filter(function (f) { return f.o > gmax; }).sort(function (a, b) { return a.o - b.o; }); if (!A.length) return;
+      lo = Math.max.apply(null, os(catKey(A[0]))); var nx = R.filter(function (f) { return f.o > lo; }).map(function (f) { return f.o; }); hi = nx.length ? Math.min.apply(null, nx) : null;
+    } else {
+      var B = R.filter(function (f) { return f.o < gmin; }).sort(function (a, b) { return b.o - a.o; }); if (!B.length) return;
+      hi = Math.min.apply(null, os(catKey(B[0]))); var pv = R.filter(function (f) { return f.o < hi; }).map(function (f) { return f.o; }); lo = pv.length ? Math.max.apply(null, pv) : null;
+    }
+    var n = G.length; if (hi == null) hi = lo + n + 1; if (lo == null) lo = hi - n - 1;
+    var st = (hi - lo) / (n + 1); G.forEach(function (f, i) { f.o = lo + st * (i + 1); });
+    commit(); render();
+  }
   function moveZ(id, how) {
     var L = S.feats.slice().sort(function (a, b) { return (a.o || 0) - (b.o || 0); }), i = -1;
     for (var k = 0; k < L.length; k++) if (L[k].id === id) i = k;
@@ -1090,28 +1112,27 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       });
       box.innerHTML = ho + "</div>"; return;
     }
-    var groups = [], texts = S.feats.filter(function (f) { return f.k === "text"; }), h = "";
-    S.types.forEach(function (t) { var fs = S.feats.filter(function (f) { return f.t === t.id; }); if (fs.length) groups.push([t, fs]); });
-    groups.forEach(function (g) {
-      var t = g[0], off = !!S.hideT[t.id];
-      h += '<div class="fg' + (off ? " off" : "") + '"><div class="fh"><button type="button" class="eye" data-ht="' + t.id + '" aria-pressed="' + !off + '" title="' + (off ? "Zobrazit" : "Skrýt") + ' všechny: ' + esc(t.name) + '">' + (off ? "🚫" : "👁") + "</button>" + icon(t) + "<b>" + esc(t.name) + "</b><small>" + g[1].length + "×</small></div>";
+    // kategorie (značky) seřazené podle toho, co leží navrchu; v každé její prvky odshora
+    var byK = {}, h = "";
+    S.feats.forEach(function (f) { var k = catKey(f); (byK[k] = byK[k] || []).push(f); });
+    var groups = Object.keys(byK).map(function (k) { var fs = byK[k].sort(function (a, b) { return (b.o || 0) - (a.o || 0); }); return [k, fs, fs[0].o || 0]; }).sort(function (a, b) { return b[2] - a[2]; });
+    groups.forEach(function (g, gi) {
+      var k = g[0], t = k === "_text" ? null : tById(k), off = t ? !!S.hideT[k] : false;
+      var arrows = '<span class="za"><button type="button" class="eye" data-zc="' + k + '" data-zh="top" title="Celou kategorii úplně dopředu"' + (gi === 0 ? " disabled" : "") + '>⤒</button><button type="button" class="eye" data-zc="' + k + '" data-zh="up" title="Celou kategorii dopředu"' + (gi === 0 ? " disabled" : "") + '>↑</button><button type="button" class="eye" data-zc="' + k + '" data-zh="down" title="Celou kategorii dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + '>↓</button><button type="button" class="eye" data-zc="' + k + '" data-zh="bottom" title="Celou kategorii úplně dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + ">⤓</button></span>";
+      h += '<div class="fg' + (off ? " off" : "") + '"><div class="fh">' + (t ? '<button type="button" class="eye" data-ht="' + k + '" aria-pressed="' + !off + '" title="' + (off ? "Zobrazit" : "Skrýt") + " všechny: " + esc(t.name) + '">' + (off ? "🚫" : "👁") + "</button>" + icon(t) : '<span class="ticon">T</span>') + "<b>" + (t ? esc(t.name) : "Texty") + "</b><small>" + g[1].length + "×</small>" + arrows + "</div>";
       g[1].forEach(function (f, i) {
-        var o = f.hid || off;
-        h += '<div class="fi' + (o ? " off" : "") + (f.id === sel ? " sel" : "") + '"><button type="button" class="eye" data-hf="' + f.id + '"' + (off ? " disabled" : "") + ' title="' + (f.hid ? "Zobrazit" : "Skrýt") + '">' + (f.hid ? "🚫" : "👁") + '</button><button type="button" class="fsel" data-sf="' + f.id + '"' + (o ? " disabled" : "") + ">" + esc(featLabel(f, t, i)) + "</button></div>";
+        var o = !vis(f);
+        h += '<div class="fi' + (o ? " off" : "") + (f.id === sel ? " sel" : "") + '"><button type="button" class="eye" data-hf="' + f.id + '"' + (off ? " disabled" : "") + ' title="' + (f.hid ? "Zobrazit" : "Skrýt") + '">' + (f.hid ? "🚫" : "👁") + '</button><button type="button" class="fsel" data-sf="' + f.id + '"' + (o ? " disabled" : "") + ">" + esc(featLabel(f, t, g[1].length - 1 - i)) + '</button><button type="button" class="eye" data-zf="' + f.id + '" data-zh="up" title="Tento prvek dopředu">↑</button><button type="button" class="eye" data-zf="' + f.id + '" data-zh="down" title="Tento prvek dozadu">↓</button></div>';
       });
       h += "</div>";
     });
-    if (texts.length) {
-      h += '<div class="fg"><div class="fh"><b>Texty</b><small>' + texts.length + "×</small></div>";
-      texts.forEach(function (f, i) { h += '<div class="fi' + (f.hid ? " off" : "") + (f.id === sel ? " sel" : "") + '"><button type="button" class="eye" data-hf="' + f.id + '">' + (f.hid ? "🚫" : "👁") + '</button><button type="button" class="fsel" data-sf="' + f.id + '"' + (f.hid ? " disabled" : "") + ">" + esc(featLabel(f, null, i)) + "</button></div>"; });
-      h += "</div>";
-    }
     box.innerHTML = h;
   }
   $("#t-feats").addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-lm")) { listMode = b.getAttribute("data-lm"); featList(); return; }
     if (b.hasAttribute("data-zf")) { moveZ(b.getAttribute("data-zf"), b.getAttribute("data-zh")); return; }
+    if (b.hasAttribute("data-zc")) { moveCat(b.getAttribute("data-zc"), b.getAttribute("data-zh")); return; }
     if (b.hasAttribute("data-ht")) { var id = b.getAttribute("data-ht"); if (S.hideT[id]) delete S.hideT[id]; else S.hideT[id] = true; if (sel && !vis(feat(sel))) sel = null; commit(); render(); }
     else if (b.hasAttribute("data-hf")) { var f = feat(b.getAttribute("data-hf")); f.hid = !f.hid; if (f.hid && sel === f.id) sel = null; commit(); render(); }
     else if (b.hasAttribute("data-sf")) { sel = b.getAttribute("data-sf"); if (preview) setPreview(false); setTool("select"); render(); refreshSide(); }
