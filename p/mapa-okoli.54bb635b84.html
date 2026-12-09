@@ -54,8 +54,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #hint{padding:5px 10px;font-size:13px;color:var(--muted);background:#fafbfa;border-bottom:1px solid var(--line);min-height:28px}
 .stagewrap{position:relative;flex:1;min-height:0}
 #stage{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;background:#dfe4e1}
-#stage svg{width:100%;height:100%;display:block}
-#stage svg>g:first-child>rect{filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+#stage svg{width:100%;height:100%;display:block;shape-rendering:geometricPrecision}
+
 #meas{color:#0a5bd8;margin-left:6px}
 .wb{padding:5px 10px;font-size:13px;background:#fff4e5;border-bottom:1px solid #f5c37a;color:#6b4100}
 .wb.pv{background:#e8f1fd;border-bottom-color:#9cc0f0;color:#0a3d8a}
@@ -637,7 +637,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   function render() {
     if (!LB) {
-      svgBox.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" id="page" viewBox="0 0 210 297" font-family="' + FONT + '"><g>' + HEAD + '</g><g id="L-tiles"></g><g id="L-under"></g><g id="L-body"></g><g id="L-ui"></g></svg>';
+      svgBox.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" id="page" viewBox="0 0 210 297" font-family="' + FONT + '"><g><rect x="0.8" y="1" width="210" height="297" fill="rgba(0,0,0,.18)"/>' + HEAD + '</g><g id="L-tiles"></g><g id="L-under"></g><g id="L-body"></g><g id="L-ui"></g></svg>';
       LT = $("#L-tiles"); LU = $("#L-under"); LB = $("#L-body"); LH = $("#L-ui");
     }
     var svg = svgBox.firstChild; svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h);
@@ -729,8 +729,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   function setVB() { var svg = svgBox.firstChild; if (svg) svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); }
   function zoomAt(f, cx, cy) {
     var nw = Math.min(400, Math.max(20, vb.w * f)), s = nw / vb.w;
-    vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h = vb.h * s; setVB(); req();
+    vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h = vb.h * s; setVB();
+    // obsah (velikost popisků a úchytů podle přiblížení) se přestaví až když se přestane přibližovat
+    clearTimeout(zt); zt = setTimeout(req, 140);
   }
+  var zt = 0;
   function fit() {
     var el = svgBox, r = el.clientWidth / Math.max(el.clientHeight, 1), w = 220, h = 307;
     if (w / h < r) w = h * r; else h = w / r;
@@ -794,7 +797,14 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   svgBox.addEventListener("pointerup", up); svgBox.addEventListener("pointercancel", up);
   svgBox.addEventListener("dblclick", function (ev) { ev.preventDefault(); });
-  svgBox.addEventListener("wheel", function (ev) { ev.preventDefault(); var mm = svgPt(ev); zoomAt(ev.deltaY > 0 ? 1.15 : 1 / 1.15, mm[0], mm[1]); }, { passive: false });
+  // kolečko: střed přiblížení spočítaný z uložených rozměrů plochy (bez přepočtu rozložení při každém kroku)
+  var boxR = null; window.addEventListener("resize", function () { boxR = null; });
+  svgBox.addEventListener("wheel", function (ev) {
+    ev.preventDefault(); if (!boxR) boxR = svgBox.getBoundingClientRect();
+    var f = Math.pow(1.0015, Math.max(-300, Math.min(300, ev.deltaMode === 1 ? ev.deltaY * 33 : ev.deltaY)));
+    zoomAt(f, vb.x + (ev.clientX - boxR.left) / boxR.width * vb.w, vb.y + (ev.clientY - boxR.top) / boxR.height * vb.h);
+  }, { passive: false });
+  svgBox.addEventListener("pointerenter", function () { boxR = null; });
   var spaceDown = false;
   document.addEventListener("keydown", function (ev) {
     var inField = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
