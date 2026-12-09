@@ -723,9 +723,13 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (S.show.mgrid && S.show.snap) { var st = sstep(); m = [Math.round(m[0] / st) * st, Math.round(m[1] / st) * st]; }
     return m;
   }
+  // překreslení nejvýš jednou za snímek; posun pohledu mění jen výřez (viewBox), obsah se nestaví znovu
+  var rq = 0;
+  function req() { if (!rq) rq = requestAnimationFrame(function () { rq = 0; render(); }); }
+  function setVB() { var svg = svgBox.firstChild; if (svg) svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); }
   function zoomAt(f, cx, cy) {
     var nw = Math.min(400, Math.max(20, vb.w * f)), s = nw / vb.w;
-    vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h = vb.h * s; render();
+    vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h = vb.h * s; setVB(); req();
   }
   function fit() {
     var el = svgBox, r = el.clientWidth / Math.max(el.clientHeight, 1), w = 220, h = 307;
@@ -777,11 +781,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       vb = JSON.parse(JSON.stringify(act.vb0)); var rect = svgBox.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - rect.left, my = (a[1] + b[1]) / 2 - rect.top;
       var cx = vb.x + mx / rect.width * vb.w, cy = vb.y + my / rect.height * vb.h; zoomAt(act.d / d, cx, cy); return;
     }
-    if (act && act.pan) { var el = svgBox, s = act.vb0.w / el.clientWidth; vb.x = act.vb0.x - (ev.clientX - act.sx) * s; vb.y = act.vb0.y - (ev.clientY - act.sy) * s; render(); return; }
+    if (act && act.pan) { var el = svgBox, s = act.vb0.w / el.clientWidth; vb.x = act.vb0.x - (ev.clientX - act.sx) * s; vb.y = act.vb0.y - (ev.clientY - act.sy) * s; setVB(); return; }
     var mm = svgPt(ev);
-    if (act && act.vert != null) { var f = feat(act.id); f.pts[act.vert] = snap(mm, act.id); act.moved = true; render(); return; }
-    if (act && act.move) { var f2 = feat(act.id), k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; f2.pts = act.orig.map(function (p) { return [p[0] + dx, p[1] + dy]; }); act.moved = true; render(); return; }
-    if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); render(); }
+    if (act && act.vert != null) { var f = feat(act.id); f.pts[act.vert] = snap(mm, act.id); act.moved = true; req(); return; }
+    if (act && act.move) { var f2 = feat(act.id), k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; f2.pts = act.orig.map(function (p) { return [p[0] + dx, p[1] + dy]; }); act.moved = true; req(); return; }
+    if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); req(); }
   });
   function up(ev) {
     delete ptrs[ev.pointerId];
@@ -1150,7 +1154,13 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     else if (b.getAttribute("data-a") === "showall") { S.hideT = {}; S.feats.forEach(function (f) { delete f.hid; }); commit(); render(); }
     else if (b.getAttribute("data-a") === "hideall") { S.types.forEach(function (t) { S.hideT[t.id] = true; }); S.feats.forEach(function (f) { if (f.k === "text") f.hid = true; }); sel = null; commit(); render(); }
   });
-  function refreshSide() { palette(); props(); check(); exportList(); featList(); }
+  function shown(id) { var e = document.getElementById(id); return e && !e.hidden; }
+  function refreshSide() {
+    if (shown("t-draw")) { palette(); props(); }
+    if (shown("t-feats")) featList();
+    if (shown("t-check")) check();
+    if (shown("t-exp")) exportList();
+  }
 
   /* ---------------------------------------------------------------- export */
   function toCanvas(dpi) {
@@ -1214,6 +1224,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     b.addEventListener("click", function () {
       $$(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
       $$(".tp").forEach(function (p) { p.hidden = p.id !== b.getAttribute("data-tab"); });
+      if (b.getAttribute("data-tab") === "t-draw") { palette(); props(); }
       if (b.getAttribute("data-tab") === "t-check") check();
       if (b.getAttribute("data-tab") === "t-exp") exportList();
       if (b.getAttribute("data-tab") === "t-feats") featList();
