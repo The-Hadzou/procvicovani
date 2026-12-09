@@ -223,6 +223,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Mapa → Souřadnice školy:</b> vlož je z mapy.cz (pravé tlačítko na školu). Z nich se spočítá rovnoběžka a poledník se stupni v rámu.</li>
     <li><b>Kreslení:</b> vyber značku vlevo a kresli. Školu dej doprostřed mapového pole; okruh 400 m si můžeš ověřit nástrojem 📏 Měřit.</li>
     <li>Ulicím napiš název (klikni na ulici → Název ulice). Posuvníkem „Poloha názvu podél ulice“ ho posuneš kamkoli po délce ulice. „Kolikrát napsat název“ ho na dlouhé ulici zopakuje rovnoměrně po celé délce.</li>
+    <li><b>Jednosměrka:</b> klikni na ulici → Jednosměrná: „ve směru kreslení“ nebo „opačně“. Na ulici se nakreslí šipky směru jízdy (vynechají název) a do legendy se samo přidá „jednosměrná ulice“.</li>
     <li>Texty a popisky ploch a bodových značek můžou mít víc řádků (Enter v políčku). Popisek v ploše posuneš posuvníky vodorovně/svisle, u bodové značky zvolíš stranu (vpravo, vlevo, nahoře, dole).</li>
     <li><b>Mapa → Název a tiráž:</b> název bez slova „mapa“, s tím co, kde a kdy; tiráž = autor, místo, rok.</li>
     <li><b>Kontrola:</b> projde zadání a ukáže, co chybí.</li>
@@ -494,6 +495,31 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (sd === "b") return mtext(q[0], q[1] + g, lab, fs, "middle", "t", at);
     return mtext(q[0] + g, q[1], lab, fs, "start", "c", at);
   }
+  // šipky jednosměrky: f.oneway = 1 (ve směru kreslení) / -1 (opačně); rovnoměrně po délce, mimo místa s názvem
+  function arrowSym(x, y, ang, a, col) {
+    var c = Math.cos(ang), s2 = Math.sin(ang), h = a / 2, w = a * 0.42;
+    var P = [[h, 0], [-h, w], [-h * 0.45, 0], [-h, -w]].map(function (p) { return n2(x + p[0] * c - p[1] * s2) + "," + n2(y + p[0] * s2 + p[1] * c); });
+    return '<polygon points="' + P.join(" ") + '" fill="' + col + '"/>';
+  }
+  function onewayArrows(f, t) {
+    var q = f.pts.map(m2mm), L = [0];
+    for (var i = 1; i < q.length; i++) L.push(L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]));
+    var tot = L[L.length - 1]; if (tot < 3) return "";
+    var a = Math.max(1.4, Math.min(3, +t.width * 0.85)), col = light(t.color) ? "#333333" : "#ffffff", gap = 22, n = Math.max(1, Math.round(tot / gap)), o = [];
+    // kde je název ulice, šipku nedávat
+    var lab = [];
+    if (f.name) { var nr = Math.max(1, Math.round(f.lrep || 1)); if (nr === 1) lab.push((f.lpos == null ? 50 : f.lpos) / 100 * tot); else for (var r = 0; r < nr; r++) lab.push((r + 0.5) / nr * tot); }
+    var half = f.name ? String(f.name).length * (f.fs || 2.4) * 0.3 + 2 : 0;
+    for (var k = 0; k < n; k++) {
+      var d = (k + 0.5) / n * tot;
+      if (lab.some(function (l) { return Math.abs(l - d) < half; })) { var alt = [d - half - 2, d + half + 2].filter(function (z) { return z > 2 && z < tot - 2 && !lab.some(function (l) { return Math.abs(l - z) < half; }); }); if (!alt.length) continue; d = alt[0]; }
+      var j = 1; while (j < L.length - 1 && L[j] < d) j++;
+      var u = (d - L[j - 1]) / Math.max(1e-9, L[j] - L[j - 1]), x = q[j - 1][0] + (q[j][0] - q[j - 1][0]) * u, y = q[j - 1][1] + (q[j][1] - q[j - 1][1]) * u;
+      var ang = Math.atan2(q[j][1] - q[j - 1][1], q[j][0] - q[j - 1][0]) + (f.oneway < 0 ? Math.PI : 0);
+      o.push(arrowSym(x, y, ang, a, col));
+    }
+    return '<g pointer-events="none">' + o.join("") + "</g>";
+  }
   // víceřádkový text: valign c = na střed, t = pod bod, b = nad bod
   function mtext(x, y, txt, fs, anchor, valign, extra) {
     var L = String(txt).split(/\r?\n/), lh = fs * 1.2, y0 = valign === "t" ? y + fs * 0.5 : valign === "b" ? y - (L.length - 1) * lh - fs * 0.5 : y - (L.length - 1) * lh / 2;
@@ -526,6 +552,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         var run = []; while (ii < items.length && items[ii].k !== "text" && typeOf(items[ii]).kind === "line") { if (items[ii].pts.length > 1) run.push(items[ii]); ii++; } ii--;
         run.forEach(function (f) { o.push(lineCasing(typeOf(f), pathL(f.pts))); });
         run.forEach(function (f) { var t = typeOf(f), d = pathL(f.pts); o.push('<g data-id="' + f.id + '">' + lineMain(t, d) + hit(d, t) + "</g>"); });
+        run.forEach(function (f) { if (f.oneway) o.push(onewayArrows(f, typeOf(f))); });
         run.forEach(function (f) {
           if (!f.name) return;
           var pts = f.pts.slice(), a = m2mm(pts[0]), b = m2mm(pts[pts.length - 1]);
@@ -573,6 +600,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     // legenda
     // značky s t.nolg jsou v mapě, ale ne v legendě (jen pro vzhled)
     var U = S.show.legend ? usedTypes().filter(function (t) { return !t.nolg; }) : [], LY = 222, LX = 10;
+    var ow = S.feats.filter(function (f) { return f.oneway && vis(f) && typeOf(f) && f.pts.length > 1; });
+    if (S.show.legend && ow.length && !S.onewayNoLg) U = U.concat([{ kind: "oneway", name: "jednosměrná ulice (směr jízdy)", base: typeOf(ow[0]) }]);
     if (S.show.legend) o.push('<text x="' + LX + '" y="' + (LY + 4) + '" font-size="4" font-weight="700" fill="#1a1a1a">Legenda</text>');
     if (S.show.legend && !U.length && !PV) o.push('<text x="' + LX + '" y="' + (LY + 10) + '" font-size="2.6" fill="#999">Legenda se doplní sama podle značek, které použiješ v mapě.</text>');
     // stejné velikosti jako v mapě; zmenšuje se jen při velmi plné legendě (přes 27 značek)
@@ -585,6 +614,9 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         var cx2 = t.casing ? 2 * cwOf(t) : 0;
         if (+t.width + cx2 > rh * 0.7) { tt = JSON.parse(JSON.stringify(t)); tt.width = n2(Math.max(0.3, rh * 0.7 - cx2)); }
         d = "M" + (x + 0.8) + "," + n2(y) + "H" + n2(x + 0.8 + sw); o.push(lineCasing(tt, d) + lineMain(tt, d));
+      }
+      else if (t.kind === "oneway") {
+        var bt = t.base; d = "M" + (x + 0.8) + "," + n2(y) + "H" + n2(x + 0.8 + sw); o.push(lineCasing(bt, d) + lineMain(bt, d) + arrowSym(x + 0.8 + sw / 2, y, 0, Math.max(1.4, Math.min(3, +bt.width * 0.85)), light(bt.color) ? "#333333" : "#ffffff"));
       }
       else { var ah = Math.min(4, rh * 0.75); o.push(areaSym(t, "M" + (x + 1) + "," + n2(y - ah / 2) + "h" + n2(sw - 0.4) + "v" + n2(ah) + "h" + n2(-(sw - 0.4)) + "z")); }
       var maxc = Math.floor((cw - sw - 4) / (lfs * 0.5)), nm = t.name.length > maxc ? t.name.slice(0, Math.max(3, maxc - 1)).trim() + "…" : t.name;
@@ -1013,6 +1045,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (t.kind === "area") h += '<div class="two">' + field("Popisek vodorovně", '<input type="range" data-p="lx" min="0" max="100" step="1" value="' + (f.lx == null ? 50 : f.lx) + '">') + field("Popisek svisle", '<input type="range" data-p="ly" min="0" max="100" step="1" value="' + (f.ly == null ? 50 : f.ly) + '">') + "</div>";
       if (t.kind === "point") h += field("Popisek u značky", '<select data-p="side">' + [["r", "vpravo"], ["l", "vlevo"], ["t", "nahoře"], ["b", "dole"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.side || "r") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
       h += field("Velikost písma (mm)", '<input type="number" data-p="fs" min="1.5" max="8" step="0.1" value="' + (f.fs || 2.4) + '">');
+      if (t.kind === "line") h += field("Jednosměrná", '<select data-p="oneway">' + [["0", "ne"], ["1", "ano, ve směru kreslení"], ["-1", "ano, opačně"]].map(function (o) { return '<option value="' + o[0] + '"' + (String(f.oneway || 0) === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
       if (t.kind === "line") h += field("Kolikrát napsat název na ulici", '<input type="number" data-p="lrep" min="1" max="20" step="1" value="' + (f.lrep || 1) + '">') + field("Poloha názvu podél ulice (od začátku ke konci, jen když je napsaný jednou)", '<input type="range" data-p="lpos" min="3" max="97" step="1" value="' + (f.lpos == null ? 50 : f.lpos) + '">') +
         '<label class="ck"><input type="checkbox" data-p="flip"' + (f.flip ? " checked" : "") + "> otočit popisek</label>";
       if (t.kind === "line") h += '<p class="meas">Délka: <b>' + fmtM(plen(f.pts, false)) + "</b></p>";
@@ -1025,7 +1058,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   $("#props").addEventListener("input", function (ev) {
     var el = ev.target, k = el.getAttribute("data-p"), f = sel && feat(sel); if (!k || !f) return;
-    f[k] = el.type === "checkbox" ? el.checked : el.type === "number" || el.type === "range" ? +el.value : el.value; render();
+    f[k] = el.type === "checkbox" ? el.checked : el.type === "number" || el.type === "range" || k === "oneway" ? +el.value : el.value; render();
   });
   $("#props").addEventListener("change", function (ev) { if (ev.target.getAttribute("data-p") === "t") { render(); palette(); } commit(); });
   $("#props").addEventListener("click", function (ev) {
