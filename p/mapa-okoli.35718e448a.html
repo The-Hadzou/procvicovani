@@ -63,6 +63,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .seg2 .btn{border-radius:0;margin-left:-1px} .seg2 .btn:first-child{border-radius:7px 0 0 7px} .seg2 .btn:last-child{border-radius:0 7px 7px 0}
 .seg2 .btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .zrow{display:grid;grid-template-columns:1fr 1fr;gap:4px} .zrow .btn{padding:6px 6px;font-size:12.5px}
+.eye.lg{font:700 13px system-ui;color:var(--ac);border:1px solid #cfe3d5;width:24px;height:24px} .eye.lg.no{color:#b42318;border-color:#f1b5ae;background:#fdecea}
 .za{display:inline-flex;gap:0;margin-left:2px} .za .eye{width:24px;height:26px;font-size:13px} .fi .eye[data-zf]{width:24px;font-size:13px;color:var(--muted)}
 .ticon{display:inline-block;width:30px;text-align:center;font:700 13px system-ui;color:var(--muted)}
 .fg{border:1px solid var(--line);border-radius:8px;margin:8px 0;overflow:hidden}
@@ -239,6 +240,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Rohy:</b> hranaté = cesta se v bodě ostře zlomí; kulaté = cesta se v každém ohybu plynule stočí obloukem (poloměr zatáčky nastavíš v záložce Mapa). Klávesa <kbd>C</kbd>. Konce čar jsou vždy přesně v bodě, kam jsi je položil.</li>
     <li><b>Pořadí:</b> plochy (park, areál, voda…) se samy dávají úplně dozadu, budovy nad ně, pak čáry a nahoře body. Vybraný prvek posuneš dopředu nebo dozadu (co leží nad čím) tlačítky v panelu vlevo nebo v záložce Prvky → Podle pořadí.</li>
     <li><b>Vrstvy:</b> v záložce Prvky → Podle značek jsou kategorie seřazené odshora (co leží navrchu). Šipky ⤒ ↑ ↓ ⤓ u kategorie posunou všechny její prvky najednou (třeba všechny budovy nad ulice), malé šipky ↑ ↓ u prvku posunou jen ten jeden. Podle pořadí ukáže všechny prvky v jednom seznamu.</li>
+    <li><b>Legenda:</b> značku, která je v mapě jen pro vzhled, můžeš z legendy odebrat tlačítkem <b>L</b> u kategorie v záložce Prvky nebo v úpravě značky (✎). Pozor, zadání chce mít v legendě všechno, co je v mapě – Kontrola tě na to upozorní.</li>
     <li><b>Prvky</b> (záložka): seznam všeho nakresleného. 👁 skryje nebo zobrazí celou značku (třeba všechny budovy) nebo jeden prvek. Skryté prvky nebudou ani ve stažené mapě a legendě.</li>
     <li><b>👁 Náhled:</b> ukáže mapu přesně tak, jak se stáhne (bez pomůcek), a otevře záložku Prvky, kde můžeš zapnout jen některé části mapy a prvky. Žlutý pruh nad mapou vždy vypíše, co se do stažené mapy nedostane.</li>
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
@@ -569,7 +571,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (tt) { var fs = Math.min(7, 185 / (tt.length * 0.56)); o.push('<text x="105" y="' + (S.subtitle ? 15 : 18) + '" text-anchor="middle" font-size="' + n2(fs) + '" font-weight="700" fill="' + (S.title ? "#1a1a1a" : "#999") + '">' + esc(tt) + "</text>"); }
     if (S.show.title && S.subtitle) o.push('<text x="105" y="22.5" text-anchor="middle" font-size="' + n2(Math.min(3.8, 185 / (S.subtitle.length * 0.5))) + '" fill="#333">' + esc(S.subtitle) + "</text>");
     // legenda
-    var U = S.show.legend ? usedTypes() : [], LY = 222, LX = 10;
+    // značky s t.nolg jsou v mapě, ale ne v legendě (jen pro vzhled)
+    var U = S.show.legend ? usedTypes().filter(function (t) { return !t.nolg; }) : [], LY = 222, LX = 10;
     if (S.show.legend) o.push('<text x="' + LX + '" y="' + (LY + 4) + '" font-size="4" font-weight="700" fill="#1a1a1a">Legenda</text>');
     if (S.show.legend && !U.length && !PV) o.push('<text x="' + LX + '" y="' + (LY + 10) + '" font-size="2.6" fill="#999">Legenda se doplní sama podle značek, které použiješ v mapě.</text>');
     // stejné velikosti jako v mapě; zmenšuje se jen při velmi plné legendě (přes 27 značek)
@@ -960,13 +963,14 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       h += field("Výplň", '<input type="color" data-k="fill" value="' + t.fill + '">') + field("Obrys", '<input type="color" data-k="stroke" value="' + t.stroke + '">') +
         field("Šířka obrysu (mm)", '<input type="number" data-k="sw" min="0" max="3" step="0.05" value="' + (t.sw == null ? 0.3 : t.sw) + '">');
     }
+    h += '<label class="ck"><input type="checkbox" data-k="nolg"' + (t.nolg ? " checked" : "") + "> nezobrazovat v legendě (jen pro vzhled mapy)</label>";
     var used = S.feats.some(function (f) { return f.t === id; });
     h += '<div class="row"><button type="button" class="btn" data-a="close">Hotovo</button>' + (used ? '<span class="note">Značka je použitá v mapě, smazat nejde.</span>' : '<button type="button" class="btn danger" data-a="del">Smazat značku</button>') + "</div></div>";
     var box = $("#typeEd"); box.innerHTML = h; box.hidden = false; box.scrollIntoView({ block: "nearest" });
     box.oninput = box.onchange = function (ev) {
       var el = ev.target, k = el.getAttribute("data-k"); if (!k) return;
       if (k === "casing-on") { t.casing = el.checked ? $('[data-k="casing"]', box).value : ""; $('[data-k="casing"]', box).disabled = !el.checked; }
-      else if (k === "height" || k === "street") t[k] = el.checked;
+      else if (k === "height" || k === "street" || k === "nolg") t[k] = el.checked;
       else if (k === "casing") { if ($('[data-k="casing-on"]', box).checked) t.casing = el.value; }
       else t[k] = el.type === "number" ? Math.max(+el.min, Math.min(+el.max, +el.value || +el.min)) : el.value;
       $(".prev", box).innerHTML = icon(t); render(); if (ev.type === "change") { commit(); palette(); }
@@ -1059,7 +1063,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   });
   /* kontrola podle zadání */
   function check() {
-    var U = usedTypes(), np = U.filter(function (t) { return t.kind === "point"; }).length, nl = U.filter(function (t) { return t.kind === "line"; }).length, na = U.filter(function (t) { return t.kind === "area"; }).length;
+    var U = usedTypes(), nolg = U.filter(function (t) { return t.nolg; }).map(function (t) { return t.name; }), np = U.filter(function (t) { return t.kind === "point"; }).length, nl = U.filter(function (t) { return t.kind === "line"; }).length, na = U.filter(function (t) { return t.kind === "area"; }).length;
     var g = gridLines(), streets = S.feats.filter(function (f) { var t = typeOf(f); return t && t.street; }), unnamed = streets.filter(function (f) { return !String(f.name || "").trim(); }).length;
     var title = (S.title + " " + S.subtitle).trim(), year = /\b(1[89]|20)\d\d\b/.test(title);
     var tiraz = !!(S.author.trim() && S.place.trim() && String(S.year).trim());
@@ -1078,7 +1082,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       ["Časové vymezení v názvu (rok)", year, 0.5, "Např. „stav 2026“ nebo „(2026)“."],
       ["Věcné vymezení v názvu", null, 0.5, "Co mapa ukazuje (např. služby, doprava, zeleň…). Posuď sám."],
       ["Prostorové vymezení v názvu", null, 0.5, "Kde to je (okolí které školy, město). Posuď sám."],
-      ["Legenda = mapa", U.length > 0, 3, "Legenda se tvoří z použitých značek, takže sedí vždy."],
+      ["Legenda = mapa", U.length > 0 && !nolg.length, 3, nolg.length ? "V legendě chybí: " + nolg.join(", ") + ". Zadání chce, aby v legendě bylo všechno, co je v mapě." : "Legenda se tvoří z použitých značek, takže sedí vždy."],
       ["Číselné měřítko", S.show.num, 2, ""],
       ["Grafické měřítko", S.show.bar, 2, ""],
       ["Aspoň 3 druhy bodových značek (" + np + ")", np >= 3, 1.5, ""],
@@ -1123,7 +1127,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var groups = Object.keys(byK).map(function (k) { var fs = byK[k].sort(function (a, b) { return (b.o || 0) - (a.o || 0); }); return [k, fs, fs[0].o || 0]; }).sort(function (a, b) { return b[2] - a[2]; });
     groups.forEach(function (g, gi) {
       var k = g[0], t = k === "_text" ? null : tById(k), off = t ? !!S.hideT[k] : false;
-      var arrows = '<span class="za"><button type="button" class="eye" data-zc="' + k + '" data-zh="top" title="Celou kategorii úplně dopředu"' + (gi === 0 ? " disabled" : "") + '>⤒</button><button type="button" class="eye" data-zc="' + k + '" data-zh="up" title="Celou kategorii dopředu"' + (gi === 0 ? " disabled" : "") + '>↑</button><button type="button" class="eye" data-zc="' + k + '" data-zh="down" title="Celou kategorii dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + '>↓</button><button type="button" class="eye" data-zc="' + k + '" data-zh="bottom" title="Celou kategorii úplně dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + ">⤓</button></span>";
+      var lgb = t ? '<button type="button" class="eye lg' + (t.nolg ? " no" : "") + '" data-lg="' + k + '" title="' + (t.nolg ? "Není v legendě – klepnutím přidat" : "Je v legendě – klepnutím odebrat z legendy") + '">' + (t.nolg ? "L̶" : "L") + "</button>" : "";
+      var arrows = lgb + '<span class="za"><button type="button" class="eye" data-zc="' + k + '" data-zh="top" title="Celou kategorii úplně dopředu"' + (gi === 0 ? " disabled" : "") + '>⤒</button><button type="button" class="eye" data-zc="' + k + '" data-zh="up" title="Celou kategorii dopředu"' + (gi === 0 ? " disabled" : "") + '>↑</button><button type="button" class="eye" data-zc="' + k + '" data-zh="down" title="Celou kategorii dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + '>↓</button><button type="button" class="eye" data-zc="' + k + '" data-zh="bottom" title="Celou kategorii úplně dozadu"' + (gi === groups.length - 1 ? " disabled" : "") + ">⤓</button></span>";
       h += '<div class="fg' + (off ? " off" : "") + '"><div class="fh">' + (t ? '<button type="button" class="eye" data-ht="' + k + '" aria-pressed="' + !off + '" title="' + (off ? "Zobrazit" : "Skrýt") + " všechny: " + esc(t.name) + '">' + (off ? "🚫" : "👁") + "</button>" + icon(t) : '<span class="ticon">T</span>') + "<b>" + (t ? esc(t.name) : "Texty") + "</b><small>" + g[1].length + "×</small>" + arrows + "</div>";
       g[1].forEach(function (f, i) {
         var o = !vis(f);
@@ -1137,6 +1142,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var b = ev.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-lm")) { listMode = b.getAttribute("data-lm"); featList(); return; }
     if (b.hasAttribute("data-zf")) { moveZ(b.getAttribute("data-zf"), b.getAttribute("data-zh")); return; }
+    if (b.hasAttribute("data-lg")) { var lt = tById(b.getAttribute("data-lg")); lt.nolg = !lt.nolg; commit(); render(); return; }
     if (b.hasAttribute("data-zc")) { moveCat(b.getAttribute("data-zc"), b.getAttribute("data-zh")); return; }
     if (b.hasAttribute("data-ht")) { var id = b.getAttribute("data-ht"); if (S.hideT[id]) delete S.hideT[id]; else S.hideT[id] = true; if (sel && !vis(feat(sel))) sel = null; commit(); render(); }
     else if (b.hasAttribute("data-hf")) { var f = feat(b.getAttribute("data-hf")); f.hid = !f.hid; if (f.hid && sel === f.id) sel = null; commit(); render(); }
@@ -1248,7 +1254,9 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     yes.push(S.title ? "název „" + esc(S.title) + "“" + (S.subtitle ? " a podnadpis" : "") : null); if (!S.title) warn.push("chybí název");
     yes.push("mapové pole s tvou kresbou (" + fc + " prvků" + (tc ? ", " + tc + " textů" : "") + ")"); if (!fc) warn.push("mapové pole je prázdné");
     if (S.show.grid && S.center && (g.lat.length || g.lon.length)) yes.push("rám s rovnoběžkou a poledníkem a stupni"); else { yes.push("rám mapy"); warn.push(S.center ? "rovnoběžky a poledníky jsou vypnuté" : "bez souřadnic školy nebude rovnoběžka ani poledník"); }
-    if (U.length) yes.push("legenda (" + U.length + " značek)"); else warn.push("legenda je prázdná (nic není nakreslené)");
+    var NL = U.filter(function (t) { return t.nolg; });
+    if (U.length - NL.length) yes.push("legenda (" + (U.length - NL.length) + " značek)"); else warn.push("legenda je prázdná");
+    if (NL.length) { no.push("v legendě: " + esc(NL.map(function (t) { return t.name; }).join(", ")) + " (v mapě budou)"); warn.push("v legendě nejsou všechny značky z mapy – zadání to vyžaduje (3 b.)"); }
     if (S.show.num) yes.push("číselné měřítko " + fmtScale(S.scale)); else warn.push("číselné měřítko je vypnuté");
     if (S.show.bar) yes.push("grafické měřítko"); else warn.push("grafické měřítko je vypnuté");
     if (S.show.north) yes.push("severka");
