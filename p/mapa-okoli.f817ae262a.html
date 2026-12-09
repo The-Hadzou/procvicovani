@@ -223,7 +223,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Mapa → Souřadnice školy:</b> vlož je z mapy.cz (pravé tlačítko na školu). Z nich se spočítá rovnoběžka a poledník se stupni v rámu.</li>
     <li><b>Kreslení:</b> vyber značku vlevo a kresli. Školu dej doprostřed mapového pole; okruh 400 m si můžeš ověřit nástrojem 📏 Měřit.</li>
     <li>Ulicím napiš název (klikni na ulici → Název ulice). Posuvníkem „Poloha názvu podél ulice“ ho posuneš kamkoli po délce ulice. „Kolikrát napsat název“ ho na dlouhé ulici zopakuje rovnoměrně po celé délce.</li>
-    <li><b>Jednosměrka:</b> klikni na ulici → Jednosměrná: „ve směru kreslení“ nebo „opačně“. Na ulici se nakreslí šipky směru jízdy (vynechají název) a do legendy se samo přidá „jednosměrná ulice“.</li>
+    <li><b>Jednosměrka:</b> klikni na ulici → Jednosměrná: „ve směru kreslení“ nebo „opačně“. Na ulici se nakreslí šipky směru jízdy a do legendy se samo přidá „jednosměrná ulice“. „Kolik šipek“: 0 = automaticky (vynechají název), jinak přesný počet; u jedné šipky nastavíš její polohu, u více šipek úsek „od–do“, kde budou.</li>
     <li>Texty a popisky ploch a bodových značek můžou mít víc řádků (Enter v políčku). Popisek v ploše posuneš posuvníky vodorovně/svisle, u bodové značky zvolíš stranu (vpravo, vlevo, nahoře, dole).</li>
     <li><b>Mapa → Název a tiráž:</b> název bez slova „mapa“, s tím co, kde a kdy; tiráž = autor, místo, rok.</li>
     <li><b>Kontrola:</b> projde zadání a ukáže, co chybí.</li>
@@ -505,14 +505,18 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var q = f.pts.map(m2mm), L = [0];
     for (var i = 1; i < q.length; i++) L.push(L[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]));
     var tot = L[L.length - 1]; if (tot < 3) return "";
-    var a = Math.max(1.4, Math.min(3, +t.width * 0.85)), col = light(t.color) ? "#333333" : "#ffffff", gap = 22, n = Math.max(1, Math.round(tot / gap)), o = [];
+    var a = Math.max(1.4, Math.min(3, +t.width * 0.85)), col = light(t.color) ? "#333333" : "#ffffff", gap = 22, o = [];
+    // f.arn = počet šipek (0/nic = automaticky); 1 šipka na f.arp %, víc šipek rovnoměrně mezi f.ara % a f.arb %
+    var auto = !f.arn, n = auto ? Math.max(1, Math.round(tot / gap)) : Math.max(1, Math.min(50, Math.round(f.arn))), D = [];
+    if (!auto && n === 1) D.push((f.arp == null ? 50 : f.arp) / 100 * tot);
+    else { var A0 = auto ? 0 : (f.ara == null ? 0 : f.ara) / 100 * tot, B0 = auto ? tot : (f.arb == null ? 100 : f.arb) / 100 * tot; if (B0 < A0) { var tmp = A0; A0 = B0; B0 = tmp; } for (var k2 = 0; k2 < n; k2++) D.push(A0 + (k2 + 0.5) / n * (B0 - A0)); }
     // kde je název ulice, šipku nedávat
     var lab = [];
     if (f.name) { var nr = Math.max(1, Math.round(f.lrep || 1)); if (nr === 1) lab.push((f.lpos == null ? 50 : f.lpos) / 100 * tot); else for (var r = 0; r < nr; r++) lab.push((r + 0.5) / nr * tot); }
     var half = f.name ? String(f.name).length * (f.fs || 2.4) * 0.3 + 2 : 0;
-    for (var k = 0; k < n; k++) {
-      var d = (k + 0.5) / n * tot;
-      if (lab.some(function (l) { return Math.abs(l - d) < half; })) { var alt = [d - half - 2, d + half + 2].filter(function (z) { return z > 2 && z < tot - 2 && !lab.some(function (l) { return Math.abs(l - z) < half; }); }); if (!alt.length) continue; d = alt[0]; }
+    for (var k = 0; k < D.length; k++) {
+      var d = Math.max(0.5, Math.min(tot - 0.5, D[k]));
+      if (auto && lab.some(function (l) { return Math.abs(l - d) < half; })) { var alt = [d - half - 2, d + half + 2].filter(function (z) { return z > 2 && z < tot - 2 && !lab.some(function (l) { return Math.abs(l - z) < half; }); }); if (!alt.length) continue; d = alt[0]; }
       var j = 1; while (j < L.length - 1 && L[j] < d) j++;
       var u = (d - L[j - 1]) / Math.max(1e-9, L[j] - L[j - 1]), x = q[j - 1][0] + (q[j][0] - q[j - 1][0]) * u, y = q[j - 1][1] + (q[j][1] - q[j - 1][1]) * u;
       var ang = Math.atan2(q[j][1] - q[j - 1][1], q[j][0] - q[j - 1][0]) + (f.oneway < 0 ? Math.PI : 0);
@@ -1046,6 +1050,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (t.kind === "point") h += field("Popisek u značky", '<select data-p="side">' + [["r", "vpravo"], ["l", "vlevo"], ["t", "nahoře"], ["b", "dole"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.side || "r") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
       h += field("Velikost písma (mm)", '<input type="number" data-p="fs" min="1.5" max="8" step="0.1" value="' + (f.fs || 2.4) + '">');
       if (t.kind === "line") h += field("Jednosměrná", '<select data-p="oneway">' + [["0", "ne"], ["1", "ano, ve směru kreslení"], ["-1", "ano, opačně"]].map(function (o) { return '<option value="' + o[0] + '"' + (String(f.oneway || 0) === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
+      if (t.kind === "line" && f.oneway) {
+        h += field("Kolik šipek (0 = automaticky podle délky)", '<input type="number" data-p="arn" min="0" max="50" step="1" value="' + (f.arn || 0) + '">');
+        if (f.arn === 1) h += field("Poloha šipky podél ulice (od začátku ke konci)", '<input type="range" data-p="arp" min="0" max="100" step="1" value="' + (f.arp == null ? 50 : f.arp) + '">');
+        else if (f.arn > 1) h += '<div class="two">' + field("Šipky od (%)", '<input type="range" data-p="ara" min="0" max="100" step="1" value="' + (f.ara == null ? 0 : f.ara) + '">') + field("Šipky do (%)", '<input type="range" data-p="arb" min="0" max="100" step="1" value="' + (f.arb == null ? 100 : f.arb) + '">') + "</div>";
+      }
       if (t.kind === "line") h += field("Kolikrát napsat název na ulici", '<input type="number" data-p="lrep" min="1" max="20" step="1" value="' + (f.lrep || 1) + '">') + field("Poloha názvu podél ulice (od začátku ke konci, jen když je napsaný jednou)", '<input type="range" data-p="lpos" min="3" max="97" step="1" value="' + (f.lpos == null ? 50 : f.lpos) + '">') +
         '<label class="ck"><input type="checkbox" data-p="flip"' + (f.flip ? " checked" : "") + "> otočit popisek</label>";
       if (t.kind === "line") h += '<p class="meas">Délka: <b>' + fmtM(plen(f.pts, false)) + "</b></p>";
