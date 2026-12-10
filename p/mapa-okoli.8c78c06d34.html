@@ -59,6 +59,15 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
 .shapes button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .shapes button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.lgo{display:flex;flex-direction:column;gap:3px;margin:4px 0}
+.lgr{display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:grab;font-size:13px}
+.lgr.over{border-color:var(--ac);box-shadow:0 -2px 0 var(--ac)}
+.lgr.drag{opacity:.45}
+.lgr .lgi{display:flex;align-items:center;min-width:34px}
+.lgr .lgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgr .lgb{display:flex;gap:2px}
+.lgr .lgb button{border:1px solid var(--line);background:#fff;border-radius:5px;padding:1px 6px;cursor:pointer;font-size:13px}
+.lgr .lgb button:disabled{opacity:.3;cursor:default}
 #meas{position:fixed;left:350px;top:130px;z-index:3;color:#0a5bd8;background:rgba(255,255,255,.94);border:1px solid #b9d0f0;border-radius:7px;padding:3px 9px;font-size:13px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.12);contain:layout paint}
 #meas:empty{display:none}
 .wb{padding:5px 10px;font-size:13px;background:#fff4e5;border-bottom:1px solid #f5c37a;color:#6b4100}
@@ -172,6 +181,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       <label class="ck"><input type="checkbox" data-s="show.north"> severka</label>
       <label class="ck"><input type="checkbox" data-s="show.tiraz"> tiráž</label>
     </div>
+    <h3>Pořadí v legendě</h3>
+    <div id="lgOrd"></div>
     <h3>Nakreslené prvky</h3>
     <p class="note">👁 skryje nebo zobrazí celou značku nebo jeden prvek. Skryté se neukážou v nákresu, náhledu, stažené mapě ani legendě, ale nesmažou se. Klepnutím na prvek ho vybereš.</p>
     <div class="row" style="margin-top:0"><span class="seg2"><button type="button" class="btn" data-lm="type">Podle značek</button><button type="button" class="btn" data-lm="order">Podle pořadí</button></span></div>
@@ -252,6 +263,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
     <li><b>Úpravy:</b> v režimu Vybrat klikni na prvek; tažením ho posuneš, bílými kolečky měníš tvar, vlevo změníš značku, název nebo ho smažeš.</li>
     <li><b>Zvětšení a zmenšení:</b> kolem vybraného prvku je čárkovaný rámeček. Modrým rohem prvek zvětšíš nebo zmenšíš <b>rovnoměrně</b> (zachová poměr stran), se Shiftem <b>nerovnoměrně</b>. Bílými úchyty na stranách ho roztáhneš jen do šířky nebo jen do výšky. Přesně to jde i v panelu vlevo v části <b>Velikost</b> (procenta rovnoměrně, nebo zvlášť šířka a výška). Funguje to u ploch, čar, bodových značek i textů.</li>
+    <li><b>Pořadí v legendě:</b> v záložce <b>Prvky</b> → Pořadí v legendě posuneš položky šipkami (⤒ ↑ ↓ ⤓) nebo přetažením myší. Jde i seřadit abecedně nebo vrátit výchozí pořadí (body, čáry, plochy).</li>
     <li><b>Otáčení:</b> táhni kolečko nad rámečkem vybraného prvku (se Shiftem po 15°), nebo v panelu v části <b>Otočení</b> zadej úhel či klikni na ↺ 90° / ↻ 90° / 180°. Otočit jde plocha, čára, značka, text i víc vybraných prvků najednou (otočí se kolem společného středu).</li>
     <li><b>Více prvků najednou:</b> se Shiftem klikej na prvky (přidáš je do výběru, dalším klikem odebereš), nebo se Shiftem táhni po prázdném místě a vybereš vše v obdélníku. Ctrl+A vybere všechno. Tažením kteréhokoli vybraného prvku posuneš všechny, rámečkem je zvětšíš nebo zmenšíš jako jeden objekt, Delete je smaže.</li>
     <li><b>Skupiny:</b> vybrané prvky spoj tlačítkem <b>Seskupit</b> (Ctrl+G). Skupina se pak chová jako jeden objekt – kliknutím ji vybereš celou. Zrušíš ji tlačítkem <b>Zrušit skupinu</b> (Ctrl+Shift+G). Jeden prvek ze skupiny upravíš, když ho vybereš v záložce Prvky; tam ho jde i <b>vyjmout ze skupiny</b>.</li>
@@ -614,6 +626,21 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var L = String(txt).split(/\r?\n/), lh = fs * 1.2, y0 = valign === "t" ? y + fs * 0.5 : valign === "b" ? y - (L.length - 1) * lh - fs * 0.5 : y - (L.length - 1) * lh / 2;
     return '<text font-size="' + n2(fs) + '" text-anchor="' + anchor + '"' + (extra || "") + ">" + L.map(function (l, i) { return '<tspan x="' + n2(x) + '" y="' + n2(y0 + i * lh) + '" dy="0.35em">' + (esc(l) || " ") + "</tspan>"; }).join("") + "</text>";
   }
+  // položky legendy v pořadí: výchozí po druzích, nebo vlastní pořadí S.lgOrder (klíče značek; nové značky jdou na konec)
+  function lgKey(t) { return t.kind === "oneway" ? "~oneway" : t.id; }
+  function legendItems() {
+    var U = usedTypes().filter(function (t) { return !t.nolg; });
+    var ow = S.feats.filter(function (f) { return f.oneway && vis(f) && typeOf(f) && f.pts.length > 1; });
+    // legenda po druzích: body, pak čáry (jednosměrka hned za svou ulicí), pak plochy – vlastní značky se zařadí ke svému druhu
+    var KO = { point: 0, line: 1, area: 2 };
+    U = U.map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (KO[a[0].kind] - KO[b[0].kind]) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+    if (ow.length && !S.onewayNoLg) { var ob = typeOf(ow[0]), oi = U.indexOf(ob); if (oi < 0) oi = U.filter(function (t) { return t.kind !== "area"; }).length - 1; U.splice(oi + 1, 0, { kind: "oneway", name: "jednosměrná ulice (směr jízdy)", base: ob }); }
+    if (S.lgOrder && S.lgOrder.length) {
+      var pos = {}; S.lgOrder.forEach(function (k, i) { pos[k] = i; });
+      U = U.map(function (t, i) { var p = pos[lgKey(t)]; return [t, p == null ? 1e6 + i : p]; }).sort(function (a, b) { return a[1] - b[1]; }).map(function (x) { return x[0]; });
+    }
+    return U;
+  }
   /* exp = true: celé SVG k exportu; jinak jen obsah nad podkladem (pro editor) */
   function build(exp) {
     var PV = exp || preview;   // náhled = přesně to, co se stáhne
@@ -688,12 +715,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (S.show.title && S.subtitle) o.push('<text x="105" y="22.5" text-anchor="middle" font-size="' + n2(Math.min(3.8, 185 / (S.subtitle.length * 0.5))) + '" fill="#333">' + esc(S.subtitle) + "</text>");
     // legenda
     // značky s t.nolg jsou v mapě, ale ne v legendě (jen pro vzhled)
-    var U = S.show.legend ? usedTypes().filter(function (t) { return !t.nolg; }) : [], LY = 222, LX = 10;
-    var ow = S.feats.filter(function (f) { return f.oneway && vis(f) && typeOf(f) && f.pts.length > 1; });
-    // legenda po druzích: body, pak čáry (jednosměrka hned za svou ulicí), pak plochy – vlastní značky se zařadí ke svému druhu
-    var KO = { point: 0, line: 1, area: 2 };
-    U = U.map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (KO[a[0].kind] - KO[b[0].kind]) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
-    if (S.show.legend && ow.length && !S.onewayNoLg) { var ob = typeOf(ow[0]), oi = U.indexOf(ob); if (oi < 0) oi = U.filter(function (t) { return t.kind !== "area"; }).length - 1; U.splice(oi + 1, 0, { kind: "oneway", name: "jednosměrná ulice (směr jízdy)", base: ob }); }
+    var U = S.show.legend ? legendItems() : [], LY = 222, LX = 10;
     if (S.show.legend) o.push('<text x="' + LX + '" y="' + (LY + 4) + '" font-size="4" font-weight="700" fill="#1a1a1a">Legenda</text>');
     if (S.show.legend && !U.length && !PV) o.push('<text x="' + LX + '" y="' + (LY + 10) + '" font-size="2.6" fill="#999">Legenda se doplní sama podle značek, které použiješ v mapě.</text>');
     // stejné velikosti jako v mapě; zmenšuje se jen při velmi plné legendě (přes 27 značek)
@@ -1551,7 +1573,48 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     return (nm ? "„" + nm + "“" : "č. " + (i + 1)) + (m ? " · " + m : "");
   }
   var listMode = "type";
+  function lgOrdUI() {
+    var box = $("#lgOrd"); if (!box) return;
+    var U = legendItems();
+    if (!U.length) { box.innerHTML = '<p class="note">Legenda je zatím prázdná – doplní se podle značek v mapě.</p>'; return; }
+    var h = '<p class="note">Šipkami nebo přetažením změníš pořadí položek v legendě. ' + (S.lgOrder && S.lgOrder.length ? "Teď platí <b>vlastní pořadí</b>; nově použité značky se přidají na konec." : "Teď je výchozí pořadí: body, čáry, plochy.") + '</p><div class="lgo">';
+    U.forEach(function (t, i) {
+      var k = lgKey(t), ic = t.kind === "oneway" ? icon(t.base) + '<b style="margin-left:-4px">→</b>' : icon(t);
+      h += '<div class="lgr" draggable="true" data-lk="' + esc(k) + '"><span class="lgi">' + ic + '</span><span class="lgn">' + (i + 1) + ". " + esc(t.name) + '</span><span class="lgb"><button type="button" data-lo="top" title="Úplně nahoru"' + (i ? "" : " disabled") + '>⤒</button><button type="button" data-lo="up" title="O jedno výš"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-lo="down" title="O jedno níž"' + (i < U.length - 1 ? "" : " disabled") + '>↓</button><button type="button" data-lo="bottom" title="Úplně dolů"' + (i < U.length - 1 ? "" : " disabled") + ">⤓</button></span></div>";
+    });
+    h += '</div><div class="row"><button type="button" class="btn" data-lo="abc">Seřadit abecedně</button><button type="button" class="btn" data-lo="reset">Výchozí pořadí</button></div>';
+    box.innerHTML = h;
+  }
+  function lgMove(k, how, before) {
+    var K = legendItems().map(lgKey), i = K.indexOf(k);
+    if (how === "reset") { delete S.lgOrder; }
+    else if (how === "abc") { var U = legendItems(); S.lgOrder = U.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "cs"); }).map(lgKey); }
+    else {
+      if (i < 0) return; K.splice(i, 1);
+      if (how === "drop") { var j = before == null ? K.length : K.indexOf(before); if (j < 0) j = K.length; K.splice(j, 0, k); }
+      else K.splice(how === "top" ? 0 : how === "bottom" ? K.length : how === "up" ? Math.max(0, i - 1) : Math.min(K.length, i + 1), 0, k);
+      S.lgOrder = K;
+    }
+    commit(); render(); lgOrdUI();
+  }
+  var lgDrag = null;
+  (function () {
+    var box = $("#lgOrd"); if (!box) return;
+    box.addEventListener("click", function (ev) { var b = ev.target.closest("[data-lo]"); if (!b) return; var r = b.closest("[data-lk]"); lgMove(r ? r.getAttribute("data-lk") : null, b.getAttribute("data-lo")); });
+    box.addEventListener("dragstart", function (ev) { var r = ev.target.closest("[data-lk]"); if (!r) return; lgDrag = r.getAttribute("data-lk"); try { ev.dataTransfer.setData("text/plain", lgDrag); ev.dataTransfer.effectAllowed = "move"; } catch (e) {} r.classList.add("drag"); });
+    box.addEventListener("dragover", function (ev) { if (!lgDrag) return; ev.preventDefault(); $$(".lgr", box).forEach(function (x) { x.classList.remove("over"); }); var r = ev.target.closest("[data-lk]"); if (r) r.classList.add("over"); });
+    box.addEventListener("dragend", function () { lgDrag = null; $$(".lgr", box).forEach(function (x) { x.classList.remove("over", "drag"); }); });
+    box.addEventListener("drop", function (ev) {
+      if (!lgDrag) return; ev.preventDefault(); var r = ev.target.closest("[data-lk]"), k = lgDrag; lgDrag = null;
+      if (!r || r.getAttribute("data-lk") === k) { lgOrdUI(); return; }
+      var K = legendItems().map(lgKey), tk = r.getAttribute("data-lk");
+      // přetažení dolů = za cílovou položku, nahoru = před ni
+      var before = K.indexOf(k) < K.indexOf(tk) ? K[K.indexOf(tk) + 1] : tk;
+      lgMove(k, "drop", before == null ? null : before);
+    });
+  })();
   function featList() {
+    lgOrdUI();
     var box = $("#featList"); if (!box) return;
     $$("[data-lm]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lm") === listMode); });
     if (!S.feats.length) { box.innerHTML = '<p class="note">Zatím nic nakreslené.</p>'; return; }
