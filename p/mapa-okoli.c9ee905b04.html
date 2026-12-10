@@ -252,9 +252,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
     <li><b>Úpravy:</b> v režimu Vybrat klikni na prvek; tažením ho posuneš, bílými kolečky měníš tvar, vlevo změníš značku, název nebo ho smažeš.</li>
     <li><b>Zvětšení a zmenšení:</b> kolem vybraného prvku je čárkovaný rámeček. Modrým rohem prvek zvětšíš nebo zmenšíš <b>rovnoměrně</b> (zachová poměr stran), se Shiftem <b>nerovnoměrně</b>. Bílými úchyty na stranách ho roztáhneš jen do šířky nebo jen do výšky. Přesně to jde i v panelu vlevo v části <b>Velikost</b> (procenta rovnoměrně, nebo zvlášť šířka a výška). Funguje to u ploch, čar, bodových značek i textů.</li>
+    <li><b>Otáčení:</b> táhni kolečko nad rámečkem vybraného prvku (se Shiftem po 15°), nebo v panelu v části <b>Otočení</b> zadej úhel či klikni na ↺ 90° / ↻ 90° / 180°. Otočit jde plocha, čára, značka, text i víc vybraných prvků najednou (otočí se kolem společného středu).</li>
     <li><b>Více prvků najednou:</b> se Shiftem klikej na prvky (přidáš je do výběru, dalším klikem odebereš), nebo se Shiftem táhni po prázdném místě a vybereš vše v obdélníku. Ctrl+A vybere všechno. Tažením kteréhokoli vybraného prvku posuneš všechny, rámečkem je zvětšíš nebo zmenšíš jako jeden objekt, Delete je smaže.</li>
     <li><b>Skupiny:</b> vybrané prvky spoj tlačítkem <b>Seskupit</b> (Ctrl+G). Skupina se pak chová jako jeden objekt – kliknutím ji vybereš celou. Zrušíš ji tlačítkem <b>Zrušit skupinu</b> (Ctrl+Shift+G). Jeden prvek ze skupiny upravíš, když ho vybereš v záložce Prvky; tam ho jde i <b>vyjmout ze skupiny</b>.</li>
-    <li>Značky můžeš upravit (✎): barvu, <b>tvar</b> (43 tvarů na výběr – kruh, štít, domek, špendlík, vlajka, strom, rozhledna, mrak, blesk…), šířku čáry, barvu a <b>šířku lemu</b>, u ploch barvu a šířku obrysu. Můžeš přidat i vlastní. Legenda se skládá sama z použitých značek.</li>
+    <li>Značky můžeš upravit (✎): barvu, <b>tvar</b> (55 tvarů na výběr – kruh, štít, domek, špendlík, vlajka, strom, rozhledna, hrad, továrna, auto…, nebo tlačítkem <b>✏️ Nakreslit vlastní tvar</b> nakreslíš klikáním do mřížky svůj vlastní; díl uvnitř jiného dílu udělá díru), šířku čáry, barvu a <b>šířku lemu</b>, u ploch barvu a šířku obrysu. Můžeš přidat i vlastní. Legenda se skládá sama z použitých značek.</li>
   </ul>
   <h4>Klávesy</h4>
   <ul>
@@ -449,7 +450,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var lx = x, ly = y + (t.shape === "triangle" ? h * 0.2 : 0), ls = 1, lcol = null, fl = ' fill="' + t.fill + '" ' + st;
     function poly(P) { return '<polygon points="' + P.map(function (p) { return n2(x + p[0] * h) + "," + n2(y + p[1] * h); }).join(" ") + '"' + fl + "/>"; }
     function ngon(n, a0) { var P = []; for (var i = 0; i < n; i++) { var an = a0 + i * 2 * PI / n; P.push([Math.cos(an), Math.sin(an)]); } return poly(P); }
-    function pth(d) { return '<path d="' + d.replace(/(A?)(-?\d*\.?\d+),(-?\d*\.?\d+)/g, function (m, A, a, b) { return A ? "A" + n2(a * h) + "," + n2(b * h) : n2(x + a * h) + "," + n2(y + b * h); }) + '"' + fl + "/>"; }
+    function tfd(d) { return d.replace(/(A?)(-?\d*\.?\d+),(-?\d*\.?\d+)/g, function (m, A, a, b) { return A ? "A" + n2(a * h) + "," + n2(b * h) : n2(x + a * h) + "," + n2(y + b * h); }); }
+    function pth(d) { return '<path d="' + tfd(d) + '"' + fl + "/>"; }
     var sh = t.shape;
     if (sh === "tridown") { o = poly([[0, 1], [1, -0.8], [-1, -0.8]]); ly = y - h * 0.25; ls = 0.9; }
     else if (sh === "pentagon") { o = ngon(5, -PI / 2); ly = y + h * 0.08; }
@@ -487,6 +489,24 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     else if (sh === "tag") { o = poly([[-1, -0.6], [0.45, -0.6], [1, 0], [0.45, 0.6], [-1, 0.6]]); lx = x - h * 0.2; ls = 0.8; }
     else if (sh === "bubble") { o = pth("M-0.7,-0.85L0.7,-0.85Q1,-0.85 1,-0.55L1,0.15Q1,0.45 0.7,0.45L0.05,0.45L-0.5,1L-0.4,0.45L-0.7,0.45Q-1,0.45 -1,0.15L-1,-0.55Q-1,-0.85 -0.7,-0.85Z"); ly = y - h * 0.2; ls = 0.85; }
     else if (sh === "arrowright") { o = poly([[-1, -0.4], [0.15, -0.4], [0.15, -0.95], [1, 0], [0.15, 0.95], [0.15, 0.4], [-1, 0.4]]); lx = x - h * 0.3; ls = 0.45; }
+    else if (sh === "kite") { o = poly([[0, -1], [0.65, -0.25], [0, 1], [-0.65, -0.25]]); ly = y - h * 0.2; ls = 0.6; }
+    else if (sh === "hourglass") { o = poly([[-0.75, -1], [0.75, -1], [0.08, 0], [0.75, 1], [-0.75, 1], [-0.08, 0]]); ls = 0; }
+    else if (sh === "rtriangle") { o = poly([[-0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]]); lx = x - h * 0.35; ly = y + h * 0.4; ls = 0.6; }
+    else if (sh === "chevron") { o = poly([[0, -0.9], [1, 0.4], [0.55, 0.75], [0, 0.05], [-0.55, 0.75], [-1, 0.4]]); ls = 0; }
+    else if (sh === "tent") { o = poly([[0, -0.95], [1, 0.85], [0.22, 0.85], [0, 0.3], [-0.22, 0.85], [-1, 0.85]]); ls = 0; }
+    else if (sh === "mountain") { o = poly([[-1, 0.8], [-0.35, -0.6], [-0.05, -0.1], [0.35, -0.85], [1, 0.8]]); ls = 0; }
+    else if (sh === "waves") { o = '<path d="' + tfd("M-1,-0.5Q-0.5,-0.85 0,-0.5T1,-0.5M-1,0.05Q-0.5,-0.3 0,0.05T1,0.05M-1,0.6Q-0.5,0.25 0,0.6T1,0.6") + '" fill="none" stroke="' + t.fill + '" stroke-width="' + n2(h * 0.2) + '" stroke-linecap="round"/>'; ls = 0; }
+    else if (sh === "factory") { o = poly([[-1, 1], [-1, -0.2], [-0.5, -0.7], [-0.5, -0.2], [0, -0.7], [0, -0.2], [0.5, -0.7], [0.5, -0.2], [0.7, -0.2], [0.7, -1], [1, -1], [1, 1]]); ly = y + h * 0.4; ls = 0.55; }
+    else if (sh === "castle") { o = poly([[-1, 1], [-1, -0.9], [-0.6, -0.9], [-0.6, -0.55], [-0.2, -0.55], [-0.2, -0.9], [0.2, -0.9], [0.2, -0.55], [0.6, -0.55], [0.6, -0.9], [1, -0.9], [1, 1]]); ly = y + h * 0.2; ls = 0.7; }
+    else if (sh === "leaf") { o = pth("M0,1Q-1.1,0.1 0,-1Q1.1,0.1 0,1Z") + '<path d="' + tfd("M0,0.85L0,-0.6") + '" stroke="#ffffff" stroke-width="' + n2(h * 0.08) + '" fill="none"/>'; ls = 0; }
+    else if (sh === "car") { o = poly([[-1, 0.5], [-1, 0], [-0.62, -0.12], [-0.38, -0.62], [0.42, -0.62], [0.66, -0.12], [1, 0], [1, 0.5]]) + '<circle cx="' + n2(x - h * 0.5) + '" cy="' + n2(y + h * 0.5) + '" r="' + n2(h * 0.26) + '" fill="#1a1a1a"/><circle cx="' + n2(x + h * 0.5) + '" cy="' + n2(y + h * 0.5) + '" r="' + n2(h * 0.26) + '" fill="#1a1a1a"/>'; ls = 0; }
+    else if (sh === "crosssq") { o = '<rect x="' + n2(x - h) + '" y="' + n2(y - h) + '" width="' + n2(s) + '" height="' + n2(s) + '"' + fl + '/><path d="' + tfd("M-0.18,-0.65L0.18,-0.65L0.18,-0.18L0.65,-0.18L0.65,0.18L0.18,0.18L0.18,0.65L-0.18,0.65L-0.18,0.18L-0.65,0.18L-0.65,-0.18L-0.18,-0.18Z") + '" fill="#ffffff"/>'; ls = 0; }
+    else if (sh === "custom") {
+      // vlastní tvar: t.cpath = seznam mnohoúhelníků v souřadnicích -1…1 (díry přes sudo-liché vyplňování)
+      var CP = (t.cpath || []).filter(function (q) { return q.length > 2; });
+      o = CP.length ? '<path fill-rule="evenodd" d="' + CP.map(function (q) { return "M" + q.map(function (p) { return n2(x + p[0] * h) + "," + n2(y + p[1] * h); }).join("L") + "Z"; }).join("") + '"' + fl + "/>" : '<circle cx="' + n2(x) + '" cy="' + n2(y) + '" r="' + n2(h * 0.3) + '" fill="#999"/>';
+      ls = 0.7;
+    }
     else if (sh === "none") { o = t.letter ? "" : '<circle cx="' + n2(x) + '" cy="' + n2(y) + '" r="' + n2(h * 0.35) + '" fill="' + t.fill + '"/>'; lcol = t.fill; ls = 1.25; }
     if (t.letter && ls) o += '<text x="' + n2(lx) + '" y="' + n2(ly) + '" dy="0.35em" text-anchor="middle" font-family="' + FONT + '" font-weight="700" font-size="' + n2(s * ls * (t.letter.length > 1 ? 0.45 : 0.62)) + '" fill="' + (lcol || (light(t.fill) ? "#1a1a1a" : "#ffffff")) + '"' + (sh === "none" ? ' stroke="#ffffff" stroke-width="' + n2(s * 0.08) + '" paint-order="stroke"' : "") + ">" + esc(t.letter) + "</text>";
     return o;
@@ -556,9 +576,9 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     return mtext(q[0] + gx, q[1], lab, fs, "start", "c", at);
   }
   // zvětšení bodu / textu: f.scx, f.scy (1 = původní velikost)
-  function scG(f, q, inner) {
-    var sx = f.scx || 1, sy = f.scy || 1; if (sx === 1 && sy === 1) return inner;
-    return '<g transform="translate(' + n2(q[0]) + " " + n2(q[1]) + ") scale(" + n2(sx) + " " + n2(sy) + ") translate(" + n2(-q[0]) + " " + n2(-q[1]) + ')">' + inner + "</g>";
+  function scG(f, q, inner, rot) {
+    var sx = f.scx || 1, sy = f.scy || 1, ro = rot ? (f.rot || 0) : 0; if (sx === 1 && sy === 1 && !ro) return inner;
+    return '<g transform="translate(' + n2(q[0]) + " " + n2(q[1]) + ")" + (ro ? " rotate(" + n2(ro) + ")" : "") + " scale(" + n2(sx) + " " + n2(sy) + ") translate(" + n2(-q[0]) + " " + n2(-q[1]) + ')">' + inner + "</g>";
   }
   // šipky jednosměrky: f.oneway = 1 (ve směru kreslení) / -1 (opačně); rovnoměrně po délce, mimo místa s názvem
   function arrowSym(x, y, ang, a, col) {
@@ -637,7 +657,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         });
       } else {
         var q = m2mm(f.pts[0]), lab = t.height ? (f.val || "") : (f.name || "");
-        o.push('<g data-id="' + f.id + '">' + (PV ? "" : '<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(Math.max(t.size * 0.7 * Math.max(f.scx || 1, f.scy || 1), hitMm() / 2)) + '" fill="rgba(0,0,0,0)"/>') + scG(f, q, pointSym(t, q[0], q[1])) +
+        o.push('<g data-id="' + f.id + '">' + (PV ? "" : '<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(Math.max(t.size * 0.7 * Math.max(f.scx || 1, f.scy || 1), hitMm() / 2)) + '" fill="rgba(0,0,0,0)"/>') + scG(f, q, pointSym(t, q[0], q[1]), true) +
           (lab ? plabel(q, t, f, lab) : "") + "</g>");
       }
     }
@@ -783,6 +803,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         if (f.g && !preview) ui.push('<text x="' + n2((bb || [0, 0])[0]) + '" y="' + n2((bb || [0, 0])[1] - r * 3) + '" font-size="' + n2(r * 2.2) + '" fill="#0a84ff" pointer-events="none">prvek skupiny (upravuješ jen tenhle)</text>');
         if (bb && !preview) {
           var pd = r * 2.2, X0 = bb[0] - pd, Y0 = bb[1] - pd, X1 = bb[2] + pd, Y1 = bb[3] + pd, XM = (X0 + X1) / 2, YM = (Y0 + Y1) / 2, hs = r * 1.5;
+          rotHandle(ui, X0, Y0, X1, r);
           ui.push('<rect x="' + n2(X0) + '" y="' + n2(Y0) + '" width="' + n2(X1 - X0) + '" height="' + n2(Y1 - Y0) + '" fill="none" stroke="#7a8a99" stroke-width="' + n2(r * 0.3) + '" stroke-dasharray="' + n2(r * 0.8) + " " + n2(r * 0.6) + '" pointer-events="none"/>');
           [["nw", X0, Y0, "nwse"], ["n", XM, Y0, "ns"], ["ne", X1, Y0, "nesw"], ["e", X1, YM, "ew"], ["se", X1, Y1, "nwse"], ["s", XM, Y1, "ns"], ["sw", X0, Y1, "nesw"], ["w", X0, YM, "ew"]].forEach(function (H) {
             var corner = H[0].length === 2;
@@ -799,8 +820,9 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (ub) {
         var pd2 = r * 2.2, U0 = ub[0] - pd2, V0 = ub[1] - pd2, U1 = ub[2] + pd2, V1 = ub[3] + pd2, UM = (U0 + U1) / 2, VM = (V0 + V1) / 2, hs2 = r * 1.5;
         var grp = MS.every(function (id) { var f = feat(id); return f.g && f.g === feat(MS[0]).g; });
+        rotHandle(ui, U0, V0, U1, r);
         ui.push('<rect x="' + n2(U0) + '" y="' + n2(V0) + '" width="' + n2(U1 - U0) + '" height="' + n2(V1 - V0) + '" fill="none" stroke="' + (grp ? "#7c3aed" : "#7a8a99") + '" stroke-width="' + n2(r * (grp ? 0.45 : 0.3)) + '" stroke-dasharray="' + n2(r * 0.8) + " " + n2(r * 0.6) + '" pointer-events="none"/>');
-        ui.push('<text x="' + n2(U0) + '" y="' + n2(V0 - r) + '" font-size="' + n2(r * 2.2) + '" fill="' + (grp ? "#7c3aed" : "#0a84ff") + '" pointer-events="none">' + (grp ? "skupina · " : "vybráno ") + nPrv(MS.length) + "</text>");
+        ui.push('<text x="' + n2(U0) + '" y="' + n2(V0 - r * 1.2) + '" font-size="' + n2(r * 2.2) + '" fill="' + (grp ? "#7c3aed" : "#0a84ff") + '" pointer-events="none">' + (grp ? "skupina · " : "vybráno ") + nPrv(MS.length) + "</text>");
         [["nw", U0, V0, "nwse"], ["n", UM, V0, "ns"], ["ne", U1, V0, "nesw"], ["e", U1, VM, "ew"], ["se", U1, V1, "nwse"], ["s", UM, V1, "ns"], ["sw", U0, V1, "nesw"], ["w", U0, VM, "ew"]].forEach(function (H) {
           var corner = H[0].length === 2;
           ui.push('<rect data-bh="' + H[0] + '" x="' + n2(H[1] - hs2 / 2) + '" y="' + n2(H[2] - hs2 / 2) + '" width="' + n2(hs2) + '" height="' + n2(hs2) + '" fill="' + (corner ? "#0a84ff" : "#ffffff") + '" stroke="#0a84ff" stroke-width="' + n2(r * 0.35) + '" style="cursor:' + H[3] + '-resize"/>');
@@ -837,7 +859,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       mp.forEach(function (p) { var q = m2mm(p); ui.push('<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(r * 0.6) + '" fill="#d00" pointer-events="none"/>'); });
     }
     LHd.innerHTML = preview ? "" : ui.join("");
-    if (act && act.scale && act.info) info = act.info;
+    if (act && (act.scale || act.rotate) && act.info) info = act.info;
     var mi = preview ? "" : info, me = $("#meas"); if (me.textContent !== mi) { if (mi && !me.textContent) placeMeas(); me.textContent = mi; }
   }
   // obrys vybraného prvku na papíře [x0, y0, x1, y1] v mm (bez úchytů)
@@ -847,12 +869,25 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       q = m2mm(f.pts[0]); var el = LB && LB.querySelector('[data-id="' + f.id + '"] text'); if (!el) return null;
       var b; try { b = el.getBBox(); } catch (e) { return null; }
       var sx = f.scx || 1, sy = f.scy || 1;
-      return [q[0] + (b.x - q[0]) * sx, q[1] + (b.y - q[1]) * sy, q[0] + (b.x + b.width - q[0]) * sx, q[1] + (b.y + b.height - q[1]) * sy];
+      return rotBox([q[0] + (b.x - q[0]) * sx, q[1] + (b.y - q[1]) * sy, q[0] + (b.x + b.width - q[0]) * sx, q[1] + (b.y + b.height - q[1]) * sy], q, f.rot);
     }
     if (!t) return null;
-    if (t.kind === "point") { q = m2mm(f.pts[0]); var hx = t.size / 2 * (f.scx || 1), hy = t.size / 2 * (f.scy || 1); return [q[0] - hx, q[1] - hy, q[0] + hx, q[1] + hy]; }
+    if (t.kind === "point") { q = m2mm(f.pts[0]); var hx = t.size / 2 * (f.scx || 1), hy = t.size / 2 * (f.scy || 1); return rotBox([q[0] - hx, q[1] - hy, q[0] + hx, q[1] + hy], q, f.rot); }
     var Q = f.pts.map(m2mm), xs = Q.map(function (p) { return p[0]; }), ys = Q.map(function (p) { return p[1]; });
     return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+  }
+  // obal otočeného obdélníku (b) kolem bodu q o úhel ang (°, po směru hodinek)
+  function rotP(p, c, ang) { var a = ang * PI / 180, cs = Math.cos(a), sn = Math.sin(a), dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * cs - dy * sn, c[1] + dx * sn + dy * cs]; }
+  function rotBox(b, q, ang) {
+    if (!ang) return b; var P = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(function (p) { return rotP(p, q, ang); });
+    var xs = P.map(function (p) { return p[0]; }), ys = P.map(function (p) { return p[1]; });
+    return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+  }
+  function normA(a) { a = ((a % 360) + 540) % 360 - 180; return Math.round(a * 10) / 10; }
+  // otočení o ang (°) kolem bodu c na papíře (mm); multi = součást výběru více prvků (posouvají se i body a texty)
+  function rotFeat(f, orig, ang, c, multi) {
+    if (isSym(f)) { f.rot = normA(orig.rot + ang); if (!f.rot) delete f.rot; if (!multi) return; }
+    f.pts = orig.pts.map(function (p) { return mm2m(rotP(m2mm(p), c, ang)); });
   }
   // zvětšení / zmenšení: fx, fy = násobky šířky a výšky, a = pevný bod na papíře (mm)
   function isSym(f) { var t = typeOf(f); return f.k === "text" || (t && t.kind === "point"); }
@@ -862,7 +897,14 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var A = mm2m(a);
     f.pts = orig.pts.map(function (p) { return [A[0] + (p[0] - A[0]) * fx, A[1] + (p[1] - A[1]) * fy]; });
   }
-  function origOf(f) { return { pts: JSON.parse(JSON.stringify(f.pts)), scx: f.scx || 1, scy: f.scy || 1 }; }
+  function origOf(f) { return { pts: JSON.parse(JSON.stringify(f.pts)), scx: f.scx || 1, scy: f.scy || 1, rot: f.rot || 0 }; }
+  function rotCenter(ids) { if (ids.length === 1) { var f = feat(ids[0]); if (isSym(f)) return m2mm(f.pts[0]); } var b = unionBox(ids); return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null; }
+  function rotHandle(ui, X0, Y0, X1, r) {
+    var XM = (X0 + X1) / 2, yH = Y0 - r * 5;
+    ui.push('<line x1="' + n2(XM) + '" y1="' + n2(Y0) + '" x2="' + n2(XM) + '" y2="' + n2(yH) + '" stroke="#0a84ff" stroke-width="' + n2(r * 0.3) + '" pointer-events="none"/>');
+    ui.push('<circle data-rot="1" cx="' + n2(XM) + '" cy="' + n2(yH) + '" r="' + n2(r * 1.1) + '" fill="#ffffff" stroke="#0a84ff" stroke-width="' + n2(r * 0.4) + '" style="cursor:grab"><title>Táhni: otočit (se Shiftem po 15°)</title></circle>');
+    ui.push('<path d="M' + n2(XM - r * 0.5) + "," + n2(yH - r * 0.1) + "A" + n2(r * 0.5) + "," + n2(r * 0.5) + " 0 1 1 " + n2(XM + r * 0.1) + "," + n2(yH + r * 0.5) + '" fill="none" stroke="#0a84ff" stroke-width="' + n2(r * 0.22) + '" pointer-events="none"/>');
+  }
   var keepRatio = true;
   // výběr více prvků (Shift + klik, Shift + tažení) a skupiny (f.g = id skupiny)
   function nPrv(n) { return n + (n >= 2 && n <= 4 ? " prvky" : " prvků"); }
@@ -977,6 +1019,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (tool === "text") { var tf = { id: uid(), k: "text", pts: [mm2m(mm)], text: "Popisek", fs: 3, rot: 0, color: "#1a1a1a" }; addF(tf); sel = tf.id; setTool("select"); commit(); render(); setTimeout(function () { var i = $("#p-text"); if (i) { i.focus(); i.select(); } }, 50); return; }
     // výběr
     var bh = ev.target.closest("[data-bh]"), MSd = selIds();
+    if (ev.target.closest("[data-rot]") && MSd.length) {
+      var rc = rotCenter(MSd); if (!rc) return;
+      act = { rotate: true, ids: MSd, origs: MSd.map(function (id) { return origOf(feat(id)); }), c: rc, a0: Math.atan2(mm[1] - rc[1], mm[0] - rc[0]), moved: false }; return;
+    }
     if (bh && !sel && MSd.length > 1) {
       var ub0 = unionBox(MSd); if (!ub0) return;
       var Hm = bh.getAttribute("data-bh"), ax2 = Hm.indexOf("w") >= 0 ? ub0[2] : Hm.indexOf("e") >= 0 ? ub0[0] : (ub0[0] + ub0[2]) / 2, ay2 = Hm.indexOf("n") >= 0 ? ub0[3] : Hm.indexOf("s") >= 0 ? ub0[1] : (ub0[1] + ub0[3]) / 2;
@@ -1020,6 +1066,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     }
     if (act && act.pan) { var el = svgBox, s = act.vb0.w / el.clientWidth; vb.x = act.vb0.x - (ev.clientX - act.sx) * s; vb.y = act.vb0.y - (ev.clientY - act.sy) * s; setVB(); return; }
     var mm = svgPt(ev);
+    if (act && act.rotate) {
+      var ang = (Math.atan2(mm[1] - act.c[1], mm[0] - act.c[0]) - act.a0) * 180 / PI; if (ev.shiftKey) ang = Math.round(ang / 15) * 15; ang = normA(ang);
+      var multiR = act.ids.length > 1;
+      act.ids.forEach(function (id, i) { var f = feat(id); if (f) rotFeat(f, act.origs[i], ang, act.c, multiR); });
+      act.moved = true; act.info = "Otočení " + String(ang).replace(".", ",") + "°" + (ev.shiftKey ? "" : " (Shift = po 15°)"); req(); return;
+    }
     if (act && act.scale) {
       // posun myši od začátku tažení se přičte k úchytu (bez skoku); pevný bod = protější strana prvku
       var sf = act.ids ? null : feat(act.id), H = act.scale, a = act.a, hh = act.h, dx0 = hh[0] - a[0], dy0 = hh[1] - a[1], mx = mm[0] - act.start[0], my = mm[1] - act.start[1], fx = 1, fy = 1;
@@ -1232,8 +1284,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         ["flag", "vlajka"], ["plus", "plus +"], ["xcross", "křížek ×"], ["star6", "šesticípá hvězda"], ["arrowup", "šipka"],
         ["star4", "čtyřcípá hvězda"], ["star8", "osmicípá hvězda (pečeť)"], ["trapezoid", "lichoběžník"], ["parallelogram", "kosodélník"], ["pill", "ovál (tableta)"], ["circx", "kruh s křížem (kaple)"],
         ["sun", "slunce"], ["moon", "půlměsíc"], ["cloud", "mrak"], ["bolt", "blesk"], ["tree", "listnatý strom"], ["conifer", "jehličnatý strom"], ["tower", "věž, vysílač, rozhledna"],
-        ["tag", "visačka"], ["bubble", "bublina"], ["arrowright", "šipka doprava"], ["none", "jen písmeno (bez tvaru)"]];
-      h += '<div class="fl"><span>Tvar</span><div class="shapes">' + SH.map(function (o) { return '<button type="button" data-shape="' + o[0] + '" title="' + o[1] + '"' + (t.shape === o[0] ? ' class="on"' : "") + '><svg viewBox="-6 -6 12 12" width="26" height="26" aria-hidden="true">' + pointSym({ shape: o[0], fill: t.fill, letter: o[0] === "none" ? (t.letter || "A") : "", size: 9 }, 0, 0) + "</svg></button>"; }).join("") + "</div></div>";
+        ["tag", "visačka"], ["bubble", "bublina"], ["arrowright", "šipka doprava"],
+        ["kite", "deltoid"], ["hourglass", "přesýpací hodiny"], ["rtriangle", "pravoúhlý trojúhelník"], ["chevron", "stříška ^"], ["tent", "stan (kemp)"], ["mountain", "hory, skála"],
+        ["waves", "vlny (voda)"], ["factory", "továrna"], ["castle", "hrad (cimbuří)"], ["leaf", "list"], ["car", "auto"], ["crosssq", "čtverec s křížem"], ["none", "jen písmeno (bez tvaru)"]];
+      if (t.cpath && t.cpath.length) SH.push(["custom", "vlastní tvar"]);
+      h += '<div class="fl"><span>Tvar</span><div class="shapes">' + SH.map(function (o) { return '<button type="button" data-shape="' + o[0] + '" title="' + o[1] + '"' + (t.shape === o[0] ? ' class="on"' : "") + '><svg viewBox="-6 -6 12 12" width="26" height="26" aria-hidden="true">' + pointSym({ shape: o[0], fill: t.fill, cpath: t.cpath, letter: o[0] === "none" ? (t.letter || "A") : "", size: 9 }, 0, 0) + "</svg></button>"; }).join("") + "</div></div>";
+      h += '<div class="row"><button type="button" class="btn" data-a="cust">✏️ ' + (t.cpath && t.cpath.length ? "Upravit vlastní tvar" : "Nakreslit vlastní tvar") + '</button></div><div id="custPad" hidden></div>';
       h += field("Barva", '<input type="color" data-k="fill" value="' + t.fill + '">') + field("Písmeno (nepovinné)", '<input data-k="letter" maxlength="2" value="' + esc(t.letter) + '">') + field("Velikost (mm)", '<input type="number" data-k="size" min="1.5" max="9" step="0.2" value="' + t.size + '">');
       h += '<label class="ck"><input type="checkbox" data-k="height"' + (t.height ? " checked" : "") + "> výškový bod (u značky se píše výška)</label>";
     } else if (t.kind === "line") {
@@ -1258,7 +1314,49 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       else t[k] = el.type === "number" ? Math.max(+el.min, Math.min(+el.max, +el.value || +el.min)) : el.value;
       $(".prev", box).innerHTML = icon(t); render(); if (ev.type === "change") { commit(); palette(); }
     };
+    // kreslicí podložka vlastního tvaru: klikáním přidáváš body, klik na první bod (nebo Uzavřít) díl uzavře
+    var polys = null;
+    function padDraw() {
+      var pad = $("#custPad", box), o = ['<p class="note">Klikáním do mřížky přidávej body tvaru. Klik na první bod (nebo <b>Uzavřít díl</b>) díl uzavře; pak můžeš kreslit další díl – díl uvnitř jiného udělá díru. Střed mřížky je místo bodu v mapě.</p>'];
+      var g = ['<svg id="padSvg" viewBox="-1.2 -1.2 2.4 2.4" width="240" height="240" style="background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair;display:block;margin:4px auto">'];
+      for (var i = -4; i <= 4; i++) { var v = i / 4, c = i === 0 ? "#9fb3c8" : "#e3e9ef"; g.push('<line x1="' + v + '" y1="-1" x2="' + v + '" y2="1" stroke="' + c + '" stroke-width="0.012"/><line x1="-1" y1="' + v + '" x2="1" y2="' + v + '" stroke="' + c + '" stroke-width="0.012"/>'); }
+      g.push('<rect x="-1" y="-1" width="2" height="2" fill="none" stroke="#9fb3c8" stroke-width="0.015"/>');
+      var done = polys.filter(function (q, i) { return q.length > 2 && (q.closed || i < polys.length - 1); });
+      if (done.length) g.push('<path fill-rule="evenodd" d="' + done.map(function (q) { return "M" + q.map(function (p) { return p[0] + "," + p[1]; }).join("L") + "Z"; }).join("") + '" fill="' + t.fill + '" fill-opacity="0.85" stroke="#1a1a1a" stroke-width="0.02"/>');
+      var cur = polys[polys.length - 1];
+      if (cur && !cur.closed && cur.length) { g.push('<polyline points="' + cur.map(function (p) { return p.join(","); }).join(" ") + '" fill="none" stroke="#0a84ff" stroke-width="0.03"/>'); cur.forEach(function (p, i) { g.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i ? 0.035 : 0.06) + '" fill="' + (i ? "#0a84ff" : "#ffffff") + '" stroke="#0a84ff" stroke-width="0.02"/>'); }); }
+      g.push("</svg>");
+      o.push(g.join(""));
+      o.push('<div class="row"><button type="button" class="btn" data-a="padClose">Uzavřít díl</button><button type="button" class="btn" data-a="padUndo">Zpět bod</button><button type="button" class="btn" data-a="padClear">Vymazat</button></div>');
+      o.push('<div class="row"><button type="button" class="btn" data-a="padFrom">Začít z obdélníku</button><button type="button" class="btn" data-a="padOk" style="border-color:var(--ac);color:var(--ac)">✓ Použít tvar</button><button type="button" class="btn" data-a="padCancel">Zavřít</button></div>');
+      pad.innerHTML = o.join(""); pad.hidden = false;
+      $("#padSvg", box).onpointerdown = function (ev) {
+        var R = ev.currentTarget.getBoundingClientRect(), u = Math.round(((ev.clientX - R.left) / R.width * 2.4 - 1.2) * 8) / 8, v = Math.round(((ev.clientY - R.top) / R.height * 2.4 - 1.2) * 8) / 8;
+        u = Math.max(-1, Math.min(1, u)); v = Math.max(-1, Math.min(1, v));
+        var cq = polys[polys.length - 1]; if (!cq || cq.closed) { cq = []; polys.push(cq); }
+        if (cq.length > 2 && Math.hypot(cq[0][0] - u, cq[0][1] - v) < 0.1) { cq.closed = true; polys.push([]); }
+        else if (!cq.length || Math.hypot(cq[cq.length - 1][0] - u, cq[cq.length - 1][1] - v) > 0.01) cq.push([u, v]);
+        padDraw();
+      };
+    }
+    function padApply() {
+      var P = polys.filter(function (q) { return q.length > 2; }).map(function (q) { return q.map(function (p) { return [p[0], p[1]]; }); });
+      if (!P.length) { alert("Tvar potřebuje aspoň jeden díl se 3 body."); return false; }
+      t.cpath = P; t.shape = "custom"; commit(); palette(); render(); return true;
+    }
     box.onclick = function (ev) {
+      var pa = ev.target.getAttribute && ev.target.getAttribute("data-a");
+      if (pa === "cust") { polys = t.cpath && t.cpath.length ? t.cpath.map(function (q) { var c = q.map(function (p) { return p.slice(); }); c.closed = true; return c; }).concat([[]]) : [[]]; padDraw(); return; }
+      if (pa && pa.indexOf("pad") === 0) {
+        var cq2 = polys[polys.length - 1];
+        if (pa === "padClose") { if (cq2 && cq2.length > 2) { cq2.closed = true; polys.push([]); } }
+        else if (pa === "padUndo") { if (cq2 && cq2.length) cq2.pop(); else if (polys.length > 1) { polys.pop(); var lq = polys[polys.length - 1]; lq.closed = false; } }
+        else if (pa === "padClear") polys = [[]];
+        else if (pa === "padFrom") { var r0 = [[-0.75, -0.75], [0.75, -0.75], [0.75, 0.75], [-0.75, 0.75]]; r0.closed = true; polys = [r0, []]; }
+        else if (pa === "padOk") { if (padApply()) { editType(id); } return; }
+        else if (pa === "padCancel") { $("#custPad", box).hidden = true; return; }
+        padDraw(); return;
+      }
       var sb = ev.target.closest("[data-shape]");
       if (sb) { t.shape = sb.getAttribute("data-shape"); $$("[data-shape]", box).forEach(function (b) { b.classList.toggle("on", b === sb); }); $(".prev", box).innerHTML = icon(t); render(); commit(); palette(); return; }
       var a = ev.target.getAttribute("data-a");
@@ -1279,6 +1377,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       hm += '<div class="two">' + field("Rovnoměrně (%)", '<input type="number" id="scU" min="5" max="1000" step="5" value="100">') + '<div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-a="scU">Použít</button></div></div>';
       hm += '<div class="two">' + field("Šířka (%)", '<input type="number" id="scX" min="5" max="1000" step="5" value="100">') + field("Výška (%)", '<input type="number" id="scY" min="5" max="1000" step="5" value="100">') + '</div><div class="row"><button type="button" class="btn" data-a="scXY">Použít nerovnoměrně</button></div>';
       hm += '<label class="ck"><input type="checkbox" id="keepRatio"' + (keepRatio ? " checked" : "") + "> roh rámečku zachová poměr stran (se Shiftem nerovnoměrně)</label>";
+      hm += '<h3 style="margin-top:12px">Otočení</h3><div class="two">' + field("Otočit o (°, kladně po směru hodinek)", '<input type="number" id="rotA" min="-360" max="360" step="5" value="15">') + '<div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-a="rotA">Otočit</button></div></div><div class="row"><button type="button" class="btn" data-a="rotL">↺ 90°</button><button type="button" class="btn" data-a="rotR">↻ 90°</button><button type="button" class="btn" data-a="rot180">180°</button></div><p class="note">Nebo táhni kolečko nad rámečkem (se Shiftem po 15°).</p>';
       hm += '<div class="row"><button type="button" class="btn" data-a="hidesel">Skrýt vše</button><button type="button" class="btn danger" data-a="delsel">Smazat vše</button></div>';
       box.innerHTML = hm; return;
     }
@@ -1288,7 +1387,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       h += field("Text (Enter = nový řádek)", '<textarea id="p-text" data-p="text" rows="3">' + esc(f.text) + "</textarea>") +
         field("Zarovnání řádků", '<select data-p="al">' + [["middle", "na střed"], ["start", "vlevo"], ["end", "vpravo"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.al || "middle") === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>") +
         '<label class="ck"><input type="checkbox" data-p="b"' + (f.b ? " checked" : "") + "> tučně</label>" + field("Velikost (mm)", '<input type="number" data-p="fs" min="1.5" max="12" step="0.1" value="' + (f.fs || 3) + '">') +
-        field("Otočení (°)", '<input type="range" data-p="rot" min="-90" max="90" step="1" value="' + (f.rot || 0) + '">') + field("Barva", '<input type="color" data-p="color" value="' + (f.color || "#1a1a1a") + '">') +
+        field("Otočení (°)", '<input type="range" data-p="rot" min="-180" max="180" step="1" value="' + (f.rot || 0) + '">') + field("Barva", '<input type="color" data-p="color" value="' + (f.color || "#1a1a1a") + '">') +
         '<label class="ck"><input type="checkbox" data-p="it"' + (f.it ? " checked" : "") + "> kurzíva</label>";
     } else {
       h += field("Značka", '<select data-p="t">' + S.types.filter(function (x) { return x.kind === t.kind; }).map(function (x) { return '<option value="' + x.id + '"' + (x.id === f.t ? " selected" : "") + ">" + esc(x.name) + "</option>"; }).join("") + "</select>");
@@ -1319,6 +1418,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     h += '<div class="two">' + field("Šířka (%)", '<input type="number" id="scX" min="5" max="1000" step="5" value="100">') + field("Výška (%)", '<input type="number" id="scY" min="5" max="1000" step="5" value="100">') + '</div><div class="row"><button type="button" class="btn" data-a="scXY">Použít nerovnoměrně</button>' + (symF ? '<button type="button" class="btn" data-a="sc1">Původní velikost</button>' : "") + "</div>";
     h += '<label class="ck"><input type="checkbox" id="keepRatio"' + (keepRatio ? " checked" : "") + '> roh rámečku zachová poměr stran (rovnoměrně); bez zaškrtnutí nebo se Shiftem nerovnoměrně</label>';
     h += '<p class="note">Kolem vybraného prvku je rámeček: modré rohy zvětšují, bílé úchyty na stranách roztahují jen do šířky nebo do výšky.</p>';
+    h += '<h3 style="margin-top:12px">Otočení</h3><div class="two">' + field("Otočit o (°, kladně po směru hodinek)", '<input type="number" id="rotA" min="-360" max="360" step="5" value="15">') + '<div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-a="rotA">Otočit</button></div></div><div class="row"><button type="button" class="btn" data-a="rotL">↺ 90°</button><button type="button" class="btn" data-a="rotR">↻ 90°</button><button type="button" class="btn" data-a="rot180">180°</button></div><p class="note">Nebo táhni kolečko nad rámečkem (se Shiftem po 15°).</p>' + (symF ? '<p class="meas">Teď otočeno o <b>' + String(f.rot || 0).replace(".", ",") + "°</b></p>" : "");
     h += '<p class="note" style="margin-bottom:2px">Pořadí (co leží nad čím):</p><div class="zrow"><button type="button" class="btn" data-z="bottom" title="Úplně dozadu">⤓ Úplně dozadu</button><button type="button" class="btn" data-z="down" title="O jedno dozadu">↓ Dozadu</button><button type="button" class="btn" data-z="up" title="O jedno dopředu">↑ Dopředu</button><button type="button" class="btn" data-z="top" title="Úplně dopředu">⤒ Úplně dopředu</button></div>';
     h += '<div class="row"><button type="button" class="btn" data-a="hidesel">Skrýt</button><button type="button" class="btn danger" data-a="delsel">Smazat</button></div>';
     box.innerHTML = h;
@@ -1332,6 +1432,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   $("#props").addEventListener("click", function (ev) {
     var zb = ev.target.closest("[data-z]"); if (zb && sel) { moveZ(sel, zb.getAttribute("data-z")); return; }
     var a = ev.target.getAttribute("data-a");
+    if (a === "rotA" || a === "rotL" || a === "rotR" || a === "rot180") {
+      var ids = selIds(); if (!ids.length) return; var rc = rotCenter(ids); if (!rc) return;
+      var ang = a === "rotL" ? -90 : a === "rotR" ? 90 : a === "rot180" ? 180 : +String($("#rotA").value).replace(",", ".") || 0;
+      ids.forEach(function (id) { var ff = feat(id); rotFeat(ff, origOf(ff), ang, rc, ids.length > 1); });
+      commit(); render(); props(); return;
+    }
     if (a === "group") { groupSel(true); return; }
     if (a === "ungroup") { groupSel(false); return; }
     if (a === "selgroup") { var fg = feat(sel); if (fg) { setSelIds(groupOf(fg)); render(); refreshSide(); } return; }
