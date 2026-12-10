@@ -690,7 +690,10 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     // značky s t.nolg jsou v mapě, ale ne v legendě (jen pro vzhled)
     var U = S.show.legend ? usedTypes().filter(function (t) { return !t.nolg; }) : [], LY = 222, LX = 10;
     var ow = S.feats.filter(function (f) { return f.oneway && vis(f) && typeOf(f) && f.pts.length > 1; });
-    if (S.show.legend && ow.length && !S.onewayNoLg) U = U.concat([{ kind: "oneway", name: "jednosměrná ulice (směr jízdy)", base: typeOf(ow[0]) }]);
+    // legenda po druzích: body, pak čáry (jednosměrka hned za svou ulicí), pak plochy – vlastní značky se zařadí ke svému druhu
+    var KO = { point: 0, line: 1, area: 2 };
+    U = U.map(function (t, i) { return [t, i]; }).sort(function (a, b) { return (KO[a[0].kind] - KO[b[0].kind]) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+    if (S.show.legend && ow.length && !S.onewayNoLg) { var ob = typeOf(ow[0]), oi = U.indexOf(ob); if (oi < 0) oi = U.filter(function (t) { return t.kind !== "area"; }).length - 1; U.splice(oi + 1, 0, { kind: "oneway", name: "jednosměrná ulice (směr jízdy)", base: ob }); }
     if (S.show.legend) o.push('<text x="' + LX + '" y="' + (LY + 4) + '" font-size="4" font-weight="700" fill="#1a1a1a">Legenda</text>');
     if (S.show.legend && !U.length && !PV) o.push('<text x="' + LX + '" y="' + (LY + 10) + '" font-size="2.6" fill="#999">Legenda se doplní sama podle značek, které použiješ v mapě.</text>');
     // stejné velikosti jako v mapě; zmenšuje se jen při velmi plné legendě (přes 27 značek)
@@ -1269,7 +1272,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     else {
       var kind = b.getAttribute("data-new"), t = kind === "point" ? { kind: "point", name: "nová bodová značka", shape: "circle", fill: "#e63946", letter: "", size: 4.2 }
         : kind === "line" ? { kind: "line", name: "nová čárová značka", color: "#e63946", width: 0.6, casing: "", dash: "" } : { kind: "area", name: "nová plošná značka", fill: "#f4a3a8", stroke: "#e63946" };
-      t.id = "u" + uid(); S.types.push(t); commit(); palette(); editType(t.id);
+      t.id = "u" + uid(); var at = S.types.length; S.types.forEach(function (x, j) { if (x.kind === t.kind) at = j + 1; }); S.types.splice(at, 0, t); commit(); palette(); editType(t.id);
     }
   });
 
