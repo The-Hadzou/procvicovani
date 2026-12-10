@@ -251,6 +251,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>👁 Náhled:</b> ukáže mapu přesně tak, jak se stáhne (bez pomůcek), a otevře záložku Prvky, kde můžeš zapnout jen některé části mapy a prvky. Žlutý pruh nad mapou vždy vypíše, co se do stažené mapy nedostane.</li>
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
     <li><b>Úpravy:</b> v režimu Vybrat klikni na prvek; tažením ho posuneš, bílými kolečky měníš tvar, vlevo změníš značku, název nebo ho smažeš.</li>
+    <li><b>Zvětšení a zmenšení:</b> kolem vybraného prvku je čárkovaný rámeček. Modrým rohem prvek zvětšíš nebo zmenšíš <b>rovnoměrně</b> (zachová poměr stran), se Shiftem <b>nerovnoměrně</b>. Bílými úchyty na stranách ho roztáhneš jen do šířky nebo jen do výšky. Přesně to jde i v panelu vlevo v části <b>Velikost</b> (procenta rovnoměrně, nebo zvlášť šířka a výška). Funguje to u ploch, čar, bodových značek i textů.</li>
     <li>Značky můžeš upravit (✎): barvu, <b>tvar</b> (43 tvarů na výběr – kruh, štít, domek, špendlík, vlajka, strom, rozhledna, mrak, blesk…), šířku čáry, barvu a <b>šířku lemu</b>, u ploch barvu a šířku obrysu. Můžeš přidat i vlastní. Legenda se skládá sama z použitých značek.</li>
   </ul>
   <h4>Klávesy</h4>
@@ -546,11 +547,16 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   // popisek bodové značky: strana f.side = r (vpravo), l, t (nahoře), b (dole)
   function plabel(q, t, f, lab) {
-    var fs = f.fs || 2.4, g = t.size / 2 + 0.8, sd = f.side || "r", at = ' fill="#1a1a1a"';
-    if (sd === "l") return mtext(q[0] - g, q[1], lab, fs, "end", "c", at);
-    if (sd === "t") return mtext(q[0], q[1] - g, lab, fs, "middle", "b", at);
-    if (sd === "b") return mtext(q[0], q[1] + g, lab, fs, "middle", "t", at);
-    return mtext(q[0] + g, q[1], lab, fs, "start", "c", at);
+    var fs = f.fs || 2.4, gx = t.size / 2 * (f.scx || 1) + 0.8, gy = t.size / 2 * (f.scy || 1) + 0.8, sd = f.side || "r", at = ' fill="#1a1a1a"';
+    if (sd === "l") return mtext(q[0] - gx, q[1], lab, fs, "end", "c", at);
+    if (sd === "t") return mtext(q[0], q[1] - gy, lab, fs, "middle", "b", at);
+    if (sd === "b") return mtext(q[0], q[1] + gy, lab, fs, "middle", "t", at);
+    return mtext(q[0] + gx, q[1], lab, fs, "start", "c", at);
+  }
+  // zvětšení bodu / textu: f.scx, f.scy (1 = původní velikost)
+  function scG(f, q, inner) {
+    var sx = f.scx || 1, sy = f.scy || 1; if (sx === 1 && sy === 1) return inner;
+    return '<g transform="translate(' + n2(q[0]) + " " + n2(q[1]) + ") scale(" + n2(sx) + " " + n2(sy) + ") translate(" + n2(-q[0]) + " " + n2(-q[1]) + ')">' + inner + "</g>";
   }
   // šipky jednosměrky: f.oneway = 1 (ve směru kreslení) / -1 (opačně); rovnoměrně po délce, mimo místa s názvem
   function arrowSym(x, y, ang, a, col) {
@@ -599,7 +605,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       var f = items[ii], t = typeOf(f);
       if (f.k === "text") {
         var qt = m2mm(f.pts[0]);
-        o.push('<g data-id="' + f.id + '">' + mtext(qt[0], qt[1], f.text || "text", f.fs || 3, f.al || "middle", "c", ' fill="' + (f.color || "#1a1a1a") + '"' + (f.it ? ' font-style="italic"' : "") + (f.b ? ' font-weight="700"' : "") + (f.rot ? ' transform="rotate(' + f.rot + " " + n2(qt[0]) + " " + n2(qt[1]) + ')"' : "")) + "</g>");
+        o.push('<g data-id="' + f.id + '">' + scG(f, qt, mtext(qt[0], qt[1], f.text || "text", f.fs || 3, f.al || "middle", "c", ' fill="' + (f.color || "#1a1a1a") + '"' + (f.it ? ' font-style="italic"' : "") + (f.b ? ' font-weight="700"' : "") + (f.rot ? ' transform="rotate(' + f.rot + " " + n2(qt[0]) + " " + n2(qt[1]) + ')"' : ""))) + "</g>");
       } else if (t.kind === "area") {
         if (f.pts.length < 3) continue;
         o.push('<g data-id="' + f.id + '">' + areaSym(t, pathD(f.pts, true)) + "</g>");
@@ -629,7 +635,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         });
       } else {
         var q = m2mm(f.pts[0]), lab = t.height ? (f.val || "") : (f.name || "");
-        o.push('<g data-id="' + f.id + '">' + (PV ? "" : '<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(Math.max(t.size * 0.7, hitMm() / 2)) + '" fill="rgba(0,0,0,0)"/>') + pointSym(t, q[0], q[1]) +
+        o.push('<g data-id="' + f.id + '">' + (PV ? "" : '<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(Math.max(t.size * 0.7 * Math.max(f.scx || 1, f.scy || 1), hitMm() / 2)) + '" fill="rgba(0,0,0,0)"/>') + scG(f, q, pointSym(t, q[0], q[1])) +
           (lab ? plabel(q, t, f, lab) : "") + "</g>");
       }
     }
@@ -771,6 +777,15 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (f) {
         var t = typeOf(f);
         if (f.pts.length > 1) { ui.push('<path d="' + pathD(f.pts, t && t.kind === "area") + '" fill="none" stroke="#0a84ff" stroke-width="' + n2(r * 0.5) + '" stroke-dasharray="' + n2(r) + " " + n2(r) + '" pointer-events="none"/>'); ui.push(segLabels(f.pts, t && t.kind === "area")); }
+        var bb = selBox(f);
+        if (bb && !preview) {
+          var pd = r * 2.2, X0 = bb[0] - pd, Y0 = bb[1] - pd, X1 = bb[2] + pd, Y1 = bb[3] + pd, XM = (X0 + X1) / 2, YM = (Y0 + Y1) / 2, hs = r * 1.5;
+          ui.push('<rect x="' + n2(X0) + '" y="' + n2(Y0) + '" width="' + n2(X1 - X0) + '" height="' + n2(Y1 - Y0) + '" fill="none" stroke="#7a8a99" stroke-width="' + n2(r * 0.3) + '" stroke-dasharray="' + n2(r * 0.8) + " " + n2(r * 0.6) + '" pointer-events="none"/>');
+          [["nw", X0, Y0, "nwse"], ["n", XM, Y0, "ns"], ["ne", X1, Y0, "nesw"], ["e", X1, YM, "ew"], ["se", X1, Y1, "nwse"], ["s", XM, Y1, "ns"], ["sw", X0, Y1, "nesw"], ["w", X0, YM, "ew"]].forEach(function (H) {
+            var corner = H[0].length === 2;
+            ui.push('<rect data-bh="' + H[0] + '" x="' + n2(H[1] - hs / 2) + '" y="' + n2(H[2] - hs / 2) + '" width="' + n2(hs) + '" height="' + n2(hs) + '" fill="' + (corner ? "#0a84ff" : "#ffffff") + '" stroke="#0a84ff" stroke-width="' + n2(r * 0.35) + '" style="cursor:' + H[3] + '-resize"><title>' + (corner ? "Táhni: zvětšit/zmenšit rovnoměrně (se Shiftem nerovnoměrně)" : "Táhni: roztáhnout/zúžit jen jedním směrem") + "</title></rect>");
+          });
+        }
         f.pts.forEach(function (p, i) { var q = m2mm(p); ui.push('<circle data-h="' + i + '" cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(r) + '" fill="#fff" stroke="#0a84ff" stroke-width="' + n2(r * 0.4) + '" style="cursor:move"/>'); });
       }
     }
@@ -803,8 +818,32 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       mp.forEach(function (p) { var q = m2mm(p); ui.push('<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(r * 0.6) + '" fill="#d00" pointer-events="none"/>'); });
     }
     LHd.innerHTML = preview ? "" : ui.join("");
+    if (act && act.scale && act.info) info = act.info;
     var mi = preview ? "" : info, me = $("#meas"); if (me.textContent !== mi) { if (mi && !me.textContent) placeMeas(); me.textContent = mi; }
   }
+  // obrys vybraného prvku na papíře [x0, y0, x1, y1] v mm (bez úchytů)
+  function selBox(f) {
+    var t = typeOf(f), q;
+    if (f.k === "text") {
+      q = m2mm(f.pts[0]); var el = LB && LB.querySelector('[data-id="' + f.id + '"] text'); if (!el) return null;
+      var b; try { b = el.getBBox(); } catch (e) { return null; }
+      var sx = f.scx || 1, sy = f.scy || 1;
+      return [q[0] + (b.x - q[0]) * sx, q[1] + (b.y - q[1]) * sy, q[0] + (b.x + b.width - q[0]) * sx, q[1] + (b.y + b.height - q[1]) * sy];
+    }
+    if (!t) return null;
+    if (t.kind === "point") { q = m2mm(f.pts[0]); var hx = t.size / 2 * (f.scx || 1), hy = t.size / 2 * (f.scy || 1); return [q[0] - hx, q[1] - hy, q[0] + hx, q[1] + hy]; }
+    var Q = f.pts.map(m2mm), xs = Q.map(function (p) { return p[0]; }), ys = Q.map(function (p) { return p[1]; });
+    return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+  }
+  // zvětšení / zmenšení: fx, fy = násobky šířky a výšky, a = pevný bod na papíře (mm)
+  function isSym(f) { var t = typeOf(f); return f.k === "text" || (t && t.kind === "point"); }
+  function scaleFeat(f, orig, fx, fy, a) {
+    if (isSym(f)) { f.scx = Math.round(Math.max(0.2, Math.min(8, orig.scx * fx)) * 1000) / 1000; f.scy = Math.round(Math.max(0.2, Math.min(8, orig.scy * fy)) * 1000) / 1000; if (Math.abs(f.scx - 1) < 0.005) f.scx = 1; if (Math.abs(f.scy - 1) < 0.005) f.scy = 1; return; }
+    var A = mm2m(a);
+    f.pts = orig.pts.map(function (p) { return [A[0] + (p[0] - A[0]) * fx, A[1] + (p[1] - A[1]) * fy]; });
+  }
+  function origOf(f) { return { pts: JSON.parse(JSON.stringify(f.pts)), scx: f.scx || 1, scy: f.scy || 1 }; }
+  var keepRatio = true;
   function feat(id) { for (var i = 0; i < S.feats.length; i++) if (S.feats[i].id === id) return S.feats[i]; return null; }
   var saveT = 0;
   function commit() {
@@ -904,6 +943,16 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     }
     if (tool === "text") { var tf = { id: uid(), k: "text", pts: [mm2m(mm)], text: "Popisek", fs: 3, rot: 0, color: "#1a1a1a" }; addF(tf); sel = tf.id; setTool("select"); commit(); render(); setTimeout(function () { var i = $("#p-text"); if (i) { i.focus(); i.select(); } }, 50); return; }
     // výběr
+    var bh = ev.target.closest("[data-bh]");
+    if (bh && sel) {
+      var bf = feat(sel), b0 = selBox(bf); if (!b0) return;
+      var H = bh.getAttribute("data-bh"), X0 = b0[0], Y0 = b0[1], X1 = b0[2], Y1 = b0[3];
+      // pevný bod = protější strana / roh; u symbolů (bod, text) jejich střed
+      var sym = isSym(bf), ax = H.indexOf("w") >= 0 ? X1 : H.indexOf("e") >= 0 ? X0 : (X0 + X1) / 2, ay = H.indexOf("n") >= 0 ? Y1 : H.indexOf("s") >= 0 ? Y0 : (Y0 + Y1) / 2;
+      var hx = H.indexOf("w") >= 0 ? X0 : H.indexOf("e") >= 0 ? X1 : (X0 + X1) / 2, hy = H.indexOf("n") >= 0 ? Y0 : H.indexOf("s") >= 0 ? Y1 : (Y0 + Y1) / 2;
+      if (sym) { var q0 = m2mm(bf.pts[0]); ax = q0[0]; ay = q0[1]; }
+      act = { scale: H, id: sel, orig: origOf(bf), a: [ax, ay], h: [hx, hy], start: mm, sym: sym, moved: false }; return;
+    }
     var h = ev.target.closest("[data-h]");
     if (h && sel) { act = { vert: +h.getAttribute("data-h"), id: sel, moved: false }; return; }
     var g = ev.target.closest("[data-id]");
@@ -920,6 +969,19 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     }
     if (act && act.pan) { var el = svgBox, s = act.vb0.w / el.clientWidth; vb.x = act.vb0.x - (ev.clientX - act.sx) * s; vb.y = act.vb0.y - (ev.clientY - act.sy) * s; setVB(); return; }
     var mm = svgPt(ev);
+    if (act && act.scale) {
+      // posun myši od začátku tažení se přičte k úchytu (bez skoku); pevný bod = protější strana prvku
+      var sf = feat(act.id), H = act.scale, a = act.a, hh = act.h, dx0 = hh[0] - a[0], dy0 = hh[1] - a[1], mx = mm[0] - act.start[0], my = mm[1] - act.start[1], fx = 1, fy = 1;
+      function fr(m, d) { return Math.abs(d) < 1e-6 ? 1 : Math.max(0.05, (d + m) / d); }
+      if (H === "e" || H === "w") fx = fr(mx, dx0);
+      else if (H === "n" || H === "s") fy = fr(my, dy0);
+      else if (keepRatio && !ev.shiftKey) { var L2 = dx0 * dx0 + dy0 * dy0; fx = fy = L2 < 1e-9 ? 1 : Math.max(0.05, 1 + (mx * dx0 + my * dy0) / L2); }
+      else { fx = fr(mx, dx0); fy = fr(my, dy0); }
+      scaleFeat(sf, act.orig, fx, fy, a); act.moved = true;
+      var bw = act.sym ? null : selBox(sf);
+      act.info = act.sym ? "Velikost: šířka " + Math.round((sf.scx || 1) * 100) + " %, výška " + Math.round((sf.scy || 1) * 100) + " %" : bw ? "Velikost " + fmtM((bw[2] - bw[0]) / kOf()) + " × " + fmtM((bw[3] - bw[1]) / kOf()) : "";
+      req(); return;
+    }
     if (act && act.vert != null) { var f = feat(act.id); f.pts[act.vert] = snap(mm, act.id); act.moved = true; req(); return; }
     if (act && act.move) { var f2 = feat(act.id), k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; f2.pts = act.orig.map(function (p) { return [p[0] + dx, p[1] + dy]; }); act.moved = true; req(); return; }
     if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); req(true); }
@@ -1168,11 +1230,21 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (t.kind === "area") { var rc = f.pts.length === 4 && Math.abs(f.pts[0][1] - f.pts[1][1]) < 0.01 && Math.abs(f.pts[1][0] - f.pts[2][0]) < 0.01; h += '<p class="meas">' + (rc ? "Rozměry: <b>" + fmtM(dist(f.pts[0], f.pts[1])) + " × " + fmtM(dist(f.pts[1], f.pts[2])) + "</b><br>" : "") + "Obvod: <b>" + fmtM(plen(f.pts, true)) + "</b> · plocha: <b>" + fmtA(parea(f.pts)) + "</b></p>"; }
       if (t.kind !== "point") h += '<p class="note">Body tvaru posuneš tažením bílých koleček. Délky úseků vidíš přímo v mapě.</p>';
     }
+    // změna velikosti
+    var symF = isSym(f), bxs = selBox(f);
+    h += '<h3 style="margin-top:12px">Velikost</h3>';
+    if (symF) h += '<p class="meas">Šířka <b>' + Math.round((f.scx || 1) * 100) + ' %</b> · výška <b>' + Math.round((f.scy || 1) * 100) + " %</b> původní velikosti</p>";
+    else if (bxs) h += '<p class="meas">Rozměr celého prvku: <b>' + fmtM((bxs[2] - bxs[0]) / kOf()) + " × " + fmtM((bxs[3] - bxs[1]) / kOf()) + "</b></p>";
+    h += '<div class="two">' + field("Rovnoměrně (%)", '<input type="number" id="scU" min="5" max="1000" step="5" value="100">') + '<div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-a="scU">Použít</button></div></div>';
+    h += '<div class="two">' + field("Šířka (%)", '<input type="number" id="scX" min="5" max="1000" step="5" value="100">') + field("Výška (%)", '<input type="number" id="scY" min="5" max="1000" step="5" value="100">') + '</div><div class="row"><button type="button" class="btn" data-a="scXY">Použít nerovnoměrně</button>' + (symF ? '<button type="button" class="btn" data-a="sc1">Původní velikost</button>' : "") + "</div>";
+    h += '<label class="ck"><input type="checkbox" id="keepRatio"' + (keepRatio ? " checked" : "") + '> roh rámečku zachová poměr stran (rovnoměrně); bez zaškrtnutí nebo se Shiftem nerovnoměrně</label>';
+    h += '<p class="note">Kolem vybraného prvku je rámeček: modré rohy zvětšují, bílé úchyty na stranách roztahují jen do šířky nebo do výšky.</p>';
     h += '<p class="note" style="margin-bottom:2px">Pořadí (co leží nad čím):</p><div class="zrow"><button type="button" class="btn" data-z="bottom" title="Úplně dozadu">⤓ Úplně dozadu</button><button type="button" class="btn" data-z="down" title="O jedno dozadu">↓ Dozadu</button><button type="button" class="btn" data-z="up" title="O jedno dopředu">↑ Dopředu</button><button type="button" class="btn" data-z="top" title="Úplně dopředu">⤒ Úplně dopředu</button></div>';
     h += '<div class="row"><button type="button" class="btn" data-a="hidesel">Skrýt</button><button type="button" class="btn danger" data-a="delsel">Smazat</button></div>';
     box.innerHTML = h;
   }
   $("#props").addEventListener("input", function (ev) {
+    if (ev.target.id === "keepRatio") { keepRatio = ev.target.checked; return; }
     var el = ev.target, k = el.getAttribute("data-p"), f = sel && feat(sel); if (!k || !f) return;
     f[k] = el.type === "checkbox" ? el.checked : el.type === "number" || el.type === "range" || k === "oneway" ? +el.value : el.value; render();
   });
@@ -1180,6 +1252,14 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   $("#props").addEventListener("click", function (ev) {
     var zb = ev.target.closest("[data-z]"); if (zb && sel) { moveZ(sel, zb.getAttribute("data-z")); return; }
     var a = ev.target.getAttribute("data-a");
+    if (a === "scU" || a === "scXY" || a === "sc1") {
+      var f0 = feat(sel); if (!f0) return; var o0 = origOf(f0), bx = selBox(f0), c = isSym(f0) ? m2mm(f0.pts[0]) : bx ? [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2] : m2mm(f0.pts[0]);
+      function pc(id) { var v = +String($("#" + id).value).replace(",", "."); return v > 0 ? v / 100 : 1; }
+      if (a === "sc1") { f0.scx = 1; f0.scy = 1; }
+      else if (a === "scU") { var u = pc("scU"); scaleFeat(f0, o0, u, u, c); }
+      else scaleFeat(f0, o0, pc("scX"), pc("scY"), c);
+      commit(); render(); props(); return;
+    }
     if (a === "delsel") delSel();
     if (a === "hidesel") { var f = feat(sel); if (f) { f.hid = true; sel = null; commit(); render(); } }
   });
