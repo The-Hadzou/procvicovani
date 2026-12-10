@@ -53,10 +53,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 #drawBtns button{border-color:var(--ac)}
 #hint{padding:5px 10px;font-size:13px;color:var(--muted);background:#fafbfa;border-bottom:1px solid var(--line);min-height:28px}
 .stagewrap{position:relative;flex:1;min-height:0}
-#stage{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;background:#dfe4e1}
-#stage svg{width:100%;height:100%;display:block;shape-rendering:geometricPrecision}
+#stage{position:absolute;inset:0;overflow:hidden;contain:strict;touch-action:none;user-select:none;-webkit-user-select:none;background:#dfe4e1}
+#stage svg{width:100%;height:100%;display:block;shape-rendering:geometricPrecision;transform-origin:0 0;will-change:transform}
 
-#meas{color:#0a5bd8;margin-left:6px}
+#meas{position:fixed;left:350px;top:130px;z-index:3;color:#0a5bd8;background:rgba(255,255,255,.94);border:1px solid #b9d0f0;border-radius:7px;padding:3px 9px;font-size:13px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.12);contain:layout paint}
+#meas:empty{display:none}
 .wb{padding:5px 10px;font-size:13px;background:#fff4e5;border-bottom:1px solid #f5c37a;color:#6b4100}
 .wb.pv{background:#e8f1fd;border-bottom-color:#9cc0f0;color:#0a3d8a}
 .compo{display:grid;grid-template-columns:1fr 1fr;gap:0 8px} .compo .ck{margin:3px 0;font-size:13px}
@@ -209,11 +210,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <span id="drawBtns" hidden><span class="sep"></span><button type="button" data-a="finish">✓ Dokončit</button> <button type="button" data-a="cancel">✗ Zrušit</button></span>
     <button type="button" data-a="help" class="hbtn" title="Nápověda (?)">? Nápověda</button>
   </div>
-  <div id="hint"><span id="hintT"></span> <b id="meas"></b></div>
+  <div id="hint"><span id="hintT"></span></div>
   <div id="warnBar" class="wb" hidden></div>
   <div class="stagewrap"><div id="stage"></div><div id="credit" hidden>Podklad © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a> · jen pro kontrolu, do stažené mapy se nedává</div><div id="noCenter" hidden>Podklad se ukáže, až zadáš souřadnice školy (záložka Mapa).</div></div>
 </main>
 </div>
+<b id="meas"></b>
 <div id="help" hidden role="dialog" aria-modal="true" aria-label="Nápověda"><div class="hb">
   <button type="button" class="btn hclose">Zavřít</button>
   <h2>Nápověda</h2>
@@ -581,7 +583,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       g.lat.forEach(function (v) { var y = m2mm(geoToM(v, S.center.lon))[1]; o.push('<line x1="' + F.x + '" y1="' + n2(y) + '" x2="' + (F.x + F.w) + '" y2="' + n2(y) + '" stroke="#1a1a1a" stroke-width="0.25" pointer-events="none"/>'); });
       g.lon.forEach(function (v) { var x = m2mm(geoToM(S.center.lat, v))[0]; o.push('<line x1="' + n2(x) + '" y1="' + F.y + '" x2="' + n2(x) + '" y2="' + (F.y + F.h) + '" stroke="#1a1a1a" stroke-width="0.25" pointer-events="none"/>'); });
     }
-    o.push("</g>");
+    var clipEnd = o.length; o.push("</g>");
     // rám
     o.push('<rect x="' + F.x + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" fill="none" stroke="#1a1a1a" stroke-width="0.4"/>');
     o.push('<rect x="' + (F.x - 5) + '" y="' + (F.y - 5) + '" width="' + (F.w + 10) + '" height="' + (F.h + 10) + '" fill="none" stroke="#1a1a1a" stroke-width="0.7"/>');
@@ -644,6 +646,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (!tir.length && !PV) tir.push("(tiráž: autor, místo, rok – záložka Mapa)");
     if (!S.show.tiraz) tir = [];
     tir.forEach(function (s, i) { o.push('<text x="' + RX + '" y="' + n2(LY + 48 + i * 4) + '" font-size="2.5" fill="' + (PV || S.author || S.place ? "#1a1a1a" : "#999") + '">' + esc(s) + "</text>"); });
+    if (!exp) lastParts = { o: o, end: clipEnd };
     var body = o.join("");
     return exp ? '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="' + FONT + '">' + HEAD + body + "</svg>" : body;
   }
@@ -671,20 +674,41 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     }
     return o.join("");
   }
-  function render() {
+  // částečné překreslení: build() vrací kusy SVG; v DOM se vymění jen ty, které se od minula změnily
+  var lastParts = null, prevIn = null, prevOut = null, LBin = null, LBout = null, LHl = null, LHd = null, prevLens = "";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function mkG(str) { var g = document.createElementNS(SVGNS, "g"); if (str) g.innerHTML = str; return g; }
+  function patch(parent, prev, next) {
+    var n = prev ? prev.length : -1, m = next.length, kids = parent.childNodes, i;
+    if (n === m) { for (i = 0; i < m; i++) if (prev[i] !== next[i]) kids[i].innerHTML = next[i]; return; }
+    if (n < 0) { parent.textContent = ""; var fr0 = document.createDocumentFragment(); for (i = 0; i < m; i++) fr0.appendChild(mkG(next[i])); parent.appendChild(fr0); return; }
+    var a = 0; while (a < n && a < m && prev[a] === next[a]) a++;
+    var e = 0; while (e < n - a && e < m - a && prev[n - 1 - e] === next[m - 1 - e]) e++;
+    for (i = n - e - 1; i >= a; i--) parent.removeChild(kids[i]);
+    var fr = document.createDocumentFragment(); for (i = a; i < m - e; i++) fr.appendChild(mkG(next[i]));
+    parent.insertBefore(fr, kids[a] || null);
+  }
+  function renderBody() {
+    build(false);
+    var P = lastParts, inner = P.o.slice(1, P.end), outer = P.o.slice(P.end + 1);
+    patch(LBin, prevIn, inner); prevIn = inner;
+    patch(LBout, prevOut, outer); prevOut = outer;
+  }
+  function render(uiOnly) {
     if (!LB) {
       svgBox.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" id="page" viewBox="0 0 210 297" font-family="' + FONT + '"><g><rect x="0.8" y="1" width="210" height="297" fill="rgba(0,0,0,.18)"/>' + HEAD + '</g><g id="L-tiles"></g><g id="L-under"></g><g id="L-body"></g><g id="L-ui"></g></svg>';
       LT = $("#L-tiles"); LU = $("#L-under"); LB = $("#L-body"); LH = $("#L-ui");
+      LBin = mkG(); LBin.setAttribute("clip-path", "url(#fc)"); LBout = mkG(); LB.appendChild(LBin); LB.appendChild(LBout);
+      LHl = mkG(); LHl.setAttribute("pointer-events", "none"); LHd = mkG(); LH.appendChild(LHl); LH.appendChild(LHd);
     }
-    var svg = svgBox.firstChild; svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h);
+    commitVB();
     var uk = JSON.stringify([S.scale, S.show.mgrid, preview]);
     if (uk !== underKey) { underKey = uk; LU.innerHTML = preview ? "" : mgrid(); }
     var tk = JSON.stringify([S.center, S.scale, S.view, S.op, preview]);
     if (tk !== tileKey) { tileKey = tk; LT.innerHTML = preview ? "" : tiles(); }
     $("#credit").hidden = preview || !(S.center && S.view !== "draw");
     $("#noCenter").hidden = preview || !(S.view !== "draw" && !S.center);
-    warnBar();
-    LB.innerHTML = build(false);
+    if (!uiOnly) { warnBar(); renderBody(); }
     // výběr, úchyty, rozkreslená čára
     var ui = [], r = hitMm() * 0.35;
     if (sel) {
@@ -696,7 +720,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       }
     }
     var info = "";
-    if (S.show.lens && S.view !== "under") S.feats.forEach(function (f) { if (!vis(f) || f.id === sel || f.k === "text" || f.pts.length < 2) return; var t = typeOf(f); if (t && t.kind !== "point") ui.unshift(segLabels(f.pts, t.kind === "area")); });
+    if (!uiOnly) {
+      var lens = [];
+      if (!preview && S.show.lens && S.view !== "under") S.feats.forEach(function (f) { if (!vis(f) || f.id === sel || f.k === "text" || f.pts.length < 2) return; var t = typeOf(f); if (t && t.kind !== "point") lens.push(segLabels(f.pts, t.kind === "area")); });
+      lens = lens.join(""); if (lens !== prevLens) { LHl.innerHTML = lens; prevLens = lens; }
+    }
     if (draft && draft.pts.length) {
       var dt = tById(draft.t), pts = draft.rect ? rectPts(draft.pts[0], hover || draft.pts[0]) : draft.pts.concat(hover ? [hover] : []);
       if (dt.kind === "area" && pts.length > 2) ui.push(areaSym(dt, pathD(pts, true)).replace("<path", '<path opacity="0.7" pointer-events="none"'));
@@ -719,8 +747,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       }
       mp.forEach(function (p) { var q = m2mm(p); ui.push('<circle cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(r * 0.6) + '" fill="#d00" pointer-events="none"/>'); });
     }
-    LH.innerHTML = preview ? "" : ui.join("");
-    $("#meas").textContent = preview ? "" : info;
+    LHd.innerHTML = preview ? "" : ui.join("");
+    var mi = preview ? "" : info, me = $("#meas"); if (me.textContent !== mi) { if (mi && !me.textContent) placeMeas(); me.textContent = mi; }
   }
   function feat(id) { for (var i = 0; i < S.feats.length; i++) if (S.feats[i].id === id) return S.feats[i]; return null; }
   var saveT = 0;
@@ -737,8 +765,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
 
   function svgPt(ev) {
-    var svg = svgBox.firstChild, p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
-    var q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y];
+    var R = svgBox.getBoundingClientRect(), t = fitOf(vb, R.width, R.height);
+    return [vb.x + (ev.clientX - R.left - t.ox) / t.s, vb.y + (ev.clientY - R.top - t.oy) / t.s];
   }
   function snap(mm, skip) {
     var best = null, bd = hitMm() * 0.6;
@@ -761,8 +789,22 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   // překreslení nejvýš jednou za snímek; posun pohledu mění jen výřez (viewBox), obsah se nestaví znovu
   var rq = 0;
-  function req() { if (!rq) rq = requestAnimationFrame(function () { rq = 0; render(); }); }
-  function setVB() { var svg = svgBox.firstChild; if (svg) svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); }
+  var rqFull = false;
+  function req(uiOnly) { if (!uiOnly) rqFull = true; if (!rq) rq = requestAnimationFrame(function () { rq = 0; var full = rqFull; rqFull = false; render(!full); }); }
+  // posun a přiblížení: během gesta jen CSS transformace hotového obrázku (bez překreslování), viewBox se nastaví až po zastavení
+  var vbC = null, vbT = 0;
+  function fitOf(v, W, H) { var s = Math.min(W / v.w, H / v.h); return { s: s, ox: (W - v.w * s) / 2, oy: (H - v.h * s) / 2 }; }
+  function commitVB() {
+    clearTimeout(vbT); var svg = svgBox.firstChild; if (!svg) return;
+    svg.style.transform = ""; svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); vbC = { x: vb.x, y: vb.y, w: vb.w, h: vb.h };
+  }
+  function setVB() {
+    var svg = svgBox.firstChild; if (!svg) return; if (!vbC) { commitVB(); return; }
+    var W = svgBox.clientWidth, H = svgBox.clientHeight, c = fitOf(vbC, W, H), t = fitOf(vb, W, H), r = t.s / c.s;
+    var tx = -c.ox * r + (vbC.x - vb.x) * t.s + t.ox, ty = -c.oy * r + (vbC.y - vb.y) * t.s + t.oy;
+    svg.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + r.toFixed(5) + ")";
+    clearTimeout(vbT); vbT = setTimeout(commitVB, 160);
+  }
   function zoomAt(f, cx, cy) {
     var nw = Math.min(400, Math.max(20, vb.w * f)), s = nw / vb.w;
     vb.x = cx - (cx - vb.x) * s; vb.y = cy - (cy - vb.y) * s; vb.w = nw; vb.h = vb.h * s; setVB();
@@ -770,7 +812,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     clearTimeout(zt); zt = setTimeout(req, 140);
   }
   var zt = 0;
-  function fit() {
+  function placeMeas() { var R = svgBox.getBoundingClientRect(), me = $("#meas"); me.style.left = Math.round(R.left + 10) + "px"; me.style.top = Math.round(R.top + 8) + "px"; }
+  function fit() { placeMeas();
     var el = svgBox, r = el.clientWidth / Math.max(el.clientHeight, 1), w = 220, h = 307;
     if (w / h < r) w = h * r; else h = w / r;
     vb = { x: 105 - w / 2, y: 148.5 - h / 2, w: w, h: h }; render();
@@ -824,7 +867,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var mm = svgPt(ev);
     if (act && act.vert != null) { var f = feat(act.id); f.pts[act.vert] = snap(mm, act.id); act.moved = true; req(); return; }
     if (act && act.move) { var f2 = feat(act.id), k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; f2.pts = act.orig.map(function (p) { return [p[0] + dx, p[1] + dy]; }); act.moved = true; req(); return; }
-    if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); req(); }
+    if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); req(true); }
   });
   function up(ev) {
     delete ptrs[ev.pointerId];
@@ -1356,7 +1399,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 
   refreshSide(); fillSettings(); syncBar(); setTool("select"); fit();
   if (!S.center) { var tb = $('.tabs [data-tab="t-map"]'); if (tb) tb.click(); }
-  window.__MAPA = { S: function () { return S; }, build: build, gridLines: gridLines, check: check, toCanvas: toCanvas, setCenter: setCenter, dms: dms };
+  window.__MAPA = { S: function () { return S; }, _t: { commitVB: function () { commitVB(); }, setTool: function (a, b) { setTool(a, b); }, render: function () { render(); }, flush: function () { if (rq) { cancelAnimationFrame(rq); rq = 0; var fu = rqFull; rqFull = false; render(!fu); } } }, build: build, gridLines: gridLines, check: check, toCanvas: toCanvas, setCenter: setCenter, dms: dms };
 })();
 </script>
 </body></html>
