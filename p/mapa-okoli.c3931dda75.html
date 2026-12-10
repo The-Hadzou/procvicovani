@@ -252,6 +252,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     <li><b>Kresba / Podklad / Obojí:</b> přepíná, co vidíš: jen svou kresbu, jen podklad OpenStreetMap (podle zadaných souřadnic školy), nebo kresbu přes podklad, třeba pro kontrolu vzdáleností (i klávesa <kbd>P</kbd>). Podklad se do stažené mapy nikdy nedává.</li>
     <li><b>Úpravy:</b> v režimu Vybrat klikni na prvek; tažením ho posuneš, bílými kolečky měníš tvar, vlevo změníš značku, název nebo ho smažeš.</li>
     <li><b>Zvětšení a zmenšení:</b> kolem vybraného prvku je čárkovaný rámeček. Modrým rohem prvek zvětšíš nebo zmenšíš <b>rovnoměrně</b> (zachová poměr stran), se Shiftem <b>nerovnoměrně</b>. Bílými úchyty na stranách ho roztáhneš jen do šířky nebo jen do výšky. Přesně to jde i v panelu vlevo v části <b>Velikost</b> (procenta rovnoměrně, nebo zvlášť šířka a výška). Funguje to u ploch, čar, bodových značek i textů.</li>
+    <li><b>Více prvků najednou:</b> se Shiftem klikej na prvky (přidáš je do výběru, dalším klikem odebereš), nebo se Shiftem táhni po prázdném místě a vybereš vše v obdélníku. Ctrl+A vybere všechno. Tažením kteréhokoli vybraného prvku posuneš všechny, rámečkem je zvětšíš nebo zmenšíš jako jeden objekt, Delete je smaže.</li>
+    <li><b>Skupiny:</b> vybrané prvky spoj tlačítkem <b>Seskupit</b> (Ctrl+G). Skupina se pak chová jako jeden objekt – kliknutím ji vybereš celou. Zrušíš ji tlačítkem <b>Zrušit skupinu</b> (Ctrl+Shift+G). Jeden prvek ze skupiny upravíš, když ho vybereš v záložce Prvky; tam ho jde i <b>vyjmout ze skupiny</b>.</li>
     <li>Značky můžeš upravit (✎): barvu, <b>tvar</b> (43 tvarů na výběr – kruh, štít, domek, špendlík, vlajka, strom, rozhledna, mrak, blesk…), šířku čáry, barvu a <b>šířku lemu</b>, u ploch barvu a šířku obrysu. Můžeš přidat i vlastní. Legenda se skládá sama z použitých značek.</li>
   </ul>
   <h4>Klávesy</h4>
@@ -714,7 +716,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 
   /* ---------------------------------------------------------------- editor */
   var svgBox = $("#stage"), vb = { x: -5, y: -5, w: 220, h: 307 };
-  var tool = "select", cur = null, draft = null, sel = null, hover = null;
+  var tool = "select", cur = null, draft = null, sel = null, msel = [], hover = null;
   var hist = [JSON.stringify(S)], hi = 0;
   function hitMm() { return svgBox.clientWidth ? 10 * vb.w / svgBox.clientWidth : 3; }
 
@@ -778,6 +780,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         var t = typeOf(f);
         if (f.pts.length > 1) { ui.push('<path d="' + pathD(f.pts, t && t.kind === "area") + '" fill="none" stroke="#0a84ff" stroke-width="' + n2(r * 0.5) + '" stroke-dasharray="' + n2(r) + " " + n2(r) + '" pointer-events="none"/>'); ui.push(segLabels(f.pts, t && t.kind === "area")); }
         var bb = selBox(f);
+        if (f.g && !preview) ui.push('<text x="' + n2((bb || [0, 0])[0]) + '" y="' + n2((bb || [0, 0])[1] - r * 3) + '" font-size="' + n2(r * 2.2) + '" fill="#0a84ff" pointer-events="none">prvek skupiny (upravuješ jen tenhle)</text>');
         if (bb && !preview) {
           var pd = r * 2.2, X0 = bb[0] - pd, Y0 = bb[1] - pd, X1 = bb[2] + pd, Y1 = bb[3] + pd, XM = (X0 + X1) / 2, YM = (Y0 + Y1) / 2, hs = r * 1.5;
           ui.push('<rect x="' + n2(X0) + '" y="' + n2(Y0) + '" width="' + n2(X1 - X0) + '" height="' + n2(Y1 - Y0) + '" fill="none" stroke="#7a8a99" stroke-width="' + n2(r * 0.3) + '" stroke-dasharray="' + n2(r * 0.8) + " " + n2(r * 0.6) + '" pointer-events="none"/>');
@@ -789,6 +792,22 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
         f.pts.forEach(function (p, i) { var q = m2mm(p); ui.push('<circle data-h="' + i + '" cx="' + n2(q[0]) + '" cy="' + n2(q[1]) + '" r="' + n2(r) + '" fill="#fff" stroke="#0a84ff" stroke-width="' + n2(r * 0.4) + '" style="cursor:move"/>'); });
       }
     }
+    var MS = !sel ? selIds() : [];
+    if (MS.length > 1 && !preview) {
+      MS.forEach(function (id) { var b = selBox(feat(id)); if (b) ui.push('<rect x="' + n2(b[0]) + '" y="' + n2(b[1]) + '" width="' + n2(b[2] - b[0]) + '" height="' + n2(b[3] - b[1]) + '" fill="rgba(10,132,255,.08)" stroke="#0a84ff" stroke-width="' + n2(r * 0.3) + '" pointer-events="none"/>'); });
+      var ub = unionBox(MS);
+      if (ub) {
+        var pd2 = r * 2.2, U0 = ub[0] - pd2, V0 = ub[1] - pd2, U1 = ub[2] + pd2, V1 = ub[3] + pd2, UM = (U0 + U1) / 2, VM = (V0 + V1) / 2, hs2 = r * 1.5;
+        var grp = MS.every(function (id) { var f = feat(id); return f.g && f.g === feat(MS[0]).g; });
+        ui.push('<rect x="' + n2(U0) + '" y="' + n2(V0) + '" width="' + n2(U1 - U0) + '" height="' + n2(V1 - V0) + '" fill="none" stroke="' + (grp ? "#7c3aed" : "#7a8a99") + '" stroke-width="' + n2(r * (grp ? 0.45 : 0.3)) + '" stroke-dasharray="' + n2(r * 0.8) + " " + n2(r * 0.6) + '" pointer-events="none"/>');
+        ui.push('<text x="' + n2(U0) + '" y="' + n2(V0 - r) + '" font-size="' + n2(r * 2.2) + '" fill="' + (grp ? "#7c3aed" : "#0a84ff") + '" pointer-events="none">' + (grp ? "skupina · " : "vybráno ") + nPrv(MS.length) + "</text>");
+        [["nw", U0, V0, "nwse"], ["n", UM, V0, "ns"], ["ne", U1, V0, "nesw"], ["e", U1, VM, "ew"], ["se", U1, V1, "nwse"], ["s", UM, V1, "ns"], ["sw", U0, V1, "nesw"], ["w", U0, VM, "ew"]].forEach(function (H) {
+          var corner = H[0].length === 2;
+          ui.push('<rect data-bh="' + H[0] + '" x="' + n2(H[1] - hs2 / 2) + '" y="' + n2(H[2] - hs2 / 2) + '" width="' + n2(hs2) + '" height="' + n2(hs2) + '" fill="' + (corner ? "#0a84ff" : "#ffffff") + '" stroke="#0a84ff" stroke-width="' + n2(r * 0.35) + '" style="cursor:' + H[3] + '-resize"/>');
+        });
+      }
+    }
+    if (act && act.marq) { var m0 = act.marq, m1 = act.cur || m0; ui.push('<rect x="' + n2(Math.min(m0[0], m1[0])) + '" y="' + n2(Math.min(m0[1], m1[1])) + '" width="' + n2(Math.abs(m1[0] - m0[0])) + '" height="' + n2(Math.abs(m1[1] - m0[1])) + '" fill="rgba(10,132,255,.1)" stroke="#0a84ff" stroke-width="' + n2(r * 0.3) + '" stroke-dasharray="' + n2(r) + " " + n2(r * 0.6) + '" pointer-events="none"/>'); }
     var info = "";
     if (!uiOnly) {
       var lens = [];
@@ -837,13 +856,27 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
   // zvětšení / zmenšení: fx, fy = násobky šířky a výšky, a = pevný bod na papíře (mm)
   function isSym(f) { var t = typeOf(f); return f.k === "text" || (t && t.kind === "point"); }
-  function scaleFeat(f, orig, fx, fy, a) {
+  function scaleFeat(f, orig, fx, fy, a, multi) {
+    if (isSym(f) && multi) { var A0 = mm2m(a); f.pts = orig.pts.map(function (p) { return [A0[0] + (p[0] - A0[0]) * fx, A0[1] + (p[1] - A0[1]) * fy]; }); }
     if (isSym(f)) { f.scx = Math.round(Math.max(0.2, Math.min(8, orig.scx * fx)) * 1000) / 1000; f.scy = Math.round(Math.max(0.2, Math.min(8, orig.scy * fy)) * 1000) / 1000; if (Math.abs(f.scx - 1) < 0.005) f.scx = 1; if (Math.abs(f.scy - 1) < 0.005) f.scy = 1; return; }
     var A = mm2m(a);
     f.pts = orig.pts.map(function (p) { return [A[0] + (p[0] - A[0]) * fx, A[1] + (p[1] - A[1]) * fy]; });
   }
   function origOf(f) { return { pts: JSON.parse(JSON.stringify(f.pts)), scx: f.scx || 1, scy: f.scy || 1 }; }
   var keepRatio = true;
+  // výběr více prvků (Shift + klik, Shift + tažení) a skupiny (f.g = id skupiny)
+  function nPrv(n) { return n + (n >= 2 && n <= 4 ? " prvky" : " prvků"); }
+  function selIds() { return sel ? [sel] : msel.filter(function (id) { return feat(id); }); }
+  function setSelIds(a) { if (a.length === 1) { sel = a[0]; msel = []; } else { sel = null; msel = a.slice(); } }
+  function groupOf(f) { return f && f.g ? S.feats.filter(function (x) { return x.g === f.g && vis(x); }).map(function (x) { return x.id; }) : f ? [f.id] : []; }
+  function unionBox(ids) { var B = null; ids.forEach(function (id) { var f = feat(id), b = f && selBox(f); if (!b) return; B = B ? [Math.min(B[0], b[0]), Math.min(B[1], b[1]), Math.max(B[2], b[2]), Math.max(B[3], b[3])] : b.slice(); }); return B; }
+  function groupSel(on) {
+    var ids = selIds(); if (!ids.length) return;
+    if (on) { if (ids.length < 2) return; var gid = "g" + uid(); ids.forEach(function (id) { feat(id).g = gid; }); }
+    else ids.forEach(function (id) { delete feat(id).g; });
+    commit(); render(); refreshSide();
+  }
+  function cleanGroups() { var n = {}; S.feats.forEach(function (f) { if (f.g) n[f.g] = (n[f.g] || 0) + 1; }); S.feats.forEach(function (f) { if (f.g && n[f.g] < 2) delete f.g; }); }
   function feat(id) { for (var i = 0; i < S.feats.length; i++) if (S.feats[i].id === id) return S.feats[i]; return null; }
   var saveT = 0;
   function commit() {
@@ -855,7 +888,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   function undo(d) {
     var n = hi + d; if (n < 0 || n >= hist.length) return; hi = n; S = JSON.parse(hist[hi]);
     try { localStorage.setItem(KEY, hist[hi]); } catch (e) {}
-    if (sel && !feat(sel)) sel = null; draft = null; render(); refreshSide(); fillSettings(); syncBar();
+    if (sel && !feat(sel)) sel = null, msel = []; draft = null; render(); refreshSide(); fillSettings(); syncBar();
   }
 
   function svgPt(ev) {
@@ -943,7 +976,13 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     }
     if (tool === "text") { var tf = { id: uid(), k: "text", pts: [mm2m(mm)], text: "Popisek", fs: 3, rot: 0, color: "#1a1a1a" }; addF(tf); sel = tf.id; setTool("select"); commit(); render(); setTimeout(function () { var i = $("#p-text"); if (i) { i.focus(); i.select(); } }, 50); return; }
     // výběr
-    var bh = ev.target.closest("[data-bh]");
+    var bh = ev.target.closest("[data-bh]"), MSd = selIds();
+    if (bh && !sel && MSd.length > 1) {
+      var ub0 = unionBox(MSd); if (!ub0) return;
+      var Hm = bh.getAttribute("data-bh"), ax2 = Hm.indexOf("w") >= 0 ? ub0[2] : Hm.indexOf("e") >= 0 ? ub0[0] : (ub0[0] + ub0[2]) / 2, ay2 = Hm.indexOf("n") >= 0 ? ub0[3] : Hm.indexOf("s") >= 0 ? ub0[1] : (ub0[1] + ub0[3]) / 2;
+      var hx2 = Hm.indexOf("w") >= 0 ? ub0[0] : Hm.indexOf("e") >= 0 ? ub0[2] : (ub0[0] + ub0[2]) / 2, hy2 = Hm.indexOf("n") >= 0 ? ub0[1] : Hm.indexOf("s") >= 0 ? ub0[3] : (ub0[1] + ub0[3]) / 2;
+      act = { scale: Hm, ids: MSd, origs: MSd.map(function (id) { return origOf(feat(id)); }), a: [ax2, ay2], h: [hx2, hy2], start: mm, moved: false }; return;
+    }
     if (bh && sel) {
       var bf = feat(sel), b0 = selBox(bf); if (!b0) return;
       var H = bh.getAttribute("data-bh"), X0 = b0[0], Y0 = b0[1], X1 = b0[2], Y1 = b0[3];
@@ -956,8 +995,20 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var h = ev.target.closest("[data-h]");
     if (h && sel) { act = { vert: +h.getAttribute("data-h"), id: sel, moved: false }; return; }
     var g = ev.target.closest("[data-id]");
-    if (g) { sel = g.getAttribute("data-id"); var ff = feat(sel); act = { move: true, id: sel, start: mm, orig: JSON.parse(JSON.stringify(ff.pts)), moved: false }; render(); refreshSide(); return; }
-    if (sel) { sel = null; render(); refreshSide(); }
+    if (g) {
+      var gid = g.getAttribute("data-id"), mem = groupOf(feat(gid)), cs = selIds();
+      if (ev.shiftKey) {
+        // Shift + klik: přidat do výběru / odebrat z něj (skupina vždy celá)
+        var all = mem.every(function (id) { return cs.indexOf(id) >= 0; });
+        setSelIds(all ? cs.filter(function (id) { return mem.indexOf(id) < 0; }) : cs.concat(mem.filter(function (id) { return cs.indexOf(id) < 0; })));
+        render(); refreshSide(); return;
+      }
+      if (cs.indexOf(gid) < 0 || (sel && mem.length > 1)) setSelIds(mem);
+      var ids = selIds();
+      act = { move: true, ids: ids, start: mm, origs: ids.map(function (id) { return JSON.parse(JSON.stringify(feat(id).pts)); }), moved: false }; render(); refreshSide(); return;
+    }
+    if (ev.shiftKey) { act = { marq: mm, cur: mm, keep: selIds() }; return; }
+    if (sel || msel.length) { sel = null, msel = []; render(); refreshSide(); }
     act = { pan: true, sx: ev.clientX, sy: ev.clientY, vb0: JSON.parse(JSON.stringify(vb)) };
   });
   svgBox.addEventListener("pointermove", function (ev) {
@@ -971,23 +1022,36 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var mm = svgPt(ev);
     if (act && act.scale) {
       // posun myši od začátku tažení se přičte k úchytu (bez skoku); pevný bod = protější strana prvku
-      var sf = feat(act.id), H = act.scale, a = act.a, hh = act.h, dx0 = hh[0] - a[0], dy0 = hh[1] - a[1], mx = mm[0] - act.start[0], my = mm[1] - act.start[1], fx = 1, fy = 1;
+      var sf = act.ids ? null : feat(act.id), H = act.scale, a = act.a, hh = act.h, dx0 = hh[0] - a[0], dy0 = hh[1] - a[1], mx = mm[0] - act.start[0], my = mm[1] - act.start[1], fx = 1, fy = 1;
       function fr(m, d) { return Math.abs(d) < 1e-6 ? 1 : Math.max(0.05, (d + m) / d); }
       if (H === "e" || H === "w") fx = fr(mx, dx0);
       else if (H === "n" || H === "s") fy = fr(my, dy0);
       else if (keepRatio && !ev.shiftKey) { var L2 = dx0 * dx0 + dy0 * dy0; fx = fy = L2 < 1e-9 ? 1 : Math.max(0.05, 1 + (mx * dx0 + my * dy0) / L2); }
       else { fx = fr(mx, dx0); fy = fr(my, dy0); }
+      if (act.ids) {
+        act.ids.forEach(function (id, i) { var f = feat(id); if (f) scaleFeat(f, act.origs[i], fx, fy, a, true); }); act.moved = true;
+        var ubw = unionBox(act.ids); act.info = ubw ? "Velikost výběru " + fmtM((ubw[2] - ubw[0]) / kOf()) + " × " + fmtM((ubw[3] - ubw[1]) / kOf()) : ""; req(); return;
+      }
       scaleFeat(sf, act.orig, fx, fy, a); act.moved = true;
       var bw = act.sym ? null : selBox(sf);
       act.info = act.sym ? "Velikost: šířka " + Math.round((sf.scx || 1) * 100) + " %, výška " + Math.round((sf.scy || 1) * 100) + " %" : bw ? "Velikost " + fmtM((bw[2] - bw[0]) / kOf()) + " × " + fmtM((bw[3] - bw[1]) / kOf()) : "";
       req(); return;
     }
     if (act && act.vert != null) { var f = feat(act.id); f.pts[act.vert] = snap(mm, act.id); act.moved = true; req(); return; }
-    if (act && act.move) { var f2 = feat(act.id), k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; f2.pts = act.orig.map(function (p) { return [p[0] + dx, p[1] + dy]; }); act.moved = true; req(); return; }
+    if (act && act.move) { var k = kOf(), dx = (mm[0] - act.start[0]) / k, dy = -(mm[1] - act.start[1]) / k; act.ids.forEach(function (id, i) { var f2 = feat(id); if (f2) f2.pts = act.origs[i].map(function (p) { return [p[0] + dx, p[1] + dy]; }); }); act.moved = true; req(); return; }
+    if (act && act.marq) { act.cur = mm; req(true); return; }
     if ((tool === "draw" && draft) || (tool === "measure" && meas.length === 1)) { hover = snap(mm); req(true); }
   });
   function up(ev) {
     delete ptrs[ev.pointerId];
+    if (act && act.marq) {
+      var m0 = act.marq, m1 = act.cur, x0 = Math.min(m0[0], m1[0]), x1 = Math.max(m0[0], m1[0]), y0 = Math.min(m0[1], m1[1]), y1 = Math.max(m0[1], m1[1]), add = act.keep.slice();
+      if (x1 - x0 > 0.3 || y1 - y0 > 0.3) S.feats.forEach(function (f) {
+        if (!vis(f) || add.indexOf(f.id) >= 0) return; var b = selBox(f); if (!b || b[0] < x0 || b[2] > x1 || b[1] < y0 || b[3] > y1) return;
+        groupOf(f).forEach(function (id) { if (add.indexOf(id) < 0) add.push(id); });
+      });
+      setSelIds(add); act = null; render(); refreshSide(); return;
+    }
     if (act && (act.moved)) commit();
     if (!act || !act.pinch || !Object.keys(ptrs).length) act = null;
   }
@@ -1007,15 +1071,17 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { if (!inField) { ev.preventDefault(); undo(ev.shiftKey ? 1 : -1); } return; }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "y") { if (!inField) { ev.preventDefault(); undo(1); } return; }
     if (inField) return;
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "g") { ev.preventDefault(); groupSel(!ev.shiftKey); return; }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "a" && tool === "select") { ev.preventDefault(); setSelIds(S.feats.filter(vis).map(function (f) { return f.id; })); render(); refreshSide(); return; }
     if (ev.key === " ") { spaceDown = true; ev.preventDefault(); }
     if ((ev.key === "c" || ev.key === "C") && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { toggleRound(); return; }
     if ((ev.key === "p" || ev.key === "P") && !ev.ctrlKey && !ev.metaKey && !ev.altKey) { setView(S.view === "draw" ? "both" : S.view === "both" ? "under" : "draw"); return; }
     if (ev.key === "?" || ev.key === "F1") { ev.preventDefault(); help(true); return; }
     if (ev.key === "Escape" && !$("#help").hidden) { help(false); return; }
     if (ev.key === "Enter" && draft) finishDraft();
-    if (ev.key === "Escape") { if (draft) { draft = null; hover = null; render(); drawBar(); } else { sel = null; render(); refreshSide(); } }
+    if (ev.key === "Escape") { if (draft) { draft = null; hover = null; render(); drawBar(); } else { sel = null, msel = []; render(); refreshSide(); } }
     if (ev.key === "Backspace" && draft) { draft.pts.pop(); if (!draft.pts.length) draft = null; render(); drawBar(); ev.preventDefault(); return; }
-    if ((ev.key === "Delete" || ev.key === "Backspace") && sel) { delSel(); ev.preventDefault(); }
+    if ((ev.key === "Delete" || ev.key === "Backspace") && selIds().length) { delSel(); ev.preventDefault(); }
   });
   document.addEventListener("keyup", function (ev) { if (ev.key === " ") spaceDown = false; });
 
@@ -1088,7 +1154,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     else if (how === "bottom") f.o = L[0].o - 1;
     commit(); render();
   }
-  function delSel() { S.feats = S.feats.filter(function (f) { return f.id !== sel; }); sel = null; commit(); render(); refreshSide(); }
+  function delSel() { var ids = selIds(); S.feats = S.feats.filter(function (f) { return ids.indexOf(f.id) < 0; }); cleanGroups(); sel = null, msel = []; commit(); render(); refreshSide(); }
 
   function setTool(t, typeId) {
     if (preview && t !== "pan" && t !== "select") setPreview(false);
@@ -1202,7 +1268,20 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   }
 
   function props() {
-    var box = $("#props"), f = sel && feat(sel);
+    var box = $("#props"), f = sel && feat(sel), MSp = sel ? [] : selIds();
+    if (!f && MSp.length > 1) {
+      var g0 = feat(MSp[0]).g, isGrp = !!g0 && MSp.every(function (id) { return feat(id).g === g0; }), anyG = MSp.some(function (id) { return feat(id).g; });
+      var hm = "<h3>" + (isGrp ? "Skupina" : "Vybráno") + " · " + nPrv(MSp.length) + "</h3>";
+      hm += '<p class="note">' + (isGrp ? "Skupina se chová jako jeden objekt: kliknutím ji vybereš celou, tažením posuneš, rámečkem zvětšíš. Jednotlivý prvek upravíš v záložce Prvky, nebo skupinu zruš." : "Shift + klik přidá nebo odebere prvek, Shift + tažení po prázdném místě vybere prvky v obdélníku. Tažením kteréhokoli z nich posuneš všechny, rámečkem je zvětšíš jako jeden objekt.") + "</p>";
+      hm += '<div class="row">' + (isGrp ? "" : '<button type="button" class="btn" data-a="group">Seskupit (Ctrl+G)</button>') + (anyG ? '<button type="button" class="btn" data-a="ungroup">Zrušit skupinu (Ctrl+Shift+G)</button>' : "") + "</div>";
+      var ubp = unionBox(MSp);
+      hm += '<h3 style="margin-top:12px">Velikost</h3>' + (ubp ? '<p class="meas">Rozměr výběru: <b>' + fmtM((ubp[2] - ubp[0]) / kOf()) + " × " + fmtM((ubp[3] - ubp[1]) / kOf()) + "</b></p>" : "");
+      hm += '<div class="two">' + field("Rovnoměrně (%)", '<input type="number" id="scU" min="5" max="1000" step="5" value="100">') + '<div class="fl"><span>&nbsp;</span><button type="button" class="btn" data-a="scU">Použít</button></div></div>';
+      hm += '<div class="two">' + field("Šířka (%)", '<input type="number" id="scX" min="5" max="1000" step="5" value="100">') + field("Výška (%)", '<input type="number" id="scY" min="5" max="1000" step="5" value="100">') + '</div><div class="row"><button type="button" class="btn" data-a="scXY">Použít nerovnoměrně</button></div>';
+      hm += '<label class="ck"><input type="checkbox" id="keepRatio"' + (keepRatio ? " checked" : "") + "> roh rámečku zachová poměr stran (se Shiftem nerovnoměrně)</label>";
+      hm += '<div class="row"><button type="button" class="btn" data-a="hidesel">Skrýt vše</button><button type="button" class="btn danger" data-a="delsel">Smazat vše</button></div>';
+      box.innerHTML = hm; return;
+    }
     if (!f) { box.innerHTML = '<p class="note">Vyber značku vlevo a kresli do mapy, nebo klikni na nakreslený prvek a uprav ho.</p>'; return; }
     var t = typeOf(f), h = "<h3>Vybraný prvek</h3>";
     if (f.k === "text") {
@@ -1230,6 +1309,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       if (t.kind === "area") { var rc = f.pts.length === 4 && Math.abs(f.pts[0][1] - f.pts[1][1]) < 0.01 && Math.abs(f.pts[1][0] - f.pts[2][0]) < 0.01; h += '<p class="meas">' + (rc ? "Rozměry: <b>" + fmtM(dist(f.pts[0], f.pts[1])) + " × " + fmtM(dist(f.pts[1], f.pts[2])) + "</b><br>" : "") + "Obvod: <b>" + fmtM(plen(f.pts, true)) + "</b> · plocha: <b>" + fmtA(parea(f.pts)) + "</b></p>"; }
       if (t.kind !== "point") h += '<p class="note">Body tvaru posuneš tažením bílých koleček. Délky úseků vidíš přímo v mapě.</p>';
     }
+    if (f.g) { var gn = groupOf(f).length; h += '<p class="note" style="color:#7c3aed">Prvek je ve skupině (' + nPrv(gn) + ').</p><div class="row"><button type="button" class="btn" data-a="selgroup">Vybrat celou skupinu</button><button type="button" class="btn" data-a="ungroup1">Vyjmout ze skupiny</button></div>'; }
     // změna velikosti
     var symF = isSym(f), bxs = selBox(f);
     h += '<h3 style="margin-top:12px">Velikost</h3>';
@@ -1252,6 +1332,17 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   $("#props").addEventListener("click", function (ev) {
     var zb = ev.target.closest("[data-z]"); if (zb && sel) { moveZ(sel, zb.getAttribute("data-z")); return; }
     var a = ev.target.getAttribute("data-a");
+    if (a === "group") { groupSel(true); return; }
+    if (a === "ungroup") { groupSel(false); return; }
+    if (a === "selgroup") { var fg = feat(sel); if (fg) { setSelIds(groupOf(fg)); render(); refreshSide(); } return; }
+    if (a === "ungroup1") { var fu = feat(sel); if (fu) { delete fu.g; cleanGroups(); commit(); render(); refreshSide(); } return; }
+    if ((a === "scU" || a === "scXY") && !sel && selIds().length > 1) {
+      var ids = selIds(), ub1 = unionBox(ids); if (!ub1) return; var cc = [(ub1[0] + ub1[2]) / 2, (ub1[1] + ub1[3]) / 2];
+      function pc2(id) { var v = +String($("#" + id).value).replace(",", "."); return v > 0 ? v / 100 : 1; }
+      var ux = a === "scU" ? pc2("scU") : pc2("scX"), uy = a === "scU" ? ux : pc2("scY");
+      ids.forEach(function (id) { var ff = feat(id); scaleFeat(ff, origOf(ff), ux, uy, cc, true); });
+      commit(); render(); props(); return;
+    }
     if (a === "scU" || a === "scXY" || a === "sc1") {
       var f0 = feat(sel); if (!f0) return; var o0 = origOf(f0), bx = selBox(f0), c = isSym(f0) ? m2mm(f0.pts[0]) : bx ? [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2] : m2mm(f0.pts[0]);
       function pc(id) { var v = +String($("#" + id).value).replace(",", "."); return v > 0 ? v / 100 : 1; }
@@ -1261,7 +1352,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
       commit(); render(); props(); return;
     }
     if (a === "delsel") delSel();
-    if (a === "hidesel") { var f = feat(sel); if (f) { f.hid = true; sel = null; commit(); render(); } }
+    if (a === "hidesel") { selIds().forEach(function (id) { feat(id).hid = true; }); sel = null, msel = []; commit(); render(); }
   });
 
   /* nastavení mapy */
@@ -1387,11 +1478,11 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     if (b.hasAttribute("data-zf")) { moveZ(b.getAttribute("data-zf"), b.getAttribute("data-zh")); return; }
     if (b.hasAttribute("data-lg")) { var lt = tById(b.getAttribute("data-lg")); lt.nolg = !lt.nolg; commit(); render(); return; }
     if (b.hasAttribute("data-zc")) { moveCat(b.getAttribute("data-zc"), b.getAttribute("data-zh")); return; }
-    if (b.hasAttribute("data-ht")) { var id = b.getAttribute("data-ht"); if (S.hideT[id]) delete S.hideT[id]; else S.hideT[id] = true; if (sel && !vis(feat(sel))) sel = null; commit(); render(); }
-    else if (b.hasAttribute("data-hf")) { var f = feat(b.getAttribute("data-hf")); f.hid = !f.hid; if (f.hid && sel === f.id) sel = null; commit(); render(); }
+    if (b.hasAttribute("data-ht")) { var id = b.getAttribute("data-ht"); if (S.hideT[id]) delete S.hideT[id]; else S.hideT[id] = true; if (sel && !vis(feat(sel))) sel = null, msel = []; commit(); render(); }
+    else if (b.hasAttribute("data-hf")) { var f = feat(b.getAttribute("data-hf")); f.hid = !f.hid; if (f.hid && sel === f.id) sel = null, msel = []; commit(); render(); }
     else if (b.hasAttribute("data-sf")) { sel = b.getAttribute("data-sf"); if (preview) setPreview(false); setTool("select"); render(); refreshSide(); }
     else if (b.getAttribute("data-a") === "showall") { S.hideT = {}; S.feats.forEach(function (f) { delete f.hid; }); commit(); render(); }
-    else if (b.getAttribute("data-a") === "hideall") { S.types.forEach(function (t) { S.hideT[t.id] = true; }); S.feats.forEach(function (f) { if (f.k === "text") f.hid = true; }); sel = null; commit(); render(); }
+    else if (b.getAttribute("data-a") === "hideall") { S.types.forEach(function (t) { S.hideT[t.id] = true; }); S.feats.forEach(function (f) { if (f.k === "text") f.hid = true; }); sel = null, msel = []; commit(); render(); }
   });
   function shown(id) { var e = document.getElementById(id); return e && !e.hidden; }
   function refreshSide() {
@@ -1436,8 +1527,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     var b = ev.target.closest("[data-x]"); if (!b) return; var x = b.getAttribute("data-x"), msg = $("#expMsg");
     if (x === "json") { deliver(new Blob([JSON.stringify({ format: "mapa-okoli-skoly", saved: new Date().toISOString(), map: S }, null, 1)], { type: "application/json" }), fname("json").replace(".json", ".mapa.json")); return; }
     if (x === "load") { $("#file").click(); return; }
-    if (x === "reset") { if (confirm("Opravdu smazat celou rozkreslenou mapu a začít znovu?")) { S = defaults(); sel = null; draft = null; commit(); render(); refreshSide(); fillSettings(); } return; }
-    sel = null; draft = null; render(); msg.textContent = "Připravuji soubor…"; $("#dl").hidden = true;
+    if (x === "reset") { if (confirm("Opravdu smazat celou rozkreslenou mapu a začít znovu?")) { S = defaults(); sel = null, msel = []; draft = null; commit(); render(); refreshSide(); fillSettings(); } return; }
+    sel = null, msel = []; draft = null; render(); msg.textContent = "Připravuji soubor…"; $("#dl").hidden = true;
     toCanvas(x === "pdf" ? 250 : 300).then(function (c) {
       if (x === "png") c.toBlob(function (bl) { deliver(bl, fname("png")); msg.textContent = ""; }, "image/png");
       else if (x === "jpg") c.toBlob(function (bl) { deliver(bl, fname("jpg")); msg.textContent = ""; }, "image/jpeg", 0.92);
@@ -1454,7 +1545,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
   $('[data-a2="preview"]').addEventListener("click", function () { setPreview(true); svgBox.scrollIntoView({ block: "nearest" }); });
   $("#file").addEventListener("change", function () {
     var f = this.files[0]; if (!f) return; var r = new FileReader();
-    r.onload = function () { try { var o = JSON.parse(r.result); if (o && o.format === "mapa-okoli-skoly") o = o.map; if (o.v !== 1 || !o.types || !o.feats) throw 0; S = o; sel = null; commit(); render(); refreshSide(); fillSettings(); if (S.show.lens == null) S.show.lens = true; if (S.round == null) S.round = false; if (!S.view) S.view = "draw"; if (S.op == null) S.op = 0.6; if (S.osm == null) S.osm = false; if (!S.hideT) S.hideT = {}; if (!S.oc) { S.oc = 1; S.feats.forEach(function (f) { if (f.o == null) f.o = kb(f) + S.oc++; }); } areasBack(); addLib(); palette(); syncBar(); $("#expMsg").textContent = "Kód mapy načten, můžeš pokračovat."; } catch (e) { $("#expMsg").textContent = "Tohle není soubor s kódem mapy (.mapa.json)."; } };
+    r.onload = function () { try { var o = JSON.parse(r.result); if (o && o.format === "mapa-okoli-skoly") o = o.map; if (o.v !== 1 || !o.types || !o.feats) throw 0; S = o; sel = null, msel = []; commit(); render(); refreshSide(); fillSettings(); if (S.show.lens == null) S.show.lens = true; if (S.round == null) S.round = false; if (!S.view) S.view = "draw"; if (S.op == null) S.op = 0.6; if (S.osm == null) S.osm = false; if (!S.hideT) S.hideT = {}; if (!S.oc) { S.oc = 1; S.feats.forEach(function (f) { if (f.o == null) f.o = kb(f) + S.oc++; }); } areasBack(); addLib(); palette(); syncBar(); $("#expMsg").textContent = "Kód mapy načten, můžeš pokračovat."; } catch (e) { $("#expMsg").textContent = "Tohle není soubor s kódem mapy (.mapa.json)."; } };
     r.readAsText(f); this.value = "";
   });
 
@@ -1521,8 +1612,8 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
     $("#expWarn").innerHTML = warn.length ? "⚠ Pozor: " + esc(warn.join("; ")) + "." : "";
     $("#expWarn").hidden = !warn.length;
   }
-  function setPreview(on) { preview = on; if (on) { var tb = $('.tabs [data-tab="t-feats"]'); if (tb && $("#t-feats").hidden) tb.click(); } if (on) { sel = null; draft = null; hover = null; meas = []; } $$('[data-a="preview"]').forEach(function (b) { b.classList.toggle("on", preview); }); render(); drawBar(); refreshSide(); }
-  function setView(v) { S.view = v; if (v === "under") sel = null; commit(); render(); syncBar(); }
+  function setPreview(on) { preview = on; if (on) { var tb = $('.tabs [data-tab="t-feats"]'); if (tb && $("#t-feats").hidden) tb.click(); } if (on) { sel = null, msel = []; draft = null; hover = null; meas = []; } $$('[data-a="preview"]').forEach(function (b) { b.classList.toggle("on", preview); }); render(); drawBar(); refreshSide(); }
+  function setView(v) { S.view = v; if (v === "under") sel = null, msel = []; commit(); render(); syncBar(); }
   function toggleRound() { S.round = !S.round; commit(); render(); syncBar(); }
   function help(on) { $("#help").hidden = !on; if (on) $("#help .hclose").focus(); }
   $("#help").addEventListener("click", function (ev) { if (ev.target.id === "help" || ev.target.closest(".hclose")) help(false); });
