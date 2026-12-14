@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Principy českého pravopisu</title>
+<title>Občanské právo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -384,34 +384,33 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .vpg .ag, .vpg .kg { max-width: 200px; width: 100%; margin: 0; }
 .vpg .ag .nt { font-size: 15px; }
 .vpg figcaption { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.ag .an2 { fill: var(--accent); font: 700 14px var(--f-display); text-anchor: middle; }
+.fopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; max-width: 100%; }
+.fopt { min-width: 0; }
+.fopt > div { width: 100%; }
+.fopt { position: relative; background: var(--sheet); border: 2px solid var(--line); border-radius: 6px; padding: .3rem; cursor: pointer; color: var(--ink); text-align: left; }
+.fopt:hover:not(:disabled) { border-color: var(--accent); }
+.fopt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fopt .letter { position: absolute; left: .5rem; top: .3rem; font-family: var(--f-display); font-weight: 700; }
+.fopt.ok { border-color: var(--good); background: var(--good-soft); } .fopt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.fopt .pg { max-width: 100%; }
 
-.big-q { font: 600 1.35rem var(--f-display); letter-spacing: .01em; }
-.hw-intro { border: 2px solid var(--accent); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; background: var(--accent-soft); }
-.hw-intro p { margin: .25rem 0; }
-.hw-slide { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
-.hw-slide h3 { margin: 0 0 .4rem; }
-.hw-n { font-family: var(--f-mono); font-size: .8rem; color: var(--on-accent); background: var(--accent); padding: .1rem .45rem; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
-.hw-tasks { padding-left: 1.3rem; margin: .3rem 0; }
-.hw-tasks > li + li { margin-top: .9rem; }
-.hw-q { margin: 0 0 .3rem; font-weight: 600; }
-.hw-pre { margin: .2rem 0 .4rem; padding: .4rem .7rem; border-left: 3px solid var(--line); font-style: italic; }
-.hw-f { margin: .2rem 0; line-height: 2.1; }
-.hw-f input.b { font: 600 1rem var(--f-mono); padding: .1rem .3rem; border: 1px solid var(--line); border-bottom: 2px solid var(--accent); border-radius: 3px; background: var(--sheet); color: var(--ink); text-align: center; min-width: 2.2em; }
-.hw-f select, .hw-pt select { font: inherit; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 3px; background: var(--sheet); color: var(--ink); }
-.hw-long { display: block; width: 100%; max-width: 640px; box-sizing: border-box; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); resize: vertical; margin: .3rem 0; }
-.hw-sol { border-left: 3px solid var(--good); background: var(--good-soft); padding: .45rem .8rem; margin-top: .4rem; max-width: 640px; }
-.hw-prow { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); max-width: 640px; }
-.hw-prow span { min-width: 12rem; font-weight: 600; }
-.hw-btns { margin-top: .6rem; align-items: center; }
-.hw-redres { margin-top: .3rem; }
-.ptable td:first-child { font-weight: 600; white-space: nowrap; }
-@media print { .hw-long { min-height: 3.2em; } .hw-f input.b { border: 0; border-bottom: 1px solid #000; } }
+.big-q { font: 600 1.15rem var(--f-display); }
+.tree { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .7rem; margin: .8rem 0; }
+.tree > div { border: 1.5px solid var(--line, #ccc); border-radius: 10px; padding: .6rem .8rem; background: var(--sheet); }
+.tree h4 { margin: 0 0 .3rem; font: 600 1rem var(--f-display); color: var(--accent); }
+.tree p, .tree ul { margin: .2rem 0; font-size: .97rem; }
+.tree ul { padding-left: 1.1rem; }
+.law { font: 500 .8rem var(--f-mono); color: var(--muted); white-space: nowrap; }
+.case { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .55rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; }
+.case b:first-child { display: block; margin-bottom: .15rem; }
+.keep { break-inside: avoid; }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Čeština · 1. ročník</span>
-    <h1>Principy českého pravopisu</h1>
-    <p class="lede">Proč nepíšeme vždy tak, jak slyšíme: fonologický, morfologický, historický, syntaktický a lexikální princip. Podle prezentace z hodiny, s domácím úkolem a procvičováním.</p>
+    <span class="eyebrow">ZSV · Občanské právo</span>
+    <h1>Občanské právo: osobnost, věci, vlastnictví</h1>
+    <p class="lede">Výpisky podle tabule: ochrana osobnosti, občanskoprávní vztahy, vlastnické právo, spoluvlastnictví a nabývání vlastnictví. Podle učebnice ZSV (str. 44–46), přepsané vlastními slovy a s vlastními příklady.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -419,110 +418,151 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#zadani">Zadání úkolu</a></li><li><a href="#proc">Pět principů</a></li><li><a href="#fono">Fonologický</a></li><li><a href="#morfo">Morfologický</a></li><li><a href="#hist">Historický</a></li><li><a href="#synt">Syntaktický</a></li><li><a href="#lex">Lexikální</a></li><li><a href="#zaver">Co si odnést</a></li><li><a href="#ukol">Domácí úkol</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#osobnost">Ochrana osobnosti</a></li><li><a href="#vztahy">Občanskoprávní vztahy</a></li><li><a href="#vlastnictvi">Vlastnické právo</a></li><li><a href="#spolu">Spoluvlastnictví a SJM</a></li><li><a href="#nabyvani">Nabývání vlastnictví</a></li><li><a href="#chyby">Na co si dát pozor</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <div class="hw-intro" id="zadani">
-      <p><b>Domácí úkol (dobrovolný):</b> z prezentace k principům českého pravopisu vypracovat <b>slidy č. 4, 6, 8, 10, 12 a 13</b>. Odevzdat <b>během příštího týdne</b> (7.–11. 12.).</p>
-      <p>Všechny úlohy jsou níže v části <a href="#ukol">Domácí úkol</a>. Můžeš je vyplnit přímo tady a nechat si je zkontrolovat; vyplněné odpovědi si stránka pamatuje v tomhle prohlížeči.</p>
-    </div>
-    <section id="proc" class="notes">
-      <h2>Proč nepíšeme, jak slyšíme</h2>
+    <section id="osobnost" class="notes">
+      <h2>1. Ochrana osobnosti</h2>
 
-      <p>Některé dvojice <b>znějí stejně</b>, a přesto se píšou jinak: <span class="m">led × let</span>, <span class="m">být × bít</span>, <span class="m">muži přišli × ženy přišly</span>. Český pravopis tedy není jen přepis výslovnosti. O zápisu rozhoduje víc věcí najednou: zvuk, stavba slova, historie, vztahy ve větě a ustálená podoba slova.</p>
-      <p>Proto mluvíme o pěti <span class="term">principech pravopisu</span>. Často se překrývají, jeden jev jde někdy vysvětlit dvěma způsoby.</p>
-      <div class="tbl"><table class="ptable"><thead><tr><th>Princip</th><th>O co jde</th><th>Otázka, kterou si položím</th></tr></thead><tbody>
-        <tr><td>fonologický</td><td>rozlišování hlásek</td><td>Slyším rozdíl?</td></tr>
-        <tr><td>morfologický</td><td>stavba a tvary slov</td><td>Pomůže jiný tvar slova?</td></tr>
-        <tr><td>historický</td><td>dědictví vývoje jazyka</td><td>Jde o historický zápis?</td></tr>
-        <tr><td>syntaktický</td><td>vztahy ve větě</td><td>Rozhoduje vztah ve větě?</td></tr>
-        <tr><td>lexikální (tradiční)</td><td>ustálený zápis slov</td><td>Musím podobu slova znát / ověřit?</td></tr>
-      </tbody></table></div>
-    </section>
-    <section id="fono" class="notes">
-      <h2>1. Fonologický princip</h2>
-
-      <p>Písmo zachycuje zvukové jednotky, které <b>rozlišují význam</b>. Taková jednotka se jmenuje <span class="term">foném</span>: když ho vyměním, vznikne jiné slovo.</p>
-      <div class="pairs">
-        <div class="pair"><div class="k">jiná hláska</div><div class="v">pes × pas, les × lis</div></div>
-        <div class="pair"><div class="k">jiná délka</div><div class="v">rád × rad, drahá × dráha, vila × víla</div></div>
-      </div>
-      <p>Neplatí ale vždy <b>jeden znak = jedna hláska</b>:</p>
+      <p><span class="term">Ochrana osobnosti</span> patří k základním právům v právním státě. Upravuje ji hlavně <span class="term">občanský zákoník</span> (zákon č. 89/2012 Sb.) od <span class="law">§ 81</span>: chráněna je osobnost člověka se všemi jeho přirozenými právy a každý musí respektovat, že druhý žije podle svého.</p>
+      <p>Zákon výslovně jmenuje, co je chráněno <b>zejména</b>:</p>
       <ul>
-        <li><span class="term">ch</span> je <span class="term">spřežka</span>: jedna hláska, dvě písmena (chata má 5 znaků, ale 4 hlásky).</li>
-        <li><span class="term">x</span> je jeden znak, ale dvě hlásky [ks] (taxi má 5 hlásek).</li>
+        <li><span class="term">život a důstojnost</span>, zdraví a právo žít v příznivém životním prostředí,</li>
+        <li><span class="term">vážnost, čest</span> (dobrá pověst),</li>
+        <li><span class="term">soukromí</span>,</li>
+        <li><span class="term">projevy osobní povahy</span> (dopisy, deníky, fotky, nahrávky hlasu…).</li>
+      </ul>
+      <h3>Co může člověk, do jehož osobnosti někdo zasáhl</h3>
+      <p>Když někdo do osobnosti zasáhne <span class="term">neoprávněně</span> (bez svolení a bez zákonného důvodu), může se dotčený u soudu domáhat, aby:</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">zásah skončil</div><div class="v">„upuštění od zásahu“ – např. ať někdo přestane šířit fotku nebo pomlouvat</div></div>
+        <div class="pair"><div class="k">následek se odstranil</div><div class="v">např. smazání článku, omluva, oprava nepravdivé informace; může jít i o peněžní náhradu (zadostiučinění)</div></div>
+      </div>
+      <ul>
+        <li>Po <b>smrti</b> člověka se ochrany jeho osobnosti mohou domáhat <span class="term">osoby blízké</span> (manžel, děti, rodiče…).</li>
+        <li>Když zásah směřuje proti člověku, který jedná za <span class="term">právnickou osobu</span> (firmu, spolek) a ten je mrtvý nebo to sám nezvládne, může se ozvat i ta právnická osoba.</li>
+      </ul>
+      <h3>Podobizna, nahrávky, písemnosti</h3>
+      <p>Fotku, video nebo zvukový záznam člověka a jeho osobní písemnosti je možné <b>pořídit a zveřejnit jen s jeho <span class="term">svolením</span></b>. Chráněné jsou i <span class="term">soukromé prostory</span>: nejen byt, ale třeba i zahrada nebo pracoviště. Do nich nikdo nesmí bez svolení vnikat ani je sledovat (výjimky stanoví zákon).</p>
+      <div class="add"><p><b>Výjimka – <span class="term">zpravodajská licence</span></b> <span class="law">§ 89</span>: pro vědecké a umělecké účely a pro zpravodajství (tisk, rozhlas, televize) se podobizna nebo záznam smí pořídit a použít i bez svolení. Vždy ale jen <b>přiměřeně</b>, tedy ne tak, aby to dotyčného zbytečně poškodilo.</p></div>
+      <h3>Kdy už jde o trestní právo</h3>
+      <p>Když je zásah tak závažný, že překračuje občanské právo, nastupuje <span class="term">trestní právo</span>: méně závažné jednání je <span class="term">přestupek</span>, závažnější <span class="term">trestný čin</span>, například <span class="term">pomluva</span> <span class="law">§ 184 trestního zákoníku</span> (šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka).</p>
+      <div class="case"><b>Typický příklad z praxe</b>Bulvár otiskne fotku herečky pořízenou dlouhým teleobjektivem přes plot její zahrady a k ní vymyšlený příběh o rozvodu. Zasahuje do soukromí (soukromý prostor, fotka bez svolení) i do cti (nepravdivá informace). Herečka může žalovat, aby se fotka stáhla, aby se noviny omluvily a zaplatily zadostiučinění. Zpravodajská licence to nekryje, protože to není přiměřené.</div>
+      <h3>Osobní údaje</h3>
+      <p>Na ochranu <span class="term">osobních údajů</span> dohlíží <span class="term">Úřad pro ochranu osobních údajů</span> (ÚOOÚ). Kontroluje, jak firmy a úřady s údaji zacházejí, vyřizuje stížnosti a řeší i nevyžádanou reklamu (spam). Za porušení může uložit pokutu.</p>
+      <div class="add"><p>V učebnici je uvedený zákon č. 101/2000 Sb. Ten už neplatí: od roku 2018 platí evropské nařízení <span class="term">GDPR</span> a od roku 2019 český zákon č. 110/2019 Sb. o zpracování osobních údajů. Úřad ÚOOÚ zůstal.</p></div>
+    </section>
+    <section id="vztahy" class="notes">
+      <h2>2. Občanskoprávní vztahy a věci</h2>
+
+      <p>Předmětem občanskoprávních vztahů jsou <span class="term">věci</span>. Podle <span class="law">§ 489 OZ</span> je věc <b>všechno, co je rozdílné od osoby a slouží potřebě lidí</b>.</p>
+      <div class="tree keep">
+        <div><h4>a) Hmotné → movité</h4><p>Dají se přemístit: auto, kolo, telefon, nábytek, lednička.</p></div>
+        <div><h4>a) Hmotné → nemovité</h4><p>Nedají se přemístit: <span class="term">pozemky</span>, podzemní stavby se samostatným účelem (např. podzemní garáž), věcná práva k nim a to, co za nemovité prohlásí zákon. Domy a budovy jsou nemovité také.</p></div>
+        <div><h4>b) Nehmotné</h4><p>Nemají hmotnou podstatu: <span class="term">práva</span> (např. pohledávka) a <span class="term">produkty lidského myšlení</span> – vynálezy, know-how, literární, hudební a výtvarná díla.</p></div>
+      </div>
+      <div class="add"><p><b>Pozor:</b> <span class="term">ovladatelné přírodní síly</span>, se kterými se obchoduje (elektřina, plyn, teplo), nejsou hmotná věc, ale podle <span class="law">§ 497 OZ</span> se na ně přiměřeně použijí pravidla pro <b>hmotné</b> věci. Elektřinu tedy můžeš koupit a prodat skoro jako zboží.</p>
+      <p>Navíc: podle současného zákoníku je stavba obvykle <span class="term">součástí pozemku</span> („povrch ustupuje půdě“) – kdo vlastní pozemek, vlastní zpravidla i dům na něm.</p></div>
+      <h3>Absolutní a relativní majetková práva</h3>
+      <div class="pairs">
+        <div class="pair"><div class="k"><span class="term">absolutní majetková práva</span></div><div class="v">působí <b>vůči každému</b> (pokud zákon neřekne jinak). Patří sem <span class="term">věcná práva</span>: vlastnické a spoluvlastnické právo, držba, zástavní právo, práva k cizím věcem (třeba věcné břemeno – právo chodit přes sousedův pozemek). Moje kolo nesmí vzít <i>nikdo</i>.</div></div>
+        <div class="pair"><div class="k"><span class="term">relativní majetková práva</span></div><div class="v">působí jen <b>mezi konkrétními stranami</b>, které spolu uzavřely smlouvu (nebo jim závazek vznikl jinak, třeba ze škody). Z nich plynou <span class="term">závazky</span>: kamarád, kterému jsem půjčil 500 Kč, mi je musí vrátit – ale soused s tím nemá nic společného.</div></div>
+      </div>
+    </section>
+    <section id="vlastnictvi" class="notes">
+      <h2>3. Vlastnické právo</h2>
+
+      <p><span class="term">Vlastnické právo</span> je <b>právní panství osoby nad věcí</b>. Je to nejdůležitější věcné právo a dává vlastníkovi nejvyšší a nejširší moc nad věcí.</p>
+      <h3>Co vlastník smí</h3>
+      <div class="tree keep">
+        <div><h4>držet</h4><p>mít věc u sebe, ovládat ji</p></div>
+        <div><h4>užívat</h4><p>používat ji a brát z ní <span class="term">plody a užitky</span> (úroda, nájemné z pronajatého bytu)</p></div>
+        <div><h4>nakládat s ní</h4><p>prodat, darovat, odkázat v závěti → <b>vlastník se změní</b>; pronajmout, půjčit → <b>vlastník zůstává</b></p></div>
+        <div><h4>vyloučit ostatní</h4><p>nikomu jinému věc nedovolit používat</p></div>
+      </div>
+      <h3>Veřejný seznam – katastr nemovitostí</h3>
+      <p>Pozemky a stavby jsou zapsané v <span class="term">katastru nemovitostí</span>, který vede katastrální úřad a je veřejný (dá se do něj nahlédnout online na nahlizenidokn.cuzk.cz). Je tam vidět, kdo nemovitost vlastní, jaké jsou podíly, zástavy nebo věcná břemena.</p>
+      <div class="add"><p>Když je právo zapsané ve veřejném seznamu, <span class="term">nikdo se nemůže vymlouvat, že o zápisu nevěděl</span>. Kdo kupuje dům se zástavním právem banky, nemůže pak tvrdit, že o něm nevěděl.</p></div>
+      <h3>Povinnosti vlastníka</h3>
+      <p>Ze zákona neplynou jen práva, ale i <span class="term">povinnosti</span>: <b>o své vlastnictví se vlastník musí řádně starat a užívat ho tak, aby nikoho jiného nepoškozoval.</b></p>
+      <ul>
+        <li>Nesmí ohrozit <span class="term">veřejný zájem</span>, <span class="term">lidské zdraví</span> ani <span class="term">životní prostředí</span>.</li>
+        <li>Nesmí sousedy obtěžovat <b>nad míru přiměřenou poměrům</b> (hluk, kouř, zápach) a nesmí dělat nic jen proto, aby někoho otravoval nebo poškodil.</li>
+      </ul>
+      <div class="case"><b>Vlastní příklady</b>
+        Majitel chaty pálí v kamnech plasty a kouř jde sousedům do oken → ohrožuje <b>zdraví</b> a <b>životní prostředí</b>.<br>
+        Majitel domu na náměstí nechá padat omítku na chodník → ohrožuje <b>bezpečnost kolemjdoucích</b> (veřejný zájem).<br>
+        Majitel nechává pobíhat agresivního psa bez vodítka po sídlišti → ohrožuje <b>zdraví</b> jiných lidí.</div>
+      <h3>Vlastnictví věci ≠ autorské právo</h3>
+      <p>Když si koupím knihu, obraz nebo CD, jsem vlastník <b>té jedné věci</b>, ale ne <span class="term">autorských práv</span> k dílu. Knihu můžu prodat nebo darovat, ale nesmím ji okopírovat a rozdávat. Stejně tak obrázek, který najdu přes vyhledávač, není „volný“: má autora, a než ho třeba dám na svůj web, musím ověřit, jestli to smím, případně požádat autora o svolení.</p>
+      <p>Vlastnictví nemusí patřit jen jednomu člověku. Může jít o <span class="term">spoluvlastnictví</span> nebo <span class="term">společné jmění</span>.</p>
+    </section>
+    <section id="spolu" class="notes">
+      <h2>4. Spoluvlastnictví a společné jmění</h2>
+
+      <p>Když jednu věc vlastní víc osob současně, jde o <span class="term">spoluvlastnictví</span>. Vzniká třeba dohodou (společně koupí chatu), <span class="term">děděním</span> (dům zdědí tři sourozenci) nebo společnou investicí.</p>
+      <h3>Podílové spoluvlastnictví</h3>
+      <p>Každý spoluvlastník má <span class="term">podíl</span> (např. ½, ⅓). Podíl určuje, <b>jak moc se podílí na právech a povinnostech</b> k věci – na nájemném z pronajatého bytu i na nákladech na opravu střechy. Při rozhodování o běžné správě se hlasuje podle velikosti podílů.</p>
+      <div class="add"><p>Věci se ale netýkají „po kouscích“: spoluvlastníci jsou k věci jako celku <span class="term">oprávněni a povinni nerozdílně</span>. Když se ze společného domu uvolní taška a někoho zraní, může poškozený chtít celou náhradu po kterémkoli z nich.</p></div>
+      <h3>Když se spoluvlastníci nedohodnou</h3>
+      <ul>
+        <li>Spory se často řeší tak, že jeden (obvykle s největším podílem) se stane <span class="term">výlučným vlastníkem</span> a ostatní <span class="term">vyplatí</span>.</li>
+        <li>Zákon ale dává přednost <span class="term">rozdělení věci podle podílů</span>, pokud to jde a věc tím výrazně neztratí hodnotu (velký pozemek se dá rozdělit, auto ne).</li>
+        <li>Když chce spoluvlastník prodat svůj podíl, mohou mít ostatní <span class="term">předkupní právo</span> – přednost při koupi. (Novela zákoníku ho později omezila hlavně na podíly získané děděním, na 6 měsíců.)</li>
+      </ul>
+      <h3>Společné jmění manželů (SJM)</h3>
+      <p>Upravuje ho rodinné právo v občanském zákoníku (<span class="law">§ 708–753</span>). Základní pravidlo: <b>co manželům náleží, má majetkovou hodnotu a není ze zákona vyloučeno, patří do <span class="term">společného jmění</span></b>.</p>
+      <div class="add"><p><span class="term">SJM vzniká jen mezi manželi</span>, a to <b>dnem uzavření manželství</b>. Patří do něj, co za trvání manželství získal kterýkoli z manželů (nebo oba společně), <b>bez ohledu na to, kdo na věc vydělal</b>.</p></div>
+      <div class="case"><b>Příklad</b>Manželka pracuje, manžel je doma s malým dítětem a nemá příjem. Za její výplatu koupí nové auto. Auto patří <b>oběma</b> do SJM, i když ho platila jen ona.</div>
+      <div class="tree keep">
+        <div><h4>Do SJM nepatří</h4><ul><li>věci, které měl každý <b>před svatbou</b></li><li><span class="term">dědictví</span> a <span class="term">dary</span> jen jednomu z manželů</li><li>věci osobní potřeby (oblečení, kartáček)</li><li>věci vydané v restituci</li><li>věci k výkonu povolání (podle učebnice)</li></ul></div>
+        <div><h4>Ale do SJM patří</h4><ul><li><span class="term">zisk z výhradního majetku</span> jednoho z manželů – zdědí-li manžel byt a pronajímá ho, byt je jeho, ale <b>nájemné</b> patří do SJM</li><li>mzdy, úspory, věci koupené za manželství</li><li>i dluhy převzaté za manželství</li></ul></div>
+      </div>
+      <h3>Smluvený režim, předmanželská smlouva</h3>
+      <p>Manželé si mohou rozsah SJM smlouvou <span class="term">rozšířit nebo zúžit</span> (třeba i úplně oddělit majetek) a určit, kdo bude SJM spravovat. Tomu se říká <span class="term">smluvený režim</span>. Když se smlouva uzavře ještě před svatbou, je to <span class="term">předmanželská smlouva</span>.</p>
+      <ul>
+        <li>Smlouva musí mít <span class="term">formu veřejné listiny</span> – <span class="term">notářský zápis</span>.</li>
+        <li>Hodí se hlavně tam, kde jeden z manželů nese velké majetkové riziko (podniká): když jeho firma zkrachuje, věřitelé nesáhnou na majetek druhého a rodina nepřijde o všechno.</li>
       </ul>
     </section>
-    <section id="morfo" class="notes">
-      <h2>2. Morfologický princip</h2>
+    <section id="nabyvani" class="notes">
+      <h2>5. Nabývání vlastnictví</h2>
 
-      <p>Zápis zachovává podobu <span class="term">morfému</span> (části slova: předpony, kořene, koncovky), i když se výslovnost mění. Na konci slova a před jinou souhláskou se znělé souhlásky vyslovují jako neznělé (spodoba), ale píšeme původní písmeno.</p>
-      <div class="pairs">
-        <div class="pair"><div class="k">ověřím jiným tvarem</div><div class="v">led [let] → ledu, dub [dup] → duby, odpad [otpat] → odpadu</div></div>
-        <div class="pair"><div class="k">hranice morfémů</div><div class="v">roz + sypat → rozsypat, bez + zubý → bezzubý, cen-a + -ný → cenný</div></div>
-        <div class="pair"><div class="k">koncovky podle vzorů</div><div class="v">s pány × se psy (vzor pán), s muži (vzor muž)</div></div>
+      <p>Vlastnické právo se dá nabýt několika způsoby:</p>
+      <div class="tree keep">
+        <div><h4><span class="term">koupě</span></h4><p>nejčastější; na základě <span class="term">kupní smlouvy</span>. U nemovitosti musí být smlouva <b>písemná</b> a nový vlastník se zapíše do katastru (vklad).</p></div>
+        <div><h4><span class="term">dědění</span></h4><p>ze zákona nebo ze závěti</p></div>
+        <div><h4><span class="term">dar</span></h4><p>darovací smlouva, bezplatně</p></div>
+        <div><h4><span class="term">vydržení</span></h4><p>kdo věc poctivě (v dobré víře) a řádně drží jako svou dost dlouho, stane se vlastníkem: movitá věc <b>3 roky</b>, nemovitost <b>10 let</b></p></div>
+        <div><h4><span class="term">rozhodnutí orgánu veřejné moci</span></h4><p>např. rozsudek soudu, vydražení v dražbě</p></div>
       </div>
-      <p>Morfémy mohou mít i různé varianty: ruka – ruce, kámen – kamenný.</p>
+      <h3>Kdy se stávám vlastníkem movité věci</h3>
+      <div class="add"><p>U movité věci (určené jednotlivě) se kupující stává vlastníkem <span class="term">už uzavřením (účinností) kupní smlouvy</span>. Věc nemusí mít ještě v ruce. Závaznou objednávku a předání zboží chápe zákon podobně jako kupní smlouvu a její splnění.</p></div>
+      <p>Proto je důležité, <b>kdy přesně se věc předala</b>: kdo je v tu chvíli vlastník, nese většinou i riziko, že se věc zničí.</p>
+      <div class="case"><b>Vlastní příklad: hrnek na trhu</b>
+        <b>a)</b> Vyberu si hrnek, domluvím se s prodavačem na ceně, ale než si ho od něj vezmu, prodavači vyklouzne a rozbije se. Ke mně se ještě nedostal, zaplatit nemusím, případně dostanu jiný.<br>
+        <b>b)</b> Hrnek si převezmu, zaplatím a o krok dál mi vypadne z ruky. Byl už můj, takže škoda je moje a nový si musím koupit.<br>
+        Často prodavač vyjde vstříc a dá nový zdarma – to je ale dobrá vůle, ne povinnost.</div>
+      <div class="add"><p><b>V mezinárodním obchodě</b> se okamžik předání (a s ním přechod nákladů a rizik) řeší podle doložek <span class="term">Incoterms</span>, které vydává Mezinárodní obchodní komora. Např. <b>FAS</b> (Free Alongside Ship, „vyplaceně k boku lodi“): prodávající splnil povinnost, jakmile zboží dopraví k boku lodi v dohodnutém přístavu. Od té chvíle nese náklady a riziko kupující.</p></div>
     </section>
-    <section id="hist" class="notes">
-      <h2>3. Historický a etymologický princip</h2>
-
-      <p>Dříve se <b>i a y</b> vyslovovalo odlišně. Dnes zní stejně, ale v písmu zůstaly a odlišují význam nebo příbuznost slov:</p>
-      <div class="pairs">
-        <div class="pair"><div class="k">být × bít</div><div class="v">existovat × tlouct</div></div>
-        <div class="pair"><div class="k">výr × vír</div><div class="v">sova × točící se voda</div></div>
-        <div class="pair"><div class="k">bydlo × bidlo</div><div class="v">obydlí, živobytí × tyč, hřad</div></div>
-      </div>
-      <p><span class="term">ů</span> vzniklo ze starého ó přes dvojhlásku uo: <span class="m">kóň → kuoň → kůň</span>. Dnes ú a ů znějí úplně stejně; <b>ú</b> píšeme na začátku slova a po předponě (úkol, neúspěch), <b>ů</b> uvnitř a na konci (dům, domů). Výjimkou jsou hlavně přejatá slova (túra).</p>
-      <div class="add"><p><b>Historický × etymologický:</b> historický princip = zápis jako stopa vývoje češtiny (i/y, ů). Etymologický = zápis podle původu slova, typicky u přejatých slov (filozofie, psychologie). Souvisejí spolu, ale nejsou totéž.</p></div>
-    </section>
-    <section id="synt" class="notes">
-      <h2>4. Syntaktický princip</h2>
-
-      <p>O zápisu rozhodují <b>vztahy mezi větnými členy a větami</b>.</p>
-      <p><b><span class="term">Shoda přísudku s podmětem</span>:</b></p>
-      <div class="tbl"><table><thead><tr><th>Podmět</th><th>Koncovka</th><th>Příklad</th></tr></thead><tbody>
-        <tr><td>rod mužský životný</td><td>-i</td><td>Chlapci se smáli.</td></tr>
-        <tr><td>mužský neživotný, ženský</td><td>-y</td><td>Stromy kvetly. Dívky se smály. Děti běžely.</td></tr>
-        <tr><td>střední</td><td>-a</td><td>Koťata si hrála. Děvčata zpívala.</td></tr>
-        <tr><td>několik podmětů</td><td>je-li mezi nimi mužský životný → -i</td><td>Petr a Jana odešli. Kniha a sešit ležely.</td></tr>
-      </tbody></table></div>
-      <p><b><span class="term">Interpunkce</span></b> vyjadřuje stavbu souvětí: <span class="m" style="white-space:normal">Knihu, kterou jsem dostal, jsem přečetl.</span> Čárky neklademe podle pauz při čtení, ale podle hranic vět. Vložená vedlejší věta má čárku z obou stran.</p>
-      <div class="add"><p>Shoda má i morfologickou stránku: koncovku volím podle rodu a čísla podmětu (tvarosloví), ale to, co je podmět, určuje stavba věty. Pozor na „Davy lidí se rozešly“: podmět je davy, ne lidí.</p></div>
-    </section>
-    <section id="lex" class="notes">
-      <h2>5. Lexikální a tradiční princip</h2>
-
-      <p>Některé zápisy se nedají odvodit; slovo je potřeba <b>znát nebo ověřit ve slovníku</b>.</p>
-      <ul>
-        <li>Přejatá slova mohou zachovávat původní zápis: <span class="m">revue, interview, whisky</span>.</li>
-        <li>Jiná se pravopisně přizpůsobila češtině: <span class="m">fotbal, džem</span>.</li>
-        <li>Někdy existují dvě spisovné <span class="term">varianty</span>: filozofie i filosofie, diskuse i diskuze, kurz i kurs.</li>
-      </ul>
-      <p>Pomůcka: <b>Internetová jazyková příručka</b>, <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">prirucka.ujc.cas.cz</a>.</p>
-    </section>
-    <section id="zaver" class="notes">
-      <h2>Co si odnést</h2>
+    <section id="chyby" class="notes">
+      <h2>Na co si dát pozor</h2>
 
       <ul>
-        <li>Slyším rozdíl? → <b>fonologický</b></li>
-        <li>Pomůže jiný tvar? → <b>morfologický</b></li>
-        <li>Jde o historický zápis? → <b>historický</b></li>
-        <li>Rozhoduje vztah ve větě? → <b>syntaktický</b></li>
-        <li>Musím ověřit podobu slova? → <b>lexikální</b></li>
+        <li>Pronájem ani půjčení <b>nemění</b> vlastníka. Prodej, dar a odkaz v závěti ano.</li>
+        <li>Společné jmění mají <b>jen manželé</b>. Kamarádi nebo sourozenci můžou mít jen spoluvlastnictví.</li>
+        <li>Dědictví a dar jen jednomu z manželů do SJM <b>nepatří</b>, ale zisk z nich (nájemné, úroky) <b>ano</b>.</li>
+        <li>Předmanželská smlouva = <b>notářský zápis</b>, obyčejná písemná smlouva nestačí.</li>
+        <li>Koupit si knihu neznamená mít k ní autorská práva.</li>
+        <li>Elektřina není hmotná věc, ale zachází se s ní <i>jako</i> s hmotnou (§ 497).</li>
+        <li>U movité věci jsem vlastníkem už uzavřením smlouvy, nemusím ji mít v ruce.</li>
       </ul>
-      <p><b>Proč čeština není čistě fonetickým pravopisem?</b> Protože zápis kromě výslovnosti řídí i stavba slova (led), historie (být × bít, ů), vztahy ve větě (shoda, čárky) a ustálená podoba slov (interview). Čistě fonetický pravopis by psal „let“, „bít“ i „intervijú“.</p>
-    </section>
-    <section id="ukol" class="notes">
-      <h2>Domácí úkol: slidy 4, 6, 8, 10, 12, 13</h2>
-      <p class="src">Vyplň, co jde, a dej <b>Zkontrolovat</b>. U otevřených otázek napiš vlastní odpověď a porovnej ji s řešením. Odpovědi se ukládají jen v tomhle prohlížeči; odevzdat je musíš tak, jak to chce vyučující.</p>
-      <div id="du-tasks"></div>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Příklady se losují z větší sady, každé kolo je trochu jiné.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-princip">Který princip?</button><button class="tab" type="button" data-p="d-iy">i/y</button><button class="tab" type="button" data-p="d-uu">ú/ů</button><button class="tab" type="button" data-p="d-sh">Stavba slova</button><button class="tab" type="button" data-p="d-shoda">Shoda</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-princip" hidden></div><div class="panel" id="d-iy" hidden></div><div class="panel" id="d-uu" hidden></div><div class="panel" id="d-sh" hidden></div><div class="panel" id="d-shoda" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Otázky se losují z větší sady, každé kolo je jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-vec">Druhy věcí</button><button class="tab" type="button" data-p="d-sjm">Patří do SJM?</button><button class="tab" type="button" data-p="d-sit">Situace</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-vec" hidden></div><div class="panel" id="d-sjm" hidden></div><div class="panel" id="d-sit" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
@@ -533,7 +573,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle prezentace „Principy českého pravopisu“ z hodiny češtiny (texty přepsané). Ověřování pravopisu: <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">Internetová jazyková příručka</a>.</footer>
+  <footer>Podle učebnice Občanský a společenskovědní základ – Právo (str. 44–46) a zápisu z tabule. Text je přepsaný vlastními slovy, příklady jsou vlastní, obrázky z učebnice nejsou použité. Zastaralý údaj o zákoně 101/2000 Sb. je opravený.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -717,275 +757,149 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Principy českého pravopisu: domácí úkol s kontrolou, procvičování z banky příkladů, kvíz, písemka. */
+<script>/* Občanské právo: kartičky, druhy věcí, SJM, situace, kvíz, písemka. */
 (function () {
   "use strict";
-  var norm = function (s) { return String(s).toLowerCase().replace(/[\s ]+/g, " ").replace(/^[\s.,!?–-]+|[\s.!?–-]+$/g, "").trim(); };
-  var PR = ["fonologický", "morfologický", "historický", "syntaktický", "lexikální"];
-  var store = (function () { try { var k = "__t"; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
-  var KEY = "pravopis-du-v1";
-
-  /* ---------------- domácí úkol ----------------
-     V textu úlohy: {a|b} = pole, správně je a nebo b; {=věta} = dlouhé pole na celou větu; {?x/y/z!y} = výběr, správně y. */
-  function fieldHtml(spec, id) {
-    if (spec[0] === "=") return '<textarea class="hw-long" rows="3" data-id="' + id + '" data-ans="' + M.esc(spec.slice(1)) + '" aria-label="Přepiš větu"></textarea>';
-    if (spec[0] === "?") {
-      var p = spec.slice(1).split("!"), o = p[0].split("/");
-      return '<select data-id="' + id + '" data-ans="' + M.esc(p[1]) + '" aria-label="Vyber"><option value="">vyber…</option>' +
-        o.map(function (x) { return '<option>' + M.esc(x) + '</option>'; }).join("") + '</select>';
-    }
-    var a = spec.split("|"), w = Math.max.apply(null, a.map(function (x) { return x.length; }));
-    return '<input type="text" class="b" autocomplete="off" spellcheck="false" data-id="' + id + '" data-ans="' + M.esc(spec) + '" size="' + Math.max(2, w + 1) + '" aria-label="Doplň">';
-  }
-  function fill(text, pre) { var n = 0; return text.replace(/\{([^}]+)\}/g, function (_, s) { return fieldHtml(s, pre + "-" + (n++)); }); }
-  function ok(el) {
-    var v = norm(el.value), a = el.dataset.ans;
-    if (el.tagName === "TEXTAREA") return v.replace(/\s*,\s*/g, ", ") === norm(a).replace(/\s*,\s*/g, ", ");
-    if (el.tagName === "SELECT") return el.value === a;
-    return a.split("|").some(function (x) { return norm(x) === v; });
+  /* [věc, druh, vysvětlení] – druh: m movitá, n nemovitá, h nehmotná, s přírodní síla */
+  var VECI = [
+    ["jízdní kolo", "m", "dá se přemístit"], ["lednička", "m", "dá se přemístit, i když je těžká"], ["osobní auto", "m", "dá se přemístit"],
+    ["mobilní telefon", "m", "dá se přemístit"], ["obraz na zdi", "m", "dá se sundat a odnést"], ["kniha", "m", "dá se přemístit"],
+    ["pozemek se zahradou", "n", "pozemek nejde přemístit"],
+    ["rodinný dům", "n", "pevně spojený se zemí, je součástí pozemku"], ["les", "n", "je to pozemek"], ["pole", "n", "je to pozemek"],
+    ["podzemní garáž se samostatným účelem", "n", "podzemní stavba se samostatným účelovým určením"], ["věcné břemeno (právo chodit přes sousedův pozemek)", "n", "věcné právo k nemovitosti je podle zákona také nemovitá věc"],
+    ["vynález (patent)", "h", "produkt lidského myšlení"], ["napsaný román jako dílo", "h", "literární dílo je produkt myšlení; papírový výtisk by byl movitá věc"],
+    ["know-how firmy", "h", "produkt myšlení, nemá hmotnou podstatu"], ["pohledávka (právo na vrácení půjčky)", "h", "je to právo"],
+    ["složená písnička", "h", "hudební dílo, produkt myšlení"], ["elektřina", "s", "ovladatelná přírodní síla, podle § 497 se na ni použijí pravidla pro hmotné věci"],
+    ["zemní plyn dodávaný do bytu", "s", "obchoduje se s ním jako s energií – ovladatelná přírodní síla"], ["teplo z teplárny", "s", "ovladatelná přírodní síla"]
+  ];
+  var VNAME = { m: "hmotná movitá", n: "hmotná nemovitá", h: "nehmotná", s: "přírodní síla (jako hmotná)" };
+  function qVec() {
+    var v = M.pick(VECI);
+    return { q: "Jaká je to věc: <span class=\"big-q\">" + v[0] + "</span>?", opts: ["m", "n", "h", "s"].map(function (k) { return [VNAME[k], k === v[1], k === v[1] ? v[2] + "." : ""]; }) };
   }
 
-  var FIX = [ // slide 13: [chybně, správně, princip, vysvětlení]
-    ["se studenti vydaly", "se studenti vydali", "syntaktický", "studenti = rod mužský životný → -i (shoda s podmětem)"],
-    ["vístavu", "výstavu", "historický", "předpona vý- (vystavit); i/y se dnes sluchem nerozliší"],
-    ["Průvodce, kterého jsme potkali u vchodu, nám", "Průvodce, kterého jsme potkali u vchodu, nám", "syntaktický", "vložená vedlejší věta se odděluje čárkou z obou stran"],
-    ["intervijú", "interview", "lexikální", "přejaté slovo s ustáleným anglickým zápisem"],
-    ["pohlet", "pohled", "morfologický", "ověřím tvarem pohledy, pohledu"],
-    ["domu", "domů", "historický", "ů vzniklo ze starého ó (domóv → domův → domů)"]
+  /* [situace, patří do SJM?, vysvětlení] */
+  var SJM = [
+    ["auto koupené za manželovu výplatu během manželství", 1, "nabyto za trvání manželství; nezáleží, kdo vydělal"],
+    ["byt, který manželka zdědila po babičce", 0, "dědictví patří jen tomu, kdo dědil"],
+    ["nájemné z bytu, který manželka zdědila", 1, "zisk z výhradního majetku patří do SJM"],
+    ["kolo, které měl manžel už před svatbou", 0, "věci nabyté před manželstvím do SJM nepatří"],
+    ["úspory z výplat obou manželů na společném účtu", 1, "příjmy za trvání manželství"],
+    ["hodinky, které dostal manžel darem od svého bratra", 0, "dar jen jednomu z manželů do SJM nepatří"],
+    ["manželčino zimní oblečení", 0, "věc osobní potřeby"],
+    ["pozemek vrácený manželovi v restituci", 0, "věci z restituce do SJM nepatří"],
+    ["televize koupená do obýváku z výplaty manželky", 1, "koupeno za manželství"],
+    ["úroky z peněz, které manžel zdědil a uložil v bance", 1, "zisk z výhradního majetku patří do SJM"],
+    ["chata koupená společně tři roky po svatbě", 1, "nabyto za trvání manželství"],
+    ["výhra v loterii, kterou vyhrála manželka během manželství", 1, "co manžel za trvání manželství nabude, patří do SJM (výhra není dar ani dědictví)"],
+    ["dům koupený rok před svatbou (kupoval jen budoucí manžel)", 0, "nabyto před manželstvím"]
   ];
-  var HW = [
-    { n: 4, h: "Co změní jediná hláska?", tag: "fonologický princip", tasks: [
-      { q: "Přečtěte dvojice vila – víla, rada – ráda, les – lis. Co se mění?", open: "U <b>vila – víla</b> a <b>rada – ráda</b> se mění <b>délka</b> samohlásky, u <b>les – lis</b> se mění samotná samohláska (e → i, kvalita). Pokaždé se tím změní význam, takže jde o různé fonémy." },
-      { q: "Vytvořte dvě další dvojice slov lišící se jediným fonémem.", open: "Například <b>rak – rok</b>, <b>kos – los</b>, <b>pes – pas</b>, <b>dub – zub</b>… Stačí, aby se slova lišila jedinou hláskou a měla jiný význam (třeba i délkou: <b>pila – píla</b>)." },
-      { q: "Kolik hlásek mají slova:", f: "pes {3}, chata {4}, taxi {5}", key: "pes 3 (p-e-s), chata 4 (ch-a-t-a), taxi 5 (t-a-k-s-i, x = ks)" },
-      { q: "Vysvětlete, proč chata nemá tolik hlásek jako jednotlivých napsaných znaků.", open: "Hláska <b>ch</b> se píše dvěma písmeny (je to <b>spřežka</b>). Napsaných znaků je 5, hlásek jen 4. Opačně je to u <b>x</b>: jeden znak, dvě hlásky [ks]." }
-    ] },
-    { n: 6, h: "Odhalte skrytou stavbu slova", tag: "morfologický princip", tasks: [
-      { q: "Doplňte souhlásku a uveďte ověřovací tvar:", f: "le{d} (zmrzlá voda) – {ledu|ledy}<br>du{b} – {dubu|duby|dubem}<br>mrá{z} – {mrazu|mrazy|mrazem|mrazík|mrazivý}<br>hři{b} – {hřibu|hřiby|hřibem}", key: "led – ledu, dub – dubu, mráz – mrazu, hřib – hřibu" },
-      { q: "Rozložte na předponu a základ:", f: "rozsypat = {roz} + {sypat}<br>bezzubý = {bez} + {zubý}", key: "roz-sypat, bez-zubý (proto zz: z předpony a z kořene)" },
-      { q: "Doplňte n/nn:", f: "ce{nn}ý šperk, ra{nn}í vlak, de{nn}í tisk", key: "cenný (cen-a + -ný), ranní (rán-o + -ní), denní (den + -ní)" },
-      { q: "Doplňte koncovky:", f: "se lv{y}, s učitel{i}, bez růž{í}", key: "se lvy (vzor pán), s učiteli (vzor muž), bez růží (vzor růže, 2. pád mn. č.)" }
-    ] },
-    { n: 8, h: "Pravopis jako stopa minulosti", tag: "historický princip", tasks: [
-      { q: "Doplňte i/y:", f: "Výr zahoukal nad vodním v{í}rem.<br>Nab{y}l zkušenosti a nab{i}l pušku.", key: "vírem (vír = točící se voda), nabyl zkušenosti (nabýt = získat), nabil pušku (nabít náboj)" },
-      { q: "Vysvětlete rozdíl: bydlo × bidlo.", open: "<b>bydlo</b> = obydlí, živobytí (příbuzné s být, bydlet); <b>bidlo</b> = tyč, hřad (příbuzné s bít). Znějí stejně, liší se významem a příbuzností." },
-      { q: "Doplňte ú/ů:", f: "{ú}kol, d{ů}m, ne{ú}spěch, pr{ů}vod, t{ú}ra", key: "úkol (ú na začátku slova), dům (ů uvnitř, domy), neúspěch (ú po předponě), průvod (ů), túra (přejaté slovo)" },
-      { q: "Proč nelze správnou volbu i/y ve dvojici být – bít určit sluchem?", open: "Dnes se i a y vyslovují <b>stejně</b>. Rozdíl v písmu je pozůstatek starší výslovnosti; teď rozlišuje <b>význam</b> (být = existovat, bít = tlouct), a ten musím znát." }
-    ] },
-    { n: 10, h: "Najděte vztahy ve větě", tag: "syntaktický princip", tasks: [
-      { q: "Doplňte koncovky:", f: "Děti běžel{y}.<br>Davy lidí se rozešl{y}.<br>Petr a Jana odešl{i}.<br>Děvčata zpíval{a}.", key: "děti běžely, davy se rozešly (podmět je davy, ne lidí), Petr a Jana odešli (je mezi nimi rod mužský životný), děvčata zpívala" },
-      { q: "Doplňte čárky (přepiš celou větu):", pre: "Když jsem zjistil že vlak který měl přijet v osm má zpoždění zavolal jsem domů.", f: "{=Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů.}", key: "Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů." },
-      { q: "Určete podměty a hranice vět.", open: "Podměty ve větách z úlohy 1: <b>děti, davy, Petr a Jana, děvčata</b>.<br>V souvětí: <i>Když jsem zjistil</i> (podmět já, nevyjádřený) | <i>že vlak … má zpoždění</i> (vlak) | <i>který měl přijet v osm</i> (který) | <i>zavolal jsem domů</i> (já). Jsou to 4 věty: hlavní je <i>zavolal jsem domů</i>." }
-    ] },
-    { n: 12, h: "Jazykový detektiv", tag: "lexikální princip", tasks: [
-      { q: "Vyberte správnou podobu:", f: "(a) {?revue/revije!revue}<br>(b) {?interview/intervijú!interview}<br>(c) {?džem/džemm!džem}<br>(d) {?filozofie/filosofie/obě jsou správně!obě jsou správně}", key: "revue, interview, džem; filozofie i filosofie (obě podoby jsou spisovné)" },
-      { q: "Ověřte v příručce, zda jsou přípustné obě podoby:", f: "diskuse / diskuze: {?obě/jen diskuse/jen diskuze!obě}<br>kurz / kurs: {?obě/jen kurz/jen kurs!obě}", key: "diskuse i diskuze, kurz i kurs. Ověřit to můžeš v Internetové jazykové příručce (prirucka.ujc.cas.cz)." },
-      { q: "Proč není dobré přejatá slova zapisovat jen podle sluchu?", open: "Přejatá slova mají <b>ustálenou grafickou podobu</b>, často podle původního jazyka (interview, revue, whisky). Výslovnost z ní nevyčteš; některá slova se počeštila (fotbal, džem), jiná ne. Proto je třeba je znát nebo ověřit ve slovníku." }
-    ] },
-    { n: 13, h: "Redakce školního časopisu", tag: "závěrečné procvičení", tasks: [
-      { q: "Opravte text (přepiš ho celý a oprav chyby):", pre: "Včera se studenti vydaly na vístavu. Průvodce kterého jsme potkali u vchodu nám ukázal vzácný rukopis. Potom jsme vedli intervijú s historikem. Na závěr jsme si koupili pohlet a vydali se domu.", red: true },
-      { q: "U každé opravy určete hlavní pravopisný princip:", princ: true, key: "vydali – syntaktický, výstavu – historický, čárky kolem „kterého jsme potkali u vchodu“ – syntaktický, interview – lexikální, pohled – morfologický, domů – historický. Některé jevy lze vysvětlit i jinak (třeba domů také tvaroslovím)." }
-    ] }
-  ];
-
-  function renderHW(root) {
-    var html = HW.map(function (s) {
-      return '<article class="hw-slide" id="du' + s.n + '" data-s="' + s.n + '"><h3><span class="hw-n">Slide ' + s.n + '</span> ' + s.h + ' <span class="cz">' + s.tag + '</span></h3><ol class="hw-tasks">' +
-        s.tasks.map(function (t, k) {
-          var pre = "s" + s.n + "t" + k, b = '<li><p class="hw-q">' + t.q + '</p>';
-          if (t.pre) b += '<p class="hw-pre">' + t.pre + '</p>';
-          if (t.f) b += '<p class="hw-f">' + fill(t.f, pre) + '</p>';
-          if (t.red) b += '<textarea class="hw-long hw-red" rows="5" data-id="' + pre + '-red" aria-label="Opravený text"></textarea><p class="hw-redres fb" hidden></p>';
-          if (t.princ) b += '<div class="hw-pt">' + FIX.map(function (f, j) {
-            return '<div class="hw-prow"><span>' + (j === 2 ? "čárky (Průvodce kterého…)" : f[0].replace(/^se studenti /, "")) + ' →</span> <select data-id="' + pre + '-' + j + '" data-ans="' + f[2] + '" aria-label="Princip"><option value="">vyber…</option>' +
-              PR.map(function (p) { return "<option>" + p + "</option>"; }).join("") + '</select></div>';
-          }).join("") + '</div>';
-          if (t.open) b += '<textarea class="hw-long" rows="2" data-id="' + pre + '-o" aria-label="Tvoje odpověď"></textarea>';
-          var sol = t.open || (t.key ? t.key : "") || (t.red ? "Včera se studenti <b>vydali</b> na <b>výstavu</b>. Průvodce<b>,</b> kterého jsme potkali u vchodu<b>,</b> nám ukázal vzácný rukopis. Potom jsme vedli <b>interview</b> s historikem. Na závěr jsme si koupili <b>pohled</b> a vydali se <b>domů</b>." : "");
-          return b + '<div class="hw-sol no-pdf" hidden><b>Řešení:</b> ' + sol + '</div></li>';
-        }).join("") + '</ol><div class="row hw-btns"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="sol">Ukázat řešení</button><span class="meter"></span></div></article>';
-    }).join("");
-    root.innerHTML = html;
-    // restore saved answers
-    var saved = {}; try { saved = JSON.parse(store && store.getItem(KEY) || "{}"); } catch (e) {}
-    [].forEach.call(root.querySelectorAll("[data-id]"), function (el) { if (saved[el.dataset.id] != null) el.value = saved[el.dataset.id]; });
-    root.addEventListener("input", function (e) {
-      var el = e.target; if (!el.dataset || !el.dataset.id) return;
-      el.classList.remove("ok-f", "bad-f");
-      saved[el.dataset.id] = el.value; try { store && store.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
-    });
-    root.addEventListener("change", function (e) { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
-    root.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-a]"); if (!b) return;
-      var s = b.closest(".hw-slide");
-      if (b.dataset.a === "sol") { var on = b.textContent === "Ukázat řešení"; [].forEach.call(s.querySelectorAll(".hw-sol"), function (x) { x.hidden = !on; }); b.textContent = on ? "Skrýt řešení" : "Ukázat řešení"; }
-      if (b.dataset.a === "check") {
-        var good = 0, all = 0;
-        var empty = 0;
-        [].forEach.call(s.querySelectorAll("[data-ans]"), function (el) { all++; var r = ok(el), e0 = !el.value.trim(); if (r) good++; if (e0) empty++; el.classList.toggle("ok-f", r); el.classList.toggle("bad-f", !r && !e0); });
-        var red = s.querySelector(".hw-red");
-        if (red) {
-          var v = red.value.replace(/\s+/g, " "), got = FIX.filter(function (f) { return v.indexOf(f[1]) >= 0 && (f[0] === f[1] || v.indexOf(f[0]) < 0); });
-          all += FIX.length; good += got.length;
-          var res = s.querySelector(".hw-redres"); res.hidden = false; res.className = "hw-redres fb " + (got.length === FIX.length ? "good" : "bad");
-          res.innerHTML = v.trim() ? "Opraveno " + got.length + " z " + FIX.length + " chyb." + (got.length < FIX.length ? " Zbývající najdeš pod „Ukázat řešení“." : " Výborně!") : "Nejdřív text přepiš a oprav.";
-        }
-        s.querySelector(".meter").textContent = all ? "Správně " + good + " z " + all + (empty ? ", nevyplněno " + empty : "") + (s.querySelector(".hw-long:not([data-ans]):not(.hw-red)") ? " (otevřené otázky porovnej s řešením)" : "") : "";
-      }
-    });
+  function qSjm() {
+    var s = M.pick(SJM);
+    return { q: "Patří do společného jmění manželů: <span class=\"big-q\">" + s[0] + "</span>?", opts: [["ano, patří do SJM", s[1] === 1, s[1] ? s[2] + "." : ""], ["ne, patří jen jednomu z manželů", s[1] === 0, s[1] ? "" : s[2] + "."]] };
   }
 
-  /* ---------------- banky pro procvičování: [zadání s _, doplněk, celé slovo/věta, vysvětlení] ---------------- */
-  var IY = [
-    ["Výr zahoukal nad vodním v_rem.", "í", "vírem", "vír = točící se voda (příbuzné s vířit)"],
-    ["Za ty roky nab_l spoustu zkušeností.", "y", "nabyl", "nabýt = získat, vyjmenované slovo po b (být)"],
-    ["Myslivec nab_l pušku.", "i", "nabil", "nabít náboj, od bít"],
-    ["Slepice seděly na b_dle.", "i", "bidle", "bidlo = tyč, hřad (od bít)"],
-    ["Chudák ptáček neměl b_dlo.", "y", "bydlo", "bydlo = obydlí, živobytí (od být, bydlet)"],
-    ["Na stěně v_sel starý obraz.", "i", "visel", "viset, nejde o předponu vy-"],
-    ["Prádlo jsme v_věsili na balkon.", "y", "vyvěsili", "předpona vy-"],
-    ["Před jídlem si um_j ruce.", "y", "umyj", "mýt, vyjmenované slovo po m"],
-    ["Chtěl bych m_t psa.", "í", "mít", "mít = vlastnit (ne mýt)"],
-    ["Venku l_je jako z konve.", "i", "lije", "lít (vodu), ne vyjmenované slovo"],
-    ["Na pastvě se pásl b_k.", "ý", "býk", "býk, vyjmenované slovo po b"],
-    ["Sl_šel jsem zvonek.", "y", "slyšel", "slyšet, vyjmenované slovo po s"],
-    ["Na zahradě rostou t_kve.", "y", "tykve", "tykev, vyjmenované slovo po t (není v základní řadě, ale píše se y)"],
-    ["U řeky žije v_dra.", "y", "vydra", "vydra, vyjmenované slovo po v"],
-    ["Na chleba si dal s_r.", "ý", "sýr", "sýr, vyjmenované slovo po s"],
-    ["Strýc je úplně l_sý.", "y", "lysý", "lysý, vyjmenované slovo po l"],
-  ];
-  var UU = [
-    ["_kol", "ú", "úkol", "ú na začátku slova"], ["d_m", "ů", "dům", "uvnitř slova ů (domy)"], ["ne_spěch", "ú", "neúspěch", "ú po předponě (úspěch)"],
-    ["pr_vod", "ů", "průvod", "uvnitř slova ů"], ["t_ra", "ú", "túra", "přejaté slovo, píše se ú"], ["Šli jsme dom_.", "ů", "domů", "na konci slova ů"],
-    ["_žasný", "ú", "úžasný", "ú na začátku slova"], ["bez_honný", "ú", "bezúhonný", "ú po předponě bez- (úhona)"], ["k_ň", "ů", "kůň", "ů z ó (kóň → kuoň → kůň), koně"],
-    ["m_ra", "ů", "můra", "uvnitř slova ů"], ["_ly", "ú", "úly", "ú na začátku slova"], ["z_stat", "ů", "zůstat", "uvnitř slova ů"],
-    ["pr_jezd", "ů", "průjezd", "uvnitř slova ů"], ["_roda", "ú", "úroda", "ú na začátku slova"], ["n_ž", "ů", "nůž", "uvnitř slova ů (nože)"],
-    ["r_že", "ů", "růže", "uvnitř slova ů"], ["p_l", "ů", "půl", "uvnitř slova ů"], ["ne_nosný", "ú", "neúnosný", "ú po předponě ne-"],
-    ["k_ra", "ů", "kůra", "uvnitř slova ů"]
-  ];
-  var SH = [ // souhlásky uprostřed a na konci slova (spodoba), předpony
-    ["le_ (zmrzlá voda)", "d", "led", "ledu"], ["du_ (strom)", "b", "dub", "duby"], ["mrá_", "z", "mráz", "mrazu"], ["hři_", "b", "hřib", "hřibu"],
-    ["ha_ (plaz)", "d", "had", "hada"], ["chlé_", "b", "chléb", "chleba"], ["kre_", "v", "krev", "krve"], ["zpě_", "v", "zpěv", "zpěvu"],
-    ["sní_", "h", "sníh", "sněhu"], ["zu_", "b", "zub", "zuby"], ["plo_ (ovoce)", "d", "plod", "plody"], ["obra_", "z", "obraz", "obrazu"],
-    ["nů_", "ž", "nůž", "nože"], ["mu_", "ž", "muž", "muže"], ["pohle_", "d", "pohled", "pohledy"], ["odpa_", "d", "odpad", "odpadu"],
-    ["ry_ka", "b", "rybka", "ryba"], ["lo_ka (malá loď)", "ď", "loďka", "loď"], ["be_ubý", "zz", "bezzubý", "bez + zubý"], ["ro_ypat", "zs", "rozsypat", "roz + sypat"],
-    ["o_táhnout", "dt", "odtáhnout", "od + táhnout"], ["po_pis", "dp", "podpis", "pod + pis"], ["ro_trhat", "zt", "roztrhat", "roz + trhat"], ["o_pověď", "dp", "odpověď", "od + pověď"]
-  ];
-  var NN = [
-    ["ce_ý šperk", "nn", "cenný", "cena + -ný"], ["ra_í vlak", "nn", "ranní", "ráno + -ní"], ["de_í tisk", "nn", "denní", "den + -ní"],
-    ["kame_ý most", "nn", "kamenný", "kámen + -ný"], ["telefo_í číslo", "nn", "telefonní", "telefon + -ní"], ["ra_é brambory", "n", "rané", "raný = časný, kořen ran- + -ý"],
-    ["zele_ý list", "n", "zelený", "přípona -ený, jen jedno n"], ["dřevě_ý stůl", "n", "dřevěný", "přípona -ěný"], ["stude_ý čaj", "n", "studený", "přípona -ený"],
-    ["povi_ý předmět", "nn", "povinný", "povinen + -ný"], ["vlaste_ecký", "n", "vlastenecký", "jedno n"], ["slu_ý den", "nn", "slunný", "slunce → slun- + -ný"]
-  ];
-  var KO = [
-    ["se lv_ (7. p. mn. č.)", "y", "se lvy", "vzor pán: s pány"], ["s učitel_ (7. p. mn. č.)", "i", "s učiteli", "vzor muž: s muži"], ["bez růž_ (2. p. mn. č.)", "í", "bez růží", "vzor růže"],
-    ["s pán_ (7. p. mn. č.)", "y", "s pány", "vzor pán"], ["se ps_ (7. p. mn. č.)", "y", "se psy", "vzor pán (psy, ne psi)"], ["s muž_ (7. p. mn. č.)", "i", "s muži", "vzor muž"],
-    ["s kluk_ (7. p. mn. č.)", "y", "s kluky", "vzor pán"], ["mezi strom_ (7. p. mn. č.)", "y", "mezi stromy", "vzor hrad"], ["s klíč_ (7. p. mn. č.)", "i", "s klíči", "vzor stroj"],
-    ["bez kost_ (2. p. mn. č.)", "í", "bez kostí", "vzor kost"], ["nad mrak_ (7. p. mn. č.)", "y", "nad mraky", "vzor hrad"], ["s nož_ (7. p. mn. č.)", "i", "s noži", "vzor stroj"]
-  ];
-  var SHODA = [
-    ["Děti běžel_.", "y", "běžely", "děti jsou rodu ženského (ta dítě → ty děti) → -y"], ["Davy lidí se rozešl_.", "y", "rozešly", "podmět je davy (mužský neživotný) → -y"],
-    ["Petr a Jana odešl_.", "i", "odešli", "v podmětu je mužský životný → -i"], ["Děvčata zpíval_.", "a", "zpívala", "děvčata = střední rod → -a"],
-    ["Chlapci se smál_.", "i", "smáli", "mužský životný → -i"], ["Dívky se smál_.", "y", "smály", "ženský rod → -y"], ["Koťata si hrál_.", "a", "hrála", "střední rod → -a"],
-    ["Studenti se vydal_ na výstavu.", "i", "vydali", "mužský životný → -i"], ["Psi štěkal_.", "i", "štěkali", "mužský životný → -i"], ["Kočky mňoukal_.", "y", "mňoukaly", "ženský rod → -y"],
-    ["Stromy kvetl_.", "y", "kvetly", "mužský neživotný → -y"], ["Jablka spadl_.", "a", "spadla", "střední rod → -a"], ["Lidé čekal_.", "i", "čekali", "mužský životný → -i"],
-    ["Kniha a sešit ležel_ na stole.", "y", "ležely", "ženský + mužský neživotný → -y"], ["Auta a kola stál_ před školou.", "a", "stála", "jen střední rod → -a"],
-    ["Holky a kluci se smál_.", "i", "smáli", "je tam mužský životný (kluci) → -i"], ["Maminka a tatínek přijel_.", "i", "přijeli", "je tam mužský životný → -i"], ["Hrady stál_ na kopcích.", "y", "stály", "mužský neživotný → -y"]
+  /* situace s výběrem */
+  var SIT = [
+    { q: "Spolužák natočí tvoje video v šatně a bez ptaní ho dá na sociální síť. Do čeho zasáhl?", opts: [["do ochrany osobnosti", 1, "záznam člověka se smí pořídit a zveřejnit jen s jeho svolením"], ["do vlastnického práva", 0], ["do autorského práva", 0], ["do ničeho, video je jeho", 0, "natočil ho on, ale zachycuje tebe"]] },
+    { q: "Co se můžeš u soudu domáhat, když někdo neoprávněně zasáhl do tvé osobnosti?", opts: [["aby od zásahu upustil a odstranil následek", 1, "§ 82 OZ; může jít i o omluvu nebo peněžní zadostiučinění"], ["aby ho soud poslal na rok do vězení", 0, "o trestu rozhoduje trestní soud, ne žaloba na ochranu osobnosti"], ["jen omluvy, odstranění následku ne", 0], ["ničeho, pokud nejde o trestný čin", 0]] },
+    { q: "Zemřel známý herec a noviny o něm šíří vymyšlené skandály. Kdo se může bránit?", opts: [["osoby jemu blízké (rodina)", 1, "po smrti člověka mohou ochranu jeho osobnosti uplatnit osoby blízké"], ["nikdo, mrtvého už ochrana osobnosti netýká", 0], ["jen stát", 0], ["kdokoli, kdo ho měl rád", 0]] },
+    { q: "Televize ve zprávách ukáže záběr z demonstrace, na kterém jsi v davu. Je to porušení práva?", opts: [["ne, jde o zpravodajskou licenci", 1, "§ 89 OZ – pro zpravodajství se smí záznam použít i bez svolení, ale přiměřeně"], ["ano, televize musí mít písemné svolení", 0], ["ano, jde o trestný čin pomluvy", 0], ["ne, demonstrace je soukromý prostor", 0]] },
+    { q: "Soused rozhlašuje po vesnici, že kradeš v obchodě, i když to není pravda. Jak se to v nejhorším případě dá trestně kvalifikovat?", opts: [["jako trestný čin pomluvy", 1, "šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka"], ["jako porušení společného jmění", 0], ["jako trestný čin krádeže", 0], ["nijak, je to jen občanské právo", 0, "závažný zásah může přerůst do trestního práva"]] },
+    { q: "Pronajmeš svůj byt studentovi. Kdo je vlastníkem bytu?", opts: [["pořád ty", 1, "nájem vlastnictví nemění"], ["student", 0], ["ty i student napůl", 0], ["katastrální úřad", 0]] },
+    { q: "Babička odkáže závětí chalupu vnukovi. Co se stane s vlastnictvím?", opts: [["chalupa bude vnukova", 1, "odkaz v závěti je nakládání s věcí, které mění vlastníka"], ["chalupa zůstane babiččina", 0], ["chalupa připadne státu", 0], ["chalupa bude obce", 0]] },
+    { q: "Kupuješ dům a v katastru je zapsané zástavní právo banky. Po koupi tvrdíš, že jsi o něm nevěděl. Pomůže ti to?", opts: [["ne, neznalost zápisu ve veřejném seznamu nikoho neomlouvá", 1, "katastr je veřejný, každý se do něj může podívat"], ["ano, prodávající to musel říct, jinak zástava zaniká", 0], ["ano, zástavní právo platí jen pro původního majitele", 0], ["záleží na bance", 0]] },
+    { q: "Majitel továrny vypouští odpadní vodu do potoka. Kterou povinnost vlastníka porušuje?", opts: [["nesmí vlastnictvím ohrozit životní prostředí", 1, "vlastník nesmí ohrozit veřejný zájem, zdraví ani životní prostředí"], ["žádnou, s továrnou si může dělat, co chce", 0, "vlastnictví má i povinnosti"], ["povinnost platit nájem", 0], ["povinnost zapsat se do katastru", 0]] },
+    { q: "Tři sourozenci zdědí dům, každý ⅓. Jaký vztah k domu mají?", opts: [["podílové spoluvlastnictví", 1, "více vlastníků jedné věci, každý má podíl"], ["společné jmění", 0, "to mají jen manželé"], ["nájem", 0], ["každý vlastní jedno patro", 0, "podíl je ideální, ne fyzická část domu"]] },
+    { q: "Dva spoluvlastníci domu: jeden má podíl ¾, druhý ¼. Jak se rozdělí náklady na opravu střechy (40 000 Kč)?", opts: [["30 000 Kč a 10 000 Kč", 1, "podíl určuje míru účasti na právech i povinnostech"], ["20 000 Kč a 20 000 Kč", 0], ["zaplatí jen ten s větším podílem", 0], ["zaplatí stát", 0]] },
+    { q: "Spoluvlastníci velkého pozemku se nemohou dohodnout. Co zákon upřednostňuje?", opts: [["rozdělení věci podle podílů", 1, "pozemek se rozdělit dá; jinak se jeden stane vlastníkem a ostatní vyplatí"], ["prodej věci státu", 0], ["rozhodnutí losem", 0], ["přidělení nejstaršímu", 0]] },
+    { q: "Snoubenci chtějí, aby se majetek podnikajícího manžela neslučoval se společným jměním. Co musí udělat?", opts: [["uzavřít předmanželskou smlouvu u notáře", 1, "smlouva o majetkovém režimu musí mít formu veřejné listiny"], ["sepsat si dohodu doma a podepsat ji", 0, "obyčejná písemná forma nestačí"], ["nic, podnikání do SJM nepatří", 0], ["vzít se v zahraničí, kde SJM není", 0]] },
+    { q: "Koupíš si v obchodě knihu. Smíš ji naskenovat a rozesílat celé třídě?", opts: [["ne, vlastníš jen výtisk", 1, "vlastnictví věci a autorské právo jsou dvě různé věci"], ["ano, kniha je moje", 0], ["ano, když za to nic nechceš", 0], ["ano, je-li starší než rok", 0]] },
+    { q: "Najdeš na internetu hezkou fotku a chceš ji dát na svůj web. Co je správně?", opts: [["zjistit, jestli to autor dovoluje", 1, "fotka má autora, to, že ji najde vyhledávač, neznamená, že je volná"], ["použít ji, protože je veřejná", 0], ["trochu ji oříznout a upravit", 0], ["napsat pod ni, že není tvoje", 0]] },
+    { q: "Uzavřeš kupní smlouvu na konkrétní kolo, zaplatíš a prodejce ti ho pošle zítra. Kdy ses stal vlastníkem?", opts: [["už uzavřením smlouvy", 1, "u movité věci určené jednotlivě se vlastnictví nabývá už účinností smlouvy"], ["až převzetím kola", 0], ["až zápisem do katastru", 0, "katastr se týká nemovitostí"], ["až po roce užívání", 0]] },
+    { q: "Pan Novák 10 let poctivě užívá kus louky, o kterém si myslí, že je jeho (byl tak omylem zaměřen). Jak může louku nabýt?", opts: [["vydržením", 1, "řádná a poctivá držba nemovitosti po dobu 10 let"], ["darem", 0], ["koupí", 0], ["nijak, louka zůstane cizí navždy", 0]] },
+    { q: "Platí ještě zákon č. 101/2000 Sb. o ochraně osobních údajů?", opts: [["ne, nahradilo ho GDPR a nový zákon", 1, "úřad ÚOOÚ ale funguje dál"], ["ano, je to stále jediný předpis", 0], ["ano, ale platí už jen pro firmy", 0], ["ne, osobní údaje už nejsou chráněné", 0]] }
   ];
 
-  function bankGen(bank, label, howTpl) {
-    var last = [];
-    return function () {
-      var it; do { it = M.pick(bank); } while (last.indexOf(it) >= 0 && bank.length > 4);
-      last.push(it); if (last.length > Math.min(6, bank.length - 2)) last.shift();
-      return { q: label + '<br><span class="big-q">' + M.esc(it[0]).replace(/_/g, "<b>_</b>") + '</span>', input: "chybějící písmeno, nebo celé slovo",
-        check: function (v) { v = norm(v); if (!v) return "Napiš odpověď."; var full = norm(it[0].replace(/\s*\(.*?\)/g, "").replace("_", it[1])), w = norm(it[2]).split(" ");
-          return v === norm(it[1]) || v === norm(it[2]) || v === w[w.length - 1] || v === full; },
-        ans: it[1] + " (" + it[2] + ")", how: howTpl(it) };
-    };
-  }
-  var gIY = bankGen(IY, "Doplň i/í, nebo y/ý:", function (it) { return it[3] + "."; });
-  var gUU = bankGen(UU, "Doplň ú, nebo ů:", function (it) { return it[3] + "."; });
-  SH.forEach(function (x) { x[3] = x[3].indexOf("+") > 0 ? "Stavba slova: <b>" + x[3] + "</b>" : "Ověřím tvarem <b>" + x[3] + "</b>"; });
-  var gSH = bankGen(SH.concat(NN, KO), "Doplň (souhláska, n/nn, koncovka):", function (it) { return it[3] + ". Princip: morfologický."; });
-  var gSHODA = bankGen(SHODA, "Doplň koncovku příčestí (shoda s podmětem):", function (it) { return it[3] + ". Princip: syntaktický."; });
-
-  var JEV = [ // [jev, princip, proč]
-    ["led, i když slyším [let]", 1, "ověřím tvarem ledu"], ["být × bít", 2, "i/y dnes zní stejně, rozdíl je historický"], ["muži přišli × ženy přišly", 3, "rozhoduje podmět ve větě"],
-    ["interview, revue", 4, "ustálený zápis přejatého slova"], ["pes × pas", 0, "jiná hláska = jiný význam"], ["dům (ů)", 2, "ů vzniklo ze starého ó"],
-    ["čárka před který ve větě", 3, "čárka ukazuje stavbu souvětí"], ["bezzubý (zz)", 1, "bez + zubý, zachovám obě části slova"], ["drahá × dráha", 0, "délka samohlásky mění význam"],
-    ["whisky", 4, "přejaté slovo, zápis se musí znát"], ["s pány × se psy", 1, "koncovka podle vzoru (tvarosloví)"], ["pohled s d na konci", 1, "ověřím tvarem pohledy"],
-    ["filozofie i filosofie", 4, "dvě spisovné podoby, ověřím v příručce"], ["výr × vír", 2, "i/y odlišuje význam, sluchem se nepozná"], ["koťata si hrála", 3, "shoda přísudku s podmětem"],
-    ["rozsypat (zs)", 1, "roz + sypat"], ["rád × rad", 0, "délka samohlásky rozlišuje slova"], ["fotbal, džem", 4, "přejaté slovo, které se počeštilo"],
-    ["Knihu, kterou jsem dostal, jsem přečetl.", 3, "vložená vedlejší věta, čárky z obou stran"], ["les × lis", 0, "jiná samohláska = jiné slovo"]
-  ];
-  function principleItem(j) {
-    return function () { return { q: "Který princip hlavně rozhoduje o zápisu? <b>" + j[0] + "</b>", opts: PR.map(function (p, k) { return [p, k === j[1], k === j[1] ? j[2] : ""]; }) }; };
-  }
   var QUIZ = [
-    { q: "Proč čeština není čistě fonetickým pravopisem?", opts: [["Zápis ovlivňuje i stavba slova a tradice", 1, "přesně o tom je pět principů"], ["Protože nemá dlouhé samohlásky ani ů", 0], ["Protože se píše vždy podle výslovnosti", 0, "to by byl právě čistě fonetický pravopis"], ["Protože nemá spřežky ani diakritiku", 0, "spřežku ch naopak má"]] },
-    { q: "Co je foném?", opts: [["Zvuková jednotka rozlišující význam", 1], ["Písmeno, kterým zapisujeme hlásku", 0, "písmeno a hláska nejsou totéž (ch, x)"], ["Nejmenší významová část slova", 0, "to je morfém"], ["Slabika, která nese přízvuk", 0]] },
-    { q: "Kolik hlásek má slovo taxi?", opts: [["5", 1, "t-a-k-s-i, x = [ks]"], ["4", 0, "x jsou dvě hlásky"], ["3", 0], ["6", 0]] },
-    { q: "Co je ch?", opts: [["Spřežka", 1], ["Dvě hlásky", 0], ["Morfém", 0], ["Dvojhláska", 0, "dvojhlásky jsou ou, au, eu"]] },
-    { q: "Morfologický princip znamená, že:", opts: [["zápis zachovává podobu morfému", 1, "led – ledu"], ["píšeme přesně tak, jak slyšíme", 0], ["zápis určuje shoda podmětu s přísudkem", 0, "to je syntaktický princip"], ["přejatá slova píšeme podle originálu", 0]] },
-    { q: "Jak vzniklo dnešní ů?", opts: [["Ze starého ó přes dvojhlásku uo", 1], ["Z dlouhého ú přes dvojhlásku ou", 0, "ú a ů dnes znějí stejně, ale vznikly jinak"], ["Z přejatých slov z němčiny", 0], ["Ze spojení ou ve staré češtině", 0]] },
-    { q: "Dívky se ___ (smát).", opts: [["smály", 1, "ženský rod → -y"], ["smáli", 0], ["smála", 0], ["smálý", 0]] },
-    { q: "Petr a Jana ___ (odejít).", opts: [["odešli", 1, "je tam mužský životný → -i"], ["odešly", 0], ["odešla", 0], ["odešlí", 0]] },
-    { q: "Podle čeho klademe čárky?", opts: [["Podle stavby věty a souvětí", 1, "čárka odděluje věty a vložené části"], ["Podle pauz při čtení", 0, "pauzy nerozhodují"], ["Před každým a", 0], ["Podle délky věty", 0]] },
-    { q: "Kde si ověříš správný zápis přejatého slova?", opts: [["V Internetové jazykové příručce", 1], ["Podle toho, jak slovo vyslovujeme", 0, "u přejatých slov zápis z výslovnosti nepoznáš"], ["Nijak, přejatá slova nemají pravidla", 0], ["Ve slovníku cizích slov z roku 1950", 0]] },
-    { q: "Která dvojice jsou obě spisovné podoby?", opts: [["diskuse – diskuze", 1], ["revue – revije", 0], ["interview – intervijú", 0], ["džem – džemm", 0]] },
-    { q: "Proč píšeme bezzubý se dvěma z?", opts: [["Předpona bez- + základ zub-", 1, "morfologický princip"], ["Protože se z vyslovuje dlouze", 0], ["Je to výjimka z pravidel", 0], ["Kvůli přízvuku na 1. slabice", 0]] },
-    { q: "Které slovo je správně?", opts: [["ranní", 1, "ráno + -ní"], ["raní", 0], ["rannní", 0], ["raný vlak (z rána)", 0, "raný = časný (rané brambory)"]] },
-    { q: "Se ___ (pes, 7. p. mn. č.)", opts: [["psy", 1, "vzor pán: s pány → se psy"], ["psi", 0, "psi je 1. pád: psi štěkají"], ["psý", 0], ["psama", 0]] }
+    { q: "Který zákon hlavně upravuje ochranu osobnosti?", opts: [["občanský zákoník (§ 81 a dál)", 1], ["trestní zákoník", 0, "ten nastupuje až u závažných zásahů"], ["zákoník práce", 0], ["Listina je jediná, zákon žádný", 0]] },
+    { q: "Co z toho zákon NEJMENUJE mezi chráněnými hodnotami osobnosti?", opts: [["výše platu", 1, "plat není jmenovaný mezi hodnotami osobnosti v § 81"], ["čest a vážnost", 0], ["soukromí", 0], ["projevy osobní povahy", 0]] },
+    { q: "Co jsou „soukromé prostory“ podle občanského zákoníku?", opts: [["širší pojem než obydlí, i zahrada", 1], ["jen byt nebo rodinný dům", 0, "tak to bylo podle starého zákoníku (obydlí)"], ["jen ložnice a koupelna", 0], ["jen prostory zapsané v katastru", 0]] },
+    { q: "Co je zpravodajská licence?", opts: [["přiměřené použití podobizny bez svolení pro zprávy", 1, "§ 89 OZ"], ["povolení, které novinář potřebuje k práci", 0], ["licence k vysílání televize nebo rádia", 0], ["právo fotit kohokoli kdekoli bez omezení", 0, "musí jít o přiměřené použití"]] },
+    { q: "Který úřad dohlíží na ochranu osobních údajů?", opts: [["Úřad pro ochranu osobních údajů", 1], ["Český telekomunikační úřad", 0], ["Česká obchodní inspekce", 0], ["Úřad pro ochranu hospodářské soutěže", 0]] },
+    { q: "Jak definuje věc § 489 občanského zákoníku?", opts: [["vše rozdílné od osoby, co slouží lidem", 1], ["vše, co se dá koupit nebo prodat", 0], ["jen hmotné předměty, které lze vzít", 0, "věci mohou být i nehmotné"], ["vše, co je zapsané v katastru", 0]] },
+    { q: "Co z toho je nehmotná věc?", opts: [["vynález", 1, "produkt lidského myšlení"], ["lednička", 0], ["pozemek", 0], ["auto", 0]] },
+    { q: "Jak zákon zachází s elektřinou?", opts: [["jako s ovladatelnou přírodní silou", 1], ["jako s nemovitou věcí", 0], ["jako s nehmotnou věcí bez pravidel", 0], ["vůbec, není předmětem práva", 0]] },
+    { q: "Absolutní majetková práva působí:", opts: [["vůči každému", 1, "např. vlastnické právo – nikdo mi nesmí věc vzít"], ["jen mezi stranami smlouvy", 0, "to jsou relativní práva"], ["jen vůči státu", 0], ["jen mezi manželi", 0]] },
+    { q: "Relativní majetková práva vznikají typicky:", opts: [["ze smlouvy mezi konkrétními subjekty", 1], ["zápisem do katastru nemovitostí", 0], ["narozením nebo úmrtím", 0], ["vůči všem bez rozdílu", 0]] },
+    { q: "Co je vlastnické právo?", opts: [["právní panství osoby nad věcí", 1], ["právo užívat cizí věc", 0, "to je třeba nájem nebo věcné břemeno"], ["právo na ochranu osobnosti", 0], ["povinnost platit daně", 0]] },
+    { q: "Které jednání NEMĚNÍ vlastníka věci?", opts: [["pronájem", 1, "nájemce věc jen užívá"], ["prodej", 0], ["darování", 0], ["odkaz v závěti", 0]] },
+    { q: "Kde se dá zjistit, kdo vlastní pozemek?", opts: [["v katastru nemovitostí", 1, "veřejný seznam, online nahlizenidokn.cuzk.cz"], ["v obchodním rejstříku", 0], ["na matrice", 0], ["u Úřadu pro ochranu osobních údajů", 0]] },
+    { q: "Hlavní povinnost vlastníka zní:", opts: [["užívat věc tak, aby nikoho nepoškozoval", 1], ["věc každý rok přihlásit na úřadě", 0], ["věc nikdy neprodat ani nedarovat", 0], ["půjčovat věc sousedům, když potřebují", 0]] },
+    { q: "Mezi kým může vzniknout společné jmění?", opts: [["jen mezi manželi", 1], ["mezi kýmkoli, kdo spolu bydlí", 0], ["mezi sourozenci", 0, "ti mohou mít podílové spoluvlastnictví"], ["mezi spoluvlastníky firmy", 0]] },
+    { q: "Kdy vzniká společné jmění manželů?", opts: [["dnem uzavření manželství", 1], ["dnem zasnoubení", 0], ["narozením prvního dítěte", 0], ["po roce manželství", 0]] },
+    { q: "Jakou formu musí mít předmanželská smlouva?", opts: [["notářského zápisu", 1], ["ústní dohody", 0], ["obyčejné písemné smlouvy", 0], ["e-mailu s podpisem", 0]] },
+    { q: "Co určuje podíl v podílovém spoluvlastnictví?", opts: [["míru práv a povinností spoluvlastníka", 1], ["kterou fyzickou část věci vlastní", 0, "podíl je ideální, ne konkrétní pokoj"], ["kdo z nich smí prodat celou věc", 0], ["nic, všichni mají vždy stejně", 0]] },
+    { q: "Co je předkupní právo spoluvlastníka?", opts: [["přednost při koupi podílu jiného spoluvlastníka", 1], ["právo koupit věc levněji než ostatní", 0], ["právo zakázat prodej celé věci", 0], ["povinnost koupit podíl jiného spoluvlastníka", 0]] },
+    { q: "Který způsob nabytí vlastnictví je nejčastější?", opts: [["koupě", 1], ["vydržení", 0], ["restituce", 0], ["nález", 0]] },
+    { q: "Za jak dlouho se vydrží nemovitost při řádné držbě?", opts: [["10 let", 1], ["3 roky", 0, "to je u movitých věcí"], ["1 rok", 0], ["30 let", 0]] },
+    { q: "Za jak dlouho se vydrží movitá věc při řádné držbě?", opts: [["3 roky", 1], ["10 let", 0, "to je u nemovitostí"], ["6 měsíců", 0], ["20 let", 0]] },
+    { q: "Co jsou Incoterms?", opts: [["mezinárodní dodací doložky v obchodě", 1, "vydává je Mezinárodní obchodní komora"], ["evropský zákon o osobních údajích", 0, "to je GDPR"], ["typ kupní smlouvy na nemovitost", 0], ["mezinárodní katastr nemovitostí", 0]] }
   ];
-  JEV.forEach(function (j) { QUIZ.push(principleItem(j)); });
-  QUIZ.forEach(function (q) { if (q.opts) q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
 
   var CARDS = [
-    ["Fonologický princip", "Písmo zachycuje hlásky, které rozlišují význam: pes × pas, rád × rad. Otázka: <i>Slyším rozdíl?</i>"],
-    ["Morfologický princip", "Zachovává se podoba morfému: led [let] – ledu, bezzubý. Otázka: <i>Pomůže jiný tvar slova?</i>"],
-    ["Historický princip", "Zápis jako stopa vývoje: i/y (být × bít), ů ze starého ó (kůň). Otázka: <i>Jde o historický zápis?</i>"],
-    ["Syntaktický princip", "Rozhodují vztahy ve větě: shoda (ženy přišly) a čárky v souvětí. Otázka: <i>Rozhoduje vztah ve větě?</i>"],
-    ["Lexikální (tradiční) princip", "Zápis slova se musí znát nebo ověřit: interview, revue, whisky. Otázka: <i>Musím ověřit podobu slova?</i>"],
-    ["Foném", "Zvuková jednotka schopná rozlišit význam (p × b v pije × bije)."],
-    ["Morfém", "Nejmenší významová část slova: předpona, kořen, přípona, koncovka (roz-syp-a-t)."],
-    ["Spřežka", "Jedna hláska zapsaná dvěma písmeny: ch."],
-    ["x", "Jeden znak, dvě hlásky [ks]: taxi má 5 hlásek."],
-    ["ú × ů", "ú na začátku slova a po předponě (úkol, neúspěch), ů uvnitř a na konci (dům, domů). Znějí stejně."],
-    ["Shoda přísudku s podmětem", "muži přišli, ženy přišly, děti běžely, děvčata zpívala, stromy kvetly."],
-    ["Smíšený podmět", "Je tam mužský životný → -i (Petr a Jana odešli); jinak mužský neživotný/ženský → -y; jen střední → -a."],
-    ["Čárky", "Neklademe podle pauz, ale podle stavby souvětí: Knihu, kterou jsem dostal, jsem přečetl."],
-    ["Dvojí podoby", "filozofie i filosofie, diskuse i diskuze, kurz i kurs: obě spisovné."],
-    ["Internetová jazyková příručka", "prirucka.ujc.cas.cz: ověřování pravopisu, tvarů a přejatých slov."]
+    ["Ochrana osobnosti", "§ 81 OZ: chráněn je život a důstojnost, zdraví, právo na příznivé životní prostředí, vážnost, čest, soukromí a projevy osobní povahy."],
+    ["Neoprávněný zásah – co můžu chtít", "aby od zásahu upustil a aby se odstranil následek (omluva, stažení, zadostiučinění)."],
+    ["Ochrana po smrti", "mohou ji uplatnit osoby blízké zemřelého."],
+    ["Podobizna a záznam", "smí se pořídit a zveřejnit jen se svolením člověka."],
+    ["Soukromé prostory", "širší než obydlí: byt, ale i zahrada nebo pracoviště."],
+    ["Zpravodajská licence", "§ 89 OZ: pro zpravodajství, vědu a umění i bez svolení, ale přiměřeně."],
+    ["Pomluva", "trestný čin podle § 184 trestního zákoníku; nastupuje, když zásah přesáhne občanské právo."],
+    ["ÚOOÚ", "Úřad pro ochranu osobních údajů; dnes podle GDPR a zákona 110/2019 Sb."],
+    ["Věc (§ 489)", "vše, co je rozdílné od osoby a slouží potřebě lidí."],
+    ["Movité věci", "dají se přemístit: auto, lednička, nábytek."],
+    ["Nemovité věci", "pozemky, podzemní stavby se samostatným účelem, věcná práva k nim; stavba je obvykle součástí pozemku."],
+    ["Nehmotné věci", "práva a produkty myšlení: vynálezy, know-how, literární, hudební a výtvarná díla."],
+    ["Ovladatelné přírodní síly", "elektřina, plyn, teplo; § 497 – použijí se pravidla pro hmotné věci."],
+    ["Absolutní majetková práva", "působí vůči každému: vlastnické, spoluvlastnické, držba, zástavní právo, práva k cizím věcem."],
+    ["Relativní majetková práva", "jen mezi stranami smlouvy → závazky a povinnosti."],
+    ["Vlastnické právo", "právní panství osoby nad věcí; nejvýznamnější věcné právo."],
+    ["Co vlastník smí", "věc držet, užívat (i brát plody), nakládat s ní (prodat, darovat, odkázat, pronajmout) a vyloučit ostatní."],
+    ["Katastr nemovitostí", "veřejný seznam pozemků a staveb; neznalost zapsaného údaje nikoho neomlouvá."],
+    ["Povinnost vlastníka", "řádně se starat a nikoho nepoškozovat; neohrozit veřejný zájem, zdraví, životní prostředí."],
+    ["Vlastnictví vs. autorské právo", "koupí knihy vlastním výtisk, ne práva k dílu."],
+    ["Podílové spoluvlastnictví", "víc vlastníků jedné věci; podíl = míra práv a povinností; k věci jako celku nerozdílně."],
+    ["Řešení sporu spoluvlastníků", "přednostně rozdělení věci podle podílů; jinak jeden vyplatí ostatní."],
+    ["Společné jmění manželů", "§ 708–753 OZ; jen manželé, vzniká uzavřením manželství; nezáleží, kdo vydělal."],
+    ["Co do SJM nepatří", "věci před svatbou, dědictví, dary jednomu, věci osobní potřeby, restituce. Zisk z nich ale ano."],
+    ["Smluvený režim", "manželé si smlouvou rozšíří nebo zúží SJM; před svatbou = předmanželská smlouva; notářský zápis."],
+    ["Způsoby nabytí vlastnictví", "koupě, dědění, dar, vydržení, rozhodnutí orgánu veřejné moci."],
+    ["Vydržení", "řádná poctivá držba: movitá věc 3 roky, nemovitost 10 let."],
+    ["Nabytí movité věci", "vlastníkem jsem už uzavřením (účinností) kupní smlouvy, převzetí není nutné."],
+    ["Incoterms", "doložky Mezinárodní obchodní komory; určují okamžik předání, přechod nákladů a rizik (např. FAS)."]
   ];
 
   function paper() {
-    var t = [], pickN = function (g, n) { for (var i = 0; i < n; i++) t.push(g()); };
-    pickN(gIY, 2); pickN(gUU, 2); pickN(gSH, 2); pickN(gSHODA, 2);
-    M.shuffle(QUIZ).slice(0, 4).forEach(function (q) {
-      q = typeof q === "function" ? q() : q;
-      var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    var t = [];
+    [qVec, qVec, qSjm, qSjm, qSjm].concat(M.shuffle(SIT).slice(0, 6), M.shuffle(QUIZ).slice(0, 7)).forEach(function (g) {
+      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
     });
-    t.forEach(function (x) { if (!x.opts) x.q = x.q.replace(/<br><span class="big-q">/, " ").replace("</span>", ""); });
     return t;
   }
 
-  renderHW(document.getElementById("du-tasks"));
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  M.quiz(document.getElementById("d-princip"), JEV.map(principleItem), 10);
-  M.drill(document.getElementById("d-iy"), gIY, "Stačí napsat chybějící písmeno (i, í, y, ý), nebo celé slovo.");
-  M.drill(document.getElementById("d-uu"), gUU, "Napiš ú, nebo ů (případně celé slovo).");
-  M.drill(document.getElementById("d-sh"), gSH, "Napiš chybějící písmena, nebo celé slovo.");
-  M.drill(document.getElementById("d-shoda"), gSHODA, "Napiš koncovku (i, y, a), nebo celé slovo.");
+  M.quiz(document.getElementById("d-vec"), [qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec], 10);
+  M.quiz(document.getElementById("d-sjm"), [qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm], 10);
+  M.quiz(document.getElementById("d-sit"), SIT, 10);
   M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
   M.paper(document.getElementById("pisemka"), paper, 20);
-  window.__PRAV = { banks: { IY: IY, UU: UU, SH: SH, NN: NN, KO: KO, SHODA: SHODA }, gens: [gIY, gUU, gSH, gSHODA], HW: HW, ok: ok, FIX: FIX };
+  window.__OBC = { VECI: VECI, SJM: SJM, SIT: SIT, QUIZ: QUIZ, gens: [qVec, qSjm], paper: paper };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#8a3b8f;--accent-soft:#f6e9f6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#2f4fb3;--accent-soft:#e6ecfb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)

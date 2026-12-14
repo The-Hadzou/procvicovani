@@ -384,6 +384,16 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .vpg .ag, .vpg .kg { max-width: 200px; width: 100%; margin: 0; }
 .vpg .ag .nt { font-size: 15px; }
 .vpg figcaption { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.ag .an2 { fill: var(--accent); font: 700 14px var(--f-display); text-anchor: middle; }
+.fopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; max-width: 100%; }
+.fopt { min-width: 0; }
+.fopt > div { width: 100%; }
+.fopt { position: relative; background: var(--sheet); border: 2px solid var(--line); border-radius: 6px; padding: .3rem; cursor: pointer; color: var(--ink); text-align: left; }
+.fopt:hover:not(:disabled) { border-color: var(--accent); }
+.fopt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fopt .letter { position: absolute; left: .5rem; top: .3rem; font-family: var(--f-display); font-weight: 700; }
+.fopt.ok { border-color: var(--good); background: var(--good-soft); } .fopt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.fopt .pg { max-width: 100%; }
 </style>
 <div class="wrap">
   <header class="top">
@@ -397,7 +407,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#dvojice">Uspořádaná dvojice</a></li><li><a href="#soucin">Kartézský součin</a></li><li><a href="#relace">Binární relace</a></li><li><a href="#vrelaci">Být v relaci</a></li><li><a href="#znaky">Znaky</a></li><li><a href="#vlastnosti">Vlastnosti relací</a></li><li><a href="#grafy">Grafy relací</a></li><li><a href="#vyroky">Úloha s výroky</a></li><li><a href="#pocty">Počítání</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#dvojice">Uspořádaná dvojice</a></li><li><a href="#soucin">Kartézský součin</a></li><li><a href="#relace">Binární relace</a></li><li><a href="#vrelaci">Být v relaci</a></li><li><a href="#znaky">Znaky</a></li><li><a href="#vlastnosti">Vlastnosti relací</a></li><li><a href="#grafy">Grafy relací</a></li><li><a href="#zadob">Grafy relace z A do B</a></li><li><a href="#operace">Operace s relacemi</a></li><li><a href="#formy">Grafy z výrokových forem</a></li><li><a href="#vyroky">Úloha s výroky</a></li><li><a href="#pocty">Počítání</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
     <section id="dvojice" class="notes">
       <h2>Uspořádaná dvojice</h2>
@@ -460,6 +470,9 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <h2>Znaky a jak je číst</h2>
 
       <div class="tbl"><table><thead><tr><th>Znak</th><th>Čte se</th><th>Význam</th></tr></thead><tbody>
+        <tr><td>[x, y] / (x, y)</td><td>uspořádaná dvojice</td><td>v učebnici často kulaté závorky</td></tr>
+        <tr><td>U, P, R</td><td>název relace</td><td>písmeno si autor volí</td></tr>
+        <tr><td>U′</td><td>doplněk U</td><td>dvojice, které v U nejsou</td></tr>
         <tr><td>∈ / ∉</td><td>je prvkem / není prvkem</td><td>2 ∈ {1, 2, 3}</td></tr>
         <tr><td>⊆</td><td>je podmnožinou</td><td>{1, 2} ⊆ {1, 2, 3}</td></tr>
         <tr><td>×</td><td>kartézský součin</td><td>A × B, všechny dvojice</td></tr>
@@ -532,6 +545,57 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       </tbody></table></div>
       <p>Ve druhém uzlovém grafu: 1 → 2 → 3, ale šipka 1 → 3 chybí. Proto relace není tranzitivní.</p>
     </section>
+    <section id="zadob" class="notes">
+      <h2>Grafy relace z A do B</h2>
+
+      <p>Grafy jdou nakreslit i pro relaci <b>z A do B</b>, a to i když A nebo B nejsou čísla.</p>
+      <p>Příklad: A = {p, q, r, s}, B = {1, 2, 5}, P = {[p, 1], [p, 5], [q, 2], [s, 2], [s, 5]}.</p>
+      <h3>Kartézský graf</h3>
+      <ol>
+        <li>Nakresli dvě kolmé osy.</li>
+        <li>Na vodorovnou osu naneseš prvky A, na svislou prvky B. U nečíselných množin stačí stejně dlouhé dílky, pořadí si zvolíš.</li>
+        <li>Prvky propoj rovnoběžkami s osami. Vznikne mřížka, každý průsečík je jedna dvojice z A × B.</li>
+        <li>Vyznačíš (tučně) jen průsečíky, které patří do P.</li>
+      </ol>
+      <h3>Uzlový graf</h3>
+      <p>Každý prvek <b>sjednocení A ∪ B</b> nakreslíš jako malý kroužek, <span class="term">uzel</span>, a označíš ho jménem prvku. Každou dvojici [x, y] ∈ P nakreslíš jako oblouček nebo úsečku se šipkou z x do y. Těm se říká <span class="term">orientované hrany</span>. Když hrana vychází i končí ve stejném uzlu (dvojice [x, x]), je to <span class="term">smyčka</span>.</p>
+      <div class="kgrid"><figure><div data-kg='{"A": ["p", "q", "r", "s"], "B": [1, 2, 5], "R": [["p", 1], ["p", 5], ["q", 2], ["s", 2], ["s", 5]], "o": {"xn": "A", "yn": "B"}}'></div><figcaption>kartézský graf P</figcaption></figure><figure><div data-bg='{"A": ["p", "q", "r", "s"], "B": [1, 2, 5], "P": [["p", 1], ["p", 5], ["q", 2], ["s", 2], ["s", 5]]}'></div><figcaption>uzlový graf P: z r nevede žádná šipka</figcaption></figure></div>
+      <div class="add"><p><b>Celé A × B v uzlovém grafu:</b> z každého uzlu A vede šipka do každého uzlu B. U <b>B × A</b> jsou tytéž čáry, jen šipky míří opačně, z B do A.</p></div>
+    </section>
+    <section id="operace" class="notes">
+      <h2>Operace s relacemi</h2>
+
+      <p>Relace je množina dvojic, takže s ní jde počítat jako s množinou. Pro relace U₁, U₂ ⊆ A × B:</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">U₁ ∪ U₂</div><div class="v">dvojice, které jsou aspoň v jedné z relací (spojka „nebo“)</div></div>
+        <div class="pair"><div class="k">U₁ ∩ U₂</div><div class="v">dvojice, které jsou v obou relacích (spojka „a zároveň“)</div></div>
+        <div class="pair"><div class="k">U₁′</div><div class="v"><span class="term">doplněk</span>: dvojice z A × B, které v U₁ nejsou (negace podmínky)</div></div>
+      </div>
+      <p>Příklad v ℝ: U₁: y ≥ x − 1 (nad přímkou i s ní), U₂: y ≤ 3 − x² (pod parabolou i s ní).</p>
+      <div class="kgrid"><figure><div data-pg="U1"></div><figcaption>U₁: y ≥ x − 1</figcaption></figure><figure><div data-pg="U2"></div><figcaption>U₂: y ≤ 3 − x²</figcaption></figure><figure><div data-pg="U1∩U2"></div><figcaption>U₁ ∩ U₂: obě podmínky zároveň</figcaption></figure><figure><div data-pg="U1∪U2"></div><figcaption>U₁ ∪ U₂: aspoň jedna podmínka</figcaption></figure><figure><div data-pg="U1'"></div><figcaption>U₁′: y &lt; x − 1, hranice už nepatří (čárkovaně)</figcaption></figure></div>
+      <p>V uzlovém grafu se dvě relace kreslí do jednoho obrázku dvěma barvami. Sjednocení jsou všechny hrany, průnik jen hrany, které mají obě barvy. Doplněk tvoří hrany, které v grafu chybí.</p>
+    </section>
+    <section id="formy" class="notes">
+      <h2>Kartézské grafy z výrokových forem</h2>
+
+      <p>Relace v ℝ bývá dána podmínkou (výrokovou formou) pro x a y. Kartézský graf je množina všech bodů [x, y], pro které je podmínka pravdivá.</p>
+      <div class="tbl"><table><thead><tr><th>Podmínka</th><th>Graf</th></tr></thead><tbody>
+        <tr><td>y = f(x)</td><td>jen čára (přímka, parabola…)</td></tr>
+        <tr><td>y ≥ f(x) / y &gt; f(x)</td><td>všechno <b>nad</b> čarou; u ≥ i čára (plná), u &gt; bez ní (čárkovaná)</td></tr>
+        <tr><td>y ≤ f(x) / y &lt; f(x)</td><td>všechno <b>pod</b> čarou, s čarou / bez ní</td></tr>
+        <tr><td>a · b = 0</td><td>a = 0 <b>nebo</b> b = 0, tedy sjednocení obou čar</td></tr>
+        <tr><td>podmínka jen s x (např. x = 1)</td><td>svislá přímka, y může být cokoli</td></tr>
+        <tr><td>více podmínek spojených „a“</td><td>průnik oblastí (např. trojúhelník)</td></tr>
+      </tbody></table></div>
+      <p><b>Tip:</b> kterou polovinu vybarvit, zjistíš dosazením jednoho bodu, třeba [0, 0]. Když podmínku splňuje, vybarvuješ stranu s počátkem.</p>
+      <div class="kgrid"><figure><div data-pg="pol≥"></div><figcaption>y ≥ x/2 + 1</figcaption></figure><figure><div data-pg="pol<"></div><figcaption>y &lt; x/2 + 1: druhá strana, hranice čárkovaně</figcaption></figure><figure><div data-pg="abs"></div><figcaption>y ≤ |x| − 1: pod „véčkem“</figcaption></figure></div>
+      <h3>Součin rovný nule</h3>
+      <p>Součin je 0, právě když je 0 aspoň jeden činitel. Například (y − 1)(x + 2) = 0 ⇔ y = 1 ∨ x = −2: graf tvoří vodorovná přímka y = 1 a svislá přímka x = −2. Rovnici, kde vlevo není součin, nejdřív rozlož: x² − 3x + 2 = 0 ⇔ (x − 1)(x − 2) = 0 ⇔ x = 1 ∨ x = 2, tedy dvě svislé přímky.</p>
+      <div class="kgrid"><figure><div data-pg="souc"></div><figcaption>(y − 1)(x + 2) = 0</figcaption></figure><figure><div data-pg="kvx"></div><figcaption>x² − 3x + 2 = 0</figcaption></figure></div>
+      <h3>Oblast ohraničená úsečkami</h3>
+      <p>Trojúhelník s vrcholy [0, 0], [3, 0], [0, 3] (i s vnitřkem) je průnik tří polorovin: x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 3. Jen vnitřek dostaneš ostrými nerovnostmi (&gt;, &lt;). Jen obvod jsou body, které leží na některé straně a zároveň v trojúhelníku.</p>
+      <div class="kgrid"><figure><div data-pg="troj"></div><figcaption>x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 3</figcaption></figure></div>
+    </section>
     <section id="vyroky" class="notes">
       <h2>Úloha s výroky</h2>
 
@@ -580,8 +644,8 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
     <section id="procvicovani">
       <h2>Procvičování</h2>
       <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-prod">Vypiš součin</button><button class="tab" type="button" data-p="d-rel">Relace</button><button class="tab" type="button" data-p="d-graph">Z grafu</button><button class="tab" type="button" data-p="d-count">Počty</button><button class="tab" type="button" data-p="d-prop">Vlastnosti</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-prod" hidden></div><div class="panel" id="d-rel" hidden></div><div class="panel" id="d-graph" hidden></div><div class="panel" id="d-count" hidden></div><div class="panel" id="d-prop" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-prod">Vypiš součin</button><button class="tab" type="button" data-p="d-rel">Relace</button><button class="tab" type="button" data-p="d-graph">Z grafu</button><button class="tab" type="button" data-p="d-count">Počty</button><button class="tab" type="button" data-p="d-prop">Vlastnosti</button><button class="tab" type="button" data-p="d-form">Graf z formy</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-prod" hidden></div><div class="panel" id="d-rel" hidden></div><div class="panel" id="d-graph" hidden></div><div class="panel" id="d-count" hidden></div><div class="panel" id="d-prop" hidden></div><div class="panel" id="d-form" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
@@ -905,6 +969,18 @@ var M = (function () {
     A.forEach(function (a) { var q = pos[a]; s += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + nr + '" class="nd"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4.5).toFixed(1) + '" class="nt">' + a + '</text>'; });
     el.innerHTML = s + "</svg>";
   }
+
+  function biGraph(el, A, B, P) {
+    var n = Math.max(A.length, B.length), H = 40 + 38 * n, W = 260, id = "bg" + (++agN), nr = 13;
+    var ya = function (i, m) { return 26 + (H - 52) * (m === 1 ? .5 : i / (m - 1)); };
+    var pa = {}, pb = {}; A.forEach(function (a, i) { pa[a] = [50, ya(i, A.length)]; }); B.forEach(function (b, i) { pb[b] = [210, ya(i, B.length)]; });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="ag" role="img" aria-label="Uzlový graf relace z A do B"><defs><marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>';
+    s += '<text x="50" y="14" class="an2">A</text><text x="210" y="14" class="an2">B</text>';
+    P.forEach(function (p) { var a = pa[p[0]], b = pb[p[1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      s += '<line x1="' + (a[0] + dx / L * nr).toFixed(1) + '" y1="' + (a[1] + dy / L * nr).toFixed(1) + '" x2="' + (b[0] - dx / L * (nr + 2)).toFixed(1) + '" y2="' + (b[1] - dy / L * (nr + 2)).toFixed(1) + '" class="ed" marker-end="url(#' + id + ')"/>'; });
+    [[A, pa], [B, pb]].forEach(function (g) { g[0].forEach(function (a) { var q = g[1][a]; s += '<circle cx="' + q[0] + '" cy="' + q[1].toFixed(1) + '" r="' + nr + '" class="nd"/><text x="' + q[0] + '" y="' + (q[1] + 4.5).toFixed(1) + '" class="nt">' + a + '</text>'; }); });
+    el.innerHTML = s + "</svg>";
+  }
   // plane graph of a relation on ℝ / ℤ / ℕ: point [x, y] is drawn when xPy
   var PLANE = {
     "x &gt; y": { reg: [[[-9, -9], [9, 9], [9, -9]]], ln: [{ p: [[-9, -9], [9, 9]], d: 1 }], cap: "polorovina pod přímkou y = x, přímka sama nepatří" },
@@ -914,6 +990,17 @@ var M = (function () {
     "y = x²": { fn: function (x) { return x * x; }, cap: "parabola y = x²" },
     "x − y je sudé číslo": { dots: function (x, y) { return (x - y) % 2 === 0; }, cap: "jen celočíselné body, „šachovnice“" },
     "x = y + 1": { dots: function (x, y) { return x === y + 1; }, cap: "body na přímce y = x − 1, jen celá čísla" },
+    "U1": { nodg: 1, pred: function (x, y) { return y >= x - 1; }, bd: [{ f: function (x) { return x - 1; } }] },
+    "U2": { nodg: 1, pred: function (x, y) { return y <= 3 - x * x; }, bd: [{ f: function (x) { return 3 - x * x; } }] },
+    "U1∩U2": { nodg: 1, pred: function (x, y) { return y >= x - 1 && y <= 3 - x * x; }, bd: [{ f: function (x) { return x - 1; } }, { f: function (x) { return 3 - x * x; } }] },
+    "U1∪U2": { nodg: 1, pred: function (x, y) { return y >= x - 1 || y <= 3 - x * x; }, bd: [{ f: function (x) { return x - 1; } }, { f: function (x) { return 3 - x * x; } }] },
+    "U1'": { nodg: 1, pred: function (x, y) { return y < x - 1; }, bd: [{ f: function (x) { return x - 1; }, d: 1 }] },
+    "pol≥": { nodg: 1, pred: function (x, y) { return y >= x / 2 + 1; }, bd: [{ f: function (x) { return x / 2 + 1; } }] },
+    "pol<": { nodg: 1, pred: function (x, y) { return y < x / 2 + 1; }, bd: [{ f: function (x) { return x / 2 + 1; }, d: 1 }] },
+    "souc": { nodg: 1, hy: [{ c: 1 }], vx: [{ c: -2 }] },
+    "kvx": { nodg: 1, vx: [{ c: 1 }, { c: 2 }] },
+    "abs": { nodg: 1, pred: function (x, y) { return y <= Math.abs(x) - 1; }, bd: [{ f: function (x) { return Math.abs(x) - 1; } }] },
+    "troj": { nodg: 1, pred: function (x, y) { return x >= 0 && y >= 0 && x + y <= 3; }, bd: [{ f: function (x) { return x >= 0 && x <= 3 ? 3 - x : NaN; } }], seg: [[0, 0, 3, 0], [0, 0, 0, 3]], pts: [[0, 0], [3, 0], [0, 3]] },
     "x dělí y": { dots: function (x, y) { return y % x === 0; }, nat: 1, cap: "body [x, y], kde y je násobek x" }
   };
   function planeGraph(el, sp, noCap) {
@@ -926,13 +1013,79 @@ var M = (function () {
     s += '<text x="' + (W - 10) + '" y="' + (+Y(z) - 6) + '" class="an">x</text><text x="' + (+X(z) + 8) + '" y="' + (pad - 6) + '" class="an">y</text>';
     s += '<g clip-path="url(#' + id + ')">';
     (sp.reg || []).forEach(function (r) { s += '<path d="M' + r.map(function (q) { return X(q[0]) + " " + Y(q[1]); }).join("L") + 'Z" class="rg"/>'; });
-    s += '<line x1="' + X(lo) + '" y1="' + Y(lo) + '" x2="' + X(hi) + '" y2="' + Y(hi) + '" class="dgl"/>';
+    if (!sp.nodg) s += '<line x1="' + X(lo) + '" y1="' + Y(lo) + '" x2="' + X(hi) + '" y2="' + Y(hi) + '" class="dgl"/>';
     (sp.ln || []).forEach(function (l) { s += '<line x1="' + X(l.p[0][0]) + '" y1="' + Y(l.p[0][1]) + '" x2="' + X(l.p[1][0]) + '" y2="' + Y(l.p[1][1]) + '" class="rl' + (l.d ? " dash" : "") + '"/>'; });
+    if (sp.pred) { var st = .1, rp = ""; for (var yy = lo; yy < hi - 1e-9; yy += st) { var run = null;
+        for (var xx = lo; xx <= hi + 1e-9; xx += st) { var inn = xx < hi - 1e-9 && sp.pred(xx + st / 2, yy + st / 2);
+          if (inn && run === null) run = xx; if (!inn && run !== null) { rp += "M" + X(run) + " " + Y(yy + st) + "h" + ((xx - run) * k + .4).toFixed(1) + "v" + (st * k + .6).toFixed(1) + "h-" + ((xx - run) * k + .4).toFixed(1) + "z"; run = null; } } }
+      if (rp) s += '<path d="' + rp + '" class="rg"/>'; }
+    (sp.seg || []).forEach(function (q) { s += '<line x1="' + X(q[0]) + '" y1="' + Y(q[1]) + '" x2="' + X(q[2]) + '" y2="' + Y(q[3]) + '" class="rl"/>'; });
+    (sp.bd || []).forEach(function (b) { var q = []; for (var x2 = lo; x2 <= hi + 1e-9; x2 += .05) { var v = b.f(x2); if (isFinite(v) && v > lo - 3 && v < hi + 3) q.push(X(x2) + " " + Y(v)); else if (q.length) { s += '<path d="M' + q.join("L") + '" class="rl' + (b.d ? " dash" : "") + '" fill="none"/>'; q = []; } }
+      if (q.length) s += '<path d="M' + q.join("L") + '" class="rl' + (b.d ? " dash" : "") + '" fill="none"/>'; });
+    (sp.vx || []).forEach(function (v) { s += '<line x1="' + X(v.c) + '" x2="' + X(v.c) + '" y1="' + Y(lo) + '" y2="' + Y(hi) + '" class="rl' + (v.d ? " dash" : "") + '"/>'; });
+    (sp.hy || []).forEach(function (v) { s += '<line y1="' + Y(v.c) + '" y2="' + Y(v.c) + '" x1="' + X(lo) + '" x2="' + X(hi) + '" class="rl' + (v.d ? " dash" : "") + '"/>'; });
+    (sp.pts || []).forEach(function (q) { s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="4" class="rd"/>'; });
     if (sp.fn) { var pts = []; for (var x = lo; x <= hi; x += .05) pts.push(X(x) + " " + Y(sp.fn(x))); s += '<path d="M' + pts.join("L") + '" class="rl" fill="none"/>'; }
     if (sp.dots) for (var a = nat ? 1 : lo; a <= hi; a++) for (var b = nat ? 1 : lo; b <= hi; b++) if (sp.dots(a, b)) s += '<circle cx="' + X(a) + '" cy="' + Y(b) + '" r="3.6" class="rd"/>';
-    s += '</g><text x="' + (+X(hi) - 4) + '" y="' + (+Y(hi) + 14) + '" class="dgt">y = x</text>';
+    s += '</g>' + (sp.nodg ? '' : '<text x="' + (+X(hi) - 4) + '" y="' + (+Y(hi) + 14) + '" class="dgt">y = x</text>');
     for (i = lo; i <= hi; i += nat ? 2 : 2) if (i) s += '<text x="' + X(i) + '" y="' + (+Y(z) + 14) + '" class="tl">' + i + '</text><text x="' + (+X(z) - 6) + '" y="' + (+Y(i) + 4) + '" class="tl" text-anchor="end">' + i + '</text>';
     el.innerHTML = s + "</svg>" + (sp.cap && !noCap ? '<p class="cap">' + sp.cap + "</p>" : "");
+  }
+
+
+  /* ---------- pick the cartesian graph of a propositional form ---------- */
+  function fmtN(v) { return (v < 0 ? "− " : "+ ") + Math.abs(v); }
+  function lin(a, b) { var t = a === 1 ? "x" : a === -1 ? "−x" : a === .5 ? "x/2" : a === -.5 ? "−x/2" : (a < 0 ? "−" + (-a) : a) + "x"; return b ? t + " " + fmtN(b) : t; }
+  var REL = { ge: ["≥", function (y, v) { return y >= v; }, 0], le: ["≤", function (y, v) { return y <= v; }, 0], gt: ["&gt;", function (y, v) { return y > v; }, 1], lt: ["&lt;", function (y, v) { return y < v; }, 1], eq: ["=", null, 0] };
+  function mkForm(t) {
+    var f, lab;
+    if (t.k === "lin") { f = function (x) { return t.a * x + t.b; }; lab = lin(t.a, t.b); }
+    else if (t.k === "par") { f = function (x) { return t.a * x * x + t.b; }; lab = (t.a < 0 ? "−x²" : "x²") + (t.b ? " " + fmtN(t.b) : ""); }
+    else if (t.k === "abs") { f = function (x) { return Math.abs(x - t.a) + t.b; }; lab = "|x" + (t.a ? " " + fmtN(-t.a) : "") + "|" + (t.b ? " " + fmtN(t.b) : ""); }
+    if (t.k === "prod") return { lab: (t.a ? "(y " + fmtN(-t.a) + ")" : "y") + " · " + (t.b ? "(x " + fmtN(-t.b) + ")" : "x") + " = 0", sp: { nodg: 1, hy: [{ c: t.a }], vx: [{ c: t.b }] } };
+    var r = REL[t.r], sp = { nodg: 1, bd: [{ f: f, d: r[2] }] };
+    if (r[1]) sp.pred = function (x, y) { return r[1](y, f(x)); };
+    return { lab: "y " + r[0] + " " + lab, sp: sp };
+  }
+  function keyF(t) { return JSON.stringify(t); }
+  function genForm() {
+    var R4 = ["ge", "le", "gt", "lt"], k = pick(["lin", "lin", "par", "abs", "prod"]), t;
+    if (k === "lin") t = { k: k, a: pick([1, -1, 2, -2, .5, -.5]), b: R(-2, 2), r: pick(R4.concat(["eq"])) };
+    else if (k === "par") t = { k: k, a: pick([1, -1]), b: R(-2, 2), r: pick(R4) };
+    else if (k === "abs") t = { k: k, a: R(-2, 2), b: R(-2, 1), r: pick(R4) };
+    else t = { k: k, a: R(-2, 2), b: R(-2, 2) };
+    var opts = [t], seen = {}; seen[keyF(t)] = 1;
+    var mut = [function (q) { q.r = { ge: "le", le: "ge", gt: "lt", lt: "gt", eq: "ge" }[q.r]; }, function (q) { q.r = { ge: "gt", gt: "ge", le: "lt", lt: "le", eq: "le" }[q.r]; },
+      function (q) { q.a = -q.a; }, function (q) { q.b = q.b === 0 ? 2 : -q.b; }, function (q) { if (q.k !== "prod") return; var x = q.a; q.a = q.b; q.b = x; }, function (q) { if (q.k === "prod") q.a = q.a + (R(0, 1) ? 1 : -1); }];
+    for (var tries = 0; opts.length < 4 && tries < 60; tries++) {
+      var q = JSON.parse(JSON.stringify(t)); pick(mut)(q);
+      if (q.k === "prod" && Math.abs(q.a) > 3) continue; if (q.k === "lin" && !q.a) continue; if (q.k === "par" && Math.abs(q.a) !== 1) continue;
+      if (q.k === "lin" && [1, -1, 2, -2, .5, -.5].indexOf(q.a) < 0) continue;
+      if (!seen[keyF(q)]) { seen[keyF(q)] = 1; opts.push(q); }
+    }
+    opts = M.shuffle(opts);
+    return { lab: mkForm(t).lab, opts: opts.map(mkForm), right: opts.indexOf(t) };
+  }
+  function formDrill(root) {
+    var cur, ok = 0, all = 0, done;
+    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="fopts"></div><div class="fb" hidden></div><div class="row"><button class="btn" type="button" data-a="new">Další příklad →</button></div><p class="hint">Klikni na graf, který patří k relaci. Plná čára hranici do relace zahrnuje, čárkovaná ne.</p>';
+    var box = root.querySelector(".fopts"), fb = root.querySelector(".fb");
+    function next() {
+      cur = genForm(); done = false; fb.hidden = true;
+      root.querySelector(".q").innerHTML = "Který kartézský graf patří k relaci <b>P = {[x, y] ∈ ℝ × ℝ; " + cur.lab + "}</b>?";
+      box.innerHTML = "";
+      cur.opts.forEach(function (o, i) { var b = document.createElement("button"); b.type = "button"; b.className = "fopt"; b.innerHTML = '<span class="letter">' + "abcd"[i] + ")</span>";
+        var g = document.createElement("div"); b.appendChild(g); planeGraph(g, o.sp, true); box.appendChild(b);
+        b.addEventListener("click", function () { if (done) return; done = true; all++; var r = i === cur.right; if (r) ok++;
+          [].forEach.call(box.children, function (x, j) { x.disabled = true; if (j === cur.right) x.classList.add("ok"); else if (j === i) x.classList.add("bad"); });
+          fb.hidden = false; fb.className = "fb " + (r ? "good" : "bad");
+          fb.innerHTML = (r ? "<b>Správně!</b> " : "<b>Špatně.</b> Správně je " + "abcd"[cur.right] + ". ") + "Ostatní grafy patří k: " + cur.opts.map(function (o, j) { return j === cur.right ? null : "abcd"[j] + ") " + o.lab; }).filter(Boolean).join("; ") + ".";
+          root.querySelector(".meter").textContent = "Správně " + ok + " z " + all; });
+      });
+      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
+    }
+    root.querySelector('[data-a="new"]').addEventListener("click", next);
+    next();
   }
 
   /* ---------- properties of relations on one set ---------- */
@@ -1043,6 +1196,10 @@ var M = (function () {
     { q: "Relace „x je sourozenec y“ není tranzitivní, protože:", opts: [["Eva ~ Jan a Jan ~ Eva, ale Eva není sourozencem sama sebe", 1], ["sourozenectví není symetrické", 0, "je symetrické"], ["každý je svým sourozencem", 0, "to neplatí"], ["je souvislá", 0]] },
     { q: "Jak dokážeš, že relace NENÍ tranzitivní?", opts: [["Najdu jeden řetízek xPy, yPz, kde neplatí xPz", 1], ["Ukážu, že není symetrická", 0, "s tranzitivitou to nesouvisí"], ["Ukážu jeden řetízek, kde xPz platí", 0, "to nic nedokazuje"], ["Spočítám prvky relace", 0]] },
     { q: "Co znamená zápis x P̸ y?", opts: [["x není v relaci s y", 1, "[x, y] ∉ P"], ["y není v relaci s x", 0, "pořadí: první je x"], ["x se nerovná y", 0], ["relace P je prázdná", 0]] },
+    { q: "Platí: „Relace není reflexivní, právě když je antireflexivní“?", opts: [["Ne, může být ani jedno", 1, "stačí, aby smyčku měl jen některý prvek"], ["Ano, jsou to opaky", 0, "opakem „všechny mají smyčku“ je „aspoň jeden nemá“, ne „žádný nemá“"], ["Ano, ale jen na konečné množině", 0], ["Ne, protože každá relace je reflexivní", 0]] },
+    { q: "Co je doplněk relace U ⊆ A × A?", opts: [["Všechny dvojice z A × A, které v U nejsou", 1], ["Relace s prohozenými dvojicemi", 0, "to je inverzní relace"], ["Prázdná množina", 0], ["Relace U ∪ A", 0]] },
+    { q: "Kartézský graf relace (y − 1)(x + 2) = 0 v ℝ je:", opts: [["přímky y = 1 a x = −2", 1, "součin je 0, když je 0 aspoň jeden činitel"], ["jen bod [−2, 1]", 0, "to by byl průnik, ale platí „nebo“"], ["přímka y = x + 3", 0], ["prázdná množina", 0]] },
+    { q: "Jak se v kartézském grafu odliší y &gt; x od y ≥ x?", opts: [["Hranice y = x je čárkovaná (nepatří)", 1], ["Vybarví se druhá polorovina", 0, "obě jsou nad přímkou"], ["Nijak", 0], ["Graf y &gt; x je přímka", 0]] },
     { q: "Relace R ⊂ D × P, kde D = děti a P = předměty, obsahuje [Nela, m]. Co to znamená?", opts: [["Nela je v relaci s předmětem m", 1], ["Předmět m je v relaci s Nelou", 0, "pořadí: první je dítě, druhý předmět"], ["Nela s předmětem m v relaci není", 0], ["Nic, dvojice do D × P nepatří", 0]] }
   ];
   QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
@@ -1066,6 +1223,11 @@ var M = (function () {
     ["Souvislá", "∀x ≠ y: xPy ∨ yPx. Každá dvě různá jsou v relaci aspoň jedním směrem."],
     ["∀ / ∃", "pro každé / existuje"],
     ["⇒ / ⇔", "jestliže…, pak… / právě tehdy, když"],
+    ["Uzel, orientovaná hrana", "V uzlovém grafu je každý prvek uzel (kroužek). Dvojice [x, y] v relaci je šipka (orientovaná hrana) z x do y."],
+    ["Smyčka", "Hrana, která vychází i končí ve stejném uzlu: dvojice [x, x]."],
+    ["U₁ ∪ U₂, U₁ ∩ U₂", "Relace jsou množiny, takže je jde sjednotit (dvojice aspoň v jedné) a protnout (dvojice v obou)."],
+    ["Doplněk relace U′", "Všechny dvojice z A × B (nebo A × A), které v U nejsou. Hranice se mění z plné na čárkovanou a naopak."],
+    ["Součin = 0", "a · b = 0 ⇔ a = 0 ∨ b = 0. Graf je sjednocení grafů obou rovnic."],
     ["Negace „žádný není“", "„Aspoň jeden je“ (existuje)."],
     ["Negace „všichni jsou“", "„Aspoň jeden není“ (existuje někdo, kdo není)."]
   ];
@@ -1084,6 +1246,7 @@ var M = (function () {
   function relGen() { lastRel = genRel(); var c = lastRel.check; lastRel.check = function (v) { var r = c(v); var g = lastRel; setTimeout(function () { var f = document.querySelector("#d-rel .kfig"); if (f) g.after(f); }); return r; }; return lastRel; }
 
   [].forEach.call(document.querySelectorAll("[data-ag]"), function (el) { var d = JSON.parse(el.dataset.ag); arrowGraph(el, d.A, d.P, d); });
+  [].forEach.call(document.querySelectorAll("[data-bg]"), function (el) { var d = JSON.parse(el.dataset.bg); biGraph(el, d.A, d.B, d.P); });
   [].forEach.call(document.querySelectorAll("[data-pg]"), function (el) { planeGraph(el, PLANE[el.dataset.pg], true); });
   [].forEach.call(document.querySelectorAll("[data-kg]"), function (el) {
     var d = JSON.parse(el.dataset.kg); graph(el, d.A, d.B, d.R, d.o);
@@ -1096,9 +1259,10 @@ var M = (function () {
   M.drill(document.getElementById("d-graph"), genGraph, "Dvojice [vodorovná osa, svislá osa].");
   M.drill(document.getElementById("d-count"), genCount, "Odpověz jedním číslem.");
   propDrill(document.getElementById("d-prop"));
+  formDrill(document.getElementById("d-form"));
   M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
   M.paper(document.getElementById("pisemka"), paper, 25);
-  window.__KART = { parsePairs: parsePairs, samePairs: samePairs, gens: [genProduct, genRel, genGraph, genCount], props: props, genFin: genFin, genWord: genWord, arrowGraph: arrowGraph, planeGraph: planeGraph, PLANE: PLANE };
+  window.__KART = { parsePairs: parsePairs, samePairs: samePairs, gens: [genProduct, genRel, genGraph, genCount], props: props, genFin: genFin, genWord: genWord, arrowGraph: arrowGraph, planeGraph: planeGraph, PLANE: PLANE, genForm: genForm, biGraph: biGraph };
 })();
 </script>
 <style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
