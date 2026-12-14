@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Výroková logika</title>
+<title>Tvary molekul</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -408,12 +408,44 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
 .hsw { max-width: 260px; margin-top: .5rem; }
 .agw { max-width: 280px; }
+.tbl .zn td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+
+.big-q { font: 600 1.35rem var(--f-display); }
+svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
+.mol .bond { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.mol .bond.dash { stroke-dasharray: 4 4; stroke-width: 2.4; }
+.mol .wedge { fill: var(--ink); }
+.mol .lig { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.mol .lt { font: 600 13px var(--f-display); text-anchor: middle; fill: var(--ink); }
+.mol .cen { fill: var(--accent); }
+.mol .ct { font: 700 14px var(--f-display); text-anchor: middle; fill: var(--on-accent); }
+.mol .lobe { fill: #b06ab5; fill-opacity: .28; stroke: #8a3b8f; stroke-width: 1.4; }
+.mol .lobe.back { stroke-dasharray: 3 3; fill-opacity: .16; }
+.mol .lobe.big { fill: var(--accent); fill-opacity: .22; stroke: var(--accent); }
+.mol .lobe.small { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); }
+.mol .dot { fill: var(--ink); }
+.molgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
+.molgrid figure { margin: 0; text-align: center; }
+.molgrid figcaption { font-size: .95rem; line-height: 1.3; }
+.molgrid figcaption small { display: block; color: var(--muted); font-size: .85rem; }
+.molrow { font: 600 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 .2rem; }
+.ob { font: 500 .98rem var(--f-mono); margin: .5rem 0; overflow-x: auto; }
+.ob .r { display: flex; align-items: center; gap: .35rem; flex-wrap: nowrap; margin: .25rem 0; white-space: nowrap; }
+.ob .l { min-width: 10.5rem; font-family: var(--f-body); color: var(--muted); }
+.ob .e { min-width: 3.2rem; }
+.ob .bx { display: inline-flex; }
+.ob .bx i { display: inline-block; width: 1.8em; height: 1.6em; line-height: 1.6em; text-align: center; border: 1.5px solid var(--ink); font-style: normal; margin-left: -1.5px; }
+.ob .bx.h i { border-color: var(--accent); background: var(--accent-soft); }
+.ob .nt { font-family: var(--f-body); font-size: .85rem; color: var(--muted); }
+.ex .ans { margin-top: .4rem; }
+.keep { break-inside: avoid; }
+@media (max-width: 640px) { .ob .r { flex-wrap: wrap; row-gap: .1rem; margin: .5rem 0; } .ob .l { min-width: 100%; font-size: .85rem; } .ob .nt { white-space: normal; } }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Matematika</span>
-    <h1>Výroková logika</h1>
-    <p class="lede">Výroky, logické spojky, pravdivostní tabulky, tautologie, De Morganova pravidla, negace složených výroků a kvantifikátory. Podle výpisků z hodiny.</p>
+    <span class="eyebrow">Chemie · P6</span>
+    <h1>Tvary molekul a hybridizace</h1>
+    <p class="lede">Teorie VSEPR, tvary molekul podle počtu vazeb a volných párů, hybridizace sp, sp², sp³ a násobné vazby. Podle prezentace P6 z hodiny chemie, obrázky jsou nakreslené nově.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -421,123 +453,159 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#vyrok">Výrok a negace</a></li><li><a href="#spojky">Logické spojky</a></li><li><a href="#tabulky">Pravdivostní tabulky</a></li><li><a href="#pravidla">Pravidla</a></li><li><a href="#negace">Negace složeného výroku</a></li><li><a href="#kvantifikatory">Kvantifikátory</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#opak">Volné el. páry</a></li><li><a href="#vsepr">Teorie VSEPR</a></li><li><a href="#ukol1">Úkol: tvary</a></li><li><a href="#hyb">Hybridizace</a></li><li><a href="#sp">sp</a></li><li><a href="#sp2">sp²</a></li><li><a href="#sp3">sp³</a></li><li><a href="#tab">Přehled</a></li><li><a href="#nas">Násobné vazby</a></li><li><a href="#ukol2">Úkol 2</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="vyrok" class="notes">
-      <h2>Výrok a negace</h2>
+    <section id="opak" class="notes">
+      <h2>Opakování: volné elektronové páry</h2>
 
-      <p><span class="term">Výrok</span> je tvrzení, o kterém má smysl říct, jestli je <b>pravdivé (1)</b>, nebo <b>nepravdivé (0)</b>. „Praha je hlavní město ČR.“ je výrok (1). „Zavři okno!“ ani „Je x větší než 3?“ výroky nejsou.</p>
-      <p><span class="term">Negace</span> výroku A se píše <b>A′</b> (jinde také ¬A) a má opačnou hodnotu. Čte se „není pravda, že A“.</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th class=res>A′</th></tr></thead><tbody><tr><td>1</td><td class=res>0</td></tr><tr><td>0</td><td class=res>1</td></tr></tbody></table></div>
-      <p>Řádky tabulky píšeme stejně jako v hodině: první proměnná se střídá nejrychleji (A: 1 0 1 0, B: 1 1 0 0). Výrok s n proměnnými má <b>2ⁿ řádků</b>: 2 proměnné 4 řádky, 3 proměnné 8 řádků.</p>
+      <p><span class="term">Volný (nevazebný) elektronový pár</span> jsou dva elektrony valenční vrstvy, které netvoří vazbu. Ve strukturním elektronovém vzorci se kreslí jako čárka u atomu. Počet volných párů zjistím tak, že od valenčních elektronů atomu odečtu ty, které jdou do vazeb, a zbytek vydělím dvěma.</p>
+      <div class="ex"><b>Úloha 1:</b> Kolik volných elektronových párů je v částicích H₂O, NH₃, C₂H₅OH, NH₄⁺, OH⁻, F⁻, H₂CO₃, H₂O₂, CO, HClO₂?
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <p>H₂O 2 · NH₃ 1 · C₂H₅OH 2 (jen O) · NH₄⁺ 0 (volný pár N tvoří vazbu s H⁺) · OH⁻ 3 · F⁻ 4 · H₂CO₃ 6 (3 kyslíky po 2) · H₂O₂ 4 · CO 2 (|C≡O|, jeden na každém atomu) · HClO₂ 6 (ve vzorci H–O–Cl=O: Cl 2, O 2, O 2).</p></div></details></div>
+      <div class="ex"><b>Úloha 2:</b> Napiš strukturní elektronový vzorec: fluorid sírový, fluorid bromitý, sulfan.
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <ul><li><b>SF₆:</b> S uprostřed, 6 jednoduchých vazeb S–F. Síra nemá volný pár, každý F má 3 volné páry.</li>
+          <li><b>BrF₃:</b> Br uprostřed, 3 vazby Br–F. Brom má 7 valenčních elektronů, 3 jdou do vazeb, zbylé 4 tvoří <b>2 volné páry</b>. Každý F má 3 volné páry.</li>
+          <li><b>H₂S:</b> H–S–H, síra má <b>2 volné páry</b> (stejně jako kyslík ve vodě).</li></ul>
+          <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[3, 2, "Br", "F", "BrF₃"]'></figure><figure data-mol='[2, 2, "S", "H", "H₂S"]'></figure></div></div></details></div>
     </section>
-    <section id="spojky" class="notes">
-      <h2>Logické spojky</h2>
+    <section id="vsepr" class="notes">
+      <h2>Teorie VSEPR</h2>
 
-      <div class="tbl"><table><thead><tr><th>Spojka</th><th>Znak</th><th>Čte se</th><th>Pravdivá, když…</th></tr></thead><tbody>
-        <tr><td><span class="term">konjunkce</span></td><td>A ∧ B</td><td>A a (zároveň) B</td><td>platí obě</td></tr>
-        <tr><td><span class="term">disjunkce</span></td><td>A ∨ B</td><td>A nebo B</td><td>platí aspoň jedna (klidně obě)</td></tr>
-        <tr><td><span class="term">vylučovací disjunkce</span></td><td>A ⊻ B</td><td>buď A, nebo B</td><td>platí právě jedna</td></tr>
-        <tr><td><span class="term">implikace</span></td><td>A ⇒ B</td><td>jestliže (když) A, pak B</td><td>vždy kromě A = 1, B = 0</td></tr>
-        <tr><td><span class="term">ekvivalence</span></td><td>A ⇔ B</td><td>A právě tehdy, když B</td><td>A a B mají stejnou hodnotu</td></tr>
+      <p><span class="term">VSEPR</span> (<i>valence shell electron pair repulsion</i>) = <b>odpuzování elektronových párů valenční sféry</b>. Elektronové páry kolem centrálního atomu mají záporný náboj, proto se odpuzují a rozmístí se v prostoru <b>co nejdál od sebe</b>. Z toho vyjde tvar molekuly.</p>
+      <ol>
+        <li>Najdi centrální atom a nakresli strukturní elektronový vzorec.</li>
+        <li>Spočítej <span class="term">elektronové domény</span> kolem centrálního atomu: každá vazba (jednoduchá i násobná se počítá <b>jednou</b>) + každý volný pár.</li>
+        <li>Počet domén určí <b>uspořádání</b> (2 lineární, 3 trojúhelník, 4 tetraedr, 5 trigonální bipyramida, 6 oktaedr).</li>
+        <li>Volné páry místo zabírají, ale do <b>tvaru</b> molekuly se nepočítají; tvar popisuje jen polohy atomů.</li>
+      </ol>
+      <p>Zápis <span class="term">AXₙEₘ</span>: A = centrální atom, X = navázané atomy, E = volné páry na A. Amoniak je AX₃E, voda AX₂E₂.</p>
+      <div class="add"><p>Volný pár odpuzuje silněji než vazebný pár, proto vazebné úhly zmenšuje: CH₄ 109,5° → NH₃ 107° → H₂O 105°.</p></div>
+      <p class="src">Na obrázcích: modrý kruh = centrální atom, plná čára = vazba v rovině papíru, klín = vazba k nám, čárkovaně = vazba od nás, fialový lalok s tečkami = volný pár.</p>
+      <div class="keep molset"><div class="molrow">2 domény · lineární uspořádání</div>
+      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂, CO₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">3 domény · trojúhelník</div>
+      <div class="molgrid"><figure data-mol='[3, 0, "B", "F", "BF₃"]'></figure><figure data-mol='[2, 1, "S", "O", "SO₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">4 domény · tetraedr</div>
+      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">5 domén · trigonální bipyramida</div>
+      <div class="molgrid"><figure data-mol='[5, 0, "P", "Cl", "PCl₅"]'></figure><figure data-mol='[4, 1, "S", "F", "SF₄"]'></figure><figure data-mol='[3, 2, "Cl", "F", "ClF₃"]'></figure><figure data-mol='[2, 3, "Xe", "F", "XeF₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">6 domén · oktaedr</div>
+      <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[5, 1, "Br", "F", "BrF₅"]'></figure><figure data-mol='[4, 2, "Xe", "F", "XeF₄"]'></figure></div></div>
+      <div class="add"><p>U 5 domén jdou volné páry vždy do roviny trojúhelníku (ekvatoriální polohy), protože tam mají víc místa. U 6 domén jdou dva volné páry naproti sobě.</p></div>
+    </section>
+    <section id="ukol1" class="notes">
+      <h2>Úkol: urči tvar molekul</h2>
+
+      <div class="ex"><b>Zadání:</b> oxid uhličitý, fluorid boritý, fluorid sírový, chlorid hlinitý, oxid siřičitý, methan, fluorid chloritý, amoniak, voda.
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <div class="tbl"><table><thead><tr><th>Látka</th><th>Vazby + volné páry na A</th><th>Tvar</th></tr></thead><tbody>
+            <tr><td>CO₂</td><td>2 + 0</td><td>lineární (180°)</td></tr>
+            <tr><td>BF₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
+            <tr><td>SF₆</td><td>6 + 0</td><td>oktaedr (90°)</td></tr>
+            <tr><td>AlCl₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
+            <tr><td>SO₂</td><td>2 + 1</td><td>lomená (&lt; 120°)</td></tr>
+            <tr><td>CH₄</td><td>4 + 0</td><td>tetraedr (109,5°)</td></tr>
+            <tr><td>ClF₃</td><td>3 + 2</td><td>tvar T</td></tr>
+            <tr><td>NH₃</td><td>3 + 1</td><td>trigonální pyramida (≈ 107°)</td></tr>
+            <tr><td>H₂O</td><td>2 + 2</td><td>lomená (≈ 105°)</td></tr>
+          </tbody></table></div></div></details></div>
+    </section>
+    <section id="hyb" class="notes">
+      <h2>Hybridizace</h2>
+
+      <p><span class="term">Hybridizace</span> = energetické sjednocení různých orbitalů daného atomu. Vznikají <b>nové rovnocenné (hybridní) orbitaly</b>:</p>
+      <ul>
+        <li>mají stejnou energii a stejný tvar,</li>
+        <li>tvarem, energií i prostorovým uspořádáním se liší od původních orbitalů,</li>
+        <li>kolik orbitalů do hybridizace vstoupí, tolik hybridních vznikne (s + 3 p → 4 sp³).</li>
+      </ul>
+      <p><b>Pravidla:</b></p>
+      <ul>
+        <li>Hybridizují se <b>všechny valenční orbitaly obsahující elektrony</b> kromě těch, které tvoří <b>vazbu π</b>.</li>
+        <li>Hybridní orbitaly se navzájem odpuzují, proto jsou v prostoru co nejdál od sebe, a vazebné úhly mají největší možnou hodnotu.</li>
+      </ul>
+      <p>Energie hybridních orbitalů sp³ leží mezi energií orbitalu s (nižší) a p (vyšší). Před hybridizací často jeden elektron z orbitalu s přeskočí do prázdného p (<span class="term">excitovaný stav</span>, značí se hvězdičkou: Be*), aby atom měl víc nepárových elektronů pro vazby.</p>
+      <div class="molgrid"><figure data-hyb='[2, "sp: 2 orbitaly, 180°"]'></figure><figure data-hyb='[3, "sp²: 3 orbitaly, 120°"]'></figure><figure data-hyb='[4, "sp³: 4 orbitaly, 109,5°"]'></figure></div>
+    </section>
+    <section id="sp" class="notes">
+      <h2>Hybridizace sp: BeCl₂</h2>
+<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₄Be:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i></i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i><i></i></span><span class="nt">(nehybridizované p zůstanou prázdné)</span></div><div class="r"><span class="l">chlor</span><span class="e">₁₇Cl:</span><span>[Ne]</span><span>3s</span><span class="bx"><i>↑↓</i></span><span>3p</span><span class="bx"><i>↑↓</i><i>↑↓</i><i>↓</i></span><span class="nt">(nepárový e⁻ tvoří σ vazbu)</span></div></div>
+      <p>Be má dva nepárové elektrony v orbitalech sp, každý tvoří σ vazbu s jedním Cl. Orbitaly sp míří proti sobě: molekula je <b>lineární, 180°</b>.</p>
+      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂"]'></figure></div>
+    </section>
+    <section id="sp2" class="notes">
+      <h2>Hybridizace sp²: BH₃ (boran), BF₃</h2>
+<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₅B:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>sp²</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i></span><span class="nt">(+ 3× H 1s¹ → 3 σ vazby)</span></div></div>
+      <p>Tři orbitaly sp² leží v jedné rovině a svírají <b>120°</b>: molekula je <b>rovnostranný trojúhelník</b>. Jeden orbital p zůstane prázdný a nehybridizovaný.</p>
+      <div class="molgrid"><figure data-mol='[3, 0, "B", "H", "BH₃"]'></figure></div>
+    </section>
+    <section id="sp3" class="notes">
+      <h2>Hybridizace sp³: CH₄, NH₃, H₂O</h2>
+<p><b>Methan CH₄</b></p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₆C:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(+ 4× H 1s¹ → 4 σ vazby)</span></div></div><p><b>Amoniak NH₃</b>: dusík se neexcituje, jeden hybridní orbital obsadí volný pár.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₇N:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(3 σ vazby s H)</span></div></div><p><b>Voda H₂O</b>: dva hybridní orbitaly obsadí volné páry.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₈O:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑↓</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₈O:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑↓</i><i>↑</i><i>↑</i></span><span class="nt">(2 σ vazby s H)</span></div></div>
+      <p>Všechny tři mají <b>4 orbitaly sp³ uspořádané do tetraedru</b>. Tvar molekuly ale určují jen atomy:</p>
+      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div>
+    </section>
+    <section id="tab" class="notes">
+      <h2>Přehled hybridizací</h2>
+
+      <div class="tbl"><table><thead><tr><th>Počet vazeb (domén)</th><th>Hybridizace</th><th>Vazebné úhly</th><th>Prostorové uspořádání</th><th>Příklady</th></tr></thead><tbody>
+        <tr><td>2</td><td>sp</td><td>180°</td><td>lineární (v přímce)</td><td>BeCl₂, C₂H₂</td></tr>
+        <tr><td>3</td><td>sp²</td><td>120°</td><td>rovnostranný trojúhelník</td><td>BF₃, C₂H₄</td></tr>
+        <tr><td>4</td><td>sp³</td><td>109,5°</td><td>tetraedr (čtyřstěn)</td><td>CH₄, CCl₄</td></tr>
+        <tr><td>5</td><td>sp³d</td><td>120° a 90°</td><td>trigonální bipyramida (trojboký dvojjehlan)</td><td>PCl₅</td></tr>
+        <tr><td>6</td><td>sp³d²</td><td>90°</td><td>oktaedr (osmistěn)</td><td>SF₆</td></tr>
       </tbody></table></div>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th><th>A ⊻ B</th><th>A ⇒ B</th><th class=res>A ⇔ B</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class=res>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <h3>Proč je implikace s nepravdivým předpokladem pravdivá</h3>
-      <p>Implikace je jako slib: „<i>Když bude pršet, vezmu si deštník.</i>“ Slib porušíš jen tehdy, když prší (A = 1) a deštník nemáš (B = 0). Když neprší, slib porušit nejde, ať deštník vezmeš, nebo ne. Proto je A ⇒ B pro A = 0 vždy pravdivá.</p>
-      <div class="add"><p>V matematice „nebo“ znamená <b>aspoň jedno</b> (∨). Když se myslí „jen jedno z toho“, je to vylučovací disjunkce ⊻ („buď…, nebo…“).</p></div>
+      <p class="src">Vazby hybridizovaného atomu směřují do vrcholů uvedených útvarů. U sp³d a sp³d² se kromě s a p zapojí i orbitaly d, proto to umí jen prvky od 3. periody (P, S, Cl…).</p>
     </section>
-    <section id="tabulky" class="notes">
-      <h2>Pravdivostní tabulky</h2>
-
-      <p>U složeného výroku postupuješ <b>od vnitřních závorek ven</b> a pro každou část si uděláš sloupec. Poslední sloupec je výsledek.</p>
-      <p>Příklad: (A ⇒ B) ∧ C′</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>B</th><th>C</th><th>A ⇒ B</th><th>C′</th><th class=res>(A ⇒ B) ∧ C′</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <p><span class="term">Tautologie</span> je výrok, který je pravdivý v <b>každém</b> řádku (např. A ∨ A′). <span class="term">Kontradikce</span> je nepravdivá v každém řádku (např. A ∧ A′).</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>A′</th><th class=res>A ∨ A′</th></tr></thead><tbody><tr><td>1</td><td>0</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <p>Dva výroky jsou <b>ekvivalentní</b> (⇔), když mají stejný výsledný sloupec. Pak je jejich ekvivalence tautologie. Tak se ověřují všechna pravidla níže: na konec tabulky dáš sloupec „⇔“ a musí v něm být samé 1.</p>
+    <section id="nas" class="notes">
+      <h2>Hybridizace a násobné vazby</h2>
+<p><b>Kyanovodík H–C≡N</b></p><div class="ob"><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l"></span><span class="e">₁H:</span><span>1s</span><span class="bx"><i>↓</i></span><span class="nt">(σ vazba s C)</span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i></span><span class="nt">(p orbitaly → π₁, π₂)</span></div><div class="r"><span class="l">dusík</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↓</i><i>↓</i><i>↓</i></span><span class="nt">(1 σ + 2 π s uhlíkem)</span></div></div>
+      <p>Uhlík tvoří <b>2 σ vazby</b> (s H a s N), proto hybridizuje jen 2 orbitaly: <b>sp</b>, molekula je lineární. Dva nehybridizované p orbitaly tvoří s dusíkem dvě <b>π vazby</b>, takže mezi C a N je trojná vazba.</p>
+      <div class="add"><p>Rychlé pravidlo: hybridizace = počet σ vazeb + počet volných párů na atomu. 2 → sp, 3 → sp², 4 → sp³. π vazby se nepočítají. Ethen H₂C=CH₂: každý C má 3 σ vazby → sp²; ethyn HC≡CH: 2 σ vazby → sp.</p></div>
     </section>
-    <section id="pravidla" class="notes">
-      <h2>Pravidla (zákony)</h2>
+    <section id="ukol2" class="notes">
+      <h2>Úkol: jaký tvar mají tyto molekuly?</h2>
 
-      <div class="tbl"><table><thead><tr><th>Název</th><th>Pravidlo</th></tr></thead><tbody>
-        <tr><td>komutativnost</td><td>A ∧ B ⇔ B ∧ A, A ∨ B ⇔ B ∨ A</td></tr>
-        <tr><td>asociativnost</td><td>(A ∧ B) ∧ C ⇔ A ∧ (B ∧ C), totéž pro ∨</td></tr>
-        <tr><td>distributivnost</td><td>A ∧ (B ∨ C) ⇔ (A ∧ B) ∨ (A ∧ C), A ∨ (B ∧ C) ⇔ (A ∨ B) ∧ (A ∨ C)</td></tr>
-        <tr><td>idempotence</td><td>A ∧ A ⇔ A, A ∨ A ⇔ A</td></tr>
-        <tr><td>dvojitá negace</td><td>(A′)′ ⇔ A</td></tr>
-        <tr><td><b>De Morganova pravidla</b></td><td>(A ∧ B)′ ⇔ A′ ∨ B′<br>(A ∨ B)′ ⇔ A′ ∧ B′</td></tr>
-        <tr><td>implikace přes ∨</td><td>(A ⇒ B) ⇔ A′ ∨ B</td></tr>
-        <tr><td>negace implikace</td><td>(A ⇒ B)′ ⇔ A ∧ B′</td></tr>
-        <tr><td>obměna</td><td>(A ⇒ B) ⇔ (B′ ⇒ A′)</td></tr>
-        <tr><td>negace ekvivalence</td><td>(A ⇔ B)′ ⇔ A ⊻ B</td></tr>
-      </tbody></table></div>
-      <div class="add"><p><b>Pozor:</b> obrácená implikace B ⇒ A s A ⇒ B ekvivalentní <b>není</b>. „Když prší, je mokro“ neznamená „když je mokro, prší“ (mohl jet kropicí vůz).</p></div>
-    </section>
-    <section id="negace" class="notes">
-      <h2>Negace složeného výroku</h2>
-
-      <p>Postup: celý výrok rozdělíš na jednoduché výroky (A, B, C…), zapíšeš ho symboly a negaci rozepíšeš podle pravidel. Nakonec ji přeložíš zpátky do češtiny.</p>
-      <div class="ex"><b>Příklad</b>
-        <p>„Půjdu do kina nebo do divadla, a když bude pršet, vezmu si deštník.“</p>
-        <p>K … půjdu do kina, D … půjdu do divadla, P … bude pršet, U … vezmu si deštník</p>
-        <p class="m">V = (K ∨ D) ∧ (P ⇒ U)</p>
-        <p class="m">V′ ⇔ (K ∨ D)′ ∨ (P ⇒ U)′ ⇔ (K′ ∧ D′) ∨ (P ∧ U′)</p>
-        <p>„Nepůjdu ani do kina, ani do divadla, nebo bude pršet a deštník si nevezmu.“</p></div>
-      <div class="ex"><b>Příklad s čísly</b>
-        <p>„Číslo n je sudé a větší než 10, a když je dělitelné pěti, končí nulou.“</p>
-        <p class="m">V = (S ∧ G) ∧ (D ⇒ N), &nbsp; V′ ⇔ (S′ ∨ G′) ∨ (D ∧ N′)</p>
-        <p>„Číslo n je liché nebo nejvýš 10, nebo je dělitelné pěti a nekončí nulou.“</p></div>
-      <p>Když má výrok pravdivostní hodnotu 0, má jeho negace hodnotu 1 a naopak: p(V) = 0 ⇔ p(V′) = 1.</p>
-    </section>
-    <section id="kvantifikatory" class="notes">
-      <h2>Kvantifikátory</h2>
-
-      <div class="tbl"><table><thead><tr><th>Znak</th><th>Název</th><th>Čte se</th></tr></thead><tbody>
-        <tr><td>∀</td><td>obecný (všeobecný) kvantifikátor</td><td>pro každé, všechna</td></tr>
-        <tr><td>∃</td><td>existenční kvantifikátor</td><td>existuje (aspoň jedno)</td></tr>
-        <tr><td>∃!</td><td></td><td>existuje právě jedno</td></tr>
-      </tbody></table></div>
-      <p>Příklad zápisu: ∀x ∈ ℝ: x² ≥ 0 („pro každé reálné x platí x² ≥ 0“, pravda). ∃x ∈ ℕ: x + 3 = 1 („existuje přirozené x, že x + 3 = 1“, nepravda).</p>
-      <h3>Negace kvantifikovaných výroků</h3>
-      <div class="tbl"><table><thead><tr><th>Výrok</th><th>Negace</th></tr></thead><tbody>
-        <tr><td>∀x: V(x) (všichni jsou)</td><td>∃x: V′(x) (aspoň jeden není)</td></tr>
-        <tr><td>∃x: V(x) (aspoň jeden je)</td><td>∀x: V′(x) (žádný není)</td></tr>
-        <tr><td>aspoň n</td><td>nejvýše n − 1</td></tr>
-        <tr><td>nejvýše n</td><td>aspoň n + 1</td></tr>
-        <tr><td>právě n</td><td>nejvýše n − 1 nebo aspoň n + 1</td></tr>
-      </tbody></table></div>
-      <p>Pomůže číselná osa počtů 0, 1, 2, …, n − 1, n, n + 1, …: výrok si na ní vyznač, negace je <b>všechno ostatní</b>.</p>
-      <div class="add"><p>Negace „Všichni žáci mají úkol“ není „Žádný žák nemá úkol“. To je jen krajní případ. Správně: „Aspoň jeden žák nemá úkol.“</p></div>
+      <div class="ex"><b>Zadání:</b> a) PH₃ b) SiH₄ c) H₂Se d) H₂C=CH₂ e) SO₃
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <ul>
+            <li><b>a) PH₃:</b> 3 vazby + 1 volný pár (jako NH₃) → trigonální pyramida, sp³.</li>
+            <li><b>b) SiH₄:</b> 4 vazby (jako CH₄) → tetraedr, sp³.</li>
+            <li><b>c) H₂Se:</b> 2 vazby + 2 volné páry (jako H₂O) → lomená, sp³.</li>
+            <li><b>d) H₂C=CH₂:</b> každý C má 3 σ vazby + 1 π → sp², u každého uhlíku trojúhelník 120°, celá molekula je rovinná.</li>
+            <li><b>e) SO₃:</b> 3 vazby, žádný volný pár → rovnostranný trojúhelník, sp².</li>
+          </ul>
+          <div class="molgrid"><figure data-mol='[3, 1, "P", "H", "PH₃"]'></figure><figure data-mol='[4, 0, "Si", "H", "SiH₄"]'></figure><figure data-mol='[2, 2, "Se", "H", "H₂Se"]'></figure><figure data-mol='[3, 0, "S", "O", "SO₃"]'></figure></div></div></details></div>
     </section>
     <section id="chyby" class="notes">
       <h2>Časté chyby</h2>
 
       <ul>
-        <li>Při negaci ∧ nebo ∨ se zapomene spojku otočit: (A ∧ B)′ není A′ ∧ B′.</li>
-        <li>Negace implikace se napíše jako implikace (A′ ⇒ B′). Správně je A ∧ B′.</li>
-        <li>Implikace s nepravdivým předpokladem se označí za nepravdivou. Je pravdivá.</li>
-        <li>Obrácená implikace se bere jako ekvivalentní. Ekvivalentní je jen obměna B′ ⇒ A′.</li>
-        <li>„Aspoň 5“ se neguje jako „nejvýše 5“. Správně „nejvýše 4“.</li>
-        <li>Neguje se sloveso místo počtu: negace „aspoň 5 přišlo“ není „aspoň 5 nepřišlo“.</li>
+        <li>Zapomenuté volné páry: H₂O není lineární, kyslík má 2 volné páry → lomená.</li>
+        <li>Dvojná nebo trojná vazba se počítá jako <b>jedna</b> doména (CO₂ má 2 domény, ne 4).</li>
+        <li>Do tvaru se volné páry nepočítají: NH₃ má tetraedrické uspořádání, ale tvar trigonální pyramidy.</li>
+        <li>Orbitaly tvořící π vazbu se nehybridizují.</li>
+        <li>BF₃ a NH₃ mají stejný počet atomů, ale jiný tvar: B nemá volný pár, N ano.</li>
       </ul>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-tt">Tabulka</button><button class="tab" type="button" data-p="d-eval">Vyhodnoť</button><button class="tab" type="button" data-p="d-neg">Negace</button><button class="tab" type="button" data-p="d-taut">Tautologie</button><button class="tab" type="button" data-p="d-quant">Kvantifikátory</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-tt" hidden></div><div class="panel" id="d-eval" hidden></div><div class="panel" id="d-neg" hidden></div><div class="panel" id="d-taut" hidden></div><div class="panel" id="d-quant" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Otázky se losují z větší sady molekul, každé kolo je jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-tvar">Tvar molekuly</button><button class="tab" type="button" data-p="d-hyb">Hybridizace a úhly</button><button class="tab" type="button" data-p="d-lp">Volné páry</button><button class="tab" type="button" data-p="d-cen">Páry na centrálním atomu</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-tvar" hidden></div><div class="panel" id="d-hyb" hidden></div><div class="panel" id="d-lp" hidden></div><div class="panel" id="d-cen" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
-        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i vysvětlení.</p></div>
       <ol class="items"></ol>
       <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
         <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle výpisků z hodiny matematiky (výroková logika). Příklady jsou vlastní, procvičování se generuje.</footer>
+  <footer>Podle školní prezentace P6 „Tvary molekul“ (Chemie VG). Obrázky molekul a orbitalů jsou nakreslené pro tuto stránku, ne převzaté.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -721,267 +789,205 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Propositional logic: formula engine, truth tables, negations, tautologies, quantifiers. */
+<script>/* Tvary molekul: VSEPR obrázky (vlastní SVG), rámečkové diagramy, procvičování tvarů, hybridizace a volných párů. */
 (function () {
   "use strict";
-  var R = M.rnd, pick = M.pick;
-  /* ---------- formulas: ["v","A"] ["n",f] ["and"|"or"|"xor"|"imp"|"eq", f, g] ---------- */
-  var SYM = { and: "∧", or: "∨", xor: "⊻", imp: "⇒", eq: "⇔" };
-  function V(x) { return ["v", x]; }
-  function N(f) { return ["n", f]; }
-  function B(op, a, b) { return [op, a, b]; }
-  function str(f, top) {
-    if (f[0] === "v") return f[1];
-    if (f[0] === "n") return f[1][0] === "v" ? f[1][1] + "′" : "(" + str(f[1], true) + ")′";
-    var s = str(f[1]) + " " + SYM[f[0]] + " " + str(f[2]);
-    return top ? s : "(" + s + ")";
-  }
-  function ev(f, e) {
-    switch (f[0]) {
-      case "v": return e[f[1]];
-      case "n": return !ev(f[1], e);
-      case "and": return ev(f[1], e) && ev(f[2], e);
-      case "or": return ev(f[1], e) || ev(f[2], e);
-      case "xor": return ev(f[1], e) !== ev(f[2], e);
-      case "imp": return !ev(f[1], e) || ev(f[2], e);
-      case "eq": return ev(f[1], e) === ev(f[2], e);
-    }
-  }
-  function vars(f, o) { o = o || {}; if (f[0] === "v") o[f[1]] = 1; else for (var i = 1; i < f.length; i++) vars(f[i], o); return Object.keys(o).sort(); }
-  // rows in the order used in class: first variable alternates fastest (A: 1 0 1 0, B: 1 1 0 0, …)
-  function rows(vs) {
-    var n = vs.length, out = [];
-    for (var r = 0; r < (1 << n); r++) { var e = {}; vs.forEach(function (v, i) { e[v] = !((r >> i) & 1); }); out.push(e); }
-    return out;
-  }
-  function col(f, vs) { return rows(vs).map(function (e) { return ev(f, e) ? 1 : 0; }); }
-  function same(f, g) { var vs = vars(B("and", f, g)); return col(f, vs).join("") === col(g, vs).join(""); }
-  function kind(f) { var c = col(f, vars(f)).join(""); return /^1+$/.test(c) ? "t" : /^0+$/.test(c) ? "k" : "n"; }
-  // subformulas bottom-up (for solution tables), without duplicates and plain variables
-  function subs(f, out, seen) {
-    out = out || []; seen = seen || {};
-    if (f[0] !== "v") { for (var i = 1; i < f.length; i++) subs(f[i], out, seen); var k = str(f, true); if (!seen[k]) { seen[k] = 1; out.push(f); } }
-    return out;
-  }
-  function negate(f) { // correct negation pushed inwards one level (what the class does by hand)
-    switch (f[0]) {
-      case "v": return N(f);
-      case "n": return f[1];
-      case "and": return B("or", negate(f[1]), negate(f[2]));
-      case "or": return B("and", negate(f[1]), negate(f[2]));
-      case "imp": return B("and", f[1], negate(f[2]));
-      case "eq": return B("xor", f[1], f[2]);
-      case "xor": return B("eq", f[1], f[2]);
-    }
-  }
-  function lit(vs) { var v = V(pick(vs)); return R(0, 3) ? v : N(v); }
-  function rnd(depth, vs, ops) {
-    if (depth <= 0) return lit(vs);
-    var op = pick(ops), a = rnd(depth - 1 - R(0, 1), vs, ops), b = rnd(depth - 1, vs, ops);
-    var f = B(op, a, b); return R(0, 6) ? f : N(f);
-  }
-  function silly(f) { // A ⇒ A, B ∨ B′ … or the same part twice
-    if (f[0] === "v") return false; if (f[0] === "n") return silly(f[1]);
-    var a = f[1][0] === "n" ? f[1][1] : f[1], b = f[2][0] === "n" ? f[2][1] : f[2];
-    return str(a, true) === str(b, true) || silly(f[1]) || silly(f[2]);
-  }
-  function genFormula(nv, depth, ops) {
-    var vs = "ABC".slice(0, nv).split("");
-    for (;;) { var f = rnd(depth, vs, ops || ["and", "or", "imp"]); if (silly(f)) continue; if (vars(f).length === nv && kind(f) === "n" || (vars(f).length === nv && R(0, 4) === 0)) return f; }
-  }
-  function tableHTML(f, vs, cols, cls) {
-    var rs = rows(vs);
-    return '<div class="tbl"><table class="tt ' + (cls || "") + '"><thead><tr>' + vs.map(function (v) { return "<th>" + v + "</th>"; }).join("") +
-      cols.map(function (g, i) { return '<th' + (i === cols.length - 1 ? ' class="res"' : "") + ">" + str(g, true) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      rs.map(function (e) { return "<tr>" + vs.map(function (v) { return "<td>" + (e[v] ? 1 : 0) + "</td>"; }).join("") +
-        cols.map(function (g, i) { return '<td' + (i === cols.length - 1 ? ' class="res"' : "") + ">" + (ev(g, e) ? 1 : 0) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
-  }
+  var NS = "http://www.w3.org/2000/svg";
+  /* polohy domén (vazba nebo volný pár) pro každé uspořádání; s = styl čáry: n normální, w klín (k nám), d čárkovaná (od nás) */
+  var POS = {
+    2: [[-78, 0, "n"], [78, 0, "n"]],
+    3: [[0, -74, "n"], [-66, 38, "n"], [66, 38, "n"]],
+    4: [[0, -76, "n"], [-70, 30, "n"], [62, 40, "w"], [18, 58, "d"]],
+    5: [[0, -78, "n"], [0, 78, "n"], [-76, 4, "n"], [50, 34, "w"], [52, -26, "d"]],
+    6: [[0, -78, "n"], [0, 78, "n"], [-76, 0, "n"], [76, 0, "n"], [38, 34, "w"], [-38, -32, "d"]]
+  };
+  /* které polohy obsadí volné páry (E) */
+  var LP = { "2,0": [], "3,0": [], "2,1": [0], "4,0": [], "3,1": [0], "2,2": [0, 3], "5,0": [], "4,1": [2], "3,2": [3, 4], "2,3": [2, 3, 4], "6,0": [], "5,1": [1], "4,2": [0, 1] };
+  var SHAPE = {
+    "2,0": ["lineární", "180°"], "3,0": ["rovnostranný trojúhelník", "120°"], "2,1": ["lomená", "< 120°"],
+    "4,0": ["tetraedr (čtyřstěn)", "109,5°"], "3,1": ["trigonální pyramida", "≈ 107°"], "2,2": ["lomená", "≈ 105°"],
+    "5,0": ["trigonální bipyramida", "90° a 120°"], "4,1": ["houpačka (deformovaný tetraedr)", "< 90° a < 120°"], "3,2": ["tvar T", "< 90°"], "2,3": ["lineární", "180°"],
+    "6,0": ["oktaedr (osmistěn)", "90°"], "5,1": ["čtvercová pyramida", "< 90°"], "4,2": ["čtverec", "90°"]
+  };
+  var HYB = { 2: "sp", 3: "sp²", 4: "sp³", 5: "sp³d", 6: "sp³d²" };
+  var ARR = { 2: "lineární", 3: "trojúhelník", 4: "tetraedr", 5: "trigonální bipyramida", 6: "oktaedr" };
 
-  /* ---------- drill: fill the result column of a truth table ---------- */
-  function ttDrill(root) {
-    var cur, ok = 0, all = 0, done;
-    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="qfig"></div>' +
-      '<div class="row"><button class="btn primary" type="button" data-a="chk">Zkontrolovat</button> <button class="btn" type="button" data-a="new">Další příklad →</button></div>' +
-      '<p class="hint">Klikáním na políčko ve sloupci výsledku přepínáš ? → 1 → 0. Pomocné sloupce si můžeš psát na papír.</p><div class="fb" hidden></div>';
-    var fig = root.querySelector(".qfig"), fb = root.querySelector(".fb");
-    function next() {
-      var nv = R(0, 2) ? 2 : 3; cur = genFormula(nv, 2); cur = { f: cur, vs: vars(cur) }; done = false; fb.hidden = true;
-      root.querySelector(".q").innerHTML = "Doplň pravdivostní tabulku výroku <b>" + str(cur.f, true) + "</b>.";
-      var rs = rows(cur.vs);
-      fig.innerHTML = '<div class="tbl"><table class="tt"><thead><tr>' + cur.vs.map(function (v) { return "<th>" + v + "</th>"; }).join("") + '<th class="res">' + str(cur.f, true) + "</th></tr></thead><tbody>" +
-        rs.map(function (e, i) { return "<tr>" + cur.vs.map(function (v) { return "<td>" + (e[v] ? 1 : 0) + "</td>"; }).join("") + '<td class="res"><button type="button" class="cell" data-i="' + i + '">?</button></td></tr>'; }).join("") + "</tbody></table></div>";
-      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
-    }
-    fig.addEventListener("click", function (e) { var b = e.target.closest(".cell"); if (!b || done) return; b.textContent = b.textContent === "?" ? "1" : b.textContent === "1" ? "0" : "?"; });
-    root.querySelector('[data-a="chk"]').addEventListener("click", function () {
-      if (done) { next(); return; }
-      var cells = [].slice.call(fig.querySelectorAll(".cell")), want = col(cur.f, cur.vs);
-      if (cells.some(function (c) { return c.textContent === "?"; })) { fb.hidden = false; fb.className = "fb warn"; fb.textContent = "Vyplň všechna políčka."; return; }
-      done = true; all++; var good = 0;
-      cells.forEach(function (c, i) { var r = +c.textContent === want[i]; if (r) good++; c.classList.add(r ? "okc" : "badc"); c.disabled = true; });
-      if (good === cells.length) ok++;
-      fb.hidden = false; fb.className = "fb " + (good === cells.length ? "good" : "bad");
-      fb.innerHTML = (good === cells.length ? "<b>Správně!</b>" : "<b>" + good + " z " + cells.length + " řádků správně.</b>") + ' Celý postup po krocích:' + tableHTML(cur.f, cur.vs, subs(cur.f), "sol");
-      root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+  function mk(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+  function mol(el, X, E, c, ligs, opt) {
+    opt = opt || {};
+    var n = X + E, pos = POS[n], lp = LP[X + "," + E], svg = mk("svg", { viewBox: n === 2 && !E ? "-110 -32 220 64" : "-110 -105 220 210", class: "mol", role: "img", "aria-label": (opt.name || c) + ": " + SHAPE[X + "," + E][0] });
+    var li = 0;
+    pos.forEach(function (p, k) {
+      var x = p[0], y = p[1], L = Math.sqrt(x * x + y * y), ux = x / L, uy = y / L;
+      if (lp.indexOf(k) >= 0) {
+        var cx = ux * 40, cy = uy * 40, a = Math.atan2(uy, ux) * 180 / Math.PI;
+        var g = mk("g", { transform: "translate(" + cx + " " + cy + ") rotate(" + a + ")" });
+        g.appendChild(mk("ellipse", { cx: 0, cy: 0, rx: 24, ry: 13, class: "lobe" + (p[2] === "d" ? " back" : "") }));
+        g.appendChild(mk("circle", { cx: 4, cy: -5, r: 3, class: "dot" })); g.appendChild(mk("circle", { cx: 4, cy: 5, r: 3, class: "dot" }));
+        svg.appendChild(g);
+      } else {
+        var x1 = ux * 17, y1 = uy * 17, x2 = x - ux * 15, y2 = y - uy * 15;
+        if (p[2] === "w") { var px = -uy * 6, py = ux * 6; svg.appendChild(mk("polygon", { points: x1 + "," + y1 + " " + (x2 + px) + "," + (y2 + py) + " " + (x2 - px) + "," + (y2 - py), class: "wedge" })); }
+        else svg.appendChild(mk("line", { x1: x1, y1: y1, x2: x2, y2: y2, class: "bond" + (p[2] === "d" ? " dash" : "") }));
+        var lab = ligs[li++ % ligs.length];
+        svg.appendChild(mk("circle", { cx: x, cy: y, r: 14, class: "lig" }));
+        svg.appendChild(mk("text", { x: x, y: y + 5, class: "lt" }, lab));
+      }
     });
-    root.querySelector('[data-a="new"]').addEventListener("click", next);
-    next();
-  }
-
-  /* ---------- drill: evaluate for given values ---------- */
-  function genEval() {
-    var nv = R(2, 3), f = genFormula(nv, 2, ["and", "or", "imp", "eq", "xor"]), vs = vars(f), e = {};
-    vs.forEach(function (v) { e[v] = !!R(0, 1); });
-    var val = ev(f, e) ? 1 : 0, steps = subs(f).map(function (g) { return str(g, true) + " = " + (ev(g, e) ? 1 : 0); });
-    return { q: vs.map(function (v) { return v + " = " + (e[v] ? 1 : 0); }).join(", ") + ". Jakou pravdivostní hodnotu má <b>" + str(f, true) + "</b>?", input: "0 nebo 1",
-      check: function (v) { v = String(v).trim(); if (!/^[01]$/.test(v)) return "Napiš 1 (pravda) nebo 0 (nepravda)."; return +v === val; }, ans: String(val), how: "Postupuj od vnitřních závorek: " + steps.join("; ") + "." };
-  }
-
-  /* ---------- generated multiple-choice sets ---------- */
-  function mcFrom(right, wrongs, why) {
-    var seen = {}, o = [[right, true, why]]; seen[right] = 1;
-    wrongs.forEach(function (w) { if (o.length < 4 && !seen[w[0]]) { seen[w[0]] = 1; o.push([w[0], false, w[1] || ""]); } });
-    return o.length >= 3 ? o : null;
-  }
-  function genNeg() {
-    for (;;) {
-      var f = genFormula(R(2, 3), 2, ["and", "or", "imp"]);
-      if (f[0] === "n" || f[0] === "v") continue;
-      var r = negate(f), a = f[1], b = f[2], op = f[0];
-      var cand = [
-        [op === "imp" ? B("imp", negate(a), negate(b)) : B(op, negate(a), negate(b)), op === "imp" ? "negace implikace není implikace" : "při negaci se ∧ mění na ∨ a naopak"],
-        [B(op, negate(a), b), "neguje se jen část"],
-        [B(op === "and" ? "or" : op === "or" ? "and" : "or", a, b), "zapomenuté negace u částí"],
-        [B("imp", negate(b), negate(a)), "to je obměna, ta je s původním výrokem ekvivalentní"],
-        [B("or", negate(a), b), "to je jen jiný zápis implikace"]
-      ].filter(function (c) { return !same(c[0], r); }).map(function (c) { return [str(c[0], true), c[1]]; });
-      var o = mcFrom(str(r, true), cand, op === "imp" ? "(A ⇒ B)′ ⇔ A ∧ B′: implikace neplatí, jen když předpoklad platí a závěr ne" : "De Morganovo pravidlo: neguj obě části a ∧ změň na ∨ (a naopak)");
-      if (o) return { q: "Která formule je negací výroku <b>" + str(f, true) + "</b>?", opts: o };
+    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 17, class: "cen" }));
+    svg.appendChild(mk("text", { x: 0, y: 5.5, class: "ct" }, c));
+    el.appendChild(svg);
+    if (!opt.bare) {
+      var cap = document.createElement("figcaption");
+      cap.innerHTML = (opt.name ? "<b>" + opt.name + "</b><br>" : "") + SHAPE[X + "," + E][0] + ' <small>AX' + (X > 1 ? "<sub>" + X + "</sub>" : "") + (E ? "E" + (E > 1 ? "<sub>" + E + "</sub>" : "") : "") + " · " + SHAPE[X + "," + E][1] + "</small>";
+      el.appendChild(cap);
     }
   }
-  var TAUT = [
-    [B("or", V("A"), N(V("A"))), "zákon vyloučení třetího: A nebo A′ platí vždy"],
-    [B("and", V("A"), N(V("A"))), "A a zároveň A′ nemůže platit nikdy"],
-    [B("imp", B("and", V("A"), V("B")), V("A")), "když platí A i B, platí jistě A"],
-    [B("imp", V("A"), B("or", V("A"), V("B"))), "když platí A, platí i „A nebo cokoli“"],
-    [B("eq", B("imp", V("A"), V("B")), B("imp", N(V("B")), N(V("A")))), "obměna implikace je s ní ekvivalentní"],
-    [B("eq", N(B("and", V("A"), V("B"))), B("or", N(V("A")), N(V("B")))), "De Morganovo pravidlo"],
-    [B("eq", N(B("or", V("A"), V("B"))), B("and", N(V("A")), N(V("B")))), "De Morganovo pravidlo"],
-    [B("eq", B("imp", V("A"), V("B")), B("or", N(V("A")), V("B"))), "implikace zapsaná pomocí ∨"],
-    [B("and", B("imp", V("A"), V("B")), B("and", V("A"), N(V("B")))), "implikace a její negace zároveň: nikdy"],
-    [B("imp", V("A"), V("B")), "pro A = 1, B = 0 je nepravdivá"],
-    [B("eq", B("imp", V("A"), V("B")), B("imp", V("B"), V("A"))), "obrácená implikace není s původní ekvivalentní"],
-    [B("eq", N(B("and", V("A"), V("B"))), B("and", N(V("A")), N(V("B")))), "špatně použité De Morganovo pravidlo"],
-    [B("imp", B("and", B("imp", V("A"), V("B")), V("A")), V("B")), "platí A ⇒ B a platí A, tedy platí B"],
-    [B("or", V("A"), B("imp", V("A"), V("B"))), "když A neplatí, platí implikace"]
-  ];
-  var KIND = { t: "tautologie (vždy 1)", k: "kontradikce (vždy 0)", n: "ani jedno" };
-  function tautItem(f, why) {
-    var k = kind(f), c = col(f, vars(f)).join(" ");
-    return { q: "Výrok <b>" + str(f, true) + "</b> je:", opts: ["t", "k", "n"].map(function (x) { return [KIND[x], x === k, (why ? why + ". " : "") + "Výsledný sloupec tabulky: " + c + "."]; }) };
+  /* hybridní orbitaly: n laloků */
+  function hyb(el, n, lab) {
+    var svg = mk("svg", { viewBox: "-100 -95 200 190", class: "mol hyb", role: "img", "aria-label": lab });
+    POS[n].forEach(function (p) {
+      var a = Math.atan2(p[1], p[0]) * 180 / Math.PI, g = mk("g", { transform: "rotate(" + a + ")" });
+      g.appendChild(mk("path", { d: "M0 0 C 20 -26, 78 -26, 82 0 C 78 26, 20 26, 0 0 Z", class: "lobe big" + (p[2] === "d" ? " back" : "") }));
+      g.appendChild(mk("path", { d: "M0 0 C -6 -8, -16 -8, -18 0 C -16 8, -6 8, 0 0 Z", class: "lobe small" }));
+      svg.appendChild(g);
+    });
+    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 4, class: "dot" }));
+    el.appendChild(svg);
+    var cap = document.createElement("figcaption"); cap.innerHTML = lab; el.appendChild(cap);
   }
-  // quantifier negations (phrased so that Czech agreement works for every n)
-  var SUBJ = [
-    { c: "žáků, kteří přišli na trénink", cn: "žáků, kteří nepřišli na trénink", all: "Všichni žáci přišli na trénink", allN: "Všichni žáci nepřišli na trénink", one: "Aspoň jeden žák přišel na trénink", oneN: "Aspoň jeden žák nepřišel na trénink", none: "Žádný žák nepřišel na trénink" },
-    { c: "aut, která parkují před školou", cn: "aut, která neparkují před školou", all: "Všechna auta parkují před školou", allN: "Všechna auta neparkují před školou", one: "Aspoň jedno auto parkuje před školou", oneN: "Aspoň jedno auto neparkuje před školou", none: "Žádné auto neparkuje před školou" },
-    { c: "dní, kdy pršelo", cn: "dní, kdy nepršelo", all: "Pršelo každý den", allN: "Nepršelo ani jeden den", one: "Aspoň jeden den pršelo", oneN: "Aspoň jeden den nepršelo", none: "Ani jeden den nepršelo" },
-    { c: "kluků, kteří umí plavat", cn: "kluků, kteří neumí plavat", all: "Všichni kluci umí plavat", allN: "Všichni kluci neumí plavat", one: "Aspoň jeden kluk umí plavat", oneN: "Aspoň jeden kluk neumí plavat", none: "Žádný kluk neumí plavat" }
+
+  /* ---------------- banka molekul: [vzorec, název, centrální atom, ligand, X, E, poznámka] ---------------- */
+  var B = [
+    ["CO₂", "oxid uhličitý", "C", "O", 2, 0, "dvě dvojné vazby, C nemá volný pár; π vazby se do tvaru nepočítají"],
+    ["BeCl₂", "chlorid beryllnatý", "Be", "Cl", 2, 0, "Be má jen 2 valenční elektrony"],
+    ["HCN", "kyanovodík", "C", "H", 2, 0, "H–C≡N: C tvoří 2 σ vazby (s H a N) a 2 π vazby"],
+    ["C₂H₂", "ethyn (u každého C)", "C", "H", 2, 0, "H–C≡C–H, každý C má 2 σ vazby"],
+    ["BF₃", "fluorid boritý", "B", "F", 3, 0, "B má 3 valenční elektrony, žádný volný pár"],
+    ["AlCl₃", "chlorid hlinitý", "Al", "Cl", 3, 0, "jako BF₃ (počítáme jednu molekulu AlCl₃)"],
+    ["SO₃", "oxid sírový", "S", "O", 3, 0, "3 σ vazby k O, S nemá volný pár"],
+    ["C₂H₄", "ethen (u každého C)", "C", "H", 3, 0, "H₂C=CH₂, každý C má 3 σ vazby a 1 π vazbu"],
+    ["SO₂", "oxid siřičitý", "S", "O", 2, 1, "S má 2 σ vazby a 1 volný pár"],
+    ["CH₄", "methan", "C", "H", 4, 0, "4 vazby, žádný volný pár"],
+    ["CCl₄", "tetrachlormethan", "C", "Cl", 4, 0, "4 vazby, žádný volný pár"],
+    ["SiH₄", "silan", "Si", "H", 4, 0, "Si je ve stejné skupině jako C"],
+    ["NH₄⁺", "amonný kation", "N", "H", 4, 0, "volný pár N se spotřeboval na vazbu s H⁺"],
+    ["NH₃", "amoniak", "N", "H", 3, 1, "N má 5 valenčních elektronů: 3 vazby + 1 volný pár"],
+    ["PH₃", "fosfan", "P", "H", 3, 1, "P je ve stejné skupině jako N"],
+    ["H₃O⁺", "oxoniový kation", "O", "H", 3, 1, "O: 3 vazby + 1 volný pár"],
+    ["H₂O", "voda", "O", "H", 2, 2, "O: 2 vazby + 2 volné páry"],
+    ["H₂S", "sulfan", "S", "H", 2, 2, "S je ve stejné skupině jako O"],
+    ["H₂Se", "selan", "Se", "H", 2, 2, "Se je ve stejné skupině jako O"],
+    ["PCl₅", "chlorid fosforečný", "P", "Cl", 5, 0, "P využije všech 5 valenčních elektronů"],
+    ["SF₄", "fluorid siřičitý", "S", "F", 4, 1, "S: 4 vazby + 1 volný pár"],
+    ["ClF₃", "fluorid chloritý", "Cl", "F", 3, 2, "Cl má 7 valenčních elektronů: 3 vazby + 2 volné páry"],
+    ["BrF₃", "fluorid bromitý", "Br", "F", 3, 2, "Br: 3 vazby + 2 volné páry"],
+    ["XeF₂", "fluorid xenonatý", "Xe", "F", 2, 3, "Xe: 2 vazby + 3 volné páry"],
+    ["SF₆", "fluorid sírový", "S", "F", 6, 0, "S využije všech 6 valenčních elektronů"],
+    ["BrF₅", "fluorid bromičný", "Br", "F", 5, 1, "Br: 5 vazeb + 1 volný pár"],
+    ["XeF₄", "fluorid xenoničitý", "Xe", "F", 4, 2, "Xe: 4 vazby + 2 volné páry"]
   ];
-  function genQuant() {
-    var s = pick(SUBJ), n = R(2, 6), t = R(0, 4), P = function (x, k) { return "Počet " + (x ? s.cn : s.c) + ", je " + k + "."; }, q, r, w;
-    if (t === 0) { q = P(0, "aspoň " + n); r = P(0, "nejvýše " + (n - 1));
-      w = [[P(0, "nejvýše " + n), "počet " + n + " splňuje i původní výrok"], [P(1, "aspoň " + n), "neguje se počet, ne sloveso"], [P(0, "0"), "to je jen jeden z možných případů"], [P(0, "menší než " + (n + 1)), "to je „nejvýše " + n + "“ a " + n + " splňuje i původní výrok"]]; }
-    else if (t === 1) { q = P(0, "nejvýše " + n); r = P(0, "aspoň " + (n + 1));
-      w = [[P(0, "aspoň " + n), "počet " + n + " splňuje i původní výrok"], [P(1, "nejvýše " + n), "neguje se počet, ne sloveso"], [P(0, "právě " + (n + 1)), "i víc než " + (n + 1) + " patří do negace"], [P(0, "nejvýše " + (n - 1)), "to splňuje i původní výrok"]]; }
-    else if (t === 2) { q = P(0, "právě " + n); r = P(0, "nejvýše " + (n - 1) + " nebo aspoň " + (n + 1));
-      w = [[P(0, "nejvýše " + (n - 1)), "chybí možnost „víc než " + n + "“"], [P(0, "aspoň " + (n + 1)), "chybí možnost „méně než " + n + "“"], [P(1, "právě " + n), "neguje se počet, ne sloveso"]]; }
-    else if (t === 3) { q = s.all + "."; r = s.oneN + ".";
-      w = [[s.none + ".", "to je jen krajní případ (opak), negace připouští i to, že většina ano"], [s.one + ".", "to může platit současně s původním výrokem"], [s.oneN.replace("Aspoň jeden", "Právě jeden").replace("Aspoň jedno", "Právě jedno") + ".", "může jich být i víc než jeden"]]; }
-    else { q = s.one + "."; r = s.none + ".";
-      w = [[s.oneN + ".", "to může platit současně s původním výrokem"], [s.all + ".", "to splňuje i původní výrok"], [s.one.replace("Aspoň jeden", "Právě jeden").replace("Aspoň jedno", "Právě jedno") + ".", "to splňuje i původní výrok"]]; }
-    var o = mcFrom(r, w, "Negace platí přesně tehdy, když původní výrok neplatí. Pomůže číselná osa: 0, 1, …, n − 1 | n, n + 1, …");
-    return { q: "Negace výroku <b>„" + q + "“</b>:", opts: o };
+  var SHAPES = []; Object.keys(SHAPE).forEach(function (k) { if (SHAPES.indexOf(SHAPE[k][0]) < 0) SHAPES.push(SHAPE[k][0]); });
+
+  function optsFrom(right, pool, n) { var o = [right]; M.shuffle(pool).forEach(function (p) { if (o.length < (n || 4) && o.indexOf(p) < 0) o.push(p); }); return o; }
+  function qShape() {
+    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
+    var near = SHAPES.filter(function (s) { return s !== r; });
+    return { q: "Jaký tvar má molekula <b>" + m[0] + "</b> (" + m[1] + ")?", opts: optsFrom(r, near).map(function (s) { return [s, s === r, s === r ? m[6] + ". " + (m[5] ? "Volné páry zabírají místo, ale do tvaru se nepočítají: " : "") + m[4] + " vazeb" + (m[5] ? " + " + m[5] + " volné páry" : "") + " → " + r + "." : ""]; }) };
+  }
+  function qHyb() {
+    var m = M.pick(B), n = m[4] + m[5], r = HYB[n];
+    return { q: "Jakou hybridizaci má centrální atom <b>" + m[2] + "</b> v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["sp", "sp²", "sp³", "sp³d", "sp³d²"]).map(function (s) { return [s, s === r, s === r ? m[4] + " σ vazeb + " + m[5] + " volných párů = " + n + " hybridních orbitalů → " + r + "." : ""]; }) };
+  }
+  function qAngle() {
+    var m = M.pick(B.filter(function (x) { return ["CO₂", "BeCl₂", "HCN", "BF₃", "SO₃", "C₂H₄", "SO₂", "CH₄", "CCl₄", "SiH₄", "NH₄⁺", "NH₃", "H₂O"].indexOf(x[0]) >= 0; })), k = m[4] + "," + m[5], r = SHAPE[k][1];
+    return { q: "Jaký je přibližně vazebný úhel v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["180°", "120°", "109,5°", "≈ 107°", "≈ 105°", "90°", "< 120°"]).map(function (s) { return [s, s === r, s === r ? SHAPE[k][0] + (m[5] ? "; volné páry odpuzují víc než vazby, proto je úhel menší" : "") + "." : ""]; }) };
+  }
+  function qFig() {
+    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
+    return { q: "Jaký tvar je na obrázku? (fialové laloky jsou volné elektronové páry)", fig: function (el) { mol(el, m[4], m[5], m[2], [m[3]], { bare: true }); },
+      opts: optsFrom(r, SHAPES.filter(function (s) { return s !== r; })).map(function (s) { return [s, s === r, s === r ? m[4] + " vazby a " + m[5] + " volné páry (" + m[0] + ")." : ""]; }) };
+  }
+  /* volné elektronové páry v celé částici (úloha ze začátku prezentace) */
+  var LPQ = [
+    ["H₂O", 2, "O má 2 volné páry"], ["NH₃", 1, "N má 1 volný pár"], ["C₂H₅OH", 2, "jen kyslík: 2 volné páry"], ["NH₄⁺", 0, "volný pár N tvoří vazbu s H⁺"],
+    ["OH⁻", 3, "O nese navíc elektron, má 3 volné páry"], ["F⁻", 4, "F⁻ má 8 valenčních elektronů = 4 volné páry"], ["H₂CO₃", 6, "každý ze 3 kyslíků má 2 volné páry"],
+    ["H₂O₂", 4, "H–O–O–H, každý O má 2 volné páry"], ["CO", 2, "|C≡O|: jeden volný pár na C, jeden na O"], ["HClO₂", 6, "ve vzorci H–O–Cl=O: Cl 2, O(H) 2, =O 2"],
+    ["H₂S", 2, "S má 2 volné páry"], ["SF₆", 18, "S nemá volný pár, každý ze 6 F má 3"], ["BrF₃", 11, "Br 2 volné páry + 3 × 3 na F"], ["CO₂", 4, "každý O má 2 volné páry (O=C=O)"],
+    ["HCl", 3, "Cl má 3 volné páry"], ["N₂", 2, "|N≡N|: každý N má 1 volný pár"], ["CH₄", 0, "C ani H nemají volný pár"], ["BF₃", 9, "B nemá volný pár, každý F má 3"]
+  ];
+  function gLP() {
+    var m = M.pick(LPQ);
+    return { q: "Kolik <b>volných elektronových párů</b> je v celé částici <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
+      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[1]; }, ans: String(m[1]), how: m[2] + "." };
+  }
+  function gCentral() {
+    var m = M.pick(B);
+    return { q: "Kolik <b>volných elektronových párů</b> má centrální atom <b>" + m[2] + "</b> v <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
+      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[5]; }, ans: String(m[5]), how: m[6] + ". Tvar: " + SHAPE[m[4] + "," + m[5]][0] + "." };
   }
 
   var QUIZ = [
-    { q: "Kdy je implikace A ⇒ B nepravdivá?", opts: [["Jen když A = 1 a B = 0", 1, "slib „když…, pak…“ se poruší jen tak"], ["Když A = 0", 0, "z nepravdivého předpokladu plyne cokoli, implikace je pravdivá"], ["Když B = 1", 0], ["Když A a B mají různé hodnoty", 0, "to je negace ekvivalence"]] },
-    { q: "Negace výroku „Prší a je zima.“", opts: [["Neprší nebo není zima.", 1, "(A ∧ B)′ ⇔ A′ ∨ B′"], ["Neprší a není zima.", 0, "∧ se musí změnit na ∨"], ["Prší nebo je zima.", 0], ["Když prší, není zima.", 0, "to je jen jiný zápis negace, ale ne tento… pozor: A ⇒ B′ ⇔ A′ ∨ B′, takže je to vlastně správně, ale hledáme tvar z De Morgana"]] },
-    { q: "Negace výroku „Když se učím, dostanu jedničku.“", opts: [["Učím se a nedostanu jedničku.", 1, "(A ⇒ B)′ ⇔ A ∧ B′"], ["Když se neučím, nedostanu jedničku.", 0, "negace implikace není implikace"], ["Neučím se a dostanu jedničku.", 0], ["Když nedostanu jedničku, neučil jsem se.", 0, "to je obměna, ta s původním výrokem souhlasí"]] },
-    { q: "Výrok A ∨ A′ je:", opts: [["tautologie", 1, "vždy pravdivý"], ["kontradikce", 0], ["ani jedno", 0], ["ekvivalence", 0]] },
-    { q: "Kolik řádků má pravdivostní tabulka výroku se 3 proměnnými?", opts: [["8", 1, "2³ = 8"], ["6", 0, "není 2 · 3, ale 2³"], ["9", 0], ["4", 0]] },
-    { q: "Vylučovací disjunkce A ⊻ B je pravdivá, když:", opts: [["platí právě jeden z výroků", 1], ["platí aspoň jeden", 0, "to je obyčejná disjunkce ∨"], ["platí oba", 0, "pak je ⊻ nepravdivá"], ["neplatí žádný", 0]] },
-    { q: "S výrokem A ⇒ B je ekvivalentní:", opts: [["B′ ⇒ A′", 1, "obměna"], ["B ⇒ A", 0, "obrácená implikace obecně neplatí"], ["A′ ⇒ B′", 0], ["A ∧ B", 0]] },
-    { q: "Negace výroku „Všichni žáci mají úkol.“", opts: [["Aspoň jeden žák nemá úkol.", 1, "(∀x: V)′ ⇔ ∃x: V′"], ["Žádný žák nemá úkol.", 0, "to je opak, ne negace"], ["Všichni žáci nemají úkol.", 0], ["Někteří žáci mají úkol.", 0]] },
-    { q: "Co znamená ∃! x?", opts: [["existuje právě jedno x", 1], ["existuje aspoň jedno x", 0, "to je ∃"], ["pro všechna x", 0], ["neexistuje žádné x", 0]] },
-    { q: "Negace výroku „Aspoň 5 žáků chybí.“", opts: [["Nejvýše 4 žáci chybí.", 1, "0, 1, 2, 3, 4 | 5, 6, …"], ["Nejvýše 5 žáků chybí.", 0, "5 by splňovalo i původní výrok"], ["Aspoň 5 žáků nechybí.", 0], ["Právě 4 žáci chybí.", 0]] },
-    { q: "(A′)′ ⇔ ?", opts: [["A", 1, "dvojitá negace"], ["A′", 0], ["0", 0], ["1", 0]] },
-    { q: "A ∧ A ⇔ ?", opts: [["A", 1, "idempotence"], ["1", 0], ["A′", 0], ["0", 0]] }
+    { q: "Co znamená zkratka VSEPR?", opts: [["Odpuzování elektronových párů valenční sféry", 1], ["Výpočet energie vazeb valenční sféry", 0], ["Spojování valenčních orbitalů do hybridů", 0, "to je hybridizace"], ["Polarita vazeb mezi valenčními elektrony", 0]] },
+    { q: "Proč se elektronové páry kolem centrálního atomu rozmístí co nejdál od sebe?", opts: [["Navzájem se odpuzují", 1], ["Navzájem se přitahují", 0], ["Odpuzuje je jádro", 0], ["Aby vznikla iontová vazba", 0]] },
+    { q: "Co je hybridizace?", opts: [["Sjednocení různých orbitalů atomu do rovnocenných", 1], ["Vznik iontu odtržením nebo přijetím elektronu", 0], ["Překryv orbitalů dvou různých atomů", 0, "to je vznik kovalentní vazby"], ["Přechod elektronu na vyšší energetickou hladinu", 0, "to je excitace, ta hybridizaci často předchází"]] },
+    { q: "Které orbitaly se nehybridizují?", opts: [["Ty, které tvoří vazbu π", 1], ["Orbitaly s volnými páry", 0, "ty se hybridizují (např. N v NH₃)"], ["Orbitaly s", 0], ["Všechny se hybridizují", 0]] },
+    { q: "Kolik hybridních orbitalů vznikne při hybridizaci sp³?", opts: [["4", 1, "1 s + 3 p"], ["3", 0], ["2", 0], ["5", 0]] },
+    { q: "Vazebný úhel v molekule s hybridizací sp² je:", opts: [["120°", 1], ["180°", 0, "to je sp"], ["109,5°", 0, "to je sp³"], ["90°", 0]] },
+    { q: "Proč je úhel v H₂O (≈ 105°) menší než v CH₄ (109,5°)?", opts: [["Volné páry odpuzují silněji než vazebné", 1], ["Kyslík je menší atom než uhlík", 0], ["Voda je za běžných podmínek kapalina", 0], ["Kyslík v H₂O má hybridizaci sp²", 0, "O ve vodě má sp³"]] },
+    { q: "Atom C v kyanovodíku H–C≡N má hybridizaci:", opts: [["sp", 1, "2 σ vazby; 2 nehybridizované p orbitaly tvoří 2 π vazby"], ["sp²", 0], ["sp³", 0], ["žádnou", 0]] },
+    { q: "Atom C v ethenu H₂C=CH₂ má hybridizaci:", opts: [["sp²", 1, "3 σ vazby + 1 π vazba z nehybridizovaného p orbitalu"], ["sp", 0], ["sp³", 0], ["sp³d", 0]] },
+    { q: "Které uspořádání odpovídá 5 elektronovým párům?", opts: [["Trigonální bipyramida", 1], ["Oktaedr (osmistěn)", 0, "to je 6"], ["Tetraedr (čtyřstěn)", 0, "to je 4"], ["Čtvercová pyramida", 0]] },
+    { q: "Excitovaný stav Be* před hybridizací sp:", opts: [["[He] 2s¹ 2p¹", 1, "jeden elektron z 2s přeskočí do 2p, vzniknou 2 nepárové elektrony"], ["[He] 2s²", 0, "to je základní stav"], ["[He] 2p²", 0], ["[He] 2s² 2p¹", 0]] },
+    { q: "Kolik volných elektronových párů má N v amoniaku?", opts: [["1", 1], ["0", 0], ["2", 0], ["3", 0]] },
+    { q: "Do tvaru molekuly se počítají:", opts: [["jen polohy atomů", 1], ["atomy i volné páry", 0, "volné páry určují uspořádání, ale tvar popisuje jen atomy"], ["jen vazby π", 0], ["jen atomy vodíku", 0]] }
   ];
   QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
-  QUIZ[1].opts[3][2] = "A ⇒ B′ je s negací ekvivalentní, ale v De Morganově tvaru je to „neprší nebo není zima“";
-  QUIZ[1].opts[3][1] = false;
-  QUIZ[1].opts.splice(3, 1, ["Prší a není zima.", false, "neguje se jen jedna část"]);
+  for (var i = 0; i < 4; i++) { QUIZ.push(qShape); QUIZ.push(qHyb); }
+  QUIZ.push(qAngle, qAngle, qFig, qFig);
+
   var CARDS = [
-    ["Výrok", "Tvrzení, o kterém má smysl říct, jestli je pravdivé (1), nebo nepravdivé (0)."],
-    ["Negace A′", "Opačná pravdivostní hodnota. Čte se „není pravda, že A“."],
-    ["Konjunkce A ∧ B", "„A a zároveň B“. Pravdivá, jen když platí obě."],
-    ["Disjunkce A ∨ B", "„A nebo B“. Pravdivá, když platí aspoň jedna (klidně obě)."],
-    ["Vylučovací disjunkce A ⊻ B", "„buď A, nebo B“. Pravdivá, když platí právě jedna."],
-    ["Implikace A ⇒ B", "„Jestliže A, pak B“. Nepravdivá jen pro A = 1, B = 0."],
-    ["Ekvivalence A ⇔ B", "„A právě tehdy, když B“. Pravdivá, když mají A a B stejnou hodnotu."],
-    ["Tautologie", "Výrok pravdivý pro všechny hodnoty proměnných, např. A ∨ A′."],
-    ["Kontradikce", "Výrok vždy nepravdivý, např. A ∧ A′."],
-    ["De Morgan 1", "(A ∧ B)′ ⇔ A′ ∨ B′"],
-    ["De Morgan 2", "(A ∨ B)′ ⇔ A′ ∧ B′"],
-    ["Implikace přes ∨", "(A ⇒ B) ⇔ A′ ∨ B"],
-    ["Negace implikace", "(A ⇒ B)′ ⇔ A ∧ B′"],
-    ["Obměna", "(A ⇒ B) ⇔ (B′ ⇒ A′)"],
-    ["Komutativnost", "A ∧ B ⇔ B ∧ A, A ∨ B ⇔ B ∨ A"],
-    ["Idempotence", "A ∧ A ⇔ A, A ∨ A ⇔ A"],
-    ["Dvojitá negace", "(A′)′ ⇔ A"],
-    ["∀ a ∃", "∀ obecný kvantifikátor (pro každé), ∃ existenční (existuje), ∃! existuje právě jedno."],
-    ["Negace „aspoň n“", "„nejvýše n − 1“"],
-    ["Negace „nejvýše n“", "„aspoň n + 1“"],
-    ["Negace „právě n“", "„nejvýše n − 1 nebo aspoň n + 1“"],
-    ["Negace „každý je“", "„aspoň jeden není“"]
+    ["VSEPR", "Odpuzování elektronových párů valenční sféry: páry kolem centrálního atomu jsou co nejdál od sebe."],
+    ["Elektronová doména", "Vazba (jednoduchá i násobná se počítá jednou) nebo volný elektronový pár na centrálním atomu."],
+    ["AXₙEₘ", "A = centrální atom, X = navázané atomy, E = volné páry. Např. NH₃ = AX₃E."],
+    ["2 domény", "lineární, 180°, hybridizace sp (BeCl₂, CO₂, C₂H₂)"],
+    ["3 domény", "rovnostranný trojúhelník, 120°, sp² (BF₃, C₂H₄); s 1 volným párem lomená (SO₂)"],
+    ["4 domény", "tetraedr, 109,5°, sp³ (CH₄); NH₃ trigonální pyramida 107°; H₂O lomená 105°"],
+    ["5 domén", "trigonální bipyramida, 90° a 120°, sp³d (PCl₅)"],
+    ["6 domén", "oktaedr, 90°, sp³d² (SF₆)"],
+    ["Hybridizace", "Energetické sjednocení orbitalů atomu: vznikají rovnocenné orbitaly se stejnou energií a tvarem, jinak orientované než původní."],
+    ["Co se hybridizuje", "Všechny valenční orbitaly s elektrony kromě těch, které tvoří vazbu π."],
+    ["Násobné vazby", "σ vazby tvoří hybridní orbitaly, π vazby nehybridizované p orbitaly (HCN: C je sp, 2 π vazby)."],
+    ["Volné páry a úhel", "Volný pár odpuzuje víc než vazba, úhel se zmenší: CH₄ 109,5° > NH₃ 107° > H₂O 105°."]
   ];
 
   function paper() {
-    var t = [], e1 = genEval(), e2 = genEval();
-    t.push(e1, e2);
-    var f = genFormula(2, 2), vs = vars(f), c = col(f, vs).join("");
-    t.push({ q: "Napiš výsledný sloupec tabulky výroku <b>" + str(f, true) + "</b> (řádky " + vs.join(", ") + " = " + rows(vs).map(function (e) { return vs.map(function (v) { return e[v] ? 1 : 0; }).join(""); }).join(", ") + ").", input: "např. 1011",
-      check: function (v) { v = String(v).replace(/[\s,;]/g, ""); if (!/^[01]+$/.test(v) || v.length !== c.length) return "Napiš " + c.length + " číslic 0/1."; return v === c; }, ans: c, how: tableHTML(f, vs, subs(f), "sol"), pts: 2 });
-    var n = genNeg(), o = M.shuffle(n.opts), r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: n.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2], pts: 2 });
-    var tq = genQuant(); o = M.shuffle(tq.opts); r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: tq.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
-    var ta = pick(TAUT), ti = tautItem(ta[0], ta[1]); o = ti.opts; r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: ti.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
-    M.shuffle(QUIZ).slice(0, 3).forEach(function (q) { var o2 = M.shuffle(q.opts), r2 = o2.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, opts: o2.map(function (x) { return x[0]; }), right: o2.indexOf(r2), ans: r2[0], how: r2[2] }); });
+    var t = [gLP(), gCentral(), gCentral()];
+    [qShape, qShape, qFig, qHyb, qHyb, qAngle].concat(M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 3)).forEach(function (g) {
+      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q, fig: q.fig, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    });
+    t.forEach(function (x) { x.q = x.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"); });
     return t;
   }
 
-  var NEGS = [], TAUTS = [], QUANTS = [];
-  for (var i = 0; i < 40; i++) { NEGS.push(genNeg()); QUANTS.push(genQuant()); }
-  TAUT.forEach(function (x) { TAUTS.push(tautItem(x[0], x[1])); });
-  for (i = 0; i < 12; i++) { var g = genFormula(R(2, 3), 2, ["and", "or", "imp", "eq"]); TAUTS.push(tautItem(g)); }
+  /* obrázky ve výpiscích */
+  [].forEach.call(document.querySelectorAll("[data-mol]"), function (el) { var d = JSON.parse(el.dataset.mol); mol(el, d[0], d[1], d[2], d[3].split(","), { name: d[4] }); });
+  [].forEach.call(document.querySelectorAll("[data-hyb]"), function (el) { var d = JSON.parse(el.dataset.hyb); hyb(el, d[0], d[1]); });
 
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  ttDrill(document.getElementById("d-tt"));
-  M.drill(document.getElementById("d-eval"), genEval, "Odpověz 1 (pravda) nebo 0 (nepravda).");
-  M.quiz(document.getElementById("d-neg"), NEGS, 10);
-  M.quiz(document.getElementById("d-taut"), TAUTS, 10);
-  M.quiz(document.getElementById("d-quant"), QUANTS, 10);
-  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
-  M.paper(document.getElementById("pisemka"), paper, 25);
-  window.__LOG = { str: str, ev: ev, col: col, negate: negate, same: same, kind: kind, genNeg: genNeg, genQuant: genQuant, genEval: genEval, genFormula: genFormula, rows: rows, TAUT: TAUT };
+  M.quiz(document.getElementById("d-tvar"), [qShape, qShape, qShape, qFig, qFig, qFig, qShape, qFig, qShape, qFig], 10);
+  M.quiz(document.getElementById("d-hyb"), [qHyb, qHyb, qHyb, qAngle, qAngle, qHyb, qAngle, qHyb, qAngle, qHyb], 10);
+  M.drill(document.getElementById("d-lp"), gLP, "Sečti volné páry na všech atomech.");
+  M.drill(document.getElementById("d-cen"), gCentral, "Jen volné páry na centrálním atomu.");
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
+  M.paper(document.getElementById("pisemka"), paper, 20);
+  window.__TVARY = { B: B, SHAPE: SHAPE, HYB: HYB, LPQ: LPQ, gens: [qShape, qHyb, qAngle, qFig, gLP, gCentral] };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#1f5fa8;--accent-soft:#e6eef8;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)

@@ -408,6 +408,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
 .hsw { max-width: 260px; margin-top: .5rem; }
 .agw { max-width: 280px; }
+.tbl .zn td:first-child { font-family: var(--f-mono); white-space: nowrap; }
 </style>
 <div class="wrap">
   <header class="top">
@@ -513,22 +514,82 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
     <section id="znaky" class="notes">
       <h2>Znaky a jak je číst</h2>
 
-      <div class="tbl"><table><thead><tr><th>Znak</th><th>Čte se</th><th>Význam</th></tr></thead><tbody>
-        <tr><td>[x, y] / (x, y)</td><td>uspořádaná dvojice</td><td>v učebnici často kulaté závorky</td></tr>
-        <tr><td>U, P, R</td><td>název relace</td><td>písmeno si autor volí</td></tr>
-        <tr><td>U′</td><td>doplněk U</td><td>dvojice, které v U nejsou</td></tr>
-        <tr><td>∈ / ∉</td><td>je prvkem / není prvkem</td><td>2 ∈ {1, 2, 3}</td></tr>
-        <tr><td>⊆</td><td>je podmnožinou</td><td>{1, 2} ⊆ {1, 2, 3}</td></tr>
-        <tr><td>×</td><td>kartézský součin</td><td>A × B, všechny dvojice</td></tr>
-        <tr><td>|A|</td><td>počet prvků A</td><td>|{1, 2, 3}| = 3</td></tr>
-        <tr><td>∀</td><td>pro každé</td><td>platí pro všechny prvky</td></tr>
-        <tr><td>∃</td><td>existuje</td><td>platí aspoň pro jeden</td></tr>
-        <tr><td>∧</td><td>a zároveň</td><td>platí obě části</td></tr>
-        <tr><td>∨</td><td>nebo</td><td>platí aspoň jedna (klidně obě)</td></tr>
-        <tr><td>¬</td><td>není pravda, že</td><td>negace</td></tr>
-        <tr><td>⇒</td><td>jestliže …, pak …</td><td>implikace; nepravdivá jen „pravda ⇒ nepravda“</td></tr>
-        <tr><td>⇔</td><td>právě tehdy, když</td><td>obě strany mají stejnou pravdivost</td></tr>
-        <tr><td>ℕ, ℤ, ℝ</td><td>přirozená, celá, reálná čísla</td><td></td></tr>
+      <p>Všechny znaky, které se v kapitole o kartézském součinu a relacích (výpisky, listy z učebnice a tahle stránka) objevují.</p>
+      <h3>Množiny</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>{ }</td><td>množina</td><td>výčet prvků: A = {1, 2, 3}</td></tr>
+        <tr><td>{x ∈ A; V(x)}</td><td>množina všech x z A, pro která platí V(x)</td><td>{x ∈ ℝ; x &gt; 2}; místo středníku se píše i svislá čára | nebo dvojtečka</td></tr>
+        <tr><td>∈ / ∉</td><td>je prvkem / není prvkem</td><td>2 ∈ {1, 2, 3}, 5 ∉ {1, 2, 3}</td></tr>
+        <tr><td>⊆ / ⊂</td><td>je podmnožinou / je vlastní podmnožinou</td><td>{1} ⊆ {1, 2}; některé učebnice píšou ⊂ i pro obecnou podmnožinu</td></tr>
+        <tr><td>⊄</td><td>není podmnožinou</td><td>{3} ⊄ {1, 2}</td></tr>
+        <tr><td>∅ nebo { }</td><td>prázdná množina</td><td>množina bez prvků</td></tr>
+        <tr><td>A ∪ B</td><td>sjednocení</td><td>prvky, které jsou v A nebo v B</td></tr>
+        <tr><td>A ∩ B</td><td>průnik</td><td>prvky, které jsou v A i v B</td></tr>
+        <tr><td>A \ B</td><td>rozdíl</td><td>prvky A, které nejsou v B</td></tr>
+        <tr><td>A′</td><td>doplněk (komplement)</td><td>prvky základní množiny, které nejsou v A; u relace dvojice z A × B, které v ní nejsou</td></tr>
+        <tr><td>|A|</td><td>mohutnost, počet prvků</td><td>|{a, b, c}| = 3</td></tr>
+        <tr><td>ℕ, ℤ, ℚ, ℝ</td><td>přirozená, celá, racionální, reálná čísla</td><td>ℝ × ℝ je rovina</td></tr>
+      </tbody></table></div>
+      <h3>Dvojice, n-tice a kartézský součin</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>[a, b] nebo (a, b)</td><td>uspořádaná dvojice</td><td>záleží na pořadí: [1, 2] ≠ [2, 1]; v učebnici kulaté závorky</td></tr>
+        <tr><td>[a₁, a₂, …, aₙ]</td><td>uspořádaná n-tice</td><td>trojice [x, y, z], čtveřice …</td></tr>
+        <tr><td>A × B</td><td>kartézský součin</td><td>všechny dvojice [a, b], a ∈ A, b ∈ B</td></tr>
+        <tr><td>A₁ × A₂ × … × Aₙ</td><td>kartézský součin n množin</td><td>všechny n-tice</td></tr>
+        <tr><td>A², Aⁿ</td><td>kartézská mocnina</td><td>A² = A × A, ℝ³ = prostor</td></tr>
+        <tr><td>a₁, Aₙ</td><td>dolní index</td><td>jen označení (první prvek, n-tá množina), nic se nepočítá</td></tr>
+      </tbody></table></div>
+      <h3>Relace</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>P, R, U, V, ρ</td><td>název relace</td><td>písmeno si autor volí; ve škole P, v učebnici U</td></tr>
+        <tr><td>xPy</td><td>x je v relaci P s y</td><td>totéž co [x, y] ∈ P</td></tr>
+        <tr><td>x P̸ y</td><td>x není v relaci P s y</td><td>[x, y] ∉ P</td></tr>
+        <tr><td>P ⊆ A × B</td><td>relace z A do B</td><td>P ⊆ A × A je relace v (na) množině A</td></tr>
+        <tr><td>P⁻¹</td><td>obrácená (inverzní) relace</td><td>{[y, x]; [x, y] ∈ P}</td></tr>
+        <tr><td>U₁ ∪ U₂, U₁ ∩ U₂, U′</td><td>sjednocení, průnik, doplněk relací</td><td>relace jsou množiny dvojic</td></tr>
+        <tr><td>V(x, y)</td><td>výroková forma se dvěma proměnnými</td><td>relace = obor pravdivosti V(x, y), např. y = x + 2</td></tr>
+        <tr><td>[a]</td><td>třída ekvivalence prvku a</td><td>všechny prvky, které jsou s a v relaci ekvivalence</td></tr>
+        <tr><td>a ≺ b</td><td>a předchází b</td><td>v uspořádání je a před b (a „menší“ než b)</td></tr>
+        <tr><td>x ≡ y (mod n)</td><td>x je kongruentní s y modulo n</td><td>stejný zbytek po dělení n: 7 ≡ 1 (mod 3)</td></tr>
+        <tr><td>ℤₙ</td><td>zbytkové třídy modulo n</td><td>ℤ₃ = {[0], [1], [2]}</td></tr>
+        <tr><td>a | b</td><td>a dělí b</td><td>3 | 12; „x dělí y“ je uspořádání v ℕ</td></tr>
+        <tr><td>p ∥ q, p ⊥ q</td><td>je rovnoběžná s, je kolmá na</td><td>relace mezi přímkami</td></tr>
+      </tbody></table></div>
+      <h3>Zobrazení</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>f: A → B</td><td>zobrazení (funkce) f z A do B</td><td>každému x ∈ A přiřadí právě jedno y ∈ B</td></tr>
+        <tr><td>f(x)</td><td>f z x, obraz prvku x</td><td>f(x) = 2x + 1, f(3) = 7</td></tr>
+        <tr><td>x ↦ y</td><td>x se zobrazí na y</td><td>a ↦ 1</td></tr>
+        <tr><td>D(f), H(f)</td><td>definiční obor, obor hodnot</td><td>odkud šipky vedou / kam míří</td></tr>
+      </tbody></table></div>
+      <h3>Logika a definice</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>∀</td><td>pro každé (obecný kvantifikátor)</td><td>∀x ∈ ℝ: x² ≥ 0</td></tr>
+        <tr><td>∃, ∃!</td><td>existuje (aspoň jedno), existuje právě jedno</td><td>∃x ∈ ℕ: x &lt; 2</td></tr>
+        <tr><td>∧</td><td>a (zároveň), konjunkce</td><td>platí obě části</td></tr>
+        <tr><td>∨</td><td>nebo, disjunkce</td><td>platí aspoň jedna</td></tr>
+        <tr><td>¬, ′</td><td>negace, není pravda, že</td><td>A′ nebo ¬A</td></tr>
+        <tr><td>⇒</td><td>jestliže …, pak …; implikace</td><td>nepravdivá jen „pravda ⇒ nepravda“</td></tr>
+        <tr><td>⇔</td><td>právě tehdy, když; ekvivalence</td><td>obě strany mají stejnou pravdivost</td></tr>
+        <tr><td>=df, :=, ⇔df</td><td>rovná se z definice / je definováno jako</td><td>A × B =df {[x, y]; x ∈ A ∧ y ∈ B}</td></tr>
+        <tr><td>⇒ mezi kroky</td><td>z toho plyne</td><td>U není reflexivní ⇒ U není uspořádání</td></tr>
+      </tbody></table></div>
+      <h3>Čísla, rovnice a nerovnice</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>=, ≠</td><td>rovná se, nerovná se</td><td></td></tr>
+        <tr><td>&lt;, &gt;</td><td>menší než, větší než</td><td>ostré nerovnosti: hranice v grafu čárkovaně</td></tr>
+        <tr><td>≤, ≥</td><td>menší nebo rovno, větší nebo rovno</td><td>neostré nerovnosti: hranice plnou čarou</td></tr>
+        <tr><td>|x|</td><td>absolutní hodnota x</td><td>|−3| = 3; pozor, |A| u množiny je počet prvků</td></tr>
+        <tr><td>x², xⁿ, √x</td><td>x na druhou, x na n-tou, odmocnina z x</td><td>y = x² je parabola</td></tr>
+        <tr><td>⟨a; b⟩, (a; b), ⟨a; b), (a; b⟩</td><td>uzavřený, otevřený, polouzavřené intervaly</td><td>⟨ ⟩ kraj patří, ( ) nepatří</td></tr>
+        <tr><td>∞, −∞</td><td>nekonečno, minus nekonečno</td><td>(2; ∞) jsou všechna čísla větší než 2</td></tr>
+        <tr><td>·</td><td>krát</td><td>x · y = 12</td></tr>
+      </tbody></table></div>
+      <h3>Počítání (kombinatorika)</h3>
+      <div class="tbl"><table class="zn"><thead><tr><th>Znak</th><th>Čte se</th><th>Význam / příklad</th></tr></thead><tbody>
+        <tr><td>n!</td><td>n faktoriál</td><td>n · (n − 1) · … · 2 · 1, např. 4! = 24</td></tr>
+        <tr><td>C(n, k) nebo (n nad k)</td><td>kombinační číslo</td><td>počet k-prvkových podmnožin n-prvkové množiny</td></tr>
+        <tr><td>2ⁿ</td><td>dva na n-tou</td><td>počet všech podmnožin n-prvkové množiny, např. počet relací z A do B je 2^(|A| · |B|)</td></tr>
       </tbody></table></div>
       <p><b>Příklad čtení:</b> ∀x, y ∈ A, x ≠ y: xPy ∨ yPx zní „pro každá dvě různá x a y z množiny A platí, že x je v relaci s y, nebo y je v relaci s x“.</p>
     </section>
