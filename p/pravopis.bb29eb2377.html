@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Tvary molekul</title>
+<title>Principy českého pravopisu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -369,43 +369,49 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .pg .dgl { stroke: var(--mark); stroke-width: 1; stroke-dasharray: 2 3; } .pg .dgt { fill: var(--mark); font: 500 10px var(--f-mono); text-anchor: end; }
 .rgr { display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: flex-start; }
 .rgr .agw { width: 260px; }
+.ag .ed.hl { stroke: var(--mark); stroke-width: 2.2; } .ag .ed.miss { stroke: var(--mark); stroke-dasharray: 4 3; } .ag .ahr { fill: var(--mark); }
+.kg .pt.on.hl { fill: var(--mark); } .kg .pt.miss { fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.kg .dgl { stroke: var(--mark); stroke-width: 1; stroke-dasharray: 2 3; }
+.red { color: var(--mark); font-weight: 600; }
+.vps { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; margin: .6rem 0 1.2rem; }
+.vp { border: 1px solid var(--line); border-radius: 6px; padding: .7rem .9rem; }
+.vp h4 { margin: 0; font-family: var(--f-display); color: var(--accent); }
+.vp > p.m { margin: .1rem 0 .4rem; }
+.vpg { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.vpg figure { margin: 0; min-width: 0; }
+.vpg .vt { display: block; font-family: var(--f-display); font-size: .95rem; }
+.vpg .yes .vt { color: var(--good); } .vpg .no .vt { color: var(--mark); }
+.vpg .ag, .vpg .kg { max-width: 200px; width: 100%; margin: 0; }
+.vpg .ag .nt { font-size: 15px; }
+.vpg figcaption { font-size: .85rem; color: var(--muted); line-height: 1.35; }
 
-.big-q { font: 600 1.35rem var(--f-display); }
-svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
-.mol .bond { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.mol .bond.dash { stroke-dasharray: 4 4; stroke-width: 2.4; }
-.mol .wedge { fill: var(--ink); }
-.mol .lig { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
-.mol .lt { font: 600 13px var(--f-display); text-anchor: middle; fill: var(--ink); }
-.mol .cen { fill: var(--accent); }
-.mol .ct { font: 700 14px var(--f-display); text-anchor: middle; fill: var(--on-accent); }
-.mol .lobe { fill: #b06ab5; fill-opacity: .28; stroke: #8a3b8f; stroke-width: 1.4; }
-.mol .lobe.back { stroke-dasharray: 3 3; fill-opacity: .16; }
-.mol .lobe.big { fill: var(--accent); fill-opacity: .22; stroke: var(--accent); }
-.mol .lobe.small { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); }
-.mol .dot { fill: var(--ink); }
-.molgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
-.molgrid figure { margin: 0; text-align: center; }
-.molgrid figcaption { font-size: .95rem; line-height: 1.3; }
-.molgrid figcaption small { display: block; color: var(--muted); font-size: .85rem; }
-.molrow { font: 600 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 .2rem; }
-.ob { font: 500 .98rem var(--f-mono); margin: .5rem 0; overflow-x: auto; }
-.ob .r { display: flex; align-items: center; gap: .35rem; flex-wrap: nowrap; margin: .25rem 0; white-space: nowrap; }
-.ob .l { min-width: 10.5rem; font-family: var(--f-body); color: var(--muted); }
-.ob .e { min-width: 3.2rem; }
-.ob .bx { display: inline-flex; }
-.ob .bx i { display: inline-block; width: 1.8em; height: 1.6em; line-height: 1.6em; text-align: center; border: 1.5px solid var(--ink); font-style: normal; margin-left: -1.5px; }
-.ob .bx.h i { border-color: var(--accent); background: var(--accent-soft); }
-.ob .nt { font-family: var(--f-body); font-size: .85rem; color: var(--muted); }
-.ex .ans { margin-top: .4rem; }
-.keep { break-inside: avoid; }
-@media (max-width: 640px) { .ob .r { flex-wrap: wrap; row-gap: .1rem; margin: .5rem 0; } .ob .l { min-width: 100%; font-size: .85rem; } .ob .nt { white-space: normal; } }
+.big-q { font: 600 1.35rem var(--f-display); letter-spacing: .01em; }
+.hw-intro { border: 2px solid var(--accent); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; background: var(--accent-soft); }
+.hw-intro p { margin: .25rem 0; }
+.hw-slide { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.hw-slide h3 { margin: 0 0 .4rem; }
+.hw-n { font-family: var(--f-mono); font-size: .8rem; color: var(--on-accent); background: var(--accent); padding: .1rem .45rem; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
+.hw-tasks { padding-left: 1.3rem; margin: .3rem 0; }
+.hw-tasks > li + li { margin-top: .9rem; }
+.hw-q { margin: 0 0 .3rem; font-weight: 600; }
+.hw-pre { margin: .2rem 0 .4rem; padding: .4rem .7rem; border-left: 3px solid var(--line); font-style: italic; }
+.hw-f { margin: .2rem 0; line-height: 2.1; }
+.hw-f input.b { font: 600 1rem var(--f-mono); padding: .1rem .3rem; border: 1px solid var(--line); border-bottom: 2px solid var(--accent); border-radius: 3px; background: var(--sheet); color: var(--ink); text-align: center; min-width: 2.2em; }
+.hw-f select, .hw-pt select { font: inherit; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 3px; background: var(--sheet); color: var(--ink); }
+.hw-long { display: block; width: 100%; max-width: 640px; box-sizing: border-box; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); resize: vertical; margin: .3rem 0; }
+.hw-sol { border-left: 3px solid var(--good); background: var(--good-soft); padding: .45rem .8rem; margin-top: .4rem; max-width: 640px; }
+.hw-prow { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); max-width: 640px; }
+.hw-prow span { min-width: 12rem; font-weight: 600; }
+.hw-btns { margin-top: .6rem; align-items: center; }
+.hw-redres { margin-top: .3rem; }
+.ptable td:first-child { font-weight: 600; white-space: nowrap; }
+@media print { .hw-long { min-height: 3.2em; } .hw-f input.b { border: 0; border-bottom: 1px solid #000; } }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Chemie · P6</span>
-    <h1>Tvary molekul a hybridizace</h1>
-    <p class="lede">Teorie VSEPR, tvary molekul podle počtu vazeb a volných párů, hybridizace sp, sp², sp³ a násobné vazby. Podle prezentace P6 z hodiny chemie, obrázky jsou nakreslené nově.</p>
+    <span class="eyebrow">Čeština · 1. ročník</span>
+    <h1>Principy českého pravopisu</h1>
+    <p class="lede">Proč nepíšeme vždy tak, jak slyšíme: fonologický, morfologický, historický, syntaktický a lexikální princip. Podle prezentace z hodiny, s domácím úkolem a procvičováním.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -413,148 +419,110 @@ svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#opak">Volné el. páry</a></li><li><a href="#vsepr">Teorie VSEPR</a></li><li><a href="#ukol1">Úkol: tvary</a></li><li><a href="#hyb">Hybridizace</a></li><li><a href="#sp">sp</a></li><li><a href="#sp2">sp²</a></li><li><a href="#sp3">sp³</a></li><li><a href="#tab">Přehled</a></li><li><a href="#nas">Násobné vazby</a></li><li><a href="#ukol2">Úkol 2</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#zadani">Zadání úkolu</a></li><li><a href="#proc">Pět principů</a></li><li><a href="#fono">Fonologický</a></li><li><a href="#morfo">Morfologický</a></li><li><a href="#hist">Historický</a></li><li><a href="#synt">Syntaktický</a></li><li><a href="#lex">Lexikální</a></li><li><a href="#zaver">Co si odnést</a></li><li><a href="#ukol">Domácí úkol</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="opak" class="notes">
-      <h2>Opakování: volné elektronové páry</h2>
+    <div class="hw-intro" id="zadani">
+      <p><b>Domácí úkol (dobrovolný):</b> z prezentace k principům českého pravopisu vypracovat <b>slidy č. 4, 6, 8, 10, 12 a 13</b>. Odevzdat <b>během příštího týdne</b> (7.–11. 12.).</p>
+      <p>Všechny úlohy jsou níže v části <a href="#ukol">Domácí úkol</a>. Můžeš je vyplnit přímo tady a nechat si je zkontrolovat; vyplněné odpovědi si stránka pamatuje v tomhle prohlížeči.</p>
+    </div>
+    <section id="proc" class="notes">
+      <h2>Proč nepíšeme, jak slyšíme</h2>
 
-      <p><span class="term">Volný (nevazebný) elektronový pár</span> jsou dva elektrony valenční vrstvy, které netvoří vazbu. Ve strukturním elektronovém vzorci se kreslí jako čárka u atomu. Počet volných párů zjistím tak, že od valenčních elektronů atomu odečtu ty, které jdou do vazeb, a zbytek vydělím dvěma.</p>
-      <div class="ex"><b>Úloha 1:</b> Kolik volných elektronových párů je v částicích H₂O, NH₃, C₂H₅OH, NH₄⁺, OH⁻, F⁻, H₂CO₃, H₂O₂, CO, HClO₂?
-        <details class="sol-s"><summary>Řešení</summary><div class="ans">
-          <p>H₂O 2 · NH₃ 1 · C₂H₅OH 2 (jen O) · NH₄⁺ 0 (volný pár N tvoří vazbu s H⁺) · OH⁻ 3 · F⁻ 4 · H₂CO₃ 6 (3 kyslíky po 2) · H₂O₂ 4 · CO 2 (|C≡O|, jeden na každém atomu) · HClO₂ 6 (ve vzorci H–O–Cl=O: Cl 2, O 2, O 2).</p></div></details></div>
-      <div class="ex"><b>Úloha 2:</b> Napiš strukturní elektronový vzorec: fluorid sírový, fluorid bromitý, sulfan.
-        <details class="sol-s"><summary>Řešení</summary><div class="ans">
-          <ul><li><b>SF₆:</b> S uprostřed, 6 jednoduchých vazeb S–F. Síra nemá volný pár, každý F má 3 volné páry.</li>
-          <li><b>BrF₃:</b> Br uprostřed, 3 vazby Br–F. Brom má 7 valenčních elektronů, 3 jdou do vazeb, zbylé 4 tvoří <b>2 volné páry</b>. Každý F má 3 volné páry.</li>
-          <li><b>H₂S:</b> H–S–H, síra má <b>2 volné páry</b> (stejně jako kyslík ve vodě).</li></ul>
-          <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[3, 2, "Br", "F", "BrF₃"]'></figure><figure data-mol='[2, 2, "S", "H", "H₂S"]'></figure></div></div></details></div>
-    </section>
-    <section id="vsepr" class="notes">
-      <h2>Teorie VSEPR</h2>
-
-      <p><span class="term">VSEPR</span> (<i>valence shell electron pair repulsion</i>) = <b>odpuzování elektronových párů valenční sféry</b>. Elektronové páry kolem centrálního atomu mají záporný náboj, proto se odpuzují a rozmístí se v prostoru <b>co nejdál od sebe</b>. Z toho vyjde tvar molekuly.</p>
-      <ol>
-        <li>Najdi centrální atom a nakresli strukturní elektronový vzorec.</li>
-        <li>Spočítej <span class="term">elektronové domény</span> kolem centrálního atomu: každá vazba (jednoduchá i násobná se počítá <b>jednou</b>) + každý volný pár.</li>
-        <li>Počet domén určí <b>uspořádání</b> (2 lineární, 3 trojúhelník, 4 tetraedr, 5 trigonální bipyramida, 6 oktaedr).</li>
-        <li>Volné páry místo zabírají, ale do <b>tvaru</b> molekuly se nepočítají; tvar popisuje jen polohy atomů.</li>
-      </ol>
-      <p>Zápis <span class="term">AXₙEₘ</span>: A = centrální atom, X = navázané atomy, E = volné páry na A. Amoniak je AX₃E, voda AX₂E₂.</p>
-      <div class="add"><p>Volný pár odpuzuje silněji než vazebný pár, proto vazebné úhly zmenšuje: CH₄ 109,5° → NH₃ 107° → H₂O 105°.</p></div>
-      <p class="src">Na obrázcích: modrý kruh = centrální atom, plná čára = vazba v rovině papíru, klín = vazba k nám, čárkovaně = vazba od nás, fialový lalok s tečkami = volný pár.</p>
-      <div class="keep molset"><div class="molrow">2 domény · lineární uspořádání</div>
-      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂, CO₂"]'></figure></div></div>
-      <div class="keep molset"><div class="molrow">3 domény · trojúhelník</div>
-      <div class="molgrid"><figure data-mol='[3, 0, "B", "F", "BF₃"]'></figure><figure data-mol='[2, 1, "S", "O", "SO₂"]'></figure></div></div>
-      <div class="keep molset"><div class="molrow">4 domény · tetraedr</div>
-      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div></div>
-      <div class="keep molset"><div class="molrow">5 domén · trigonální bipyramida</div>
-      <div class="molgrid"><figure data-mol='[5, 0, "P", "Cl", "PCl₅"]'></figure><figure data-mol='[4, 1, "S", "F", "SF₄"]'></figure><figure data-mol='[3, 2, "Cl", "F", "ClF₃"]'></figure><figure data-mol='[2, 3, "Xe", "F", "XeF₂"]'></figure></div></div>
-      <div class="keep molset"><div class="molrow">6 domén · oktaedr</div>
-      <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[5, 1, "Br", "F", "BrF₅"]'></figure><figure data-mol='[4, 2, "Xe", "F", "XeF₄"]'></figure></div></div>
-      <div class="add"><p>U 5 domén jdou volné páry vždy do roviny trojúhelníku (ekvatoriální polohy), protože tam mají víc místa. U 6 domén jdou dva volné páry naproti sobě.</p></div>
-    </section>
-    <section id="ukol1" class="notes">
-      <h2>Úkol: urči tvar molekul</h2>
-
-      <div class="ex"><b>Zadání:</b> oxid uhličitý, fluorid boritý, fluorid sírový, chlorid hlinitý, oxid siřičitý, methan, fluorid chloritý, amoniak, voda.
-        <details class="sol-s"><summary>Řešení</summary><div class="ans">
-          <div class="tbl"><table><thead><tr><th>Látka</th><th>Vazby + volné páry na A</th><th>Tvar</th></tr></thead><tbody>
-            <tr><td>CO₂</td><td>2 + 0</td><td>lineární (180°)</td></tr>
-            <tr><td>BF₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
-            <tr><td>SF₆</td><td>6 + 0</td><td>oktaedr (90°)</td></tr>
-            <tr><td>AlCl₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
-            <tr><td>SO₂</td><td>2 + 1</td><td>lomená (&lt; 120°)</td></tr>
-            <tr><td>CH₄</td><td>4 + 0</td><td>tetraedr (109,5°)</td></tr>
-            <tr><td>ClF₃</td><td>3 + 2</td><td>tvar T</td></tr>
-            <tr><td>NH₃</td><td>3 + 1</td><td>trigonální pyramida (≈ 107°)</td></tr>
-            <tr><td>H₂O</td><td>2 + 2</td><td>lomená (≈ 105°)</td></tr>
-          </tbody></table></div></div></details></div>
-    </section>
-    <section id="hyb" class="notes">
-      <h2>Hybridizace</h2>
-
-      <p><span class="term">Hybridizace</span> = energetické sjednocení různých orbitalů daného atomu. Vznikají <b>nové rovnocenné (hybridní) orbitaly</b>:</p>
-      <ul>
-        <li>mají stejnou energii a stejný tvar,</li>
-        <li>tvarem, energií i prostorovým uspořádáním se liší od původních orbitalů,</li>
-        <li>kolik orbitalů do hybridizace vstoupí, tolik hybridních vznikne (s + 3 p → 4 sp³).</li>
-      </ul>
-      <p><b>Pravidla:</b></p>
-      <ul>
-        <li>Hybridizují se <b>všechny valenční orbitaly obsahující elektrony</b> kromě těch, které tvoří <b>vazbu π</b>.</li>
-        <li>Hybridní orbitaly se navzájem odpuzují, proto jsou v prostoru co nejdál od sebe, a vazebné úhly mají největší možnou hodnotu.</li>
-      </ul>
-      <p>Energie hybridních orbitalů sp³ leží mezi energií orbitalu s (nižší) a p (vyšší). Před hybridizací často jeden elektron z orbitalu s přeskočí do prázdného p (<span class="term">excitovaný stav</span>, značí se hvězdičkou: Be*), aby atom měl víc nepárových elektronů pro vazby.</p>
-      <div class="molgrid"><figure data-hyb='[2, "sp: 2 orbitaly, 180°"]'></figure><figure data-hyb='[3, "sp²: 3 orbitaly, 120°"]'></figure><figure data-hyb='[4, "sp³: 4 orbitaly, 109,5°"]'></figure></div>
-    </section>
-    <section id="sp" class="notes">
-      <h2>Hybridizace sp: BeCl₂</h2>
-<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₄Be:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i></i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i><i></i></span><span class="nt">(nehybridizované p zůstanou prázdné)</span></div><div class="r"><span class="l">chlor</span><span class="e">₁₇Cl:</span><span>[Ne]</span><span>3s</span><span class="bx"><i>↑↓</i></span><span>3p</span><span class="bx"><i>↑↓</i><i>↑↓</i><i>↓</i></span><span class="nt">(nepárový e⁻ tvoří σ vazbu)</span></div></div>
-      <p>Be má dva nepárové elektrony v orbitalech sp, každý tvoří σ vazbu s jedním Cl. Orbitaly sp míří proti sobě: molekula je <b>lineární, 180°</b>.</p>
-      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂"]'></figure></div>
-    </section>
-    <section id="sp2" class="notes">
-      <h2>Hybridizace sp²: BH₃ (boran), BF₃</h2>
-<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₅B:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>sp²</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i></span><span class="nt">(+ 3× H 1s¹ → 3 σ vazby)</span></div></div>
-      <p>Tři orbitaly sp² leží v jedné rovině a svírají <b>120°</b>: molekula je <b>rovnostranný trojúhelník</b>. Jeden orbital p zůstane prázdný a nehybridizovaný.</p>
-      <div class="molgrid"><figure data-mol='[3, 0, "B", "H", "BH₃"]'></figure></div>
-    </section>
-    <section id="sp3" class="notes">
-      <h2>Hybridizace sp³: CH₄, NH₃, H₂O</h2>
-<p><b>Methan CH₄</b></p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₆C:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(+ 4× H 1s¹ → 4 σ vazby)</span></div></div><p><b>Amoniak NH₃</b>: dusík se neexcituje, jeden hybridní orbital obsadí volný pár.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₇N:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(3 σ vazby s H)</span></div></div><p><b>Voda H₂O</b>: dva hybridní orbitaly obsadí volné páry.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₈O:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑↓</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₈O:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑↓</i><i>↑</i><i>↑</i></span><span class="nt">(2 σ vazby s H)</span></div></div>
-      <p>Všechny tři mají <b>4 orbitaly sp³ uspořádané do tetraedru</b>. Tvar molekuly ale určují jen atomy:</p>
-      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div>
-    </section>
-    <section id="tab" class="notes">
-      <h2>Přehled hybridizací</h2>
-
-      <div class="tbl"><table><thead><tr><th>Počet vazeb (domén)</th><th>Hybridizace</th><th>Vazebné úhly</th><th>Prostorové uspořádání</th><th>Příklady</th></tr></thead><tbody>
-        <tr><td>2</td><td>sp</td><td>180°</td><td>lineární (v přímce)</td><td>BeCl₂, C₂H₂</td></tr>
-        <tr><td>3</td><td>sp²</td><td>120°</td><td>rovnostranný trojúhelník</td><td>BF₃, C₂H₄</td></tr>
-        <tr><td>4</td><td>sp³</td><td>109,5°</td><td>tetraedr (čtyřstěn)</td><td>CH₄, CCl₄</td></tr>
-        <tr><td>5</td><td>sp³d</td><td>120° a 90°</td><td>trigonální bipyramida (trojboký dvojjehlan)</td><td>PCl₅</td></tr>
-        <tr><td>6</td><td>sp³d²</td><td>90°</td><td>oktaedr (osmistěn)</td><td>SF₆</td></tr>
+      <p>Některé dvojice <b>znějí stejně</b>, a přesto se píšou jinak: <span class="m">led × let</span>, <span class="m">být × bít</span>, <span class="m">muži přišli × ženy přišly</span>. Český pravopis tedy není jen přepis výslovnosti. O zápisu rozhoduje víc věcí najednou: zvuk, stavba slova, historie, vztahy ve větě a ustálená podoba slova.</p>
+      <p>Proto mluvíme o pěti <span class="term">principech pravopisu</span>. Často se překrývají, jeden jev jde někdy vysvětlit dvěma způsoby.</p>
+      <div class="tbl"><table class="ptable"><thead><tr><th>Princip</th><th>O co jde</th><th>Otázka, kterou si položím</th></tr></thead><tbody>
+        <tr><td>fonologický</td><td>rozlišování hlásek</td><td>Slyším rozdíl?</td></tr>
+        <tr><td>morfologický</td><td>stavba a tvary slov</td><td>Pomůže jiný tvar slova?</td></tr>
+        <tr><td>historický</td><td>dědictví vývoje jazyka</td><td>Jde o historický zápis?</td></tr>
+        <tr><td>syntaktický</td><td>vztahy ve větě</td><td>Rozhoduje vztah ve větě?</td></tr>
+        <tr><td>lexikální (tradiční)</td><td>ustálený zápis slov</td><td>Musím podobu slova znát / ověřit?</td></tr>
       </tbody></table></div>
-      <p class="src">Vazby hybridizovaného atomu směřují do vrcholů uvedených útvarů. U sp³d a sp³d² se kromě s a p zapojí i orbitaly d, proto to umí jen prvky od 3. periody (P, S, Cl…).</p>
     </section>
-    <section id="nas" class="notes">
-      <h2>Hybridizace a násobné vazby</h2>
-<p><b>Kyanovodík H–C≡N</b></p><div class="ob"><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l"></span><span class="e">₁H:</span><span>1s</span><span class="bx"><i>↓</i></span><span class="nt">(σ vazba s C)</span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i></span><span class="nt">(p orbitaly → π₁, π₂)</span></div><div class="r"><span class="l">dusík</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↓</i><i>↓</i><i>↓</i></span><span class="nt">(1 σ + 2 π s uhlíkem)</span></div></div>
-      <p>Uhlík tvoří <b>2 σ vazby</b> (s H a s N), proto hybridizuje jen 2 orbitaly: <b>sp</b>, molekula je lineární. Dva nehybridizované p orbitaly tvoří s dusíkem dvě <b>π vazby</b>, takže mezi C a N je trojná vazba.</p>
-      <div class="add"><p>Rychlé pravidlo: hybridizace = počet σ vazeb + počet volných párů na atomu. 2 → sp, 3 → sp², 4 → sp³. π vazby se nepočítají. Ethen H₂C=CH₂: každý C má 3 σ vazby → sp²; ethyn HC≡CH: 2 σ vazby → sp.</p></div>
-    </section>
-    <section id="ukol2" class="notes">
-      <h2>Úkol: jaký tvar mají tyto molekuly?</h2>
+    <section id="fono" class="notes">
+      <h2>1. Fonologický princip</h2>
 
-      <div class="ex"><b>Zadání:</b> a) PH₃ b) SiH₄ c) H₂Se d) H₂C=CH₂ e) SO₃
-        <details class="sol-s"><summary>Řešení</summary><div class="ans">
-          <ul>
-            <li><b>a) PH₃:</b> 3 vazby + 1 volný pár (jako NH₃) → trigonální pyramida, sp³.</li>
-            <li><b>b) SiH₄:</b> 4 vazby (jako CH₄) → tetraedr, sp³.</li>
-            <li><b>c) H₂Se:</b> 2 vazby + 2 volné páry (jako H₂O) → lomená, sp³.</li>
-            <li><b>d) H₂C=CH₂:</b> každý C má 3 σ vazby + 1 π → sp², u každého uhlíku trojúhelník 120°, celá molekula je rovinná.</li>
-            <li><b>e) SO₃:</b> 3 vazby, žádný volný pár → rovnostranný trojúhelník, sp².</li>
-          </ul>
-          <div class="molgrid"><figure data-mol='[3, 1, "P", "H", "PH₃"]'></figure><figure data-mol='[4, 0, "Si", "H", "SiH₄"]'></figure><figure data-mol='[2, 2, "Se", "H", "H₂Se"]'></figure><figure data-mol='[3, 0, "S", "O", "SO₃"]'></figure></div></div></details></div>
+      <p>Písmo zachycuje zvukové jednotky, které <b>rozlišují význam</b>. Taková jednotka se jmenuje <span class="term">foném</span>: když ho vyměním, vznikne jiné slovo.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">jiná hláska</div><div class="v">pes × pas, les × lis</div></div>
+        <div class="pair"><div class="k">jiná délka</div><div class="v">rád × rad, drahá × dráha, vila × víla</div></div>
+      </div>
+      <p>Neplatí ale vždy <b>jeden znak = jedna hláska</b>:</p>
+      <ul>
+        <li><span class="term">ch</span> je <span class="term">spřežka</span>: jedna hláska, dvě písmena (chata má 5 znaků, ale 4 hlásky).</li>
+        <li><span class="term">x</span> je jeden znak, ale dvě hlásky [ks] (taxi má 5 hlásek).</li>
+      </ul>
     </section>
-    <section id="chyby" class="notes">
-      <h2>Časté chyby</h2>
+    <section id="morfo" class="notes">
+      <h2>2. Morfologický princip</h2>
+
+      <p>Zápis zachovává podobu <span class="term">morfému</span> (části slova: předpony, kořene, koncovky), i když se výslovnost mění. Na konci slova a před jinou souhláskou se znělé souhlásky vyslovují jako neznělé (spodoba), ale píšeme původní písmeno.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">ověřím jiným tvarem</div><div class="v">led [let] → ledu, dub [dup] → duby, odpad [otpat] → odpadu</div></div>
+        <div class="pair"><div class="k">hranice morfémů</div><div class="v">roz + sypat → rozsypat, bez + zubý → bezzubý, cen-a + -ný → cenný</div></div>
+        <div class="pair"><div class="k">koncovky podle vzorů</div><div class="v">s pány × se psy (vzor pán), s muži (vzor muž)</div></div>
+      </div>
+      <p>Morfémy mohou mít i různé varianty: ruka – ruce, kámen – kamenný.</p>
+    </section>
+    <section id="hist" class="notes">
+      <h2>3. Historický a etymologický princip</h2>
+
+      <p>Dříve se <b>i a y</b> vyslovovalo odlišně. Dnes zní stejně, ale v písmu zůstaly a odlišují význam nebo příbuznost slov:</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">být × bít</div><div class="v">existovat × tlouct</div></div>
+        <div class="pair"><div class="k">výr × vír</div><div class="v">sova × točící se voda</div></div>
+        <div class="pair"><div class="k">bydlo × bidlo</div><div class="v">obydlí, živobytí × tyč, hřad</div></div>
+      </div>
+      <p><span class="term">ů</span> vzniklo ze starého ó přes dvojhlásku uo: <span class="m">kóň → kuoň → kůň</span>. Dnes ú a ů znějí úplně stejně; <b>ú</b> píšeme na začátku slova a po předponě (úkol, neúspěch), <b>ů</b> uvnitř a na konci (dům, domů). Výjimkou jsou hlavně přejatá slova (túra).</p>
+      <div class="add"><p><b>Historický × etymologický:</b> historický princip = zápis jako stopa vývoje češtiny (i/y, ů). Etymologický = zápis podle původu slova, typicky u přejatých slov (filozofie, psychologie). Souvisejí spolu, ale nejsou totéž.</p></div>
+    </section>
+    <section id="synt" class="notes">
+      <h2>4. Syntaktický princip</h2>
+
+      <p>O zápisu rozhodují <b>vztahy mezi větnými členy a větami</b>.</p>
+      <p><b><span class="term">Shoda přísudku s podmětem</span>:</b></p>
+      <div class="tbl"><table><thead><tr><th>Podmět</th><th>Koncovka</th><th>Příklad</th></tr></thead><tbody>
+        <tr><td>rod mužský životný</td><td>-i</td><td>Chlapci se smáli.</td></tr>
+        <tr><td>mužský neživotný, ženský</td><td>-y</td><td>Stromy kvetly. Dívky se smály. Děti běžely.</td></tr>
+        <tr><td>střední</td><td>-a</td><td>Koťata si hrála. Děvčata zpívala.</td></tr>
+        <tr><td>několik podmětů</td><td>je-li mezi nimi mužský životný → -i</td><td>Petr a Jana odešli. Kniha a sešit ležely.</td></tr>
+      </tbody></table></div>
+      <p><b><span class="term">Interpunkce</span></b> vyjadřuje stavbu souvětí: <span class="m" style="white-space:normal">Knihu, kterou jsem dostal, jsem přečetl.</span> Čárky neklademe podle pauz při čtení, ale podle hranic vět. Vložená vedlejší věta má čárku z obou stran.</p>
+      <div class="add"><p>Shoda má i morfologickou stránku: koncovku volím podle rodu a čísla podmětu (tvarosloví), ale to, co je podmět, určuje stavba věty. Pozor na „Davy lidí se rozešly“: podmět je davy, ne lidí.</p></div>
+    </section>
+    <section id="lex" class="notes">
+      <h2>5. Lexikální a tradiční princip</h2>
+
+      <p>Některé zápisy se nedají odvodit; slovo je potřeba <b>znát nebo ověřit ve slovníku</b>.</p>
+      <ul>
+        <li>Přejatá slova mohou zachovávat původní zápis: <span class="m">revue, interview, whisky</span>.</li>
+        <li>Jiná se pravopisně přizpůsobila češtině: <span class="m">fotbal, džem</span>.</li>
+        <li>Někdy existují dvě spisovné <span class="term">varianty</span>: filozofie i filosofie, diskuse i diskuze, kurz i kurs.</li>
+      </ul>
+      <p>Pomůcka: <b>Internetová jazyková příručka</b>, <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">prirucka.ujc.cas.cz</a>.</p>
+    </section>
+    <section id="zaver" class="notes">
+      <h2>Co si odnést</h2>
 
       <ul>
-        <li>Zapomenuté volné páry: H₂O není lineární, kyslík má 2 volné páry → lomená.</li>
-        <li>Dvojná nebo trojná vazba se počítá jako <b>jedna</b> doména (CO₂ má 2 domény, ne 4).</li>
-        <li>Do tvaru se volné páry nepočítají: NH₃ má tetraedrické uspořádání, ale tvar trigonální pyramidy.</li>
-        <li>Orbitaly tvořící π vazbu se nehybridizují.</li>
-        <li>BF₃ a NH₃ mají stejný počet atomů, ale jiný tvar: B nemá volný pár, N ano.</li>
+        <li>Slyším rozdíl? → <b>fonologický</b></li>
+        <li>Pomůže jiný tvar? → <b>morfologický</b></li>
+        <li>Jde o historický zápis? → <b>historický</b></li>
+        <li>Rozhoduje vztah ve větě? → <b>syntaktický</b></li>
+        <li>Musím ověřit podobu slova? → <b>lexikální</b></li>
       </ul>
+      <p><b>Proč čeština není čistě fonetickým pravopisem?</b> Protože zápis kromě výslovnosti řídí i stavba slova (led), historie (být × bít, ů), vztahy ve větě (shoda, čárky) a ustálená podoba slov (interview). Čistě fonetický pravopis by psal „let“, „bít“ i „intervijú“.</p>
+    </section>
+    <section id="ukol" class="notes">
+      <h2>Domácí úkol: slidy 4, 6, 8, 10, 12, 13</h2>
+      <p class="src">Vyplň, co jde, a dej <b>Zkontrolovat</b>. U otevřených otázek napiš vlastní odpověď a porovnej ji s řešením. Odpovědi se ukládají jen v tomhle prohlížeči; odevzdat je musíš tak, jak to chce vyučující.</p>
+      <div id="du-tasks"></div>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Otázky se losují z větší sady molekul, každé kolo je jiné.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-tvar">Tvar molekuly</button><button class="tab" type="button" data-p="d-hyb">Hybridizace a úhly</button><button class="tab" type="button" data-p="d-lp">Volné páry</button><button class="tab" type="button" data-p="d-cen">Páry na centrálním atomu</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-tvar" hidden></div><div class="panel" id="d-hyb" hidden></div><div class="panel" id="d-lp" hidden></div><div class="panel" id="d-cen" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Příklady se losují z větší sady, každé kolo je trochu jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-princip">Který princip?</button><button class="tab" type="button" data-p="d-iy">i/y</button><button class="tab" type="button" data-p="d-uu">ú/ů</button><button class="tab" type="button" data-p="d-sh">Stavba slova</button><button class="tab" type="button" data-p="d-shoda">Shoda</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-princip" hidden></div><div class="panel" id="d-iy" hidden></div><div class="panel" id="d-uu" hidden></div><div class="panel" id="d-sh" hidden></div><div class="panel" id="d-shoda" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
@@ -565,7 +533,7 @@ svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle školní prezentace P6 „Tvary molekul“ (Chemie VG). Obrázky molekul a orbitalů jsou nakreslené pro tuto stránku, ne převzaté.</footer>
+  <footer>Podle prezentace „Principy českého pravopisu“ z hodiny češtiny (texty přepsané). Ověřování pravopisu: <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">Internetová jazyková příručka</a>.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -749,205 +717,275 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Tvary molekul: VSEPR obrázky (vlastní SVG), rámečkové diagramy, procvičování tvarů, hybridizace a volných párů. */
+<script>/* Principy českého pravopisu: domácí úkol s kontrolou, procvičování z banky příkladů, kvíz, písemka. */
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg";
-  /* polohy domén (vazba nebo volný pár) pro každé uspořádání; s = styl čáry: n normální, w klín (k nám), d čárkovaná (od nás) */
-  var POS = {
-    2: [[-78, 0, "n"], [78, 0, "n"]],
-    3: [[0, -74, "n"], [-66, 38, "n"], [66, 38, "n"]],
-    4: [[0, -76, "n"], [-70, 30, "n"], [62, 40, "w"], [18, 58, "d"]],
-    5: [[0, -78, "n"], [0, 78, "n"], [-76, 4, "n"], [50, 34, "w"], [52, -26, "d"]],
-    6: [[0, -78, "n"], [0, 78, "n"], [-76, 0, "n"], [76, 0, "n"], [38, 34, "w"], [-38, -32, "d"]]
-  };
-  /* které polohy obsadí volné páry (E) */
-  var LP = { "2,0": [], "3,0": [], "2,1": [0], "4,0": [], "3,1": [0], "2,2": [0, 3], "5,0": [], "4,1": [2], "3,2": [3, 4], "2,3": [2, 3, 4], "6,0": [], "5,1": [1], "4,2": [0, 1] };
-  var SHAPE = {
-    "2,0": ["lineární", "180°"], "3,0": ["rovnostranný trojúhelník", "120°"], "2,1": ["lomená", "< 120°"],
-    "4,0": ["tetraedr (čtyřstěn)", "109,5°"], "3,1": ["trigonální pyramida", "≈ 107°"], "2,2": ["lomená", "≈ 105°"],
-    "5,0": ["trigonální bipyramida", "90° a 120°"], "4,1": ["houpačka (deformovaný tetraedr)", "< 90° a < 120°"], "3,2": ["tvar T", "< 90°"], "2,3": ["lineární", "180°"],
-    "6,0": ["oktaedr (osmistěn)", "90°"], "5,1": ["čtvercová pyramida", "< 90°"], "4,2": ["čtverec", "90°"]
-  };
-  var HYB = { 2: "sp", 3: "sp²", 4: "sp³", 5: "sp³d", 6: "sp³d²" };
-  var ARR = { 2: "lineární", 3: "trojúhelník", 4: "tetraedr", 5: "trigonální bipyramida", 6: "oktaedr" };
+  var norm = function (s) { return String(s).toLowerCase().replace(/[\s ]+/g, " ").replace(/^[\s.,!?–-]+|[\s.!?–-]+$/g, "").trim(); };
+  var PR = ["fonologický", "morfologický", "historický", "syntaktický", "lexikální"];
+  var store = (function () { try { var k = "__t"; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+  var KEY = "pravopis-du-v1";
 
-  function mk(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
-  function mol(el, X, E, c, ligs, opt) {
-    opt = opt || {};
-    var n = X + E, pos = POS[n], lp = LP[X + "," + E], svg = mk("svg", { viewBox: n === 2 && !E ? "-110 -32 220 64" : "-110 -105 220 210", class: "mol", role: "img", "aria-label": (opt.name || c) + ": " + SHAPE[X + "," + E][0] });
-    var li = 0;
-    pos.forEach(function (p, k) {
-      var x = p[0], y = p[1], L = Math.sqrt(x * x + y * y), ux = x / L, uy = y / L;
-      if (lp.indexOf(k) >= 0) {
-        var cx = ux * 40, cy = uy * 40, a = Math.atan2(uy, ux) * 180 / Math.PI;
-        var g = mk("g", { transform: "translate(" + cx + " " + cy + ") rotate(" + a + ")" });
-        g.appendChild(mk("ellipse", { cx: 0, cy: 0, rx: 24, ry: 13, class: "lobe" + (p[2] === "d" ? " back" : "") }));
-        g.appendChild(mk("circle", { cx: 4, cy: -5, r: 3, class: "dot" })); g.appendChild(mk("circle", { cx: 4, cy: 5, r: 3, class: "dot" }));
-        svg.appendChild(g);
-      } else {
-        var x1 = ux * 17, y1 = uy * 17, x2 = x - ux * 15, y2 = y - uy * 15;
-        if (p[2] === "w") { var px = -uy * 6, py = ux * 6; svg.appendChild(mk("polygon", { points: x1 + "," + y1 + " " + (x2 + px) + "," + (y2 + py) + " " + (x2 - px) + "," + (y2 - py), class: "wedge" })); }
-        else svg.appendChild(mk("line", { x1: x1, y1: y1, x2: x2, y2: y2, class: "bond" + (p[2] === "d" ? " dash" : "") }));
-        var lab = ligs[li++ % ligs.length];
-        svg.appendChild(mk("circle", { cx: x, cy: y, r: 14, class: "lig" }));
-        svg.appendChild(mk("text", { x: x, y: y + 5, class: "lt" }, lab));
+  /* ---------------- domácí úkol ----------------
+     V textu úlohy: {a|b} = pole, správně je a nebo b; {=věta} = dlouhé pole na celou větu; {?x/y/z!y} = výběr, správně y. */
+  function fieldHtml(spec, id) {
+    if (spec[0] === "=") return '<textarea class="hw-long" rows="3" data-id="' + id + '" data-ans="' + M.esc(spec.slice(1)) + '" aria-label="Přepiš větu"></textarea>';
+    if (spec[0] === "?") {
+      var p = spec.slice(1).split("!"), o = p[0].split("/");
+      return '<select data-id="' + id + '" data-ans="' + M.esc(p[1]) + '" aria-label="Vyber"><option value="">vyber…</option>' +
+        o.map(function (x) { return '<option>' + M.esc(x) + '</option>'; }).join("") + '</select>';
+    }
+    var a = spec.split("|"), w = Math.max.apply(null, a.map(function (x) { return x.length; }));
+    return '<input type="text" class="b" autocomplete="off" spellcheck="false" data-id="' + id + '" data-ans="' + M.esc(spec) + '" size="' + Math.max(2, w + 1) + '" aria-label="Doplň">';
+  }
+  function fill(text, pre) { var n = 0; return text.replace(/\{([^}]+)\}/g, function (_, s) { return fieldHtml(s, pre + "-" + (n++)); }); }
+  function ok(el) {
+    var v = norm(el.value), a = el.dataset.ans;
+    if (el.tagName === "TEXTAREA") return v.replace(/\s*,\s*/g, ", ") === norm(a).replace(/\s*,\s*/g, ", ");
+    if (el.tagName === "SELECT") return el.value === a;
+    return a.split("|").some(function (x) { return norm(x) === v; });
+  }
+
+  var FIX = [ // slide 13: [chybně, správně, princip, vysvětlení]
+    ["se studenti vydaly", "se studenti vydali", "syntaktický", "studenti = rod mužský životný → -i (shoda s podmětem)"],
+    ["vístavu", "výstavu", "historický", "předpona vý- (vystavit); i/y se dnes sluchem nerozliší"],
+    ["Průvodce, kterého jsme potkali u vchodu, nám", "Průvodce, kterého jsme potkali u vchodu, nám", "syntaktický", "vložená vedlejší věta se odděluje čárkou z obou stran"],
+    ["intervijú", "interview", "lexikální", "přejaté slovo s ustáleným anglickým zápisem"],
+    ["pohlet", "pohled", "morfologický", "ověřím tvarem pohledy, pohledu"],
+    ["domu", "domů", "historický", "ů vzniklo ze starého ó (domóv → domův → domů)"]
+  ];
+  var HW = [
+    { n: 4, h: "Co změní jediná hláska?", tag: "fonologický princip", tasks: [
+      { q: "Přečtěte dvojice vila – víla, rada – ráda, les – lis. Co se mění?", open: "U <b>vila – víla</b> a <b>rada – ráda</b> se mění <b>délka</b> samohlásky, u <b>les – lis</b> se mění samotná samohláska (e → i, kvalita). Pokaždé se tím změní význam, takže jde o různé fonémy." },
+      { q: "Vytvořte dvě další dvojice slov lišící se jediným fonémem.", open: "Například <b>rak – rok</b>, <b>kos – los</b>, <b>pes – pas</b>, <b>dub – zub</b>… Stačí, aby se slova lišila jedinou hláskou a měla jiný význam (třeba i délkou: <b>pila – píla</b>)." },
+      { q: "Kolik hlásek mají slova:", f: "pes {3}, chata {4}, taxi {5}", key: "pes 3 (p-e-s), chata 4 (ch-a-t-a), taxi 5 (t-a-k-s-i, x = ks)" },
+      { q: "Vysvětlete, proč chata nemá tolik hlásek jako jednotlivých napsaných znaků.", open: "Hláska <b>ch</b> se píše dvěma písmeny (je to <b>spřežka</b>). Napsaných znaků je 5, hlásek jen 4. Opačně je to u <b>x</b>: jeden znak, dvě hlásky [ks]." }
+    ] },
+    { n: 6, h: "Odhalte skrytou stavbu slova", tag: "morfologický princip", tasks: [
+      { q: "Doplňte souhlásku a uveďte ověřovací tvar:", f: "le{d} (zmrzlá voda) – {ledu|ledy}<br>du{b} – {dubu|duby|dubem}<br>mrá{z} – {mrazu|mrazy|mrazem|mrazík|mrazivý}<br>hři{b} – {hřibu|hřiby|hřibem}", key: "led – ledu, dub – dubu, mráz – mrazu, hřib – hřibu" },
+      { q: "Rozložte na předponu a základ:", f: "rozsypat = {roz} + {sypat}<br>bezzubý = {bez} + {zubý}", key: "roz-sypat, bez-zubý (proto zz: z předpony a z kořene)" },
+      { q: "Doplňte n/nn:", f: "ce{nn}ý šperk, ra{nn}í vlak, de{nn}í tisk", key: "cenný (cen-a + -ný), ranní (rán-o + -ní), denní (den + -ní)" },
+      { q: "Doplňte koncovky:", f: "se lv{y}, s učitel{i}, bez růž{í}", key: "se lvy (vzor pán), s učiteli (vzor muž), bez růží (vzor růže, 2. pád mn. č.)" }
+    ] },
+    { n: 8, h: "Pravopis jako stopa minulosti", tag: "historický princip", tasks: [
+      { q: "Doplňte i/y:", f: "Výr zahoukal nad vodním v{í}rem.<br>Nab{y}l zkušenosti a nab{i}l pušku.", key: "vírem (vír = točící se voda), nabyl zkušenosti (nabýt = získat), nabil pušku (nabít náboj)" },
+      { q: "Vysvětlete rozdíl: bydlo × bidlo.", open: "<b>bydlo</b> = obydlí, živobytí (příbuzné s být, bydlet); <b>bidlo</b> = tyč, hřad (příbuzné s bít). Znějí stejně, liší se významem a příbuzností." },
+      { q: "Doplňte ú/ů:", f: "{ú}kol, d{ů}m, ne{ú}spěch, pr{ů}vod, t{ú}ra", key: "úkol (ú na začátku slova), dům (ů uvnitř, domy), neúspěch (ú po předponě), průvod (ů), túra (přejaté slovo)" },
+      { q: "Proč nelze správnou volbu i/y ve dvojici být – bít určit sluchem?", open: "Dnes se i a y vyslovují <b>stejně</b>. Rozdíl v písmu je pozůstatek starší výslovnosti; teď rozlišuje <b>význam</b> (být = existovat, bít = tlouct), a ten musím znát." }
+    ] },
+    { n: 10, h: "Najděte vztahy ve větě", tag: "syntaktický princip", tasks: [
+      { q: "Doplňte koncovky:", f: "Děti běžel{y}.<br>Davy lidí se rozešl{y}.<br>Petr a Jana odešl{i}.<br>Děvčata zpíval{a}.", key: "děti běžely, davy se rozešly (podmět je davy, ne lidí), Petr a Jana odešli (je mezi nimi rod mužský životný), děvčata zpívala" },
+      { q: "Doplňte čárky (přepiš celou větu):", pre: "Když jsem zjistil že vlak který měl přijet v osm má zpoždění zavolal jsem domů.", f: "{=Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů.}", key: "Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů." },
+      { q: "Určete podměty a hranice vět.", open: "Podměty ve větách z úlohy 1: <b>děti, davy, Petr a Jana, děvčata</b>.<br>V souvětí: <i>Když jsem zjistil</i> (podmět já, nevyjádřený) | <i>že vlak … má zpoždění</i> (vlak) | <i>který měl přijet v osm</i> (který) | <i>zavolal jsem domů</i> (já). Jsou to 4 věty: hlavní je <i>zavolal jsem domů</i>." }
+    ] },
+    { n: 12, h: "Jazykový detektiv", tag: "lexikální princip", tasks: [
+      { q: "Vyberte správnou podobu:", f: "(a) {?revue/revije!revue}<br>(b) {?interview/intervijú!interview}<br>(c) {?džem/džemm!džem}<br>(d) {?filozofie/filosofie/obě jsou správně!obě jsou správně}", key: "revue, interview, džem; filozofie i filosofie (obě podoby jsou spisovné)" },
+      { q: "Ověřte v příručce, zda jsou přípustné obě podoby:", f: "diskuse / diskuze: {?obě/jen diskuse/jen diskuze!obě}<br>kurz / kurs: {?obě/jen kurz/jen kurs!obě}", key: "diskuse i diskuze, kurz i kurs. Ověřit to můžeš v Internetové jazykové příručce (prirucka.ujc.cas.cz)." },
+      { q: "Proč není dobré přejatá slova zapisovat jen podle sluchu?", open: "Přejatá slova mají <b>ustálenou grafickou podobu</b>, často podle původního jazyka (interview, revue, whisky). Výslovnost z ní nevyčteš; některá slova se počeštila (fotbal, džem), jiná ne. Proto je třeba je znát nebo ověřit ve slovníku." }
+    ] },
+    { n: 13, h: "Redakce školního časopisu", tag: "závěrečné procvičení", tasks: [
+      { q: "Opravte text (přepiš ho celý a oprav chyby):", pre: "Včera se studenti vydaly na vístavu. Průvodce kterého jsme potkali u vchodu nám ukázal vzácný rukopis. Potom jsme vedli intervijú s historikem. Na závěr jsme si koupili pohlet a vydali se domu.", red: true },
+      { q: "U každé opravy určete hlavní pravopisný princip:", princ: true, key: "vydali – syntaktický, výstavu – historický, čárky kolem „kterého jsme potkali u vchodu“ – syntaktický, interview – lexikální, pohled – morfologický, domů – historický. Některé jevy lze vysvětlit i jinak (třeba domů také tvaroslovím)." }
+    ] }
+  ];
+
+  function renderHW(root) {
+    var html = HW.map(function (s) {
+      return '<article class="hw-slide" id="du' + s.n + '" data-s="' + s.n + '"><h3><span class="hw-n">Slide ' + s.n + '</span> ' + s.h + ' <span class="cz">' + s.tag + '</span></h3><ol class="hw-tasks">' +
+        s.tasks.map(function (t, k) {
+          var pre = "s" + s.n + "t" + k, b = '<li><p class="hw-q">' + t.q + '</p>';
+          if (t.pre) b += '<p class="hw-pre">' + t.pre + '</p>';
+          if (t.f) b += '<p class="hw-f">' + fill(t.f, pre) + '</p>';
+          if (t.red) b += '<textarea class="hw-long hw-red" rows="5" data-id="' + pre + '-red" aria-label="Opravený text"></textarea><p class="hw-redres fb" hidden></p>';
+          if (t.princ) b += '<div class="hw-pt">' + FIX.map(function (f, j) {
+            return '<div class="hw-prow"><span>' + (j === 2 ? "čárky (Průvodce kterého…)" : f[0].replace(/^se studenti /, "")) + ' →</span> <select data-id="' + pre + '-' + j + '" data-ans="' + f[2] + '" aria-label="Princip"><option value="">vyber…</option>' +
+              PR.map(function (p) { return "<option>" + p + "</option>"; }).join("") + '</select></div>';
+          }).join("") + '</div>';
+          if (t.open) b += '<textarea class="hw-long" rows="2" data-id="' + pre + '-o" aria-label="Tvoje odpověď"></textarea>';
+          var sol = t.open || (t.key ? t.key : "") || (t.red ? "Včera se studenti <b>vydali</b> na <b>výstavu</b>. Průvodce<b>,</b> kterého jsme potkali u vchodu<b>,</b> nám ukázal vzácný rukopis. Potom jsme vedli <b>interview</b> s historikem. Na závěr jsme si koupili <b>pohled</b> a vydali se <b>domů</b>." : "");
+          return b + '<div class="hw-sol no-pdf" hidden><b>Řešení:</b> ' + sol + '</div></li>';
+        }).join("") + '</ol><div class="row hw-btns"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="sol">Ukázat řešení</button><span class="meter"></span></div></article>';
+    }).join("");
+    root.innerHTML = html;
+    // restore saved answers
+    var saved = {}; try { saved = JSON.parse(store && store.getItem(KEY) || "{}"); } catch (e) {}
+    [].forEach.call(root.querySelectorAll("[data-id]"), function (el) { if (saved[el.dataset.id] != null) el.value = saved[el.dataset.id]; });
+    root.addEventListener("input", function (e) {
+      var el = e.target; if (!el.dataset || !el.dataset.id) return;
+      el.classList.remove("ok-f", "bad-f");
+      saved[el.dataset.id] = el.value; try { store && store.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
+    });
+    root.addEventListener("change", function (e) { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var s = b.closest(".hw-slide");
+      if (b.dataset.a === "sol") { var on = b.textContent === "Ukázat řešení"; [].forEach.call(s.querySelectorAll(".hw-sol"), function (x) { x.hidden = !on; }); b.textContent = on ? "Skrýt řešení" : "Ukázat řešení"; }
+      if (b.dataset.a === "check") {
+        var good = 0, all = 0;
+        var empty = 0;
+        [].forEach.call(s.querySelectorAll("[data-ans]"), function (el) { all++; var r = ok(el), e0 = !el.value.trim(); if (r) good++; if (e0) empty++; el.classList.toggle("ok-f", r); el.classList.toggle("bad-f", !r && !e0); });
+        var red = s.querySelector(".hw-red");
+        if (red) {
+          var v = red.value.replace(/\s+/g, " "), got = FIX.filter(function (f) { return v.indexOf(f[1]) >= 0 && (f[0] === f[1] || v.indexOf(f[0]) < 0); });
+          all += FIX.length; good += got.length;
+          var res = s.querySelector(".hw-redres"); res.hidden = false; res.className = "hw-redres fb " + (got.length === FIX.length ? "good" : "bad");
+          res.innerHTML = v.trim() ? "Opraveno " + got.length + " z " + FIX.length + " chyb." + (got.length < FIX.length ? " Zbývající najdeš pod „Ukázat řešení“." : " Výborně!") : "Nejdřív text přepiš a oprav.";
+        }
+        s.querySelector(".meter").textContent = all ? "Správně " + good + " z " + all + (empty ? ", nevyplněno " + empty : "") + (s.querySelector(".hw-long:not([data-ans]):not(.hw-red)") ? " (otevřené otázky porovnej s řešením)" : "") : "";
       }
     });
-    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 17, class: "cen" }));
-    svg.appendChild(mk("text", { x: 0, y: 5.5, class: "ct" }, c));
-    el.appendChild(svg);
-    if (!opt.bare) {
-      var cap = document.createElement("figcaption");
-      cap.innerHTML = (opt.name ? "<b>" + opt.name + "</b><br>" : "") + SHAPE[X + "," + E][0] + ' <small>AX' + (X > 1 ? "<sub>" + X + "</sub>" : "") + (E ? "E" + (E > 1 ? "<sub>" + E + "</sub>" : "") : "") + " · " + SHAPE[X + "," + E][1] + "</small>";
-      el.appendChild(cap);
-    }
-  }
-  /* hybridní orbitaly: n laloků */
-  function hyb(el, n, lab) {
-    var svg = mk("svg", { viewBox: "-100 -95 200 190", class: "mol hyb", role: "img", "aria-label": lab });
-    POS[n].forEach(function (p) {
-      var a = Math.atan2(p[1], p[0]) * 180 / Math.PI, g = mk("g", { transform: "rotate(" + a + ")" });
-      g.appendChild(mk("path", { d: "M0 0 C 20 -26, 78 -26, 82 0 C 78 26, 20 26, 0 0 Z", class: "lobe big" + (p[2] === "d" ? " back" : "") }));
-      g.appendChild(mk("path", { d: "M0 0 C -6 -8, -16 -8, -18 0 C -16 8, -6 8, 0 0 Z", class: "lobe small" }));
-      svg.appendChild(g);
-    });
-    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 4, class: "dot" }));
-    el.appendChild(svg);
-    var cap = document.createElement("figcaption"); cap.innerHTML = lab; el.appendChild(cap);
   }
 
-  /* ---------------- banka molekul: [vzorec, název, centrální atom, ligand, X, E, poznámka] ---------------- */
-  var B = [
-    ["CO₂", "oxid uhličitý", "C", "O", 2, 0, "dvě dvojné vazby, C nemá volný pár; π vazby se do tvaru nepočítají"],
-    ["BeCl₂", "chlorid beryllnatý", "Be", "Cl", 2, 0, "Be má jen 2 valenční elektrony"],
-    ["HCN", "kyanovodík", "C", "H", 2, 0, "H–C≡N: C tvoří 2 σ vazby (s H a N) a 2 π vazby"],
-    ["C₂H₂", "ethyn (u každého C)", "C", "H", 2, 0, "H–C≡C–H, každý C má 2 σ vazby"],
-    ["BF₃", "fluorid boritý", "B", "F", 3, 0, "B má 3 valenční elektrony, žádný volný pár"],
-    ["AlCl₃", "chlorid hlinitý", "Al", "Cl", 3, 0, "jako BF₃ (počítáme jednu molekulu AlCl₃)"],
-    ["SO₃", "oxid sírový", "S", "O", 3, 0, "3 σ vazby k O, S nemá volný pár"],
-    ["C₂H₄", "ethen (u každého C)", "C", "H", 3, 0, "H₂C=CH₂, každý C má 3 σ vazby a 1 π vazbu"],
-    ["SO₂", "oxid siřičitý", "S", "O", 2, 1, "S má 2 σ vazby a 1 volný pár"],
-    ["CH₄", "methan", "C", "H", 4, 0, "4 vazby, žádný volný pár"],
-    ["CCl₄", "tetrachlormethan", "C", "Cl", 4, 0, "4 vazby, žádný volný pár"],
-    ["SiH₄", "silan", "Si", "H", 4, 0, "Si je ve stejné skupině jako C"],
-    ["NH₄⁺", "amonný kation", "N", "H", 4, 0, "volný pár N se spotřeboval na vazbu s H⁺"],
-    ["NH₃", "amoniak", "N", "H", 3, 1, "N má 5 valenčních elektronů: 3 vazby + 1 volný pár"],
-    ["PH₃", "fosfan", "P", "H", 3, 1, "P je ve stejné skupině jako N"],
-    ["H₃O⁺", "oxoniový kation", "O", "H", 3, 1, "O: 3 vazby + 1 volný pár"],
-    ["H₂O", "voda", "O", "H", 2, 2, "O: 2 vazby + 2 volné páry"],
-    ["H₂S", "sulfan", "S", "H", 2, 2, "S je ve stejné skupině jako O"],
-    ["H₂Se", "selan", "Se", "H", 2, 2, "Se je ve stejné skupině jako O"],
-    ["PCl₅", "chlorid fosforečný", "P", "Cl", 5, 0, "P využije všech 5 valenčních elektronů"],
-    ["SF₄", "fluorid siřičitý", "S", "F", 4, 1, "S: 4 vazby + 1 volný pár"],
-    ["ClF₃", "fluorid chloritý", "Cl", "F", 3, 2, "Cl má 7 valenčních elektronů: 3 vazby + 2 volné páry"],
-    ["BrF₃", "fluorid bromitý", "Br", "F", 3, 2, "Br: 3 vazby + 2 volné páry"],
-    ["XeF₂", "fluorid xenonatý", "Xe", "F", 2, 3, "Xe: 2 vazby + 3 volné páry"],
-    ["SF₆", "fluorid sírový", "S", "F", 6, 0, "S využije všech 6 valenčních elektronů"],
-    ["BrF₅", "fluorid bromičný", "Br", "F", 5, 1, "Br: 5 vazeb + 1 volný pár"],
-    ["XeF₄", "fluorid xenoničitý", "Xe", "F", 4, 2, "Xe: 4 vazby + 2 volné páry"]
+  /* ---------------- banky pro procvičování: [zadání s _, doplněk, celé slovo/věta, vysvětlení] ---------------- */
+  var IY = [
+    ["Výr zahoukal nad vodním v_rem.", "í", "vírem", "vír = točící se voda (příbuzné s vířit)"],
+    ["Za ty roky nab_l spoustu zkušeností.", "y", "nabyl", "nabýt = získat, vyjmenované slovo po b (být)"],
+    ["Myslivec nab_l pušku.", "i", "nabil", "nabít náboj, od bít"],
+    ["Slepice seděly na b_dle.", "i", "bidle", "bidlo = tyč, hřad (od bít)"],
+    ["Chudák ptáček neměl b_dlo.", "y", "bydlo", "bydlo = obydlí, živobytí (od být, bydlet)"],
+    ["Na stěně v_sel starý obraz.", "i", "visel", "viset, nejde o předponu vy-"],
+    ["Prádlo jsme v_věsili na balkon.", "y", "vyvěsili", "předpona vy-"],
+    ["Před jídlem si um_j ruce.", "y", "umyj", "mýt, vyjmenované slovo po m"],
+    ["Chtěl bych m_t psa.", "í", "mít", "mít = vlastnit (ne mýt)"],
+    ["Venku l_je jako z konve.", "i", "lije", "lít (vodu), ne vyjmenované slovo"],
+    ["Na pastvě se pásl b_k.", "ý", "býk", "býk, vyjmenované slovo po b"],
+    ["Sl_šel jsem zvonek.", "y", "slyšel", "slyšet, vyjmenované slovo po s"],
+    ["Na zahradě rostou t_kve.", "y", "tykve", "tykev, vyjmenované slovo po t (není v základní řadě, ale píše se y)"],
+    ["U řeky žije v_dra.", "y", "vydra", "vydra, vyjmenované slovo po v"],
+    ["Na chleba si dal s_r.", "ý", "sýr", "sýr, vyjmenované slovo po s"],
+    ["Strýc je úplně l_sý.", "y", "lysý", "lysý, vyjmenované slovo po l"],
   ];
-  var SHAPES = []; Object.keys(SHAPE).forEach(function (k) { if (SHAPES.indexOf(SHAPE[k][0]) < 0) SHAPES.push(SHAPE[k][0]); });
-
-  function optsFrom(right, pool, n) { var o = [right]; M.shuffle(pool).forEach(function (p) { if (o.length < (n || 4) && o.indexOf(p) < 0) o.push(p); }); return o; }
-  function qShape() {
-    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
-    var near = SHAPES.filter(function (s) { return s !== r; });
-    return { q: "Jaký tvar má molekula <b>" + m[0] + "</b> (" + m[1] + ")?", opts: optsFrom(r, near).map(function (s) { return [s, s === r, s === r ? m[6] + ". " + (m[5] ? "Volné páry zabírají místo, ale do tvaru se nepočítají: " : "") + m[4] + " vazeb" + (m[5] ? " + " + m[5] + " volné páry" : "") + " → " + r + "." : ""]; }) };
-  }
-  function qHyb() {
-    var m = M.pick(B), n = m[4] + m[5], r = HYB[n];
-    return { q: "Jakou hybridizaci má centrální atom <b>" + m[2] + "</b> v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["sp", "sp²", "sp³", "sp³d", "sp³d²"]).map(function (s) { return [s, s === r, s === r ? m[4] + " σ vazeb + " + m[5] + " volných párů = " + n + " hybridních orbitalů → " + r + "." : ""]; }) };
-  }
-  function qAngle() {
-    var m = M.pick(B.filter(function (x) { return ["CO₂", "BeCl₂", "HCN", "BF₃", "SO₃", "C₂H₄", "SO₂", "CH₄", "CCl₄", "SiH₄", "NH₄⁺", "NH₃", "H₂O"].indexOf(x[0]) >= 0; })), k = m[4] + "," + m[5], r = SHAPE[k][1];
-    return { q: "Jaký je přibližně vazebný úhel v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["180°", "120°", "109,5°", "≈ 107°", "≈ 105°", "90°", "< 120°"]).map(function (s) { return [s, s === r, s === r ? SHAPE[k][0] + (m[5] ? "; volné páry odpuzují víc než vazby, proto je úhel menší" : "") + "." : ""]; }) };
-  }
-  function qFig() {
-    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
-    return { q: "Jaký tvar je na obrázku? (fialové laloky jsou volné elektronové páry)", fig: function (el) { mol(el, m[4], m[5], m[2], [m[3]], { bare: true }); },
-      opts: optsFrom(r, SHAPES.filter(function (s) { return s !== r; })).map(function (s) { return [s, s === r, s === r ? m[4] + " vazby a " + m[5] + " volné páry (" + m[0] + ")." : ""]; }) };
-  }
-  /* volné elektronové páry v celé částici (úloha ze začátku prezentace) */
-  var LPQ = [
-    ["H₂O", 2, "O má 2 volné páry"], ["NH₃", 1, "N má 1 volný pár"], ["C₂H₅OH", 2, "jen kyslík: 2 volné páry"], ["NH₄⁺", 0, "volný pár N tvoří vazbu s H⁺"],
-    ["OH⁻", 3, "O nese navíc elektron, má 3 volné páry"], ["F⁻", 4, "F⁻ má 8 valenčních elektronů = 4 volné páry"], ["H₂CO₃", 6, "každý ze 3 kyslíků má 2 volné páry"],
-    ["H₂O₂", 4, "H–O–O–H, každý O má 2 volné páry"], ["CO", 2, "|C≡O|: jeden volný pár na C, jeden na O"], ["HClO₂", 6, "ve vzorci H–O–Cl=O: Cl 2, O(H) 2, =O 2"],
-    ["H₂S", 2, "S má 2 volné páry"], ["SF₆", 18, "S nemá volný pár, každý ze 6 F má 3"], ["BrF₃", 11, "Br 2 volné páry + 3 × 3 na F"], ["CO₂", 4, "každý O má 2 volné páry (O=C=O)"],
-    ["HCl", 3, "Cl má 3 volné páry"], ["N₂", 2, "|N≡N|: každý N má 1 volný pár"], ["CH₄", 0, "C ani H nemají volný pár"], ["BF₃", 9, "B nemá volný pár, každý F má 3"]
+  var UU = [
+    ["_kol", "ú", "úkol", "ú na začátku slova"], ["d_m", "ů", "dům", "uvnitř slova ů (domy)"], ["ne_spěch", "ú", "neúspěch", "ú po předponě (úspěch)"],
+    ["pr_vod", "ů", "průvod", "uvnitř slova ů"], ["t_ra", "ú", "túra", "přejaté slovo, píše se ú"], ["Šli jsme dom_.", "ů", "domů", "na konci slova ů"],
+    ["_žasný", "ú", "úžasný", "ú na začátku slova"], ["bez_honný", "ú", "bezúhonný", "ú po předponě bez- (úhona)"], ["k_ň", "ů", "kůň", "ů z ó (kóň → kuoň → kůň), koně"],
+    ["m_ra", "ů", "můra", "uvnitř slova ů"], ["_ly", "ú", "úly", "ú na začátku slova"], ["z_stat", "ů", "zůstat", "uvnitř slova ů"],
+    ["pr_jezd", "ů", "průjezd", "uvnitř slova ů"], ["_roda", "ú", "úroda", "ú na začátku slova"], ["n_ž", "ů", "nůž", "uvnitř slova ů (nože)"],
+    ["r_že", "ů", "růže", "uvnitř slova ů"], ["p_l", "ů", "půl", "uvnitř slova ů"], ["ne_nosný", "ú", "neúnosný", "ú po předponě ne-"],
+    ["k_ra", "ů", "kůra", "uvnitř slova ů"]
   ];
-  function gLP() {
-    var m = M.pick(LPQ);
-    return { q: "Kolik <b>volných elektronových párů</b> je v celé částici <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
-      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[1]; }, ans: String(m[1]), how: m[2] + "." };
-  }
-  function gCentral() {
-    var m = M.pick(B);
-    return { q: "Kolik <b>volných elektronových párů</b> má centrální atom <b>" + m[2] + "</b> v <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
-      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[5]; }, ans: String(m[5]), how: m[6] + ". Tvar: " + SHAPE[m[4] + "," + m[5]][0] + "." };
-  }
+  var SH = [ // souhlásky uprostřed a na konci slova (spodoba), předpony
+    ["le_ (zmrzlá voda)", "d", "led", "ledu"], ["du_ (strom)", "b", "dub", "duby"], ["mrá_", "z", "mráz", "mrazu"], ["hři_", "b", "hřib", "hřibu"],
+    ["ha_ (plaz)", "d", "had", "hada"], ["chlé_", "b", "chléb", "chleba"], ["kre_", "v", "krev", "krve"], ["zpě_", "v", "zpěv", "zpěvu"],
+    ["sní_", "h", "sníh", "sněhu"], ["zu_", "b", "zub", "zuby"], ["plo_ (ovoce)", "d", "plod", "plody"], ["obra_", "z", "obraz", "obrazu"],
+    ["nů_", "ž", "nůž", "nože"], ["mu_", "ž", "muž", "muže"], ["pohle_", "d", "pohled", "pohledy"], ["odpa_", "d", "odpad", "odpadu"],
+    ["ry_ka", "b", "rybka", "ryba"], ["lo_ka (malá loď)", "ď", "loďka", "loď"], ["be_ubý", "zz", "bezzubý", "bez + zubý"], ["ro_ypat", "zs", "rozsypat", "roz + sypat"],
+    ["o_táhnout", "dt", "odtáhnout", "od + táhnout"], ["po_pis", "dp", "podpis", "pod + pis"], ["ro_trhat", "zt", "roztrhat", "roz + trhat"], ["o_pověď", "dp", "odpověď", "od + pověď"]
+  ];
+  var NN = [
+    ["ce_ý šperk", "nn", "cenný", "cena + -ný"], ["ra_í vlak", "nn", "ranní", "ráno + -ní"], ["de_í tisk", "nn", "denní", "den + -ní"],
+    ["kame_ý most", "nn", "kamenný", "kámen + -ný"], ["telefo_í číslo", "nn", "telefonní", "telefon + -ní"], ["ra_é brambory", "n", "rané", "raný = časný, kořen ran- + -ý"],
+    ["zele_ý list", "n", "zelený", "přípona -ený, jen jedno n"], ["dřevě_ý stůl", "n", "dřevěný", "přípona -ěný"], ["stude_ý čaj", "n", "studený", "přípona -ený"],
+    ["povi_ý předmět", "nn", "povinný", "povinen + -ný"], ["vlaste_ecký", "n", "vlastenecký", "jedno n"], ["slu_ý den", "nn", "slunný", "slunce → slun- + -ný"]
+  ];
+  var KO = [
+    ["se lv_ (7. p. mn. č.)", "y", "se lvy", "vzor pán: s pány"], ["s učitel_ (7. p. mn. č.)", "i", "s učiteli", "vzor muž: s muži"], ["bez růž_ (2. p. mn. č.)", "í", "bez růží", "vzor růže"],
+    ["s pán_ (7. p. mn. č.)", "y", "s pány", "vzor pán"], ["se ps_ (7. p. mn. č.)", "y", "se psy", "vzor pán (psy, ne psi)"], ["s muž_ (7. p. mn. č.)", "i", "s muži", "vzor muž"],
+    ["s kluk_ (7. p. mn. č.)", "y", "s kluky", "vzor pán"], ["mezi strom_ (7. p. mn. č.)", "y", "mezi stromy", "vzor hrad"], ["s klíč_ (7. p. mn. č.)", "i", "s klíči", "vzor stroj"],
+    ["bez kost_ (2. p. mn. č.)", "í", "bez kostí", "vzor kost"], ["nad mrak_ (7. p. mn. č.)", "y", "nad mraky", "vzor hrad"], ["s nož_ (7. p. mn. č.)", "i", "s noži", "vzor stroj"]
+  ];
+  var SHODA = [
+    ["Děti běžel_.", "y", "běžely", "děti jsou rodu ženského (ta dítě → ty děti) → -y"], ["Davy lidí se rozešl_.", "y", "rozešly", "podmět je davy (mužský neživotný) → -y"],
+    ["Petr a Jana odešl_.", "i", "odešli", "v podmětu je mužský životný → -i"], ["Děvčata zpíval_.", "a", "zpívala", "děvčata = střední rod → -a"],
+    ["Chlapci se smál_.", "i", "smáli", "mužský životný → -i"], ["Dívky se smál_.", "y", "smály", "ženský rod → -y"], ["Koťata si hrál_.", "a", "hrála", "střední rod → -a"],
+    ["Studenti se vydal_ na výstavu.", "i", "vydali", "mužský životný → -i"], ["Psi štěkal_.", "i", "štěkali", "mužský životný → -i"], ["Kočky mňoukal_.", "y", "mňoukaly", "ženský rod → -y"],
+    ["Stromy kvetl_.", "y", "kvetly", "mužský neživotný → -y"], ["Jablka spadl_.", "a", "spadla", "střední rod → -a"], ["Lidé čekal_.", "i", "čekali", "mužský životný → -i"],
+    ["Kniha a sešit ležel_ na stole.", "y", "ležely", "ženský + mužský neživotný → -y"], ["Auta a kola stál_ před školou.", "a", "stála", "jen střední rod → -a"],
+    ["Holky a kluci se smál_.", "i", "smáli", "je tam mužský životný (kluci) → -i"], ["Maminka a tatínek přijel_.", "i", "přijeli", "je tam mužský životný → -i"], ["Hrady stál_ na kopcích.", "y", "stály", "mužský neživotný → -y"]
+  ];
 
+  function bankGen(bank, label, howTpl) {
+    var last = [];
+    return function () {
+      var it; do { it = M.pick(bank); } while (last.indexOf(it) >= 0 && bank.length > 4);
+      last.push(it); if (last.length > Math.min(6, bank.length - 2)) last.shift();
+      return { q: label + '<br><span class="big-q">' + M.esc(it[0]).replace(/_/g, "<b>_</b>") + '</span>', input: "chybějící písmeno, nebo celé slovo",
+        check: function (v) { v = norm(v); if (!v) return "Napiš odpověď."; var full = norm(it[0].replace(/\s*\(.*?\)/g, "").replace("_", it[1])), w = norm(it[2]).split(" ");
+          return v === norm(it[1]) || v === norm(it[2]) || v === w[w.length - 1] || v === full; },
+        ans: it[1] + " (" + it[2] + ")", how: howTpl(it) };
+    };
+  }
+  var gIY = bankGen(IY, "Doplň i/í, nebo y/ý:", function (it) { return it[3] + "."; });
+  var gUU = bankGen(UU, "Doplň ú, nebo ů:", function (it) { return it[3] + "."; });
+  SH.forEach(function (x) { x[3] = x[3].indexOf("+") > 0 ? "Stavba slova: <b>" + x[3] + "</b>" : "Ověřím tvarem <b>" + x[3] + "</b>"; });
+  var gSH = bankGen(SH.concat(NN, KO), "Doplň (souhláska, n/nn, koncovka):", function (it) { return it[3] + ". Princip: morfologický."; });
+  var gSHODA = bankGen(SHODA, "Doplň koncovku příčestí (shoda s podmětem):", function (it) { return it[3] + ". Princip: syntaktický."; });
+
+  var JEV = [ // [jev, princip, proč]
+    ["led, i když slyším [let]", 1, "ověřím tvarem ledu"], ["být × bít", 2, "i/y dnes zní stejně, rozdíl je historický"], ["muži přišli × ženy přišly", 3, "rozhoduje podmět ve větě"],
+    ["interview, revue", 4, "ustálený zápis přejatého slova"], ["pes × pas", 0, "jiná hláska = jiný význam"], ["dům (ů)", 2, "ů vzniklo ze starého ó"],
+    ["čárka před který ve větě", 3, "čárka ukazuje stavbu souvětí"], ["bezzubý (zz)", 1, "bez + zubý, zachovám obě části slova"], ["drahá × dráha", 0, "délka samohlásky mění význam"],
+    ["whisky", 4, "přejaté slovo, zápis se musí znát"], ["s pány × se psy", 1, "koncovka podle vzoru (tvarosloví)"], ["pohled s d na konci", 1, "ověřím tvarem pohledy"],
+    ["filozofie i filosofie", 4, "dvě spisovné podoby, ověřím v příručce"], ["výr × vír", 2, "i/y odlišuje význam, sluchem se nepozná"], ["koťata si hrála", 3, "shoda přísudku s podmětem"],
+    ["rozsypat (zs)", 1, "roz + sypat"], ["rád × rad", 0, "délka samohlásky rozlišuje slova"], ["fotbal, džem", 4, "přejaté slovo, které se počeštilo"],
+    ["Knihu, kterou jsem dostal, jsem přečetl.", 3, "vložená vedlejší věta, čárky z obou stran"], ["les × lis", 0, "jiná samohláska = jiné slovo"]
+  ];
+  function principleItem(j) {
+    return function () { return { q: "Který princip hlavně rozhoduje o zápisu? <b>" + j[0] + "</b>", opts: PR.map(function (p, k) { return [p, k === j[1], k === j[1] ? j[2] : ""]; }) }; };
+  }
   var QUIZ = [
-    { q: "Co znamená zkratka VSEPR?", opts: [["Odpuzování elektronových párů valenční sféry", 1], ["Výpočet energie vazeb valenční sféry", 0], ["Spojování valenčních orbitalů do hybridů", 0, "to je hybridizace"], ["Polarita vazeb mezi valenčními elektrony", 0]] },
-    { q: "Proč se elektronové páry kolem centrálního atomu rozmístí co nejdál od sebe?", opts: [["Navzájem se odpuzují", 1], ["Navzájem se přitahují", 0], ["Odpuzuje je jádro", 0], ["Aby vznikla iontová vazba", 0]] },
-    { q: "Co je hybridizace?", opts: [["Sjednocení různých orbitalů atomu do rovnocenných", 1], ["Vznik iontu odtržením nebo přijetím elektronu", 0], ["Překryv orbitalů dvou různých atomů", 0, "to je vznik kovalentní vazby"], ["Přechod elektronu na vyšší energetickou hladinu", 0, "to je excitace, ta hybridizaci často předchází"]] },
-    { q: "Které orbitaly se nehybridizují?", opts: [["Ty, které tvoří vazbu π", 1], ["Orbitaly s volnými páry", 0, "ty se hybridizují (např. N v NH₃)"], ["Orbitaly s", 0], ["Všechny se hybridizují", 0]] },
-    { q: "Kolik hybridních orbitalů vznikne při hybridizaci sp³?", opts: [["4", 1, "1 s + 3 p"], ["3", 0], ["2", 0], ["5", 0]] },
-    { q: "Vazebný úhel v molekule s hybridizací sp² je:", opts: [["120°", 1], ["180°", 0, "to je sp"], ["109,5°", 0, "to je sp³"], ["90°", 0]] },
-    { q: "Proč je úhel v H₂O (≈ 105°) menší než v CH₄ (109,5°)?", opts: [["Volné páry odpuzují silněji než vazebné", 1], ["Kyslík je menší atom než uhlík", 0], ["Voda je za běžných podmínek kapalina", 0], ["Kyslík v H₂O má hybridizaci sp²", 0, "O ve vodě má sp³"]] },
-    { q: "Atom C v kyanovodíku H–C≡N má hybridizaci:", opts: [["sp", 1, "2 σ vazby; 2 nehybridizované p orbitaly tvoří 2 π vazby"], ["sp²", 0], ["sp³", 0], ["žádnou", 0]] },
-    { q: "Atom C v ethenu H₂C=CH₂ má hybridizaci:", opts: [["sp²", 1, "3 σ vazby + 1 π vazba z nehybridizovaného p orbitalu"], ["sp", 0], ["sp³", 0], ["sp³d", 0]] },
-    { q: "Které uspořádání odpovídá 5 elektronovým párům?", opts: [["Trigonální bipyramida", 1], ["Oktaedr (osmistěn)", 0, "to je 6"], ["Tetraedr (čtyřstěn)", 0, "to je 4"], ["Čtvercová pyramida", 0]] },
-    { q: "Excitovaný stav Be* před hybridizací sp:", opts: [["[He] 2s¹ 2p¹", 1, "jeden elektron z 2s přeskočí do 2p, vzniknou 2 nepárové elektrony"], ["[He] 2s²", 0, "to je základní stav"], ["[He] 2p²", 0], ["[He] 2s² 2p¹", 0]] },
-    { q: "Kolik volných elektronových párů má N v amoniaku?", opts: [["1", 1], ["0", 0], ["2", 0], ["3", 0]] },
-    { q: "Do tvaru molekuly se počítají:", opts: [["jen polohy atomů", 1], ["atomy i volné páry", 0, "volné páry určují uspořádání, ale tvar popisuje jen atomy"], ["jen vazby π", 0], ["jen atomy vodíku", 0]] }
+    { q: "Proč čeština není čistě fonetickým pravopisem?", opts: [["Zápis ovlivňuje i stavba slova a tradice", 1, "přesně o tom je pět principů"], ["Protože nemá dlouhé samohlásky ani ů", 0], ["Protože se píše vždy podle výslovnosti", 0, "to by byl právě čistě fonetický pravopis"], ["Protože nemá spřežky ani diakritiku", 0, "spřežku ch naopak má"]] },
+    { q: "Co je foném?", opts: [["Zvuková jednotka rozlišující význam", 1], ["Písmeno, kterým zapisujeme hlásku", 0, "písmeno a hláska nejsou totéž (ch, x)"], ["Nejmenší významová část slova", 0, "to je morfém"], ["Slabika, která nese přízvuk", 0]] },
+    { q: "Kolik hlásek má slovo taxi?", opts: [["5", 1, "t-a-k-s-i, x = [ks]"], ["4", 0, "x jsou dvě hlásky"], ["3", 0], ["6", 0]] },
+    { q: "Co je ch?", opts: [["Spřežka", 1], ["Dvě hlásky", 0], ["Morfém", 0], ["Dvojhláska", 0, "dvojhlásky jsou ou, au, eu"]] },
+    { q: "Morfologický princip znamená, že:", opts: [["zápis zachovává podobu morfému", 1, "led – ledu"], ["píšeme přesně tak, jak slyšíme", 0], ["zápis určuje shoda podmětu s přísudkem", 0, "to je syntaktický princip"], ["přejatá slova píšeme podle originálu", 0]] },
+    { q: "Jak vzniklo dnešní ů?", opts: [["Ze starého ó přes dvojhlásku uo", 1], ["Z dlouhého ú přes dvojhlásku ou", 0, "ú a ů dnes znějí stejně, ale vznikly jinak"], ["Z přejatých slov z němčiny", 0], ["Ze spojení ou ve staré češtině", 0]] },
+    { q: "Dívky se ___ (smát).", opts: [["smály", 1, "ženský rod → -y"], ["smáli", 0], ["smála", 0], ["smálý", 0]] },
+    { q: "Petr a Jana ___ (odejít).", opts: [["odešli", 1, "je tam mužský životný → -i"], ["odešly", 0], ["odešla", 0], ["odešlí", 0]] },
+    { q: "Podle čeho klademe čárky?", opts: [["Podle stavby věty a souvětí", 1, "čárka odděluje věty a vložené části"], ["Podle pauz při čtení", 0, "pauzy nerozhodují"], ["Před každým a", 0], ["Podle délky věty", 0]] },
+    { q: "Kde si ověříš správný zápis přejatého slova?", opts: [["V Internetové jazykové příručce", 1], ["Podle toho, jak slovo vyslovujeme", 0, "u přejatých slov zápis z výslovnosti nepoznáš"], ["Nijak, přejatá slova nemají pravidla", 0], ["Ve slovníku cizích slov z roku 1950", 0]] },
+    { q: "Která dvojice jsou obě spisovné podoby?", opts: [["diskuse – diskuze", 1], ["revue – revije", 0], ["interview – intervijú", 0], ["džem – džemm", 0]] },
+    { q: "Proč píšeme bezzubý se dvěma z?", opts: [["Předpona bez- + základ zub-", 1, "morfologický princip"], ["Protože se z vyslovuje dlouze", 0], ["Je to výjimka z pravidel", 0], ["Kvůli přízvuku na 1. slabice", 0]] },
+    { q: "Které slovo je správně?", opts: [["ranní", 1, "ráno + -ní"], ["raní", 0], ["rannní", 0], ["raný vlak (z rána)", 0, "raný = časný (rané brambory)"]] },
+    { q: "Se ___ (pes, 7. p. mn. č.)", opts: [["psy", 1, "vzor pán: s pány → se psy"], ["psi", 0, "psi je 1. pád: psi štěkají"], ["psý", 0], ["psama", 0]] }
   ];
-  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
-  for (var i = 0; i < 4; i++) { QUIZ.push(qShape); QUIZ.push(qHyb); }
-  QUIZ.push(qAngle, qAngle, qFig, qFig);
+  JEV.forEach(function (j) { QUIZ.push(principleItem(j)); });
+  QUIZ.forEach(function (q) { if (q.opts) q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
 
   var CARDS = [
-    ["VSEPR", "Odpuzování elektronových párů valenční sféry: páry kolem centrálního atomu jsou co nejdál od sebe."],
-    ["Elektronová doména", "Vazba (jednoduchá i násobná se počítá jednou) nebo volný elektronový pár na centrálním atomu."],
-    ["AXₙEₘ", "A = centrální atom, X = navázané atomy, E = volné páry. Např. NH₃ = AX₃E."],
-    ["2 domény", "lineární, 180°, hybridizace sp (BeCl₂, CO₂, C₂H₂)"],
-    ["3 domény", "rovnostranný trojúhelník, 120°, sp² (BF₃, C₂H₄); s 1 volným párem lomená (SO₂)"],
-    ["4 domény", "tetraedr, 109,5°, sp³ (CH₄); NH₃ trigonální pyramida 107°; H₂O lomená 105°"],
-    ["5 domén", "trigonální bipyramida, 90° a 120°, sp³d (PCl₅)"],
-    ["6 domén", "oktaedr, 90°, sp³d² (SF₆)"],
-    ["Hybridizace", "Energetické sjednocení orbitalů atomu: vznikají rovnocenné orbitaly se stejnou energií a tvarem, jinak orientované než původní."],
-    ["Co se hybridizuje", "Všechny valenční orbitaly s elektrony kromě těch, které tvoří vazbu π."],
-    ["Násobné vazby", "σ vazby tvoří hybridní orbitaly, π vazby nehybridizované p orbitaly (HCN: C je sp, 2 π vazby)."],
-    ["Volné páry a úhel", "Volný pár odpuzuje víc než vazba, úhel se zmenší: CH₄ 109,5° > NH₃ 107° > H₂O 105°."]
+    ["Fonologický princip", "Písmo zachycuje hlásky, které rozlišují význam: pes × pas, rád × rad. Otázka: <i>Slyším rozdíl?</i>"],
+    ["Morfologický princip", "Zachovává se podoba morfému: led [let] – ledu, bezzubý. Otázka: <i>Pomůže jiný tvar slova?</i>"],
+    ["Historický princip", "Zápis jako stopa vývoje: i/y (být × bít), ů ze starého ó (kůň). Otázka: <i>Jde o historický zápis?</i>"],
+    ["Syntaktický princip", "Rozhodují vztahy ve větě: shoda (ženy přišly) a čárky v souvětí. Otázka: <i>Rozhoduje vztah ve větě?</i>"],
+    ["Lexikální (tradiční) princip", "Zápis slova se musí znát nebo ověřit: interview, revue, whisky. Otázka: <i>Musím ověřit podobu slova?</i>"],
+    ["Foném", "Zvuková jednotka schopná rozlišit význam (p × b v pije × bije)."],
+    ["Morfém", "Nejmenší významová část slova: předpona, kořen, přípona, koncovka (roz-syp-a-t)."],
+    ["Spřežka", "Jedna hláska zapsaná dvěma písmeny: ch."],
+    ["x", "Jeden znak, dvě hlásky [ks]: taxi má 5 hlásek."],
+    ["ú × ů", "ú na začátku slova a po předponě (úkol, neúspěch), ů uvnitř a na konci (dům, domů). Znějí stejně."],
+    ["Shoda přísudku s podmětem", "muži přišli, ženy přišly, děti běžely, děvčata zpívala, stromy kvetly."],
+    ["Smíšený podmět", "Je tam mužský životný → -i (Petr a Jana odešli); jinak mužský neživotný/ženský → -y; jen střední → -a."],
+    ["Čárky", "Neklademe podle pauz, ale podle stavby souvětí: Knihu, kterou jsem dostal, jsem přečetl."],
+    ["Dvojí podoby", "filozofie i filosofie, diskuse i diskuze, kurz i kurs: obě spisovné."],
+    ["Internetová jazyková příručka", "prirucka.ujc.cas.cz: ověřování pravopisu, tvarů a přejatých slov."]
   ];
 
   function paper() {
-    var t = [gLP(), gCentral(), gCentral()];
-    [qShape, qShape, qFig, qHyb, qHyb, qAngle].concat(M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 3)).forEach(function (g) {
-      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, fig: q.fig, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    var t = [], pickN = function (g, n) { for (var i = 0; i < n; i++) t.push(g()); };
+    pickN(gIY, 2); pickN(gUU, 2); pickN(gSH, 2); pickN(gSHODA, 2);
+    M.shuffle(QUIZ).slice(0, 4).forEach(function (q) {
+      q = typeof q === "function" ? q() : q;
+      var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
     });
-    t.forEach(function (x) { x.q = x.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"); });
+    t.forEach(function (x) { if (!x.opts) x.q = x.q.replace(/<br><span class="big-q">/, " ").replace("</span>", ""); });
     return t;
   }
 
-  /* obrázky ve výpiscích */
-  [].forEach.call(document.querySelectorAll("[data-mol]"), function (el) { var d = JSON.parse(el.dataset.mol); mol(el, d[0], d[1], d[2], d[3].split(","), { name: d[4] }); });
-  [].forEach.call(document.querySelectorAll("[data-hyb]"), function (el) { var d = JSON.parse(el.dataset.hyb); hyb(el, d[0], d[1]); });
-
+  renderHW(document.getElementById("du-tasks"));
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  M.quiz(document.getElementById("d-tvar"), [qShape, qShape, qShape, qFig, qFig, qFig, qShape, qFig, qShape, qFig], 10);
-  M.quiz(document.getElementById("d-hyb"), [qHyb, qHyb, qHyb, qAngle, qAngle, qHyb, qAngle, qHyb, qAngle, qHyb], 10);
-  M.drill(document.getElementById("d-lp"), gLP, "Sečti volné páry na všech atomech.");
-  M.drill(document.getElementById("d-cen"), gCentral, "Jen volné páry na centrálním atomu.");
+  M.quiz(document.getElementById("d-princip"), JEV.map(principleItem), 10);
+  M.drill(document.getElementById("d-iy"), gIY, "Stačí napsat chybějící písmeno (i, í, y, ý), nebo celé slovo.");
+  M.drill(document.getElementById("d-uu"), gUU, "Napiš ú, nebo ů (případně celé slovo).");
+  M.drill(document.getElementById("d-sh"), gSH, "Napiš chybějící písmena, nebo celé slovo.");
+  M.drill(document.getElementById("d-shoda"), gSHODA, "Napiš koncovku (i, y, a), nebo celé slovo.");
   M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
   M.paper(document.getElementById("pisemka"), paper, 20);
-  window.__TVARY = { B: B, SHAPE: SHAPE, HYB: HYB, LPQ: LPQ, gens: [qShape, qHyb, qAngle, qFig, gLP, gCentral] };
+  window.__PRAV = { banks: { IY: IY, UU: UU, SH: SH, NN: NN, KO: KO, SHODA: SHODA }, gens: [gIY, gUU, gSH, gSHODA], HW: HW, ok: ok, FIX: FIX };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#1f5fa8;--accent-soft:#e6eef8;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#8a3b8f;--accent-soft:#f6e9f6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
