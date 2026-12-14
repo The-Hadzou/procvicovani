@@ -344,6 +344,18 @@ ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; column
 .kgrid figcaption { font-size: .95rem; color: var(--muted); }
 
 main > section, main > * { min-width: 0; }
+
+.tbl table.rmx { width: auto; min-width: 0; border-collapse: collapse; }
+.tbl .rmx th, .tbl .rmx td { width: 2.4rem; min-width: 2.4rem; height: 2.2rem; text-align: center; padding: 0 .3rem !important; text-transform: none; border: 1px solid var(--line); font-family: var(--f-mono); }
+.rmx td.dg { background: var(--accent-soft); }
+.rmx td.on { color: var(--accent); font-weight: 700; }
+p.cap { font-size: .95rem; color: var(--muted); margin: .3rem 0 0; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .4rem .8rem; max-width: 640px; }
+.props label { display: flex; gap: .45rem; align-items: center; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.props label.okp { border-color: var(--good); background: var(--good-soft); }
+.props label.badp { border-color: var(--mark); background: var(--mark-soft); }
+.props input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 </style>
 <div class="wrap">
   <header class="top">

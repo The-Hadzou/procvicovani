@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Kartézský součin</title>
+<title>Občanské právo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -344,12 +344,35 @@ ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; column
 .kgrid figcaption { font-size: .95rem; color: var(--muted); }
 
 main > section, main > * { min-width: 0; }
+
+.tbl table.rmx { width: auto; min-width: 0; border-collapse: collapse; }
+.tbl .rmx th, .tbl .rmx td { width: 2.4rem; min-width: 2.4rem; height: 2.2rem; text-align: center; padding: 0 .3rem !important; text-transform: none; border: 1px solid var(--line); font-family: var(--f-mono); }
+.rmx td.dg { background: var(--accent-soft); }
+.rmx td.on { color: var(--accent); font-weight: 700; }
+p.cap { font-size: .95rem; color: var(--muted); margin: .3rem 0 0; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .4rem .8rem; max-width: 640px; }
+.props label { display: flex; gap: .45rem; align-items: center; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.props label.okp { border-color: var(--good); background: var(--good-soft); }
+.props label.badp { border-color: var(--mark); background: var(--mark-soft); }
+.props input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+.big-q { font: 600 1.15rem var(--f-display); }
+.tree { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .7rem; margin: .8rem 0; }
+.tree > div { border: 1.5px solid var(--line, #ccc); border-radius: 10px; padding: .6rem .8rem; background: var(--sheet); }
+.tree h4 { margin: 0 0 .3rem; font: 600 1rem var(--f-display); color: var(--accent); }
+.tree p, .tree ul { margin: .2rem 0; font-size: .97rem; }
+.tree ul { padding-left: 1.1rem; }
+.law { font: 500 .8rem var(--f-mono); color: var(--muted); white-space: nowrap; }
+.case { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .55rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; }
+.case b:first-child { display: block; margin-bottom: .15rem; }
+.keep { break-inside: avoid; }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Matematika</span>
-    <h1>Kartézský součin a binární relace</h1>
-    <p class="lede">Uspořádané dvojice, kartézský součin, graf v mřížce, binární relace a jejich počítání. Podle výpisků z hodiny.</p>
+    <span class="eyebrow">ZSV · Občanské právo</span>
+    <h1>Občanské právo: osobnost, věci, vlastnictví</h1>
+    <p class="lede">Výpisky podle tabule: ochrana osobnosti, občanskoprávní vztahy, vlastnické právo, spoluvlastnictví a nabývání vlastnictví. Podle učebnice ZSV (str. 44–46), přepsané vlastními slovy a s vlastními příklady.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -357,110 +380,162 @@ main > section, main > * { min-width: 0; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#dvojice">Uspořádaná dvojice</a></li><li><a href="#soucin">Kartézský součin</a></li><li><a href="#relace">Binární relace</a></li><li><a href="#vyroky">Úloha s výroky</a></li><li><a href="#pocty">Počítání</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#osobnost">Ochrana osobnosti</a></li><li><a href="#vztahy">Občanskoprávní vztahy</a></li><li><a href="#vlastnictvi">Vlastnické právo</a></li><li><a href="#spolu">Spoluvlastnictví a SJM</a></li><li><a href="#nabyvani">Nabývání vlastnictví</a></li><li><a href="#chyby">Na co si dát pozor</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="dvojice" class="notes">
-      <h2>Uspořádaná dvojice</h2>
+    <section id="osobnost" class="notes">
+      <h2>1. Ochrana osobnosti</h2>
 
-      <p><span class="term">Uspořádaná dvojice</span> [a, b] jsou dva prvky, u kterých <b>záleží na pořadí</b>: a je první složka, b druhá.</p>
+      <p><span class="term">Ochrana osobnosti</span> patří k základním právům v právním státě. Upravuje ji hlavně <span class="term">občanský zákoník</span> (zákon č. 89/2012 Sb.) od <span class="law">§ 81</span>: chráněna je osobnost člověka se všemi jeho přirozenými právy a každý musí respektovat, že druhý žije podle svého.</p>
+      <p>Zákon výslovně jmenuje, co je chráněno <b>zejména</b>:</p>
+      <ul>
+        <li><span class="term">život a důstojnost</span>, zdraví a právo žít v příznivém životním prostředí,</li>
+        <li><span class="term">vážnost, čest</span> (dobrá pověst),</li>
+        <li><span class="term">soukromí</span>,</li>
+        <li><span class="term">projevy osobní povahy</span> (dopisy, deníky, fotky, nahrávky hlasu…).</li>
+      </ul>
+      <h3>Co může člověk, do jehož osobnosti někdo zasáhl</h3>
+      <p>Když někdo do osobnosti zasáhne <span class="term">neoprávněně</span> (bez svolení a bez zákonného důvodu), může se dotčený u soudu domáhat, aby:</p>
       <div class="pairs">
-        <div class="pair"><div class="k">[1, 2] ≠ [2, 1]</div><div class="v">u dvojic na pořadí záleží</div></div>
-        <div class="pair"><div class="k">{1, 2} = {2, 1}</div><div class="v">u množin na pořadí nezáleží</div></div>
+        <div class="pair"><div class="k">zásah skončil</div><div class="v">„upuštění od zásahu“ – např. ať někdo přestane šířit fotku nebo pomlouvat</div></div>
+        <div class="pair"><div class="k">následek se odstranil</div><div class="v">např. smazání článku, omluva, oprava nepravdivé informace; může jít i o peněžní náhradu (zadostiučinění)</div></div>
       </div>
-      <p>Dvojice se píšou do hranatých závorek. Známý příklad jsou souřadnice bodu v rovině [x, y].</p>
+      <ul>
+        <li>Po <b>smrti</b> člověka se ochrany jeho osobnosti mohou domáhat <span class="term">osoby blízké</span> (manžel, děti, rodiče…).</li>
+        <li>Když zásah směřuje proti člověku, který jedná za <span class="term">právnickou osobu</span> (firmu, spolek) a ten je mrtvý nebo to sám nezvládne, může se ozvat i ta právnická osoba.</li>
+      </ul>
+      <h3>Podobizna, nahrávky, písemnosti</h3>
+      <p>Fotku, video nebo zvukový záznam člověka a jeho osobní písemnosti je možné <b>pořídit a zveřejnit jen s jeho <span class="term">svolením</span></b>. Chráněné jsou i <span class="term">soukromé prostory</span>: nejen byt, ale třeba i zahrada nebo pracoviště. Do nich nikdo nesmí bez svolení vnikat ani je sledovat (výjimky stanoví zákon).</p>
+      <div class="add"><p><b>Výjimka – <span class="term">zpravodajská licence</span></b> <span class="law">§ 89</span>: pro vědecké a umělecké účely a pro zpravodajství (tisk, rozhlas, televize) se podobizna nebo záznam smí pořídit a použít i bez svolení. Vždy ale jen <b>přiměřeně</b>, tedy ne tak, aby to dotyčného zbytečně poškodilo.</p></div>
+      <h3>Kdy už jde o trestní právo</h3>
+      <p>Když je zásah tak závažný, že překračuje občanské právo, nastupuje <span class="term">trestní právo</span>: méně závažné jednání je <span class="term">přestupek</span>, závažnější <span class="term">trestný čin</span>, například <span class="term">pomluva</span> <span class="law">§ 184 trestního zákoníku</span> (šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka).</p>
+      <div class="case"><b>Typický příklad z praxe</b>Bulvár otiskne fotku herečky pořízenou dlouhým teleobjektivem přes plot její zahrady a k ní vymyšlený příběh o rozvodu. Zasahuje do soukromí (soukromý prostor, fotka bez svolení) i do cti (nepravdivá informace). Herečka může žalovat, aby se fotka stáhla, aby se noviny omluvily a zaplatily zadostiučinění. Zpravodajská licence to nekryje, protože to není přiměřené.</div>
+      <h3>Osobní údaje</h3>
+      <p>Na ochranu <span class="term">osobních údajů</span> dohlíží <span class="term">Úřad pro ochranu osobních údajů</span> (ÚOOÚ). Kontroluje, jak firmy a úřady s údaji zacházejí, vyřizuje stížnosti a řeší i nevyžádanou reklamu (spam). Za porušení může uložit pokutu.</p>
+      <div class="add"><p>V učebnici je uvedený zákon č. 101/2000 Sb. Ten už neplatí: od roku 2018 platí evropské nařízení <span class="term">GDPR</span> a od roku 2019 český zákon č. 110/2019 Sb. o zpracování osobních údajů. Úřad ÚOOÚ zůstal.</p></div>
     </section>
-    <section id="soucin" class="notes">
-      <h2>Kartézský součin</h2>
+    <section id="vztahy" class="notes">
+      <h2>2. Občanskoprávní vztahy a věci</h2>
 
-      <p class="eq">A × B = {[a, b]; a ∈ A, b ∈ B}</p>
-      <p><span class="term">Kartézský součin</span> množin A a B je množina <b>všech</b> uspořádaných dvojic, kde první prvek je z A a druhý z B.</p>
-      <h3>Příklad z hodiny</h3>
-      <p>A = {1, 2, 3}, B = {2, 4, 6}</p>
-      <p>A × B = {[1, 2], [1, 4], [1, 6], [2, 2], [2, 4], [2, 6], [3, 2], [3, 4], [3, 6]}, tedy <b>9 dvojic</b>.</p>
-      <div class="kgrid"><figure><div data-kg='{"A": [1, 2, 3], "B": [2, 4, 6], "R": []}'></div><figcaption>Graf A × B: každý bod mřížky je jedna dvojice.</figcaption></figure></div>
+      <p>Předmětem občanskoprávních vztahů jsou <span class="term">věci</span>. Podle <span class="law">§ 489 OZ</span> je věc <b>všechno, co je rozdílné od osoby a slouží potřebě lidí</b>.</p>
+      <div class="tree keep">
+        <div><h4>a) Hmotné → movité</h4><p>Dají se přemístit: auto, kolo, telefon, nábytek, lednička.</p></div>
+        <div><h4>a) Hmotné → nemovité</h4><p>Nedají se přemístit: <span class="term">pozemky</span>, podzemní stavby se samostatným účelem (např. podzemní garáž), věcná práva k nim a to, co za nemovité prohlásí zákon. Domy a budovy jsou nemovité také.</p></div>
+        <div><h4>b) Nehmotné</h4><p>Nemají hmotnou podstatu: <span class="term">práva</span> (např. pohledávka) a <span class="term">produkty lidského myšlení</span> – vynálezy, know-how, literární, hudební a výtvarná díla.</p></div>
+      </div>
+      <div class="add"><p><b>Pozor:</b> <span class="term">ovladatelné přírodní síly</span>, se kterými se obchoduje (elektřina, plyn, teplo), nejsou hmotná věc, ale podle <span class="law">§ 497 OZ</span> se na ně přiměřeně použijí pravidla pro <b>hmotné</b> věci. Elektřinu tedy můžeš koupit a prodat skoro jako zboží.</p>
+      <p>Navíc: podle současného zákoníku je stavba obvykle <span class="term">součástí pozemku</span> („povrch ustupuje půdě“) – kdo vlastní pozemek, vlastní zpravidla i dům na něm.</p></div>
+      <h3>Absolutní a relativní majetková práva</h3>
       <div class="pairs">
-        <div class="pair"><div class="k">|A × B| = |A| · |B|</div><div class="v">3 · 3 = 9 dvojic</div></div>
-        <div class="pair"><div class="k">A × B ≠ B × A</div><div class="v">[1, 2] ∈ A × B, ale v B × A je dvojice [2, 1]</div></div>
-        <div class="pair"><div class="k">A × A = A²</div><div class="v">obě složky ze stejné množiny, např. ℝ × ℝ je rovina</div></div>
-        <div class="pair"><div class="k">A × ∅ = ∅</div><div class="v">není z čeho vzít druhý prvek</div></div>
+        <div class="pair"><div class="k"><span class="term">absolutní majetková práva</span></div><div class="v">působí <b>vůči každému</b> (pokud zákon neřekne jinak). Patří sem <span class="term">věcná práva</span>: vlastnické a spoluvlastnické právo, držba, zástavní právo, práva k cizím věcem (třeba věcné břemeno – právo chodit přes sousedův pozemek). Moje kolo nesmí vzít <i>nikdo</i>.</div></div>
+        <div class="pair"><div class="k"><span class="term">relativní majetková práva</span></div><div class="v">působí jen <b>mezi konkrétními stranami</b>, které spolu uzavřely smlouvu (nebo jim závazek vznikl jinak, třeba ze škody). Z nich plynou <span class="term">závazky</span>: kamarád, kterému jsem půjčil 500 Kč, mi je musí vrátit – ale soused s tím nemá nic společného.</div></div>
       </div>
     </section>
-    <section id="relace" class="notes">
-      <h2>Binární relace</h2>
+    <section id="vlastnictvi" class="notes">
+      <h2>3. Vlastnické právo</h2>
 
-      <p><span class="term">Binární relace</span> z A do B je <b>libovolná podmnožina</b> A × B, tedy jen některé dvojice, obvykle ty, které splňují nějakou podmínku. Když [a, b] ∈ R, říkáme, že a je v relaci s b.</p>
-      <p>Relaci můžeš zapsat <b>výčtem</b> dvojic, <b>grafem</b> (vyznačené body v mřížce) nebo <b>podmínkou</b>.</p>
-      <h3>Dítě a předmět</h3>
-      <p>D = {Š, T, N, M} (děti), P = {m, f} (předměty). D × P má 4 · 2 = 8 dvojic. Relace „dítě má rádo předmět“ je jen jejich část:</p>
-      <p class="m">R = {[Š, m], [T, m], [N, m], [N, f], [M, f]}</p>
-      <div class="kgrid"><figure><div data-kg='{"A": ["Š", "T", "N", "M"], "B": ["m", "f"], "R": [["Š", "m"], ["T", "m"], ["N", "m"], ["N", "f"], ["M", "f"]], "o": {"xn": "D", "yn": "P"}}'></div><figcaption>Graf relace R ⊂ D × P: velké body jsou v relaci.</figcaption></figure></div>
-      <p>Pozor na pořadí: D × P ≠ P × D. V P × D by dvojice byly [m, Š] atd.</p>
-      <h3>Relace a &lt; b</h3>
-      <p>A = {1, 2, 3}, B = {2, 4, 6}, R = {[a, b] ∈ A × B; a &lt; b}</p>
-      <p class="m">R = {[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]}</p>
-      <div class="kgrid"><figure><div data-kg='{"A": [1, 2, 3], "B": [2, 4, 6], "R": [[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]]}'></div><figcaption>Malé body = A × B, velké body = relace a &lt; b (7 dvojic).</figcaption></figure></div>
+      <p><span class="term">Vlastnické právo</span> je <b>právní panství osoby nad věcí</b>. Je to nejdůležitější věcné právo a dává vlastníkovi nejvyšší a nejširší moc nad věcí.</p>
+      <h3>Co vlastník smí</h3>
+      <div class="tree keep">
+        <div><h4>držet</h4><p>mít věc u sebe, ovládat ji</p></div>
+        <div><h4>užívat</h4><p>používat ji a brát z ní <span class="term">plody a užitky</span> (úroda, nájemné z pronajatého bytu)</p></div>
+        <div><h4>nakládat s ní</h4><p>prodat, darovat, odkázat v závěti → <b>vlastník se změní</b>; pronajmout, půjčit → <b>vlastník zůstává</b></p></div>
+        <div><h4>vyloučit ostatní</h4><p>nikomu jinému věc nedovolit používat</p></div>
+      </div>
+      <h3>Veřejný seznam – katastr nemovitostí</h3>
+      <p>Pozemky a stavby jsou zapsané v <span class="term">katastru nemovitostí</span>, který vede katastrální úřad a je veřejný (dá se do něj nahlédnout online na nahlizenidokn.cuzk.cz). Je tam vidět, kdo nemovitost vlastní, jaké jsou podíly, zástavy nebo věcná břemena.</p>
+      <div class="add"><p>Když je právo zapsané ve veřejném seznamu, <span class="term">nikdo se nemůže vymlouvat, že o zápisu nevěděl</span>. Kdo kupuje dům se zástavním právem banky, nemůže pak tvrdit, že o něm nevěděl.</p></div>
+      <h3>Povinnosti vlastníka</h3>
+      <p>Ze zákona neplynou jen práva, ale i <span class="term">povinnosti</span>: <b>o své vlastnictví se vlastník musí řádně starat a užívat ho tak, aby nikoho jiného nepoškozoval.</b></p>
+      <ul>
+        <li>Nesmí ohrozit <span class="term">veřejný zájem</span>, <span class="term">lidské zdraví</span> ani <span class="term">životní prostředí</span>.</li>
+        <li>Nesmí sousedy obtěžovat <b>nad míru přiměřenou poměrům</b> (hluk, kouř, zápach) a nesmí dělat nic jen proto, aby někoho otravoval nebo poškodil.</li>
+      </ul>
+      <div class="case"><b>Vlastní příklady</b>
+        Majitel chaty pálí v kamnech plasty a kouř jde sousedům do oken → ohrožuje <b>zdraví</b> a <b>životní prostředí</b>.<br>
+        Majitel domu na náměstí nechá padat omítku na chodník → ohrožuje <b>bezpečnost kolemjdoucích</b> (veřejný zájem).<br>
+        Majitel nechává pobíhat agresivního psa bez vodítka po sídlišti → ohrožuje <b>zdraví</b> jiných lidí.</div>
+      <h3>Vlastnictví věci ≠ autorské právo</h3>
+      <p>Když si koupím knihu, obraz nebo CD, jsem vlastník <b>té jedné věci</b>, ale ne <span class="term">autorských práv</span> k dílu. Knihu můžu prodat nebo darovat, ale nesmím ji okopírovat a rozdávat. Stejně tak obrázek, který najdu přes vyhledávač, není „volný“: má autora, a než ho třeba dám na svůj web, musím ověřit, jestli to smím, případně požádat autora o svolení.</p>
+      <p>Vlastnictví nemusí patřit jen jednomu člověku. Může jít o <span class="term">spoluvlastnictví</span> nebo <span class="term">společné jmění</span>.</p>
     </section>
-    <section id="vyroky" class="notes">
-      <h2>Úloha s výroky</h2>
+    <section id="spolu" class="notes">
+      <h2>4. Spoluvlastnictví a společné jmění</h2>
 
-      <p>V = {A, B, C, D, E, F, G, H} jsou výroky o studentech:</p>
-      <div class="tbl"><table><thead><tr><th>Výrok</th><th>Znění</th><th>Říká vlastně</th></tr></thead><tbody>
-        <tr><td>A</td><td>Žádný student není slušný.</td><td>nikdo není slušný</td></tr>
-        <tr><td>B</td><td>Neexistují neslušní studenti.</td><td>všichni jsou slušní</td></tr>
-        <tr><td>C</td><td>Existují slušní studenti.</td><td>aspoň jeden je slušný</td></tr>
-        <tr><td>D</td><td>Žádný student není neslušný.</td><td>všichni jsou slušní</td></tr>
-        <tr><td>E</td><td>Všichni studenti jsou neslušní.</td><td>nikdo není slušný</td></tr>
-        <tr><td>F</td><td>Někteří studenti jsou slušní.</td><td>aspoň jeden je slušný</td></tr>
-        <tr><td>G</td><td>Existují slušní studenti.</td><td>aspoň jeden je slušný</td></tr>
-        <tr><td>H</td><td>Každý student je slušný.</td><td>všichni jsou slušní</td></tr>
-      </tbody></table></div>
-      <p><b>a) Vypiš všechny dvojice [X, Y] ∈ V × V, kde výrok X je negací výroku Y.</b></p>
-      <p>Negace „nikdo není slušný“ je „aspoň jeden je slušný“. Skupina {A, E} je tedy negací skupiny {C, F, G} a naopak. Negace „všichni jsou slušní“ (B, D, H) by byla „aspoň jeden <b>není</b> slušný“, a ta v seznamu není.</p>
-      <p class="m" style="white-space:normal">R = {[A, C], [A, F], [A, G], [E, C], [E, F], [E, G], [C, A], [F, A], [G, A], [C, E], [F, E], [G, E]}, tedy 12 dvojic.</p>
-      <div class="kgrid"><figure><div data-kg='{"A": ["A", "B", "C", "D", "E", "F", "G", "H"], "B": ["A", "B", "C", "D", "E", "F", "G", "H"], "R": [["A", "C"], ["A", "F"], ["A", "G"], ["C", "A"], ["C", "E"], ["E", "C"], ["E", "F"], ["E", "G"], ["F", "A"], ["F", "E"], ["G", "A"], ["G", "E"]], "o": {"xn": "X", "yn": "Y"}}'></div><figcaption>Graf relace „X je negací Y“ ve V × V.</figcaption></figure></div>
-      <div class="add"><p>C, F a G říkají totéž (aspoň jeden student je slušný), stejně tak A a E, a také B, D a H. Proto stačí najít negace mezi skupinami.</p></div>
-      <p><b>b) Kolik podmnožin V × V má 4 prvky?</b> V × V má 8 · 8 = 64 prvků. Vybíráme 4 z nich bez ohledu na pořadí:</p>
-      <p class="eq">C(64, 4) = 64 · 63 · 62 · 61 / (4 · 3 · 2 · 1) = 635 376</p>
+      <p>Když jednu věc vlastní víc osob současně, jde o <span class="term">spoluvlastnictví</span>. Vzniká třeba dohodou (společně koupí chatu), <span class="term">děděním</span> (dům zdědí tři sourozenci) nebo společnou investicí.</p>
+      <h3>Podílové spoluvlastnictví</h3>
+      <p>Každý spoluvlastník má <span class="term">podíl</span> (např. ½, ⅓). Podíl určuje, <b>jak moc se podílí na právech a povinnostech</b> k věci – na nájemném z pronajatého bytu i na nákladech na opravu střechy. Při rozhodování o běžné správě se hlasuje podle velikosti podílů.</p>
+      <div class="add"><p>Věci se ale netýkají „po kouscích“: spoluvlastníci jsou k věci jako celku <span class="term">oprávněni a povinni nerozdílně</span>. Když se ze společného domu uvolní taška a někoho zraní, může poškozený chtít celou náhradu po kterémkoli z nich.</p></div>
+      <h3>Když se spoluvlastníci nedohodnou</h3>
+      <ul>
+        <li>Spory se často řeší tak, že jeden (obvykle s největším podílem) se stane <span class="term">výlučným vlastníkem</span> a ostatní <span class="term">vyplatí</span>.</li>
+        <li>Zákon ale dává přednost <span class="term">rozdělení věci podle podílů</span>, pokud to jde a věc tím výrazně neztratí hodnotu (velký pozemek se dá rozdělit, auto ne).</li>
+        <li>Když chce spoluvlastník prodat svůj podíl, mohou mít ostatní <span class="term">předkupní právo</span> – přednost při koupi. (Novela zákoníku ho později omezila hlavně na podíly získané děděním, na 6 měsíců.)</li>
+      </ul>
+      <h3>Společné jmění manželů (SJM)</h3>
+      <p>Upravuje ho rodinné právo v občanském zákoníku (<span class="law">§ 708–753</span>). Základní pravidlo: <b>co manželům náleží, má majetkovou hodnotu a není ze zákona vyloučeno, patří do <span class="term">společného jmění</span></b>.</p>
+      <div class="add"><p><span class="term">SJM vzniká jen mezi manželi</span>, a to <b>dnem uzavření manželství</b>. Patří do něj, co za trvání manželství získal kterýkoli z manželů (nebo oba společně), <b>bez ohledu na to, kdo na věc vydělal</b>.</p></div>
+      <div class="case"><b>Příklad</b>Manželka pracuje, manžel je doma s malým dítětem a nemá příjem. Za její výplatu koupí nové auto. Auto patří <b>oběma</b> do SJM, i když ho platila jen ona.</div>
+      <div class="tree keep">
+        <div><h4>Do SJM nepatří</h4><ul><li>věci, které měl každý <b>před svatbou</b></li><li><span class="term">dědictví</span> a <span class="term">dary</span> jen jednomu z manželů</li><li>věci osobní potřeby (oblečení, kartáček)</li><li>věci vydané v restituci</li><li>věci k výkonu povolání (podle učebnice)</li></ul></div>
+        <div><h4>Ale do SJM patří</h4><ul><li><span class="term">zisk z výhradního majetku</span> jednoho z manželů – zdědí-li manžel byt a pronajímá ho, byt je jeho, ale <b>nájemné</b> patří do SJM</li><li>mzdy, úspory, věci koupené za manželství</li><li>i dluhy převzaté za manželství</li></ul></div>
+      </div>
+      <h3>Smluvený režim, předmanželská smlouva</h3>
+      <p>Manželé si mohou rozsah SJM smlouvou <span class="term">rozšířit nebo zúžit</span> (třeba i úplně oddělit majetek) a určit, kdo bude SJM spravovat. Tomu se říká <span class="term">smluvený režim</span>. Když se smlouva uzavře ještě před svatbou, je to <span class="term">předmanželská smlouva</span>.</p>
+      <ul>
+        <li>Smlouva musí mít <span class="term">formu veřejné listiny</span> – <span class="term">notářský zápis</span>.</li>
+        <li>Hodí se hlavně tam, kde jeden z manželů nese velké majetkové riziko (podniká): když jeho firma zkrachuje, věřitelé nesáhnou na majetek druhého a rodina nepřijde o všechno.</li>
+      </ul>
     </section>
-    <section id="pocty" class="notes">
-      <h2>Počítání</h2>
+    <section id="nabyvani" class="notes">
+      <h2>5. Nabývání vlastnictví</h2>
 
-      <div class="tbl"><table><thead><tr><th>Otázka</th><th>Vzorec</th><th>Příklad (|A| = 3, |B| = 2)</th></tr></thead><tbody>
-        <tr><td>Kolik prvků má A × B?</td><td>|A| · |B|</td><td>6</td></tr>
-        <tr><td>Kolik prvků má A × A?</td><td>|A|²</td><td>9</td></tr>
-        <tr><td>Kolik je relací z A do B?</td><td>2^(|A| · |B|)</td><td>2⁶ = 64</td></tr>
-        <tr><td>Kolik podmnožin A × B má k prvků?</td><td>C(|A| · |B|, k)</td><td>pro k = 2: C(6, 2) = 15</td></tr>
-      </tbody></table></div>
-      <p>Počet relací je 2 na počet dvojic, protože u každé dvojice se rozhoduješ ano/ne (patří/nepatří). Patří sem i prázdná relace a celý A × B.</p>
+      <p>Vlastnické právo se dá nabýt několika způsoby:</p>
+      <div class="tree keep">
+        <div><h4><span class="term">koupě</span></h4><p>nejčastější; na základě <span class="term">kupní smlouvy</span>. U nemovitosti musí být smlouva <b>písemná</b> a nový vlastník se zapíše do katastru (vklad).</p></div>
+        <div><h4><span class="term">dědění</span></h4><p>ze zákona nebo ze závěti</p></div>
+        <div><h4><span class="term">dar</span></h4><p>darovací smlouva, bezplatně</p></div>
+        <div><h4><span class="term">vydržení</span></h4><p>kdo věc poctivě (v dobré víře) a řádně drží jako svou dost dlouho, stane se vlastníkem: movitá věc <b>3 roky</b>, nemovitost <b>10 let</b></p></div>
+        <div><h4><span class="term">rozhodnutí orgánu veřejné moci</span></h4><p>např. rozsudek soudu, vydražení v dražbě</p></div>
+      </div>
+      <h3>Kdy se stávám vlastníkem movité věci</h3>
+      <div class="add"><p>U movité věci (určené jednotlivě) se kupující stává vlastníkem <span class="term">už uzavřením (účinností) kupní smlouvy</span>. Věc nemusí mít ještě v ruce. Závaznou objednávku a předání zboží chápe zákon podobně jako kupní smlouvu a její splnění.</p></div>
+      <p>Proto je důležité, <b>kdy přesně se věc předala</b>: kdo je v tu chvíli vlastník, nese většinou i riziko, že se věc zničí.</p>
+      <div class="case"><b>Vlastní příklad: hrnek na trhu</b>
+        <b>a)</b> Vyberu si hrnek, domluvím se s prodavačem na ceně, ale než si ho od něj vezmu, prodavači vyklouzne a rozbije se. Ke mně se ještě nedostal, zaplatit nemusím, případně dostanu jiný.<br>
+        <b>b)</b> Hrnek si převezmu, zaplatím a o krok dál mi vypadne z ruky. Byl už můj, takže škoda je moje a nový si musím koupit.<br>
+        Často prodavač vyjde vstříc a dá nový zdarma – to je ale dobrá vůle, ne povinnost.</div>
+      <div class="add"><p><b>V mezinárodním obchodě</b> se okamžik předání (a s ním přechod nákladů a rizik) řeší podle doložek <span class="term">Incoterms</span>, které vydává Mezinárodní obchodní komora. Např. <b>FAS</b> (Free Alongside Ship, „vyplaceně k boku lodi“): prodávající splnil povinnost, jakmile zboží dopraví k boku lodi v dohodnutém přístavu. Od té chvíle nese náklady a riziko kupující.</p></div>
     </section>
     <section id="chyby" class="notes">
-      <h2>Časté chyby</h2>
+      <h2>Na co si dát pozor</h2>
 
       <ul>
-        <li>Prohozené pořadí ve dvojici: v A × B je první vždy prvek z A.</li>
-        <li>Zapomenuté dvojice se stejnými prvky, např. [2, 2] v A × A.</li>
-        <li>Sčítání místo násobení: |A × B| je |A| · |B|, ne |A| + |B|.</li>
-        <li>Relace není celý součin, jen dvojice, které splňují podmínku.</li>
-        <li>Složené závorky {1, 2} (množina) místo hranatých [1, 2] (dvojice).</li>
+        <li>Pronájem ani půjčení <b>nemění</b> vlastníka. Prodej, dar a odkaz v závěti ano.</li>
+        <li>Společné jmění mají <b>jen manželé</b>. Kamarádi nebo sourozenci můžou mít jen spoluvlastnictví.</li>
+        <li>Dědictví a dar jen jednomu z manželů do SJM <b>nepatří</b>, ale zisk z nich (nájemné, úroky) <b>ano</b>.</li>
+        <li>Předmanželská smlouva = <b>notářský zápis</b>, obyčejná písemná smlouva nestačí.</li>
+        <li>Koupit si knihu neznamená mít k ní autorská práva.</li>
+        <li>Elektřina není hmotná věc, ale zachází se s ní <i>jako</i> s hmotnou (§ 497).</li>
+        <li>U movité věci jsem vlastníkem už uzavřením smlouvy, nemusím ji mít v ruce.</li>
       </ul>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-prod">Vypiš součin</button><button class="tab" type="button" data-p="d-rel">Relace</button><button class="tab" type="button" data-p="d-graph">Z grafu</button><button class="tab" type="button" data-p="d-count">Počty</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-prod" hidden></div><div class="panel" id="d-rel" hidden></div><div class="panel" id="d-graph" hidden></div><div class="panel" id="d-count" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Otázky se losují z větší sady, každé kolo je jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-vec">Druhy věcí</button><button class="tab" type="button" data-p="d-sjm">Patří do SJM?</button><button class="tab" type="button" data-p="d-sit">Situace</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-vec" hidden></div><div class="panel" id="d-sjm" hidden></div><div class="panel" id="d-sit" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
-        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i vysvětlení.</p></div>
       <ol class="items"></ol>
       <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
         <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle výpisků z hodiny matematiky (kartézský součin a binární relace). Příklady v procvičování jsou generované.</footer>
+  <footer>Podle učebnice Občanský a společenskovědní základ – Právo (str. 44–46) a zápisu z tabule. Text je přepsaný vlastními slovy, příklady jsou vlastní, obrázky z učebnice nejsou použité. Zastaralý údaj o zákoně 101/2000 Sb. je opravený.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -644,166 +719,149 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Cartesian product and binary relations: pair parser, grid graphs, generators. */
+<script>/* Občanské právo: kartičky, druhy věcí, SJM, situace, kvíz, písemka. */
 (function () {
   "use strict";
-  var R = M.rnd, pick = M.pick;
-  function norm(x) { return String(x).trim().toLowerCase().replace(/\s+/g, ""); }
-  function fmtSet(a) { return "{" + a.join(", ") + "}"; }
-  function fmtPairs(P) { return P.length ? "{" + P.map(function (p) { return "[" + p[0] + ", " + p[1] + "]"; }).join(", ") + "}" : "∅"; }
-  function prod(A, B) { var o = []; A.forEach(function (a) { B.forEach(function (b) { o.push([a, b]); }); }); return o; }
-  function parsePairs(s) {
-    s = String(s).replace(/[−–]/g, "-").trim();
-    if (!s) return "Napiš odpověď.";
-    if (/^(∅|\{\s*\}|prazdna|prázdná|prázdná množina)$/i.test(s)) return [];
-    var re = /[\[\(<⟨]\s*([^,;\[\]\(\)<>⟨⟩]+?)\s*[,;]\s*([^,;\[\]\(\)<>⟨⟩]+?)\s*[\]\)>⟩]/g, m, out = [];
-    while ((m = re.exec(s))) out.push([m[1], m[2]]);
-    if (!out.length) return "Piš dvojice v hranatých závorkách, např. {[1, 2], [1, 4]}.";
-    var rest = s.replace(re, "").replace(/[{}\s,;]/g, "");
-    if (rest) return "Něčemu v zápisu nerozumím: „" + M.esc(rest.slice(0, 20)) + "“. Každá dvojice musí mít dva prvky.";
-    return out;
-  }
-  function samePairs(U, P) {
-    var key = function (p) { return norm(p[0]) + "|" + norm(p[1]); };
-    var a = {}, b = {}; U.forEach(function (p) { a[key(p)] = 1; }); P.forEach(function (p) { b[key(p)] = 1; });
-    var ka = Object.keys(a), kb = Object.keys(b);
-    return ka.length === kb.length && kb.every(function (k) { return a[k]; });
-  }
-  function checker(P) { return function (v) { var U = parsePairs(v); return typeof U === "string" ? U : samePairs(U, P); }; }
-  function numCheck(n) { return function (v) { v = String(v).replace(/\s/g, ""); if (!/^\d+$/.test(v)) return "Napiš jedno celé číslo."; return +v === n; }; }
-
-  /* grid graph: points of A×B, relation highlighted */
-  function graph(el, A, B, rel, opt) {
-    opt = opt || {};
-    var W = 320, H = 260, x0 = 50, y0 = H - 40, dx = (W - x0 - 30) / Math.max(A.length, 1), dy = (y0 - 20) / Math.max(B.length, 1);
-    var X = function (i) { return x0 + dx * (i + .5); }, Y = function (j) { return y0 - dy * (j + .5); };
-    var has = {}; (rel || []).forEach(function (p) { has[p[0] + "|" + p[1]] = 1; });
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kg" role="img" aria-label="Graf relace">';
-    s += '<line x1="' + (x0 - 6) + '" y1="' + y0 + '" x2="' + (W - 10) + '" y2="' + y0 + '" class="ax"/><line x1="' + x0 + '" y1="' + (y0 + 6) + '" x2="' + x0 + '" y2="10" class="ax"/>';
-    s += '<path d="M' + (W - 10) + ' ' + y0 + 'l-8 -4v8z" class="axh"/><path d="M' + x0 + ' 10l-4 8h8z" class="axh"/>';
-    s += '<text x="' + (W - 14) + '" y="' + (y0 + 30) + '" class="an">' + (opt.xn || "A") + '</text><text x="' + (x0 - 30) + '" y="20" class="an">' + (opt.yn || "B") + '</text>';
-    A.forEach(function (a, i) { s += '<line x1="' + X(i) + '" x2="' + X(i) + '" y1="' + y0 + '" y2="20" class="gl"/><text x="' + X(i) + '" y="' + (y0 + 20) + '" class="tl">' + a + '</text>'; });
-    B.forEach(function (b, j) { s += '<line x1="' + x0 + '" x2="' + (W - 22) + '" y1="' + Y(j) + '" y2="' + Y(j) + '" class="gl"/><text x="' + (x0 - 12) + '" y="' + (Y(j) + 5) + '" class="tl" text-anchor="end">' + b + '</text>'; });
-    A.forEach(function (a, i) { B.forEach(function (b, j) {
-      var on = has[a + "|" + b];
-      if (on) s += '<circle cx="' + X(i) + '" cy="' + Y(j) + '" r="7" class="pt on"/>';
-      else if (!opt.onlyRel) s += '<circle cx="' + X(i) + '" cy="' + Y(j) + '" r="3.5" class="pt"/>';
-    }); });
-    el.innerHTML = s + "</svg>";
-  }
-
-  /* ---------- generators ---------- */
-  var POOLS = [[1, 2, 3, 4, 5, 6], ["a", "b", "c", "d"], ["x", "y", "z"], [0, 1, 2, 3]];
-  function sample(pool, n) { return M.shuffle(pool).slice(0, n).sort(function (x, y) { return typeof x === "number" ? x - y : (x < y ? -1 : 1); }); }
-  function genProduct() {
-    var A = sample(pick(POOLS), R(2, 3)), B = sample(pick(POOLS), R(2, 3)), mode = R(0, 4), P, txt;
-    if (mode === 0) { P = prod(B, A); txt = "B × A"; }
-    else if (mode === 1 && A.length === 2) { P = prod(A, A); txt = "A × A"; }
-    else { P = prod(A, B); txt = "A × B"; }
-    return { q: "A = " + fmtSet(A) + ", B = " + fmtSet(B) + ". Vypiš <b>" + txt + "</b>.", input: "{[1, a], [1, b], …}", check: checker(P), ans: fmtPairs(P),
-      how: "První prvek dvojice je vždy z " + txt.charAt(0) + ", druhý z " + txt.charAt(txt.length - 1) + ". Prvků je " + P.length + " (" + (txt === "A × A" ? A.length + " · " + A.length : (txt === "B × A" ? B.length + " · " + A.length : A.length + " · " + B.length)) + ")." };
-  }
-  var CONDS = [
-    ["a &lt; b", function (a, b) { return a < b; }, "první číslo je menší než druhé"],
-    ["a &gt; b", function (a, b) { return a > b; }, "první číslo je větší"],
-    ["a = b", function (a, b) { return a === b; }, "čísla se rovnají"],
-    ["a + b je sudé", function (a, b) { return (a + b) % 2 === 0; }, "součet je dělitelný 2"],
-    ["a dělí b", function (a, b) { return b % a === 0; }, "b je násobkem a"],
-    ["b = a + 1", function (a, b) { return b === a + 1; }, "druhé číslo je o 1 větší"],
-    ["b = 2a", function (a, b) { return b === 2 * a; }, "druhé číslo je dvojnásobek prvního"],
-    ["a · b ≤ 6", function (a, b) { return a * b <= 6; }, "součin je nejvýš 6"]
+  /* [věc, druh, vysvětlení] – druh: m movitá, n nemovitá, h nehmotná, s přírodní síla */
+  var VECI = [
+    ["jízdní kolo", "m", "dá se přemístit"], ["lednička", "m", "dá se přemístit, i když je těžká"], ["osobní auto", "m", "dá se přemístit"],
+    ["mobilní telefon", "m", "dá se přemístit"], ["obraz na zdi", "m", "dá se sundat a odnést"], ["kniha", "m", "dá se přemístit"],
+    ["pozemek se zahradou", "n", "pozemek nejde přemístit"],
+    ["rodinný dům", "n", "pevně spojený se zemí, je součástí pozemku"], ["les", "n", "je to pozemek"], ["pole", "n", "je to pozemek"],
+    ["podzemní garáž se samostatným účelem", "n", "podzemní stavba se samostatným účelovým určením"], ["věcné břemeno (právo chodit přes sousedův pozemek)", "n", "věcné právo k nemovitosti je podle zákona také nemovitá věc"],
+    ["vynález (patent)", "h", "produkt lidského myšlení"], ["napsaný román jako dílo", "h", "literární dílo je produkt myšlení; papírový výtisk by byl movitá věc"],
+    ["know-how firmy", "h", "produkt myšlení, nemá hmotnou podstatu"], ["pohledávka (právo na vrácení půjčky)", "h", "je to právo"],
+    ["složená písnička", "h", "hudební dílo, produkt myšlení"], ["elektřina", "s", "ovladatelná přírodní síla, podle § 497 se na ni použijí pravidla pro hmotné věci"],
+    ["zemní plyn dodávaný do bytu", "s", "obchoduje se s ním jako s energií – ovladatelná přírodní síla"], ["teplo z teplárny", "s", "ovladatelná přírodní síla"]
   ];
-  function relTask() {
-    for (;;) {
-      var A = sample([1, 2, 3, 4, 5, 6], 3), B = sample([1, 2, 3, 4, 5, 6, 8], 3), c = pick(CONDS);
-      var P = prod(A, B).filter(function (p) { return c[1](p[0], p[1]); });
-      if (P.length && P.length < 9) return { A: A, B: B, c: c, P: P };
-    }
+  var VNAME = { m: "hmotná movitá", n: "hmotná nemovitá", h: "nehmotná", s: "přírodní síla (jako hmotná)" };
+  function qVec() {
+    var v = M.pick(VECI);
+    return { q: "Jaká je to věc: <span class=\"big-q\">" + v[0] + "</span>?", opts: ["m", "n", "h", "s"].map(function (k) { return [VNAME[k], k === v[1], k === v[1] ? v[2] + "." : ""]; }) };
   }
-  function genRel() {
-    var t = relTask();
-    return { q: "A = " + fmtSet(t.A) + ", B = " + fmtSet(t.B) + ". Vypiš relaci <b>R = {[a, b] ∈ A × B; " + t.c[0] + "}</b>.", input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
-      how: "Projdi všech " + t.A.length * t.B.length + " dvojic z A × B a nech jen ty, kde " + t.c[2] + '.<div class="kfig"></div>',
-      after: function (el) { graph(el, t.A, t.B, t.P); } };
+
+  /* [situace, patří do SJM?, vysvětlení] */
+  var SJM = [
+    ["auto koupené za manželovu výplatu během manželství", 1, "nabyto za trvání manželství; nezáleží, kdo vydělal"],
+    ["byt, který manželka zdědila po babičce", 0, "dědictví patří jen tomu, kdo dědil"],
+    ["nájemné z bytu, který manželka zdědila", 1, "zisk z výhradního majetku patří do SJM"],
+    ["kolo, které měl manžel už před svatbou", 0, "věci nabyté před manželstvím do SJM nepatří"],
+    ["úspory z výplat obou manželů na společném účtu", 1, "příjmy za trvání manželství"],
+    ["hodinky, které dostal manžel darem od svého bratra", 0, "dar jen jednomu z manželů do SJM nepatří"],
+    ["manželčino zimní oblečení", 0, "věc osobní potřeby"],
+    ["pozemek vrácený manželovi v restituci", 0, "věci z restituce do SJM nepatří"],
+    ["televize koupená do obýváku z výplaty manželky", 1, "koupeno za manželství"],
+    ["úroky z peněz, které manžel zdědil a uložil v bance", 1, "zisk z výhradního majetku patří do SJM"],
+    ["chata koupená společně tři roky po svatbě", 1, "nabyto za trvání manželství"],
+    ["výhra v loterii, kterou vyhrála manželka během manželství", 1, "co manžel za trvání manželství nabude, patří do SJM (výhra není dar ani dědictví)"],
+    ["dům koupený rok před svatbou (kupoval jen budoucí manžel)", 0, "nabyto před manželstvím"]
+  ];
+  function qSjm() {
+    var s = M.pick(SJM);
+    return { q: "Patří do společného jmění manželů: <span class=\"big-q\">" + s[0] + "</span>?", opts: [["ano, patří do SJM", s[1] === 1, s[1] ? s[2] + "." : ""], ["ne, patří jen jednomu z manželů", s[1] === 0, s[1] ? "" : s[2] + "."]] };
   }
-  function genGraph() {
-    var t = relTask();
-    return { q: "Graf ukazuje relaci R ⊂ A × B (velké body). Zapiš ji výčtem.", fig: function (el) { graph(el, t.A, t.B, t.P); }, input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
-      how: "Každý velký bod = jedna dvojice [hodnota na vodorovné ose, hodnota na svislé ose]. Tady platí " + t.c[0] + "." };
-  }
-  function comb(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
-  function genCount() {
-    var m = R(2, 5), n = R(2, 5), mode = R(0, 3);
-    if (mode === 0) return { q: "|A| = " + m + ", |B| = " + n + ". Kolik prvků má <b>A × B</b>?", input: "číslo", check: numCheck(m * n), ans: String(m * n), how: "|A × B| = |A| · |B| = " + m + " · " + n + " = " + m * n + "." };
-    if (mode === 1) return { q: "|A| = " + m + ". Kolik prvků má <b>A × A</b>?", input: "číslo", check: numCheck(m * m), ans: String(m * m), how: m + " · " + m + " = " + m * m + "." };
-    if (mode === 2) { m = R(1, 3); n = R(1, 3); var e = m * n;
-      return { q: "|A| = " + m + ", |B| = " + n + ". Kolik různých <b>binárních relací z A do B</b> existuje?", input: "číslo", check: numCheck(Math.pow(2, e)), ans: String(Math.pow(2, e)),
-        how: "Relace je libovolná podmnožina A × B. A × B má " + e + " prvků, každý v relaci buď je, nebo není: 2^" + e + " = " + Math.pow(2, e) + " (počítá se i prázdná relace)." }; }
-    m = R(2, 3); n = R(2, 3); var N = m * n, k = R(2, 3);
-    return { q: "|A| = " + m + ", |B| = " + n + ". Kolik podmnožin A × B má právě <b>" + k + " prvky</b>?", input: "číslo", check: numCheck(comb(N, k)), ans: String(comb(N, k)),
-      how: "A × B má " + N + " prvků. Vybíráme " + k + " z nich bez ohledu na pořadí: C(" + N + ", " + k + ") = " + comb(N, k) + "." };
-  }
+
+  /* situace s výběrem */
+  var SIT = [
+    { q: "Spolužák natočí tvoje video v šatně a bez ptaní ho dá na sociální síť. Do čeho zasáhl?", opts: [["do ochrany osobnosti", 1, "záznam člověka se smí pořídit a zveřejnit jen s jeho svolením"], ["do vlastnického práva", 0], ["do autorského práva", 0], ["do ničeho, video je jeho", 0, "natočil ho on, ale zachycuje tebe"]] },
+    { q: "Co se můžeš u soudu domáhat, když někdo neoprávněně zasáhl do tvé osobnosti?", opts: [["aby od zásahu upustil a odstranil následek", 1, "§ 82 OZ; může jít i o omluvu nebo peněžní zadostiučinění"], ["aby ho soud poslal na rok do vězení", 0, "o trestu rozhoduje trestní soud, ne žaloba na ochranu osobnosti"], ["jen omluvy, odstranění následku ne", 0], ["ničeho, pokud nejde o trestný čin", 0]] },
+    { q: "Zemřel známý herec a noviny o něm šíří vymyšlené skandály. Kdo se může bránit?", opts: [["osoby jemu blízké (rodina)", 1, "po smrti člověka mohou ochranu jeho osobnosti uplatnit osoby blízké"], ["nikdo, mrtvého už ochrana osobnosti netýká", 0], ["jen stát", 0], ["kdokoli, kdo ho měl rád", 0]] },
+    { q: "Televize ve zprávách ukáže záběr z demonstrace, na kterém jsi v davu. Je to porušení práva?", opts: [["ne, jde o zpravodajskou licenci", 1, "§ 89 OZ – pro zpravodajství se smí záznam použít i bez svolení, ale přiměřeně"], ["ano, televize musí mít písemné svolení", 0], ["ano, jde o trestný čin pomluvy", 0], ["ne, demonstrace je soukromý prostor", 0]] },
+    { q: "Soused rozhlašuje po vesnici, že kradeš v obchodě, i když to není pravda. Jak se to v nejhorším případě dá trestně kvalifikovat?", opts: [["jako trestný čin pomluvy", 1, "šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka"], ["jako porušení společného jmění", 0], ["jako trestný čin krádeže", 0], ["nijak, je to jen občanské právo", 0, "závažný zásah může přerůst do trestního práva"]] },
+    { q: "Pronajmeš svůj byt studentovi. Kdo je vlastníkem bytu?", opts: [["pořád ty", 1, "nájem vlastnictví nemění"], ["student", 0], ["ty i student napůl", 0], ["katastrální úřad", 0]] },
+    { q: "Babička odkáže závětí chalupu vnukovi. Co se stane s vlastnictvím?", opts: [["chalupa bude vnukova", 1, "odkaz v závěti je nakládání s věcí, které mění vlastníka"], ["chalupa zůstane babiččina", 0], ["chalupa připadne státu", 0], ["chalupa bude obce", 0]] },
+    { q: "Kupuješ dům a v katastru je zapsané zástavní právo banky. Po koupi tvrdíš, že jsi o něm nevěděl. Pomůže ti to?", opts: [["ne, neznalost zápisu ve veřejném seznamu nikoho neomlouvá", 1, "katastr je veřejný, každý se do něj může podívat"], ["ano, prodávající to musel říct, jinak zástava zaniká", 0], ["ano, zástavní právo platí jen pro původního majitele", 0], ["záleží na bance", 0]] },
+    { q: "Majitel továrny vypouští odpadní vodu do potoka. Kterou povinnost vlastníka porušuje?", opts: [["nesmí vlastnictvím ohrozit životní prostředí", 1, "vlastník nesmí ohrozit veřejný zájem, zdraví ani životní prostředí"], ["žádnou, s továrnou si může dělat, co chce", 0, "vlastnictví má i povinnosti"], ["povinnost platit nájem", 0], ["povinnost zapsat se do katastru", 0]] },
+    { q: "Tři sourozenci zdědí dům, každý ⅓. Jaký vztah k domu mají?", opts: [["podílové spoluvlastnictví", 1, "více vlastníků jedné věci, každý má podíl"], ["společné jmění", 0, "to mají jen manželé"], ["nájem", 0], ["každý vlastní jedno patro", 0, "podíl je ideální, ne fyzická část domu"]] },
+    { q: "Dva spoluvlastníci domu: jeden má podíl ¾, druhý ¼. Jak se rozdělí náklady na opravu střechy (40 000 Kč)?", opts: [["30 000 Kč a 10 000 Kč", 1, "podíl určuje míru účasti na právech i povinnostech"], ["20 000 Kč a 20 000 Kč", 0], ["zaplatí jen ten s větším podílem", 0], ["zaplatí stát", 0]] },
+    { q: "Spoluvlastníci velkého pozemku se nemohou dohodnout. Co zákon upřednostňuje?", opts: [["rozdělení věci podle podílů", 1, "pozemek se rozdělit dá; jinak se jeden stane vlastníkem a ostatní vyplatí"], ["prodej věci státu", 0], ["rozhodnutí losem", 0], ["přidělení nejstaršímu", 0]] },
+    { q: "Snoubenci chtějí, aby se majetek podnikajícího manžela neslučoval se společným jměním. Co musí udělat?", opts: [["uzavřít předmanželskou smlouvu u notáře", 1, "smlouva o majetkovém režimu musí mít formu veřejné listiny"], ["sepsat si dohodu doma a podepsat ji", 0, "obyčejná písemná forma nestačí"], ["nic, podnikání do SJM nepatří", 0], ["vzít se v zahraničí, kde SJM není", 0]] },
+    { q: "Koupíš si v obchodě knihu. Smíš ji naskenovat a rozesílat celé třídě?", opts: [["ne, vlastníš jen výtisk", 1, "vlastnictví věci a autorské právo jsou dvě různé věci"], ["ano, kniha je moje", 0], ["ano, když za to nic nechceš", 0], ["ano, je-li starší než rok", 0]] },
+    { q: "Najdeš na internetu hezkou fotku a chceš ji dát na svůj web. Co je správně?", opts: [["zjistit, jestli to autor dovoluje", 1, "fotka má autora, to, že ji najde vyhledávač, neznamená, že je volná"], ["použít ji, protože je veřejná", 0], ["trochu ji oříznout a upravit", 0], ["napsat pod ni, že není tvoje", 0]] },
+    { q: "Uzavřeš kupní smlouvu na konkrétní kolo, zaplatíš a prodejce ti ho pošle zítra. Kdy ses stal vlastníkem?", opts: [["už uzavřením smlouvy", 1, "u movité věci určené jednotlivě se vlastnictví nabývá už účinností smlouvy"], ["až převzetím kola", 0], ["až zápisem do katastru", 0, "katastr se týká nemovitostí"], ["až po roce užívání", 0]] },
+    { q: "Pan Novák 10 let poctivě užívá kus louky, o kterém si myslí, že je jeho (byl tak omylem zaměřen). Jak může louku nabýt?", opts: [["vydržením", 1, "řádná a poctivá držba nemovitosti po dobu 10 let"], ["darem", 0], ["koupí", 0], ["nijak, louka zůstane cizí navždy", 0]] },
+    { q: "Platí ještě zákon č. 101/2000 Sb. o ochraně osobních údajů?", opts: [["ne, nahradilo ho GDPR a nový zákon", 1, "úřad ÚOOÚ ale funguje dál"], ["ano, je to stále jediný předpis", 0], ["ano, ale platí už jen pro firmy", 0], ["ne, osobní údaje už nejsou chráněné", 0]] }
+  ];
 
   var QUIZ = [
-    { q: "Platí [1, 2] = [2, 1]?", opts: [["Ne, záleží na pořadí", 1], ["Ano, prvky jsou stejné", 0, "to platí pro množiny {1, 2} = {2, 1}, ne pro dvojice"], ["Ano, ale jen v ℕ", 0], ["Záleží na množině", 0]] },
-    { q: "A = {1, 2, 3}, B = {x, y}. Kolik prvků má A × B?", opts: [["6", 1, "3 · 2 = 6"], ["5", 0, "prvky se násobí, nesčítají"], ["9", 0], ["8", 0]] },
-    { q: "Která dvojice patří do A × B pro A = {1, 2}, B = {a, b}?", opts: [["[2, a]", 1, "první prvek z A, druhý z B"], ["[a, 2]", 0, "to je prvek B × A"], ["[1, 2]", 0], ["[a, b]", 0]] },
-    { q: "Kdy platí A × B = B × A?", opts: [["Když A = B nebo je jedna prázdná", 1], ["Vždy, pro libovolné A, B", 0, "dvojice by měly prohozené pořadí"], ["Nikdy, ani pro prázdné množiny", 0, "pro A = B to platí"], ["Když mají A i B stejně prvků", 0, "nestačí, např. {1} × {2} ≠ {2} × {1}"]] },
-    { q: "Co je binární relace z A do B?", opts: [["Libovolná podmnožina A × B", 1], ["Jen celý součin A × B", 0, "to je jen jedna z možných relací"], ["Průnik množin A ∩ B", 0], ["Jen funkce z A do B", 0, "funkce je zvláštní případ relace"]] },
-    { q: "A = {1, 2, 3}, B = {2, 4, 6}, R = {[a, b]; a &lt; b}. Kolik prvků má R?", opts: [["7", 1, "[1,2], [1,4], [1,6], [2,4], [2,6], [3,4], [3,6]"], ["9", 0, "[2,2] a [3,2] nesplňují a &lt; b"], ["6", 0], ["8", 0]] },
-    { q: "A × ∅ =", opts: [["∅", 1, "není z čeho vzít druhý prvek"], ["A", 0], ["{∅}", 0], ["A × A", 0]] },
-    { q: "Kolik prvků má V × V pro V = {A, B, …, H} (8 výroků)?", opts: [["64", 1, "8 · 8"], ["16", 0], ["8", 0], ["56", 0, "56 by bylo bez dvojic [X, X]"]] },
-    { q: "Jak se kartézský součin zakreslí do grafu?", opts: [["Jako mřížka bodů", 1], ["Jako Vennův diagram", 0], ["Jako úsečka na ose", 0], ["Jako jedna šipka", 0, "šipkový diagram se používá pro relace, ale graf A × B je mřížka"]] },
-    { q: "Kolik různých relací existuje z A = {1, 2} do B = {a, b}?", opts: [["16", 1, "A × B má 4 prvky, podmnožin je 2⁴ = 16"], ["4", 0, "to je počet prvků A × B"], ["8", 0], ["2", 0]] },
-    { q: "Výrok „žádný student není slušný“ je negací výroku:", opts: [["„existují slušní studenti“", 1, "negace „nikdo není“ = „aspoň jeden je“"], ["„všichni studenti jsou slušní“", 0, "negace „všichni jsou“ je „aspoň jeden není“"], ["„všichni studenti jsou neslušní“", 0, "to říká totéž"], ["„neexistují neslušní studenti“", 0]] },
-    { q: "Relace R ⊂ D × P, kde D = děti a P = předměty, obsahuje [Nela, m]. Co to znamená?", opts: [["Nela je v relaci s předmětem m", 1], ["Předmět m je v relaci s Nelou", 0, "pořadí: první je dítě, druhý předmět"], ["Nela s předmětem m v relaci není", 0], ["Nic, dvojice do D × P nepatří", 0]] }
+    { q: "Který zákon hlavně upravuje ochranu osobnosti?", opts: [["občanský zákoník (§ 81 a dál)", 1], ["trestní zákoník", 0, "ten nastupuje až u závažných zásahů"], ["zákoník práce", 0], ["Listina je jediná, zákon žádný", 0]] },
+    { q: "Co z toho zákon NEJMENUJE mezi chráněnými hodnotami osobnosti?", opts: [["výše platu", 1, "plat není jmenovaný mezi hodnotami osobnosti v § 81"], ["čest a vážnost", 0], ["soukromí", 0], ["projevy osobní povahy", 0]] },
+    { q: "Co jsou „soukromé prostory“ podle občanského zákoníku?", opts: [["širší pojem než obydlí, i zahrada", 1], ["jen byt nebo rodinný dům", 0, "tak to bylo podle starého zákoníku (obydlí)"], ["jen ložnice a koupelna", 0], ["jen prostory zapsané v katastru", 0]] },
+    { q: "Co je zpravodajská licence?", opts: [["přiměřené použití podobizny bez svolení pro zprávy", 1, "§ 89 OZ"], ["povolení, které novinář potřebuje k práci", 0], ["licence k vysílání televize nebo rádia", 0], ["právo fotit kohokoli kdekoli bez omezení", 0, "musí jít o přiměřené použití"]] },
+    { q: "Který úřad dohlíží na ochranu osobních údajů?", opts: [["Úřad pro ochranu osobních údajů", 1], ["Český telekomunikační úřad", 0], ["Česká obchodní inspekce", 0], ["Úřad pro ochranu hospodářské soutěže", 0]] },
+    { q: "Jak definuje věc § 489 občanského zákoníku?", opts: [["vše rozdílné od osoby, co slouží lidem", 1], ["vše, co se dá koupit nebo prodat", 0], ["jen hmotné předměty, které lze vzít", 0, "věci mohou být i nehmotné"], ["vše, co je zapsané v katastru", 0]] },
+    { q: "Co z toho je nehmotná věc?", opts: [["vynález", 1, "produkt lidského myšlení"], ["lednička", 0], ["pozemek", 0], ["auto", 0]] },
+    { q: "Jak zákon zachází s elektřinou?", opts: [["jako s ovladatelnou přírodní silou", 1], ["jako s nemovitou věcí", 0], ["jako s nehmotnou věcí bez pravidel", 0], ["vůbec, není předmětem práva", 0]] },
+    { q: "Absolutní majetková práva působí:", opts: [["vůči každému", 1, "např. vlastnické právo – nikdo mi nesmí věc vzít"], ["jen mezi stranami smlouvy", 0, "to jsou relativní práva"], ["jen vůči státu", 0], ["jen mezi manželi", 0]] },
+    { q: "Relativní majetková práva vznikají typicky:", opts: [["ze smlouvy mezi konkrétními subjekty", 1], ["zápisem do katastru nemovitostí", 0], ["narozením nebo úmrtím", 0], ["vůči všem bez rozdílu", 0]] },
+    { q: "Co je vlastnické právo?", opts: [["právní panství osoby nad věcí", 1], ["právo užívat cizí věc", 0, "to je třeba nájem nebo věcné břemeno"], ["právo na ochranu osobnosti", 0], ["povinnost platit daně", 0]] },
+    { q: "Které jednání NEMĚNÍ vlastníka věci?", opts: [["pronájem", 1, "nájemce věc jen užívá"], ["prodej", 0], ["darování", 0], ["odkaz v závěti", 0]] },
+    { q: "Kde se dá zjistit, kdo vlastní pozemek?", opts: [["v katastru nemovitostí", 1, "veřejný seznam, online nahlizenidokn.cuzk.cz"], ["v obchodním rejstříku", 0], ["na matrice", 0], ["u Úřadu pro ochranu osobních údajů", 0]] },
+    { q: "Hlavní povinnost vlastníka zní:", opts: [["užívat věc tak, aby nikoho nepoškozoval", 1], ["věc každý rok přihlásit na úřadě", 0], ["věc nikdy neprodat ani nedarovat", 0], ["půjčovat věc sousedům, když potřebují", 0]] },
+    { q: "Mezi kým může vzniknout společné jmění?", opts: [["jen mezi manželi", 1], ["mezi kýmkoli, kdo spolu bydlí", 0], ["mezi sourozenci", 0, "ti mohou mít podílové spoluvlastnictví"], ["mezi spoluvlastníky firmy", 0]] },
+    { q: "Kdy vzniká společné jmění manželů?", opts: [["dnem uzavření manželství", 1], ["dnem zasnoubení", 0], ["narozením prvního dítěte", 0], ["po roce manželství", 0]] },
+    { q: "Jakou formu musí mít předmanželská smlouva?", opts: [["notářského zápisu", 1], ["ústní dohody", 0], ["obyčejné písemné smlouvy", 0], ["e-mailu s podpisem", 0]] },
+    { q: "Co určuje podíl v podílovém spoluvlastnictví?", opts: [["míru práv a povinností spoluvlastníka", 1], ["kterou fyzickou část věci vlastní", 0, "podíl je ideální, ne konkrétní pokoj"], ["kdo z nich smí prodat celou věc", 0], ["nic, všichni mají vždy stejně", 0]] },
+    { q: "Co je předkupní právo spoluvlastníka?", opts: [["přednost při koupi podílu jiného spoluvlastníka", 1], ["právo koupit věc levněji než ostatní", 0], ["právo zakázat prodej celé věci", 0], ["povinnost koupit podíl jiného spoluvlastníka", 0]] },
+    { q: "Který způsob nabytí vlastnictví je nejčastější?", opts: [["koupě", 1], ["vydržení", 0], ["restituce", 0], ["nález", 0]] },
+    { q: "Za jak dlouho se vydrží nemovitost při řádné držbě?", opts: [["10 let", 1], ["3 roky", 0, "to je u movitých věcí"], ["1 rok", 0], ["30 let", 0]] },
+    { q: "Za jak dlouho se vydrží movitá věc při řádné držbě?", opts: [["3 roky", 1], ["10 let", 0, "to je u nemovitostí"], ["6 měsíců", 0], ["20 let", 0]] },
+    { q: "Co jsou Incoterms?", opts: [["mezinárodní dodací doložky v obchodě", 1, "vydává je Mezinárodní obchodní komora"], ["evropský zákon o osobních údajích", 0, "to je GDPR"], ["typ kupní smlouvy na nemovitost", 0], ["mezinárodní katastr nemovitostí", 0]] }
   ];
-  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
+
   var CARDS = [
-    ["Uspořádaná dvojice [a, b]", "Dvojice, ve které záleží na pořadí: [1, 2] ≠ [2, 1]. Na rozdíl od množiny {1, 2} = {2, 1}."],
-    ["Kartézský součin A × B", "Množina všech uspořádaných dvojic [a, b], kde a ∈ A a b ∈ B."],
-    ["|A × B|", "|A| · |B|. Pro |A| = 3, |B| = 2 má A × B 6 prvků."],
-    ["A × B a B × A", "Obecně různé: v A × B je první prvek z A, v B × A z B."],
-    ["A × A", "Dvojice prvků téže množiny, píše se i A². Např. ℝ × ℝ = rovina."],
-    ["Graf A × B", "Mřížka bodů: prvky A na vodorovné ose, prvky B na svislé."],
-    ["Binární relace z A do B", "Libovolná podmnožina R ⊂ A × B. Zapisuje se výčtem, grafem nebo podmínkou."],
-    ["[a, b] ∈ R", "a je v relaci R s b, píše se i a R b."],
-    ["Relace v množině A", "Podmnožina A × A, např. „je menší než“ v {1, 2, 3}."],
-    ["Počet relací z A do B", "2^(|A| · |B|), protože každá dvojice v relaci buď je, nebo není."],
-    ["Podmnožiny s k prvky", "Z n prvků vybírám k: C(n, k) = n! / (k! · (n − k)!)."],
-    ["Negace „žádný není“", "„Aspoň jeden je“ (existuje)."],
-    ["Negace „všichni jsou“", "„Aspoň jeden není“ (existuje někdo, kdo není)."]
+    ["Ochrana osobnosti", "§ 81 OZ: chráněn je život a důstojnost, zdraví, právo na příznivé životní prostředí, vážnost, čest, soukromí a projevy osobní povahy."],
+    ["Neoprávněný zásah – co můžu chtít", "aby od zásahu upustil a aby se odstranil následek (omluva, stažení, zadostiučinění)."],
+    ["Ochrana po smrti", "mohou ji uplatnit osoby blízké zemřelého."],
+    ["Podobizna a záznam", "smí se pořídit a zveřejnit jen se svolením člověka."],
+    ["Soukromé prostory", "širší než obydlí: byt, ale i zahrada nebo pracoviště."],
+    ["Zpravodajská licence", "§ 89 OZ: pro zpravodajství, vědu a umění i bez svolení, ale přiměřeně."],
+    ["Pomluva", "trestný čin podle § 184 trestního zákoníku; nastupuje, když zásah přesáhne občanské právo."],
+    ["ÚOOÚ", "Úřad pro ochranu osobních údajů; dnes podle GDPR a zákona 110/2019 Sb."],
+    ["Věc (§ 489)", "vše, co je rozdílné od osoby a slouží potřebě lidí."],
+    ["Movité věci", "dají se přemístit: auto, lednička, nábytek."],
+    ["Nemovité věci", "pozemky, podzemní stavby se samostatným účelem, věcná práva k nim; stavba je obvykle součástí pozemku."],
+    ["Nehmotné věci", "práva a produkty myšlení: vynálezy, know-how, literární, hudební a výtvarná díla."],
+    ["Ovladatelné přírodní síly", "elektřina, plyn, teplo; § 497 – použijí se pravidla pro hmotné věci."],
+    ["Absolutní majetková práva", "působí vůči každému: vlastnické, spoluvlastnické, držba, zástavní právo, práva k cizím věcem."],
+    ["Relativní majetková práva", "jen mezi stranami smlouvy → závazky a povinnosti."],
+    ["Vlastnické právo", "právní panství osoby nad věcí; nejvýznamnější věcné právo."],
+    ["Co vlastník smí", "věc držet, užívat (i brát plody), nakládat s ní (prodat, darovat, odkázat, pronajmout) a vyloučit ostatní."],
+    ["Katastr nemovitostí", "veřejný seznam pozemků a staveb; neznalost zapsaného údaje nikoho neomlouvá."],
+    ["Povinnost vlastníka", "řádně se starat a nikoho nepoškozovat; neohrozit veřejný zájem, zdraví, životní prostředí."],
+    ["Vlastnictví vs. autorské právo", "koupí knihy vlastním výtisk, ne práva k dílu."],
+    ["Podílové spoluvlastnictví", "víc vlastníků jedné věci; podíl = míra práv a povinností; k věci jako celku nerozdílně."],
+    ["Řešení sporu spoluvlastníků", "přednostně rozdělení věci podle podílů; jinak jeden vyplatí ostatní."],
+    ["Společné jmění manželů", "§ 708–753 OZ; jen manželé, vzniká uzavřením manželství; nezáleží, kdo vydělal."],
+    ["Co do SJM nepatří", "věci před svatbou, dědictví, dary jednomu, věci osobní potřeby, restituce. Zisk z nich ale ano."],
+    ["Smluvený režim", "manželé si smlouvou rozšíří nebo zúží SJM; před svatbou = předmanželská smlouva; notářský zápis."],
+    ["Způsoby nabytí vlastnictví", "koupě, dědění, dar, vydržení, rozhodnutí orgánu veřejné moci."],
+    ["Vydržení", "řádná poctivá držba: movitá věc 3 roky, nemovitost 10 let."],
+    ["Nabytí movité věci", "vlastníkem jsem už uzavřením (účinností) kupní smlouvy, převzetí není nutné."],
+    ["Incoterms", "doložky Mezinárodní obchodní komory; určují okamžik předání, přechod nákladů a rizik (např. FAS)."]
   ];
 
   function paper() {
-    var t = [genProduct(), genRel(), genRel(), genGraph(), genCount(), genCount()];
-    t.forEach(function (x) { if (x.how) x.how = x.how.replace('<div class="kfig"></div>', ""); });
-    M.shuffle(QUIZ).slice(0, 3).forEach(function (q) { var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] }); });
-    t[1].pts = 2; t[2].pts = 2;
+    var t = [];
+    [qVec, qVec, qSjm, qSjm, qSjm].concat(M.shuffle(SIT).slice(0, 6), M.shuffle(QUIZ).slice(0, 7)).forEach(function (g) {
+      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    });
     return t;
   }
 
-  // draw the result graph after a relation drill is checked
-  var lastRel = null;
-  function relGen() { lastRel = genRel(); var c = lastRel.check; lastRel.check = function (v) { var r = c(v); var g = lastRel; setTimeout(function () { var f = document.querySelector("#d-rel .kfig"); if (f) g.after(f); }); return r; }; return lastRel; }
-
-  [].forEach.call(document.querySelectorAll("[data-kg]"), function (el) {
-    var d = JSON.parse(el.dataset.kg); graph(el, d.A, d.B, d.R, d.o);
-  });
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  M.drill(document.getElementById("d-prod"), genProduct, "Piš dvojice v hranatých závorkách: {[1, a], [1, b]}. Na pořadí dvojic nezáleží, na pořadí prvků ve dvojici ano.");
-  M.drill(document.getElementById("d-rel"), relGen, "Piš dvojice v hranatých závorkách. Prázdná relace: ∅ nebo {}.");
-  M.drill(document.getElementById("d-graph"), genGraph, "Dvojice [vodorovná osa, svislá osa].");
-  M.drill(document.getElementById("d-count"), genCount, "Odpověz jedním číslem.");
-  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
-  M.paper(document.getElementById("pisemka"), paper, 25);
-  window.__KART = { parsePairs: parsePairs, samePairs: samePairs, gens: [genProduct, genRel, genGraph, genCount] };
+  M.quiz(document.getElementById("d-vec"), [qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec], 10);
+  M.quiz(document.getElementById("d-sjm"), [qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm], 10);
+  M.quiz(document.getElementById("d-sit"), SIT, 10);
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
+  M.paper(document.getElementById("pisemka"), paper, 20);
+  window.__OBC = { VECI: VECI, SJM: SJM, SIT: SIT, QUIZ: QUIZ, gens: [qVec, qSjm], paper: paper };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#2f4fb3;--accent-soft:#e6ecfb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)

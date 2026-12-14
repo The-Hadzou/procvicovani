@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Občanské právo</title>
+<title>Tvary molekul</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -345,22 +345,54 @@ ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; column
 
 main > section, main > * { min-width: 0; }
 
-.big-q { font: 600 1.15rem var(--f-display); }
-.tree { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .7rem; margin: .8rem 0; }
-.tree > div { border: 1.5px solid var(--line, #ccc); border-radius: 10px; padding: .6rem .8rem; background: var(--sheet); }
-.tree h4 { margin: 0 0 .3rem; font: 600 1rem var(--f-display); color: var(--accent); }
-.tree p, .tree ul { margin: .2rem 0; font-size: .97rem; }
-.tree ul { padding-left: 1.1rem; }
-.law { font: 500 .8rem var(--f-mono); color: var(--muted); white-space: nowrap; }
-.case { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .55rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; }
-.case b:first-child { display: block; margin-bottom: .15rem; }
+.tbl table.rmx { width: auto; min-width: 0; border-collapse: collapse; }
+.tbl .rmx th, .tbl .rmx td { width: 2.4rem; min-width: 2.4rem; height: 2.2rem; text-align: center; padding: 0 .3rem !important; text-transform: none; border: 1px solid var(--line); font-family: var(--f-mono); }
+.rmx td.dg { background: var(--accent-soft); }
+.rmx td.on { color: var(--accent); font-weight: 700; }
+p.cap { font-size: .95rem; color: var(--muted); margin: .3rem 0 0; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .4rem .8rem; max-width: 640px; }
+.props label { display: flex; gap: .45rem; align-items: center; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.props label.okp { border-color: var(--good); background: var(--good-soft); }
+.props label.badp { border-color: var(--mark); background: var(--mark-soft); }
+.props input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
+
+.big-q { font: 600 1.35rem var(--f-display); }
+svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
+.mol .bond { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.mol .bond.dash { stroke-dasharray: 4 4; stroke-width: 2.4; }
+.mol .wedge { fill: var(--ink); }
+.mol .lig { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.mol .lt { font: 600 13px var(--f-display); text-anchor: middle; fill: var(--ink); }
+.mol .cen { fill: var(--accent); }
+.mol .ct { font: 700 14px var(--f-display); text-anchor: middle; fill: var(--on-accent); }
+.mol .lobe { fill: #b06ab5; fill-opacity: .28; stroke: #8a3b8f; stroke-width: 1.4; }
+.mol .lobe.back { stroke-dasharray: 3 3; fill-opacity: .16; }
+.mol .lobe.big { fill: var(--accent); fill-opacity: .22; stroke: var(--accent); }
+.mol .lobe.small { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); }
+.mol .dot { fill: var(--ink); }
+.molgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
+.molgrid figure { margin: 0; text-align: center; }
+.molgrid figcaption { font-size: .95rem; line-height: 1.3; }
+.molgrid figcaption small { display: block; color: var(--muted); font-size: .85rem; }
+.molrow { font: 600 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 1.1rem 0 .2rem; }
+.ob { font: 500 .98rem var(--f-mono); margin: .5rem 0; overflow-x: auto; }
+.ob .r { display: flex; align-items: center; gap: .35rem; flex-wrap: nowrap; margin: .25rem 0; white-space: nowrap; }
+.ob .l { min-width: 10.5rem; font-family: var(--f-body); color: var(--muted); }
+.ob .e { min-width: 3.2rem; }
+.ob .bx { display: inline-flex; }
+.ob .bx i { display: inline-block; width: 1.8em; height: 1.6em; line-height: 1.6em; text-align: center; border: 1.5px solid var(--ink); font-style: normal; margin-left: -1.5px; }
+.ob .bx.h i { border-color: var(--accent); background: var(--accent-soft); }
+.ob .nt { font-family: var(--f-body); font-size: .85rem; color: var(--muted); }
+.ex .ans { margin-top: .4rem; }
 .keep { break-inside: avoid; }
+@media (max-width: 640px) { .ob .r { flex-wrap: wrap; row-gap: .1rem; margin: .5rem 0; } .ob .l { min-width: 100%; font-size: .85rem; } .ob .nt { white-space: normal; } }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">ZSV · Občanské právo</span>
-    <h1>Občanské právo: osobnost, věci, vlastnictví</h1>
-    <p class="lede">Výpisky podle tabule: ochrana osobnosti, občanskoprávní vztahy, vlastnické právo, spoluvlastnictví a nabývání vlastnictví. Podle učebnice ZSV (str. 44–46), přepsané vlastními slovy a s vlastními příklady.</p>
+    <span class="eyebrow">Chemie · P6</span>
+    <h1>Tvary molekul a hybridizace</h1>
+    <p class="lede">Teorie VSEPR, tvary molekul podle počtu vazeb a volných párů, hybridizace sp, sp², sp³ a násobné vazby. Podle prezentace P6 z hodiny chemie, obrázky jsou nakreslené nově.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -368,151 +400,148 @@ main > section, main > * { min-width: 0; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#osobnost">Ochrana osobnosti</a></li><li><a href="#vztahy">Občanskoprávní vztahy</a></li><li><a href="#vlastnictvi">Vlastnické právo</a></li><li><a href="#spolu">Spoluvlastnictví a SJM</a></li><li><a href="#nabyvani">Nabývání vlastnictví</a></li><li><a href="#chyby">Na co si dát pozor</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#opak">Volné el. páry</a></li><li><a href="#vsepr">Teorie VSEPR</a></li><li><a href="#ukol1">Úkol: tvary</a></li><li><a href="#hyb">Hybridizace</a></li><li><a href="#sp">sp</a></li><li><a href="#sp2">sp²</a></li><li><a href="#sp3">sp³</a></li><li><a href="#tab">Přehled</a></li><li><a href="#nas">Násobné vazby</a></li><li><a href="#ukol2">Úkol 2</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="osobnost" class="notes">
-      <h2>1. Ochrana osobnosti</h2>
+    <section id="opak" class="notes">
+      <h2>Opakování: volné elektronové páry</h2>
 
-      <p><span class="term">Ochrana osobnosti</span> patří k základním právům v právním státě. Upravuje ji hlavně <span class="term">občanský zákoník</span> (zákon č. 89/2012 Sb.) od <span class="law">§ 81</span>: chráněna je osobnost člověka se všemi jeho přirozenými právy a každý musí respektovat, že druhý žije podle svého.</p>
-      <p>Zákon výslovně jmenuje, co je chráněno <b>zejména</b>:</p>
-      <ul>
-        <li><span class="term">život a důstojnost</span>, zdraví a právo žít v příznivém životním prostředí,</li>
-        <li><span class="term">vážnost, čest</span> (dobrá pověst),</li>
-        <li><span class="term">soukromí</span>,</li>
-        <li><span class="term">projevy osobní povahy</span> (dopisy, deníky, fotky, nahrávky hlasu…).</li>
-      </ul>
-      <h3>Co může člověk, do jehož osobnosti někdo zasáhl</h3>
-      <p>Když někdo do osobnosti zasáhne <span class="term">neoprávněně</span> (bez svolení a bez zákonného důvodu), může se dotčený u soudu domáhat, aby:</p>
-      <div class="pairs">
-        <div class="pair"><div class="k">zásah skončil</div><div class="v">„upuštění od zásahu“ – např. ať někdo přestane šířit fotku nebo pomlouvat</div></div>
-        <div class="pair"><div class="k">následek se odstranil</div><div class="v">např. smazání článku, omluva, oprava nepravdivé informace; může jít i o peněžní náhradu (zadostiučinění)</div></div>
-      </div>
-      <ul>
-        <li>Po <b>smrti</b> člověka se ochrany jeho osobnosti mohou domáhat <span class="term">osoby blízké</span> (manžel, děti, rodiče…).</li>
-        <li>Když zásah směřuje proti člověku, který jedná za <span class="term">právnickou osobu</span> (firmu, spolek) a ten je mrtvý nebo to sám nezvládne, může se ozvat i ta právnická osoba.</li>
-      </ul>
-      <h3>Podobizna, nahrávky, písemnosti</h3>
-      <p>Fotku, video nebo zvukový záznam člověka a jeho osobní písemnosti je možné <b>pořídit a zveřejnit jen s jeho <span class="term">svolením</span></b>. Chráněné jsou i <span class="term">soukromé prostory</span>: nejen byt, ale třeba i zahrada nebo pracoviště. Do nich nikdo nesmí bez svolení vnikat ani je sledovat (výjimky stanoví zákon).</p>
-      <div class="add"><p><b>Výjimka – <span class="term">zpravodajská licence</span></b> <span class="law">§ 89</span>: pro vědecké a umělecké účely a pro zpravodajství (tisk, rozhlas, televize) se podobizna nebo záznam smí pořídit a použít i bez svolení. Vždy ale jen <b>přiměřeně</b>, tedy ne tak, aby to dotyčného zbytečně poškodilo.</p></div>
-      <h3>Kdy už jde o trestní právo</h3>
-      <p>Když je zásah tak závažný, že překračuje občanské právo, nastupuje <span class="term">trestní právo</span>: méně závažné jednání je <span class="term">přestupek</span>, závažnější <span class="term">trestný čin</span>, například <span class="term">pomluva</span> <span class="law">§ 184 trestního zákoníku</span> (šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka).</p>
-      <div class="case"><b>Typický příklad z praxe</b>Bulvár otiskne fotku herečky pořízenou dlouhým teleobjektivem přes plot její zahrady a k ní vymyšlený příběh o rozvodu. Zasahuje do soukromí (soukromý prostor, fotka bez svolení) i do cti (nepravdivá informace). Herečka může žalovat, aby se fotka stáhla, aby se noviny omluvily a zaplatily zadostiučinění. Zpravodajská licence to nekryje, protože to není přiměřené.</div>
-      <h3>Osobní údaje</h3>
-      <p>Na ochranu <span class="term">osobních údajů</span> dohlíží <span class="term">Úřad pro ochranu osobních údajů</span> (ÚOOÚ). Kontroluje, jak firmy a úřady s údaji zacházejí, vyřizuje stížnosti a řeší i nevyžádanou reklamu (spam). Za porušení může uložit pokutu.</p>
-      <div class="add"><p>V učebnici je uvedený zákon č. 101/2000 Sb. Ten už neplatí: od roku 2018 platí evropské nařízení <span class="term">GDPR</span> a od roku 2019 český zákon č. 110/2019 Sb. o zpracování osobních údajů. Úřad ÚOOÚ zůstal.</p></div>
+      <p><span class="term">Volný (nevazebný) elektronový pár</span> jsou dva elektrony valenční vrstvy, které netvoří vazbu. Ve strukturním elektronovém vzorci se kreslí jako čárka u atomu. Počet volných párů zjistím tak, že od valenčních elektronů atomu odečtu ty, které jdou do vazeb, a zbytek vydělím dvěma.</p>
+      <div class="ex"><b>Úloha 1:</b> Kolik volných elektronových párů je v částicích H₂O, NH₃, C₂H₅OH, NH₄⁺, OH⁻, F⁻, H₂CO₃, H₂O₂, CO, HClO₂?
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <p>H₂O 2 · NH₃ 1 · C₂H₅OH 2 (jen O) · NH₄⁺ 0 (volný pár N tvoří vazbu s H⁺) · OH⁻ 3 · F⁻ 4 · H₂CO₃ 6 (3 kyslíky po 2) · H₂O₂ 4 · CO 2 (|C≡O|, jeden na každém atomu) · HClO₂ 6 (ve vzorci H–O–Cl=O: Cl 2, O 2, O 2).</p></div></details></div>
+      <div class="ex"><b>Úloha 2:</b> Napiš strukturní elektronový vzorec: fluorid sírový, fluorid bromitý, sulfan.
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <ul><li><b>SF₆:</b> S uprostřed, 6 jednoduchých vazeb S–F. Síra nemá volný pár, každý F má 3 volné páry.</li>
+          <li><b>BrF₃:</b> Br uprostřed, 3 vazby Br–F. Brom má 7 valenčních elektronů, 3 jdou do vazeb, zbylé 4 tvoří <b>2 volné páry</b>. Každý F má 3 volné páry.</li>
+          <li><b>H₂S:</b> H–S–H, síra má <b>2 volné páry</b> (stejně jako kyslík ve vodě).</li></ul>
+          <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[3, 2, "Br", "F", "BrF₃"]'></figure><figure data-mol='[2, 2, "S", "H", "H₂S"]'></figure></div></div></details></div>
     </section>
-    <section id="vztahy" class="notes">
-      <h2>2. Občanskoprávní vztahy a věci</h2>
+    <section id="vsepr" class="notes">
+      <h2>Teorie VSEPR</h2>
 
-      <p>Předmětem občanskoprávních vztahů jsou <span class="term">věci</span>. Podle <span class="law">§ 489 OZ</span> je věc <b>všechno, co je rozdílné od osoby a slouží potřebě lidí</b>.</p>
-      <div class="tree keep">
-        <div><h4>a) Hmotné → movité</h4><p>Dají se přemístit: auto, kolo, telefon, nábytek, lednička.</p></div>
-        <div><h4>a) Hmotné → nemovité</h4><p>Nedají se přemístit: <span class="term">pozemky</span>, podzemní stavby se samostatným účelem (např. podzemní garáž), věcná práva k nim a to, co za nemovité prohlásí zákon. Domy a budovy jsou nemovité také.</p></div>
-        <div><h4>b) Nehmotné</h4><p>Nemají hmotnou podstatu: <span class="term">práva</span> (např. pohledávka) a <span class="term">produkty lidského myšlení</span> – vynálezy, know-how, literární, hudební a výtvarná díla.</p></div>
-      </div>
-      <div class="add"><p><b>Pozor:</b> <span class="term">ovladatelné přírodní síly</span>, se kterými se obchoduje (elektřina, plyn, teplo), nejsou hmotná věc, ale podle <span class="law">§ 497 OZ</span> se na ně přiměřeně použijí pravidla pro <b>hmotné</b> věci. Elektřinu tedy můžeš koupit a prodat skoro jako zboží.</p>
-      <p>Navíc: podle současného zákoníku je stavba obvykle <span class="term">součástí pozemku</span> („povrch ustupuje půdě“) – kdo vlastní pozemek, vlastní zpravidla i dům na něm.</p></div>
-      <h3>Absolutní a relativní majetková práva</h3>
-      <div class="pairs">
-        <div class="pair"><div class="k"><span class="term">absolutní majetková práva</span></div><div class="v">působí <b>vůči každému</b> (pokud zákon neřekne jinak). Patří sem <span class="term">věcná práva</span>: vlastnické a spoluvlastnické právo, držba, zástavní právo, práva k cizím věcem (třeba věcné břemeno – právo chodit přes sousedův pozemek). Moje kolo nesmí vzít <i>nikdo</i>.</div></div>
-        <div class="pair"><div class="k"><span class="term">relativní majetková práva</span></div><div class="v">působí jen <b>mezi konkrétními stranami</b>, které spolu uzavřely smlouvu (nebo jim závazek vznikl jinak, třeba ze škody). Z nich plynou <span class="term">závazky</span>: kamarád, kterému jsem půjčil 500 Kč, mi je musí vrátit – ale soused s tím nemá nic společného.</div></div>
-      </div>
+      <p><span class="term">VSEPR</span> (<i>valence shell electron pair repulsion</i>) = <b>odpuzování elektronových párů valenční sféry</b>. Elektronové páry kolem centrálního atomu mají záporný náboj, proto se odpuzují a rozmístí se v prostoru <b>co nejdál od sebe</b>. Z toho vyjde tvar molekuly.</p>
+      <ol>
+        <li>Najdi centrální atom a nakresli strukturní elektronový vzorec.</li>
+        <li>Spočítej <span class="term">elektronové domény</span> kolem centrálního atomu: každá vazba (jednoduchá i násobná se počítá <b>jednou</b>) + každý volný pár.</li>
+        <li>Počet domén určí <b>uspořádání</b> (2 lineární, 3 trojúhelník, 4 tetraedr, 5 trigonální bipyramida, 6 oktaedr).</li>
+        <li>Volné páry místo zabírají, ale do <b>tvaru</b> molekuly se nepočítají; tvar popisuje jen polohy atomů.</li>
+      </ol>
+      <p>Zápis <span class="term">AXₙEₘ</span>: A = centrální atom, X = navázané atomy, E = volné páry na A. Amoniak je AX₃E, voda AX₂E₂.</p>
+      <div class="add"><p>Volný pár odpuzuje silněji než vazebný pár, proto vazebné úhly zmenšuje: CH₄ 109,5° → NH₃ 107° → H₂O 105°.</p></div>
+      <p class="src">Na obrázcích: modrý kruh = centrální atom, plná čára = vazba v rovině papíru, klín = vazba k nám, čárkovaně = vazba od nás, fialový lalok s tečkami = volný pár.</p>
+      <div class="keep molset"><div class="molrow">2 domény · lineární uspořádání</div>
+      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂, CO₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">3 domény · trojúhelník</div>
+      <div class="molgrid"><figure data-mol='[3, 0, "B", "F", "BF₃"]'></figure><figure data-mol='[2, 1, "S", "O", "SO₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">4 domény · tetraedr</div>
+      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">5 domén · trigonální bipyramida</div>
+      <div class="molgrid"><figure data-mol='[5, 0, "P", "Cl", "PCl₅"]'></figure><figure data-mol='[4, 1, "S", "F", "SF₄"]'></figure><figure data-mol='[3, 2, "Cl", "F", "ClF₃"]'></figure><figure data-mol='[2, 3, "Xe", "F", "XeF₂"]'></figure></div></div>
+      <div class="keep molset"><div class="molrow">6 domén · oktaedr</div>
+      <div class="molgrid"><figure data-mol='[6, 0, "S", "F", "SF₆"]'></figure><figure data-mol='[5, 1, "Br", "F", "BrF₅"]'></figure><figure data-mol='[4, 2, "Xe", "F", "XeF₄"]'></figure></div></div>
+      <div class="add"><p>U 5 domén jdou volné páry vždy do roviny trojúhelníku (ekvatoriální polohy), protože tam mají víc místa. U 6 domén jdou dva volné páry naproti sobě.</p></div>
     </section>
-    <section id="vlastnictvi" class="notes">
-      <h2>3. Vlastnické právo</h2>
+    <section id="ukol1" class="notes">
+      <h2>Úkol: urči tvar molekul</h2>
 
-      <p><span class="term">Vlastnické právo</span> je <b>právní panství osoby nad věcí</b>. Je to nejdůležitější věcné právo a dává vlastníkovi nejvyšší a nejširší moc nad věcí.</p>
-      <h3>Co vlastník smí</h3>
-      <div class="tree keep">
-        <div><h4>držet</h4><p>mít věc u sebe, ovládat ji</p></div>
-        <div><h4>užívat</h4><p>používat ji a brát z ní <span class="term">plody a užitky</span> (úroda, nájemné z pronajatého bytu)</p></div>
-        <div><h4>nakládat s ní</h4><p>prodat, darovat, odkázat v závěti → <b>vlastník se změní</b>; pronajmout, půjčit → <b>vlastník zůstává</b></p></div>
-        <div><h4>vyloučit ostatní</h4><p>nikomu jinému věc nedovolit používat</p></div>
-      </div>
-      <h3>Veřejný seznam – katastr nemovitostí</h3>
-      <p>Pozemky a stavby jsou zapsané v <span class="term">katastru nemovitostí</span>, který vede katastrální úřad a je veřejný (dá se do něj nahlédnout online na nahlizenidokn.cuzk.cz). Je tam vidět, kdo nemovitost vlastní, jaké jsou podíly, zástavy nebo věcná břemena.</p>
-      <div class="add"><p>Když je právo zapsané ve veřejném seznamu, <span class="term">nikdo se nemůže vymlouvat, že o zápisu nevěděl</span>. Kdo kupuje dům se zástavním právem banky, nemůže pak tvrdit, že o něm nevěděl.</p></div>
-      <h3>Povinnosti vlastníka</h3>
-      <p>Ze zákona neplynou jen práva, ale i <span class="term">povinnosti</span>: <b>o své vlastnictví se vlastník musí řádně starat a užívat ho tak, aby nikoho jiného nepoškozoval.</b></p>
-      <ul>
-        <li>Nesmí ohrozit <span class="term">veřejný zájem</span>, <span class="term">lidské zdraví</span> ani <span class="term">životní prostředí</span>.</li>
-        <li>Nesmí sousedy obtěžovat <b>nad míru přiměřenou poměrům</b> (hluk, kouř, zápach) a nesmí dělat nic jen proto, aby někoho otravoval nebo poškodil.</li>
-      </ul>
-      <div class="case"><b>Vlastní příklady</b>
-        Majitel chaty pálí v kamnech plasty a kouř jde sousedům do oken → ohrožuje <b>zdraví</b> a <b>životní prostředí</b>.<br>
-        Majitel domu na náměstí nechá padat omítku na chodník → ohrožuje <b>bezpečnost kolemjdoucích</b> (veřejný zájem).<br>
-        Majitel nechává pobíhat agresivního psa bez vodítka po sídlišti → ohrožuje <b>zdraví</b> jiných lidí.</div>
-      <h3>Vlastnictví věci ≠ autorské právo</h3>
-      <p>Když si koupím knihu, obraz nebo CD, jsem vlastník <b>té jedné věci</b>, ale ne <span class="term">autorských práv</span> k dílu. Knihu můžu prodat nebo darovat, ale nesmím ji okopírovat a rozdávat. Stejně tak obrázek, který najdu přes vyhledávač, není „volný“: má autora, a než ho třeba dám na svůj web, musím ověřit, jestli to smím, případně požádat autora o svolení.</p>
-      <p>Vlastnictví nemusí patřit jen jednomu člověku. Může jít o <span class="term">spoluvlastnictví</span> nebo <span class="term">společné jmění</span>.</p>
+      <div class="ex"><b>Zadání:</b> oxid uhličitý, fluorid boritý, fluorid sírový, chlorid hlinitý, oxid siřičitý, methan, fluorid chloritý, amoniak, voda.
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <div class="tbl"><table><thead><tr><th>Látka</th><th>Vazby + volné páry na A</th><th>Tvar</th></tr></thead><tbody>
+            <tr><td>CO₂</td><td>2 + 0</td><td>lineární (180°)</td></tr>
+            <tr><td>BF₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
+            <tr><td>SF₆</td><td>6 + 0</td><td>oktaedr (90°)</td></tr>
+            <tr><td>AlCl₃</td><td>3 + 0</td><td>rovnostranný trojúhelník (120°)</td></tr>
+            <tr><td>SO₂</td><td>2 + 1</td><td>lomená (&lt; 120°)</td></tr>
+            <tr><td>CH₄</td><td>4 + 0</td><td>tetraedr (109,5°)</td></tr>
+            <tr><td>ClF₃</td><td>3 + 2</td><td>tvar T</td></tr>
+            <tr><td>NH₃</td><td>3 + 1</td><td>trigonální pyramida (≈ 107°)</td></tr>
+            <tr><td>H₂O</td><td>2 + 2</td><td>lomená (≈ 105°)</td></tr>
+          </tbody></table></div></div></details></div>
     </section>
-    <section id="spolu" class="notes">
-      <h2>4. Spoluvlastnictví a společné jmění</h2>
+    <section id="hyb" class="notes">
+      <h2>Hybridizace</h2>
 
-      <p>Když jednu věc vlastní víc osob současně, jde o <span class="term">spoluvlastnictví</span>. Vzniká třeba dohodou (společně koupí chatu), <span class="term">děděním</span> (dům zdědí tři sourozenci) nebo společnou investicí.</p>
-      <h3>Podílové spoluvlastnictví</h3>
-      <p>Každý spoluvlastník má <span class="term">podíl</span> (např. ½, ⅓). Podíl určuje, <b>jak moc se podílí na právech a povinnostech</b> k věci – na nájemném z pronajatého bytu i na nákladech na opravu střechy. Při rozhodování o běžné správě se hlasuje podle velikosti podílů.</p>
-      <div class="add"><p>Věci se ale netýkají „po kouscích“: spoluvlastníci jsou k věci jako celku <span class="term">oprávněni a povinni nerozdílně</span>. Když se ze společného domu uvolní taška a někoho zraní, může poškozený chtít celou náhradu po kterémkoli z nich.</p></div>
-      <h3>Když se spoluvlastníci nedohodnou</h3>
+      <p><span class="term">Hybridizace</span> = energetické sjednocení různých orbitalů daného atomu. Vznikají <b>nové rovnocenné (hybridní) orbitaly</b>:</p>
       <ul>
-        <li>Spory se často řeší tak, že jeden (obvykle s největším podílem) se stane <span class="term">výlučným vlastníkem</span> a ostatní <span class="term">vyplatí</span>.</li>
-        <li>Zákon ale dává přednost <span class="term">rozdělení věci podle podílů</span>, pokud to jde a věc tím výrazně neztratí hodnotu (velký pozemek se dá rozdělit, auto ne).</li>
-        <li>Když chce spoluvlastník prodat svůj podíl, mohou mít ostatní <span class="term">předkupní právo</span> – přednost při koupi. (Novela zákoníku ho později omezila hlavně na podíly získané děděním, na 6 měsíců.)</li>
+        <li>mají stejnou energii a stejný tvar,</li>
+        <li>tvarem, energií i prostorovým uspořádáním se liší od původních orbitalů,</li>
+        <li>kolik orbitalů do hybridizace vstoupí, tolik hybridních vznikne (s + 3 p → 4 sp³).</li>
       </ul>
-      <h3>Společné jmění manželů (SJM)</h3>
-      <p>Upravuje ho rodinné právo v občanském zákoníku (<span class="law">§ 708–753</span>). Základní pravidlo: <b>co manželům náleží, má majetkovou hodnotu a není ze zákona vyloučeno, patří do <span class="term">společného jmění</span></b>.</p>
-      <div class="add"><p><span class="term">SJM vzniká jen mezi manželi</span>, a to <b>dnem uzavření manželství</b>. Patří do něj, co za trvání manželství získal kterýkoli z manželů (nebo oba společně), <b>bez ohledu na to, kdo na věc vydělal</b>.</p></div>
-      <div class="case"><b>Příklad</b>Manželka pracuje, manžel je doma s malým dítětem a nemá příjem. Za její výplatu koupí nové auto. Auto patří <b>oběma</b> do SJM, i když ho platila jen ona.</div>
-      <div class="tree keep">
-        <div><h4>Do SJM nepatří</h4><ul><li>věci, které měl každý <b>před svatbou</b></li><li><span class="term">dědictví</span> a <span class="term">dary</span> jen jednomu z manželů</li><li>věci osobní potřeby (oblečení, kartáček)</li><li>věci vydané v restituci</li><li>věci k výkonu povolání (podle učebnice)</li></ul></div>
-        <div><h4>Ale do SJM patří</h4><ul><li><span class="term">zisk z výhradního majetku</span> jednoho z manželů – zdědí-li manžel byt a pronajímá ho, byt je jeho, ale <b>nájemné</b> patří do SJM</li><li>mzdy, úspory, věci koupené za manželství</li><li>i dluhy převzaté za manželství</li></ul></div>
-      </div>
-      <h3>Smluvený režim, předmanželská smlouva</h3>
-      <p>Manželé si mohou rozsah SJM smlouvou <span class="term">rozšířit nebo zúžit</span> (třeba i úplně oddělit majetek) a určit, kdo bude SJM spravovat. Tomu se říká <span class="term">smluvený režim</span>. Když se smlouva uzavře ještě před svatbou, je to <span class="term">předmanželská smlouva</span>.</p>
+      <p><b>Pravidla:</b></p>
       <ul>
-        <li>Smlouva musí mít <span class="term">formu veřejné listiny</span> – <span class="term">notářský zápis</span>.</li>
-        <li>Hodí se hlavně tam, kde jeden z manželů nese velké majetkové riziko (podniká): když jeho firma zkrachuje, věřitelé nesáhnou na majetek druhého a rodina nepřijde o všechno.</li>
+        <li>Hybridizují se <b>všechny valenční orbitaly obsahující elektrony</b> kromě těch, které tvoří <b>vazbu π</b>.</li>
+        <li>Hybridní orbitaly se navzájem odpuzují, proto jsou v prostoru co nejdál od sebe, a vazebné úhly mají největší možnou hodnotu.</li>
       </ul>
+      <p>Energie hybridních orbitalů sp³ leží mezi energií orbitalu s (nižší) a p (vyšší). Před hybridizací často jeden elektron z orbitalu s přeskočí do prázdného p (<span class="term">excitovaný stav</span>, značí se hvězdičkou: Be*), aby atom měl víc nepárových elektronů pro vazby.</p>
+      <div class="molgrid"><figure data-hyb='[2, "sp: 2 orbitaly, 180°"]'></figure><figure data-hyb='[3, "sp²: 3 orbitaly, 120°"]'></figure><figure data-hyb='[4, "sp³: 4 orbitaly, 109,5°"]'></figure></div>
     </section>
-    <section id="nabyvani" class="notes">
-      <h2>5. Nabývání vlastnictví</h2>
+    <section id="sp" class="notes">
+      <h2>Hybridizace sp: BeCl₂</h2>
+<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₄Be:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i></i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₄Be*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i><i></i></span><span class="nt">(nehybridizované p zůstanou prázdné)</span></div><div class="r"><span class="l">chlor</span><span class="e">₁₇Cl:</span><span>[Ne]</span><span>3s</span><span class="bx"><i>↑↓</i></span><span>3p</span><span class="bx"><i>↑↓</i><i>↑↓</i><i>↓</i></span><span class="nt">(nepárový e⁻ tvoří σ vazbu)</span></div></div>
+      <p>Be má dva nepárové elektrony v orbitalech sp, každý tvoří σ vazbu s jedním Cl. Orbitaly sp míří proti sobě: molekula je <b>lineární, 180°</b>.</p>
+      <div class="molgrid"><figure data-mol='[2, 0, "Be", "Cl", "BeCl₂"]'></figure></div>
+    </section>
+    <section id="sp2" class="notes">
+      <h2>Hybridizace sp²: BH₃ (boran), BF₃</h2>
+<div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₅B:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i></i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₅B*:</span><span>[He]</span><span>sp²</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i></i></span><span class="nt">(+ 3× H 1s¹ → 3 σ vazby)</span></div></div>
+      <p>Tři orbitaly sp² leží v jedné rovině a svírají <b>120°</b>: molekula je <b>rovnostranný trojúhelník</b>. Jeden orbital p zůstane prázdný a nehybridizovaný.</p>
+      <div class="molgrid"><figure data-mol='[3, 0, "B", "H", "BH₃"]'></figure></div>
+    </section>
+    <section id="sp3" class="notes">
+      <h2>Hybridizace sp³: CH₄, NH₃, H₂O</h2>
+<p><b>Methan CH₄</b></p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₆C:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i></i></span></div><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(+ 4× H 1s¹ → 4 σ vazby)</span></div></div><p><b>Amoniak NH₃</b>: dusík se neexcituje, jeden hybridní orbital obsadí volný pár.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₇N:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑</i><i>↑</i><i>↑</i></span><span class="nt">(3 σ vazby s H)</span></div></div><p><b>Voda H₂O</b>: dva hybridní orbitaly obsadí volné páry.</p><div class="ob"><div class="r"><span class="l">základní stav</span><span class="e">₈O:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↑↓</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₈O:</span><span>[He]</span><span>sp³</span><span class="bx h"><i>↑↓</i><i>↑↓</i><i>↑</i><i>↑</i></span><span class="nt">(2 σ vazby s H)</span></div></div>
+      <p>Všechny tři mají <b>4 orbitaly sp³ uspořádané do tetraedru</b>. Tvar molekuly ale určují jen atomy:</p>
+      <div class="molgrid"><figure data-mol='[4, 0, "C", "H", "CH₄"]'></figure><figure data-mol='[3, 1, "N", "H", "NH₃"]'></figure><figure data-mol='[2, 2, "O", "H", "H₂O"]'></figure></div>
+    </section>
+    <section id="tab" class="notes">
+      <h2>Přehled hybridizací</h2>
 
-      <p>Vlastnické právo se dá nabýt několika způsoby:</p>
-      <div class="tree keep">
-        <div><h4><span class="term">koupě</span></h4><p>nejčastější; na základě <span class="term">kupní smlouvy</span>. U nemovitosti musí být smlouva <b>písemná</b> a nový vlastník se zapíše do katastru (vklad).</p></div>
-        <div><h4><span class="term">dědění</span></h4><p>ze zákona nebo ze závěti</p></div>
-        <div><h4><span class="term">dar</span></h4><p>darovací smlouva, bezplatně</p></div>
-        <div><h4><span class="term">vydržení</span></h4><p>kdo věc poctivě (v dobré víře) a řádně drží jako svou dost dlouho, stane se vlastníkem: movitá věc <b>3 roky</b>, nemovitost <b>10 let</b></p></div>
-        <div><h4><span class="term">rozhodnutí orgánu veřejné moci</span></h4><p>např. rozsudek soudu, vydražení v dražbě</p></div>
-      </div>
-      <h3>Kdy se stávám vlastníkem movité věci</h3>
-      <div class="add"><p>U movité věci (určené jednotlivě) se kupující stává vlastníkem <span class="term">už uzavřením (účinností) kupní smlouvy</span>. Věc nemusí mít ještě v ruce. Závaznou objednávku a předání zboží chápe zákon podobně jako kupní smlouvu a její splnění.</p></div>
-      <p>Proto je důležité, <b>kdy přesně se věc předala</b>: kdo je v tu chvíli vlastník, nese většinou i riziko, že se věc zničí.</p>
-      <div class="case"><b>Vlastní příklad: hrnek na trhu</b>
-        <b>a)</b> Vyberu si hrnek, domluvím se s prodavačem na ceně, ale než si ho od něj vezmu, prodavači vyklouzne a rozbije se. Ke mně se ještě nedostal, zaplatit nemusím, případně dostanu jiný.<br>
-        <b>b)</b> Hrnek si převezmu, zaplatím a o krok dál mi vypadne z ruky. Byl už můj, takže škoda je moje a nový si musím koupit.<br>
-        Často prodavač vyjde vstříc a dá nový zdarma – to je ale dobrá vůle, ne povinnost.</div>
-      <div class="add"><p><b>V mezinárodním obchodě</b> se okamžik předání (a s ním přechod nákladů a rizik) řeší podle doložek <span class="term">Incoterms</span>, které vydává Mezinárodní obchodní komora. Např. <b>FAS</b> (Free Alongside Ship, „vyplaceně k boku lodi“): prodávající splnil povinnost, jakmile zboží dopraví k boku lodi v dohodnutém přístavu. Od té chvíle nese náklady a riziko kupující.</p></div>
+      <div class="tbl"><table><thead><tr><th>Počet vazeb (domén)</th><th>Hybridizace</th><th>Vazebné úhly</th><th>Prostorové uspořádání</th><th>Příklady</th></tr></thead><tbody>
+        <tr><td>2</td><td>sp</td><td>180°</td><td>lineární (v přímce)</td><td>BeCl₂, C₂H₂</td></tr>
+        <tr><td>3</td><td>sp²</td><td>120°</td><td>rovnostranný trojúhelník</td><td>BF₃, C₂H₄</td></tr>
+        <tr><td>4</td><td>sp³</td><td>109,5°</td><td>tetraedr (čtyřstěn)</td><td>CH₄, CCl₄</td></tr>
+        <tr><td>5</td><td>sp³d</td><td>120° a 90°</td><td>trigonální bipyramida (trojboký dvojjehlan)</td><td>PCl₅</td></tr>
+        <tr><td>6</td><td>sp³d²</td><td>90°</td><td>oktaedr (osmistěn)</td><td>SF₆</td></tr>
+      </tbody></table></div>
+      <p class="src">Vazby hybridizovaného atomu směřují do vrcholů uvedených útvarů. U sp³d a sp³d² se kromě s a p zapojí i orbitaly d, proto to umí jen prvky od 3. periody (P, S, Cl…).</p>
+    </section>
+    <section id="nas" class="notes">
+      <h2>Hybridizace a násobné vazby</h2>
+<p><b>Kyanovodík H–C≡N</b></p><div class="ob"><div class="r"><span class="l">excitovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i><i>↑</i></span></div><div class="r"><span class="l"></span><span class="e">₁H:</span><span>1s</span><span class="bx"><i>↓</i></span><span class="nt">(σ vazba s C)</span></div><div class="r"><span class="l">hybridizovaný stav</span><span class="e">₆C*:</span><span>[He]</span><span>sp</span><span class="bx h"><i>↑</i><i>↑</i></span><span>2p</span><span class="bx"><i>↑</i><i>↑</i></span><span class="nt">(p orbitaly → π₁, π₂)</span></div><div class="r"><span class="l">dusík</span><span class="e">₇N:</span><span>[He]</span><span>2s</span><span class="bx"><i>↑↓</i></span><span>2p</span><span class="bx"><i>↓</i><i>↓</i><i>↓</i></span><span class="nt">(1 σ + 2 π s uhlíkem)</span></div></div>
+      <p>Uhlík tvoří <b>2 σ vazby</b> (s H a s N), proto hybridizuje jen 2 orbitaly: <b>sp</b>, molekula je lineární. Dva nehybridizované p orbitaly tvoří s dusíkem dvě <b>π vazby</b>, takže mezi C a N je trojná vazba.</p>
+      <div class="add"><p>Rychlé pravidlo: hybridizace = počet σ vazeb + počet volných párů na atomu. 2 → sp, 3 → sp², 4 → sp³. π vazby se nepočítají. Ethen H₂C=CH₂: každý C má 3 σ vazby → sp²; ethyn HC≡CH: 2 σ vazby → sp.</p></div>
+    </section>
+    <section id="ukol2" class="notes">
+      <h2>Úkol: jaký tvar mají tyto molekuly?</h2>
+
+      <div class="ex"><b>Zadání:</b> a) PH₃ b) SiH₄ c) H₂Se d) H₂C=CH₂ e) SO₃
+        <details class="sol-s"><summary>Řešení</summary><div class="ans">
+          <ul>
+            <li><b>a) PH₃:</b> 3 vazby + 1 volný pár (jako NH₃) → trigonální pyramida, sp³.</li>
+            <li><b>b) SiH₄:</b> 4 vazby (jako CH₄) → tetraedr, sp³.</li>
+            <li><b>c) H₂Se:</b> 2 vazby + 2 volné páry (jako H₂O) → lomená, sp³.</li>
+            <li><b>d) H₂C=CH₂:</b> každý C má 3 σ vazby + 1 π → sp², u každého uhlíku trojúhelník 120°, celá molekula je rovinná.</li>
+            <li><b>e) SO₃:</b> 3 vazby, žádný volný pár → rovnostranný trojúhelník, sp².</li>
+          </ul>
+          <div class="molgrid"><figure data-mol='[3, 1, "P", "H", "PH₃"]'></figure><figure data-mol='[4, 0, "Si", "H", "SiH₄"]'></figure><figure data-mol='[2, 2, "Se", "H", "H₂Se"]'></figure><figure data-mol='[3, 0, "S", "O", "SO₃"]'></figure></div></div></details></div>
     </section>
     <section id="chyby" class="notes">
-      <h2>Na co si dát pozor</h2>
+      <h2>Časté chyby</h2>
 
       <ul>
-        <li>Pronájem ani půjčení <b>nemění</b> vlastníka. Prodej, dar a odkaz v závěti ano.</li>
-        <li>Společné jmění mají <b>jen manželé</b>. Kamarádi nebo sourozenci můžou mít jen spoluvlastnictví.</li>
-        <li>Dědictví a dar jen jednomu z manželů do SJM <b>nepatří</b>, ale zisk z nich (nájemné, úroky) <b>ano</b>.</li>
-        <li>Předmanželská smlouva = <b>notářský zápis</b>, obyčejná písemná smlouva nestačí.</li>
-        <li>Koupit si knihu neznamená mít k ní autorská práva.</li>
-        <li>Elektřina není hmotná věc, ale zachází se s ní <i>jako</i> s hmotnou (§ 497).</li>
-        <li>U movité věci jsem vlastníkem už uzavřením smlouvy, nemusím ji mít v ruce.</li>
+        <li>Zapomenuté volné páry: H₂O není lineární, kyslík má 2 volné páry → lomená.</li>
+        <li>Dvojná nebo trojná vazba se počítá jako <b>jedna</b> doména (CO₂ má 2 domény, ne 4).</li>
+        <li>Do tvaru se volné páry nepočítají: NH₃ má tetraedrické uspořádání, ale tvar trigonální pyramidy.</li>
+        <li>Orbitaly tvořící π vazbu se nehybridizují.</li>
+        <li>BF₃ a NH₃ mají stejný počet atomů, ale jiný tvar: B nemá volný pár, N ano.</li>
       </ul>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Otázky se losují z větší sady, každé kolo je jiné.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-vec">Druhy věcí</button><button class="tab" type="button" data-p="d-sjm">Patří do SJM?</button><button class="tab" type="button" data-p="d-sit">Situace</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-vec" hidden></div><div class="panel" id="d-sjm" hidden></div><div class="panel" id="d-sit" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Otázky se losují z větší sady molekul, každé kolo je jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-tvar">Tvar molekuly</button><button class="tab" type="button" data-p="d-hyb">Hybridizace a úhly</button><button class="tab" type="button" data-p="d-lp">Volné páry</button><button class="tab" type="button" data-p="d-cen">Páry na centrálním atomu</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-tvar" hidden></div><div class="panel" id="d-hyb" hidden></div><div class="panel" id="d-lp" hidden></div><div class="panel" id="d-cen" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
@@ -523,7 +552,7 @@ main > section, main > * { min-width: 0; }
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle učebnice Občanský a společenskovědní základ – Právo (str. 44–46) a zápisu z tabule. Text je přepsaný vlastními slovy, příklady jsou vlastní, obrázky z učebnice nejsou použité. Zastaralý údaj o zákoně 101/2000 Sb. je opravený.</footer>
+  <footer>Podle školní prezentace P6 „Tvary molekul“ (Chemie VG). Obrázky molekul a orbitalů jsou nakreslené pro tuto stránku, ne převzaté.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -707,149 +736,205 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Občanské právo: kartičky, druhy věcí, SJM, situace, kvíz, písemka. */
+<script>/* Tvary molekul: VSEPR obrázky (vlastní SVG), rámečkové diagramy, procvičování tvarů, hybridizace a volných párů. */
 (function () {
   "use strict";
-  /* [věc, druh, vysvětlení] – druh: m movitá, n nemovitá, h nehmotná, s přírodní síla */
-  var VECI = [
-    ["jízdní kolo", "m", "dá se přemístit"], ["lednička", "m", "dá se přemístit, i když je těžká"], ["osobní auto", "m", "dá se přemístit"],
-    ["mobilní telefon", "m", "dá se přemístit"], ["obraz na zdi", "m", "dá se sundat a odnést"], ["kniha", "m", "dá se přemístit"],
-    ["pozemek se zahradou", "n", "pozemek nejde přemístit"],
-    ["rodinný dům", "n", "pevně spojený se zemí, je součástí pozemku"], ["les", "n", "je to pozemek"], ["pole", "n", "je to pozemek"],
-    ["podzemní garáž se samostatným účelem", "n", "podzemní stavba se samostatným účelovým určením"], ["věcné břemeno (právo chodit přes sousedův pozemek)", "n", "věcné právo k nemovitosti je podle zákona také nemovitá věc"],
-    ["vynález (patent)", "h", "produkt lidského myšlení"], ["napsaný román jako dílo", "h", "literární dílo je produkt myšlení; papírový výtisk by byl movitá věc"],
-    ["know-how firmy", "h", "produkt myšlení, nemá hmotnou podstatu"], ["pohledávka (právo na vrácení půjčky)", "h", "je to právo"],
-    ["složená písnička", "h", "hudební dílo, produkt myšlení"], ["elektřina", "s", "ovladatelná přírodní síla, podle § 497 se na ni použijí pravidla pro hmotné věci"],
-    ["zemní plyn dodávaný do bytu", "s", "obchoduje se s ním jako s energií – ovladatelná přírodní síla"], ["teplo z teplárny", "s", "ovladatelná přírodní síla"]
-  ];
-  var VNAME = { m: "hmotná movitá", n: "hmotná nemovitá", h: "nehmotná", s: "přírodní síla (jako hmotná)" };
-  function qVec() {
-    var v = M.pick(VECI);
-    return { q: "Jaká je to věc: <span class=\"big-q\">" + v[0] + "</span>?", opts: ["m", "n", "h", "s"].map(function (k) { return [VNAME[k], k === v[1], k === v[1] ? v[2] + "." : ""]; }) };
+  var NS = "http://www.w3.org/2000/svg";
+  /* polohy domén (vazba nebo volný pár) pro každé uspořádání; s = styl čáry: n normální, w klín (k nám), d čárkovaná (od nás) */
+  var POS = {
+    2: [[-78, 0, "n"], [78, 0, "n"]],
+    3: [[0, -74, "n"], [-66, 38, "n"], [66, 38, "n"]],
+    4: [[0, -76, "n"], [-70, 30, "n"], [62, 40, "w"], [18, 58, "d"]],
+    5: [[0, -78, "n"], [0, 78, "n"], [-76, 4, "n"], [50, 34, "w"], [52, -26, "d"]],
+    6: [[0, -78, "n"], [0, 78, "n"], [-76, 0, "n"], [76, 0, "n"], [38, 34, "w"], [-38, -32, "d"]]
+  };
+  /* které polohy obsadí volné páry (E) */
+  var LP = { "2,0": [], "3,0": [], "2,1": [0], "4,0": [], "3,1": [0], "2,2": [0, 3], "5,0": [], "4,1": [2], "3,2": [3, 4], "2,3": [2, 3, 4], "6,0": [], "5,1": [1], "4,2": [0, 1] };
+  var SHAPE = {
+    "2,0": ["lineární", "180°"], "3,0": ["rovnostranný trojúhelník", "120°"], "2,1": ["lomená", "< 120°"],
+    "4,0": ["tetraedr (čtyřstěn)", "109,5°"], "3,1": ["trigonální pyramida", "≈ 107°"], "2,2": ["lomená", "≈ 105°"],
+    "5,0": ["trigonální bipyramida", "90° a 120°"], "4,1": ["houpačka (deformovaný tetraedr)", "< 90° a < 120°"], "3,2": ["tvar T", "< 90°"], "2,3": ["lineární", "180°"],
+    "6,0": ["oktaedr (osmistěn)", "90°"], "5,1": ["čtvercová pyramida", "< 90°"], "4,2": ["čtverec", "90°"]
+  };
+  var HYB = { 2: "sp", 3: "sp²", 4: "sp³", 5: "sp³d", 6: "sp³d²" };
+  var ARR = { 2: "lineární", 3: "trojúhelník", 4: "tetraedr", 5: "trigonální bipyramida", 6: "oktaedr" };
+
+  function mk(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+  function mol(el, X, E, c, ligs, opt) {
+    opt = opt || {};
+    var n = X + E, pos = POS[n], lp = LP[X + "," + E], svg = mk("svg", { viewBox: n === 2 && !E ? "-110 -32 220 64" : "-110 -105 220 210", class: "mol", role: "img", "aria-label": (opt.name || c) + ": " + SHAPE[X + "," + E][0] });
+    var li = 0;
+    pos.forEach(function (p, k) {
+      var x = p[0], y = p[1], L = Math.sqrt(x * x + y * y), ux = x / L, uy = y / L;
+      if (lp.indexOf(k) >= 0) {
+        var cx = ux * 40, cy = uy * 40, a = Math.atan2(uy, ux) * 180 / Math.PI;
+        var g = mk("g", { transform: "translate(" + cx + " " + cy + ") rotate(" + a + ")" });
+        g.appendChild(mk("ellipse", { cx: 0, cy: 0, rx: 24, ry: 13, class: "lobe" + (p[2] === "d" ? " back" : "") }));
+        g.appendChild(mk("circle", { cx: 4, cy: -5, r: 3, class: "dot" })); g.appendChild(mk("circle", { cx: 4, cy: 5, r: 3, class: "dot" }));
+        svg.appendChild(g);
+      } else {
+        var x1 = ux * 17, y1 = uy * 17, x2 = x - ux * 15, y2 = y - uy * 15;
+        if (p[2] === "w") { var px = -uy * 6, py = ux * 6; svg.appendChild(mk("polygon", { points: x1 + "," + y1 + " " + (x2 + px) + "," + (y2 + py) + " " + (x2 - px) + "," + (y2 - py), class: "wedge" })); }
+        else svg.appendChild(mk("line", { x1: x1, y1: y1, x2: x2, y2: y2, class: "bond" + (p[2] === "d" ? " dash" : "") }));
+        var lab = ligs[li++ % ligs.length];
+        svg.appendChild(mk("circle", { cx: x, cy: y, r: 14, class: "lig" }));
+        svg.appendChild(mk("text", { x: x, y: y + 5, class: "lt" }, lab));
+      }
+    });
+    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 17, class: "cen" }));
+    svg.appendChild(mk("text", { x: 0, y: 5.5, class: "ct" }, c));
+    el.appendChild(svg);
+    if (!opt.bare) {
+      var cap = document.createElement("figcaption");
+      cap.innerHTML = (opt.name ? "<b>" + opt.name + "</b><br>" : "") + SHAPE[X + "," + E][0] + ' <small>AX' + (X > 1 ? "<sub>" + X + "</sub>" : "") + (E ? "E" + (E > 1 ? "<sub>" + E + "</sub>" : "") : "") + " · " + SHAPE[X + "," + E][1] + "</small>";
+      el.appendChild(cap);
+    }
+  }
+  /* hybridní orbitaly: n laloků */
+  function hyb(el, n, lab) {
+    var svg = mk("svg", { viewBox: "-100 -95 200 190", class: "mol hyb", role: "img", "aria-label": lab });
+    POS[n].forEach(function (p) {
+      var a = Math.atan2(p[1], p[0]) * 180 / Math.PI, g = mk("g", { transform: "rotate(" + a + ")" });
+      g.appendChild(mk("path", { d: "M0 0 C 20 -26, 78 -26, 82 0 C 78 26, 20 26, 0 0 Z", class: "lobe big" + (p[2] === "d" ? " back" : "") }));
+      g.appendChild(mk("path", { d: "M0 0 C -6 -8, -16 -8, -18 0 C -16 8, -6 8, 0 0 Z", class: "lobe small" }));
+      svg.appendChild(g);
+    });
+    svg.appendChild(mk("circle", { cx: 0, cy: 0, r: 4, class: "dot" }));
+    el.appendChild(svg);
+    var cap = document.createElement("figcaption"); cap.innerHTML = lab; el.appendChild(cap);
   }
 
-  /* [situace, patří do SJM?, vysvětlení] */
-  var SJM = [
-    ["auto koupené za manželovu výplatu během manželství", 1, "nabyto za trvání manželství; nezáleží, kdo vydělal"],
-    ["byt, který manželka zdědila po babičce", 0, "dědictví patří jen tomu, kdo dědil"],
-    ["nájemné z bytu, který manželka zdědila", 1, "zisk z výhradního majetku patří do SJM"],
-    ["kolo, které měl manžel už před svatbou", 0, "věci nabyté před manželstvím do SJM nepatří"],
-    ["úspory z výplat obou manželů na společném účtu", 1, "příjmy za trvání manželství"],
-    ["hodinky, které dostal manžel darem od svého bratra", 0, "dar jen jednomu z manželů do SJM nepatří"],
-    ["manželčino zimní oblečení", 0, "věc osobní potřeby"],
-    ["pozemek vrácený manželovi v restituci", 0, "věci z restituce do SJM nepatří"],
-    ["televize koupená do obýváku z výplaty manželky", 1, "koupeno za manželství"],
-    ["úroky z peněz, které manžel zdědil a uložil v bance", 1, "zisk z výhradního majetku patří do SJM"],
-    ["chata koupená společně tři roky po svatbě", 1, "nabyto za trvání manželství"],
-    ["výhra v loterii, kterou vyhrála manželka během manželství", 1, "co manžel za trvání manželství nabude, patří do SJM (výhra není dar ani dědictví)"],
-    ["dům koupený rok před svatbou (kupoval jen budoucí manžel)", 0, "nabyto před manželstvím"]
+  /* ---------------- banka molekul: [vzorec, název, centrální atom, ligand, X, E, poznámka] ---------------- */
+  var B = [
+    ["CO₂", "oxid uhličitý", "C", "O", 2, 0, "dvě dvojné vazby, C nemá volný pár; π vazby se do tvaru nepočítají"],
+    ["BeCl₂", "chlorid beryllnatý", "Be", "Cl", 2, 0, "Be má jen 2 valenční elektrony"],
+    ["HCN", "kyanovodík", "C", "H", 2, 0, "H–C≡N: C tvoří 2 σ vazby (s H a N) a 2 π vazby"],
+    ["C₂H₂", "ethyn (u každého C)", "C", "H", 2, 0, "H–C≡C–H, každý C má 2 σ vazby"],
+    ["BF₃", "fluorid boritý", "B", "F", 3, 0, "B má 3 valenční elektrony, žádný volný pár"],
+    ["AlCl₃", "chlorid hlinitý", "Al", "Cl", 3, 0, "jako BF₃ (počítáme jednu molekulu AlCl₃)"],
+    ["SO₃", "oxid sírový", "S", "O", 3, 0, "3 σ vazby k O, S nemá volný pár"],
+    ["C₂H₄", "ethen (u každého C)", "C", "H", 3, 0, "H₂C=CH₂, každý C má 3 σ vazby a 1 π vazbu"],
+    ["SO₂", "oxid siřičitý", "S", "O", 2, 1, "S má 2 σ vazby a 1 volný pár"],
+    ["CH₄", "methan", "C", "H", 4, 0, "4 vazby, žádný volný pár"],
+    ["CCl₄", "tetrachlormethan", "C", "Cl", 4, 0, "4 vazby, žádný volný pár"],
+    ["SiH₄", "silan", "Si", "H", 4, 0, "Si je ve stejné skupině jako C"],
+    ["NH₄⁺", "amonný kation", "N", "H", 4, 0, "volný pár N se spotřeboval na vazbu s H⁺"],
+    ["NH₃", "amoniak", "N", "H", 3, 1, "N má 5 valenčních elektronů: 3 vazby + 1 volný pár"],
+    ["PH₃", "fosfan", "P", "H", 3, 1, "P je ve stejné skupině jako N"],
+    ["H₃O⁺", "oxoniový kation", "O", "H", 3, 1, "O: 3 vazby + 1 volný pár"],
+    ["H₂O", "voda", "O", "H", 2, 2, "O: 2 vazby + 2 volné páry"],
+    ["H₂S", "sulfan", "S", "H", 2, 2, "S je ve stejné skupině jako O"],
+    ["H₂Se", "selan", "Se", "H", 2, 2, "Se je ve stejné skupině jako O"],
+    ["PCl₅", "chlorid fosforečný", "P", "Cl", 5, 0, "P využije všech 5 valenčních elektronů"],
+    ["SF₄", "fluorid siřičitý", "S", "F", 4, 1, "S: 4 vazby + 1 volný pár"],
+    ["ClF₃", "fluorid chloritý", "Cl", "F", 3, 2, "Cl má 7 valenčních elektronů: 3 vazby + 2 volné páry"],
+    ["BrF₃", "fluorid bromitý", "Br", "F", 3, 2, "Br: 3 vazby + 2 volné páry"],
+    ["XeF₂", "fluorid xenonatý", "Xe", "F", 2, 3, "Xe: 2 vazby + 3 volné páry"],
+    ["SF₆", "fluorid sírový", "S", "F", 6, 0, "S využije všech 6 valenčních elektronů"],
+    ["BrF₅", "fluorid bromičný", "Br", "F", 5, 1, "Br: 5 vazeb + 1 volný pár"],
+    ["XeF₄", "fluorid xenoničitý", "Xe", "F", 4, 2, "Xe: 4 vazby + 2 volné páry"]
   ];
-  function qSjm() {
-    var s = M.pick(SJM);
-    return { q: "Patří do společného jmění manželů: <span class=\"big-q\">" + s[0] + "</span>?", opts: [["ano, patří do SJM", s[1] === 1, s[1] ? s[2] + "." : ""], ["ne, patří jen jednomu z manželů", s[1] === 0, s[1] ? "" : s[2] + "."]] };
-  }
+  var SHAPES = []; Object.keys(SHAPE).forEach(function (k) { if (SHAPES.indexOf(SHAPE[k][0]) < 0) SHAPES.push(SHAPE[k][0]); });
 
-  /* situace s výběrem */
-  var SIT = [
-    { q: "Spolužák natočí tvoje video v šatně a bez ptaní ho dá na sociální síť. Do čeho zasáhl?", opts: [["do ochrany osobnosti", 1, "záznam člověka se smí pořídit a zveřejnit jen s jeho svolením"], ["do vlastnického práva", 0], ["do autorského práva", 0], ["do ničeho, video je jeho", 0, "natočil ho on, ale zachycuje tebe"]] },
-    { q: "Co se můžeš u soudu domáhat, když někdo neoprávněně zasáhl do tvé osobnosti?", opts: [["aby od zásahu upustil a odstranil následek", 1, "§ 82 OZ; může jít i o omluvu nebo peněžní zadostiučinění"], ["aby ho soud poslal na rok do vězení", 0, "o trestu rozhoduje trestní soud, ne žaloba na ochranu osobnosti"], ["jen omluvy, odstranění následku ne", 0], ["ničeho, pokud nejde o trestný čin", 0]] },
-    { q: "Zemřel známý herec a noviny o něm šíří vymyšlené skandály. Kdo se může bránit?", opts: [["osoby jemu blízké (rodina)", 1, "po smrti člověka mohou ochranu jeho osobnosti uplatnit osoby blízké"], ["nikdo, mrtvého už ochrana osobnosti netýká", 0], ["jen stát", 0], ["kdokoli, kdo ho měl rád", 0]] },
-    { q: "Televize ve zprávách ukáže záběr z demonstrace, na kterém jsi v davu. Je to porušení práva?", opts: [["ne, jde o zpravodajskou licenci", 1, "§ 89 OZ – pro zpravodajství se smí záznam použít i bez svolení, ale přiměřeně"], ["ano, televize musí mít písemné svolení", 0], ["ano, jde o trestný čin pomluvy", 0], ["ne, demonstrace je soukromý prostor", 0]] },
-    { q: "Soused rozhlašuje po vesnici, že kradeš v obchodě, i když to není pravda. Jak se to v nejhorším případě dá trestně kvalifikovat?", opts: [["jako trestný čin pomluvy", 1, "šíření nepravdivého údaje, který může vážně ohrozit vážnost člověka"], ["jako porušení společného jmění", 0], ["jako trestný čin krádeže", 0], ["nijak, je to jen občanské právo", 0, "závažný zásah může přerůst do trestního práva"]] },
-    { q: "Pronajmeš svůj byt studentovi. Kdo je vlastníkem bytu?", opts: [["pořád ty", 1, "nájem vlastnictví nemění"], ["student", 0], ["ty i student napůl", 0], ["katastrální úřad", 0]] },
-    { q: "Babička odkáže závětí chalupu vnukovi. Co se stane s vlastnictvím?", opts: [["chalupa bude vnukova", 1, "odkaz v závěti je nakládání s věcí, které mění vlastníka"], ["chalupa zůstane babiččina", 0], ["chalupa připadne státu", 0], ["chalupa bude obce", 0]] },
-    { q: "Kupuješ dům a v katastru je zapsané zástavní právo banky. Po koupi tvrdíš, že jsi o něm nevěděl. Pomůže ti to?", opts: [["ne, neznalost zápisu ve veřejném seznamu nikoho neomlouvá", 1, "katastr je veřejný, každý se do něj může podívat"], ["ano, prodávající to musel říct, jinak zástava zaniká", 0], ["ano, zástavní právo platí jen pro původního majitele", 0], ["záleží na bance", 0]] },
-    { q: "Majitel továrny vypouští odpadní vodu do potoka. Kterou povinnost vlastníka porušuje?", opts: [["nesmí vlastnictvím ohrozit životní prostředí", 1, "vlastník nesmí ohrozit veřejný zájem, zdraví ani životní prostředí"], ["žádnou, s továrnou si může dělat, co chce", 0, "vlastnictví má i povinnosti"], ["povinnost platit nájem", 0], ["povinnost zapsat se do katastru", 0]] },
-    { q: "Tři sourozenci zdědí dům, každý ⅓. Jaký vztah k domu mají?", opts: [["podílové spoluvlastnictví", 1, "více vlastníků jedné věci, každý má podíl"], ["společné jmění", 0, "to mají jen manželé"], ["nájem", 0], ["každý vlastní jedno patro", 0, "podíl je ideální, ne fyzická část domu"]] },
-    { q: "Dva spoluvlastníci domu: jeden má podíl ¾, druhý ¼. Jak se rozdělí náklady na opravu střechy (40 000 Kč)?", opts: [["30 000 Kč a 10 000 Kč", 1, "podíl určuje míru účasti na právech i povinnostech"], ["20 000 Kč a 20 000 Kč", 0], ["zaplatí jen ten s větším podílem", 0], ["zaplatí stát", 0]] },
-    { q: "Spoluvlastníci velkého pozemku se nemohou dohodnout. Co zákon upřednostňuje?", opts: [["rozdělení věci podle podílů", 1, "pozemek se rozdělit dá; jinak se jeden stane vlastníkem a ostatní vyplatí"], ["prodej věci státu", 0], ["rozhodnutí losem", 0], ["přidělení nejstaršímu", 0]] },
-    { q: "Snoubenci chtějí, aby se majetek podnikajícího manžela neslučoval se společným jměním. Co musí udělat?", opts: [["uzavřít předmanželskou smlouvu u notáře", 1, "smlouva o majetkovém režimu musí mít formu veřejné listiny"], ["sepsat si dohodu doma a podepsat ji", 0, "obyčejná písemná forma nestačí"], ["nic, podnikání do SJM nepatří", 0], ["vzít se v zahraničí, kde SJM není", 0]] },
-    { q: "Koupíš si v obchodě knihu. Smíš ji naskenovat a rozesílat celé třídě?", opts: [["ne, vlastníš jen výtisk", 1, "vlastnictví věci a autorské právo jsou dvě různé věci"], ["ano, kniha je moje", 0], ["ano, když za to nic nechceš", 0], ["ano, je-li starší než rok", 0]] },
-    { q: "Najdeš na internetu hezkou fotku a chceš ji dát na svůj web. Co je správně?", opts: [["zjistit, jestli to autor dovoluje", 1, "fotka má autora, to, že ji najde vyhledávač, neznamená, že je volná"], ["použít ji, protože je veřejná", 0], ["trochu ji oříznout a upravit", 0], ["napsat pod ni, že není tvoje", 0]] },
-    { q: "Uzavřeš kupní smlouvu na konkrétní kolo, zaplatíš a prodejce ti ho pošle zítra. Kdy ses stal vlastníkem?", opts: [["už uzavřením smlouvy", 1, "u movité věci určené jednotlivě se vlastnictví nabývá už účinností smlouvy"], ["až převzetím kola", 0], ["až zápisem do katastru", 0, "katastr se týká nemovitostí"], ["až po roce užívání", 0]] },
-    { q: "Pan Novák 10 let poctivě užívá kus louky, o kterém si myslí, že je jeho (byl tak omylem zaměřen). Jak může louku nabýt?", opts: [["vydržením", 1, "řádná a poctivá držba nemovitosti po dobu 10 let"], ["darem", 0], ["koupí", 0], ["nijak, louka zůstane cizí navždy", 0]] },
-    { q: "Platí ještě zákon č. 101/2000 Sb. o ochraně osobních údajů?", opts: [["ne, nahradilo ho GDPR a nový zákon", 1, "úřad ÚOOÚ ale funguje dál"], ["ano, je to stále jediný předpis", 0], ["ano, ale platí už jen pro firmy", 0], ["ne, osobní údaje už nejsou chráněné", 0]] }
+  function optsFrom(right, pool, n) { var o = [right]; M.shuffle(pool).forEach(function (p) { if (o.length < (n || 4) && o.indexOf(p) < 0) o.push(p); }); return o; }
+  function qShape() {
+    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
+    var near = SHAPES.filter(function (s) { return s !== r; });
+    return { q: "Jaký tvar má molekula <b>" + m[0] + "</b> (" + m[1] + ")?", opts: optsFrom(r, near).map(function (s) { return [s, s === r, s === r ? m[6] + ". " + (m[5] ? "Volné páry zabírají místo, ale do tvaru se nepočítají: " : "") + m[4] + " vazeb" + (m[5] ? " + " + m[5] + " volné páry" : "") + " → " + r + "." : ""]; }) };
+  }
+  function qHyb() {
+    var m = M.pick(B), n = m[4] + m[5], r = HYB[n];
+    return { q: "Jakou hybridizaci má centrální atom <b>" + m[2] + "</b> v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["sp", "sp²", "sp³", "sp³d", "sp³d²"]).map(function (s) { return [s, s === r, s === r ? m[4] + " σ vazeb + " + m[5] + " volných párů = " + n + " hybridních orbitalů → " + r + "." : ""]; }) };
+  }
+  function qAngle() {
+    var m = M.pick(B.filter(function (x) { return ["CO₂", "BeCl₂", "HCN", "BF₃", "SO₃", "C₂H₄", "SO₂", "CH₄", "CCl₄", "SiH₄", "NH₄⁺", "NH₃", "H₂O"].indexOf(x[0]) >= 0; })), k = m[4] + "," + m[5], r = SHAPE[k][1];
+    return { q: "Jaký je přibližně vazebný úhel v <b>" + m[0] + "</b>?", opts: optsFrom(r, ["180°", "120°", "109,5°", "≈ 107°", "≈ 105°", "90°", "< 120°"]).map(function (s) { return [s, s === r, s === r ? SHAPE[k][0] + (m[5] ? "; volné páry odpuzují víc než vazby, proto je úhel menší" : "") + "." : ""]; }) };
+  }
+  function qFig() {
+    var m = M.pick(B), k = m[4] + "," + m[5], r = SHAPE[k][0];
+    return { q: "Jaký tvar je na obrázku? (fialové laloky jsou volné elektronové páry)", fig: function (el) { mol(el, m[4], m[5], m[2], [m[3]], { bare: true }); },
+      opts: optsFrom(r, SHAPES.filter(function (s) { return s !== r; })).map(function (s) { return [s, s === r, s === r ? m[4] + " vazby a " + m[5] + " volné páry (" + m[0] + ")." : ""]; }) };
+  }
+  /* volné elektronové páry v celé částici (úloha ze začátku prezentace) */
+  var LPQ = [
+    ["H₂O", 2, "O má 2 volné páry"], ["NH₃", 1, "N má 1 volný pár"], ["C₂H₅OH", 2, "jen kyslík: 2 volné páry"], ["NH₄⁺", 0, "volný pár N tvoří vazbu s H⁺"],
+    ["OH⁻", 3, "O nese navíc elektron, má 3 volné páry"], ["F⁻", 4, "F⁻ má 8 valenčních elektronů = 4 volné páry"], ["H₂CO₃", 6, "každý ze 3 kyslíků má 2 volné páry"],
+    ["H₂O₂", 4, "H–O–O–H, každý O má 2 volné páry"], ["CO", 2, "|C≡O|: jeden volný pár na C, jeden na O"], ["HClO₂", 6, "ve vzorci H–O–Cl=O: Cl 2, O(H) 2, =O 2"],
+    ["H₂S", 2, "S má 2 volné páry"], ["SF₆", 18, "S nemá volný pár, každý ze 6 F má 3"], ["BrF₃", 11, "Br 2 volné páry + 3 × 3 na F"], ["CO₂", 4, "každý O má 2 volné páry (O=C=O)"],
+    ["HCl", 3, "Cl má 3 volné páry"], ["N₂", 2, "|N≡N|: každý N má 1 volný pár"], ["CH₄", 0, "C ani H nemají volný pár"], ["BF₃", 9, "B nemá volný pár, každý F má 3"]
   ];
+  function gLP() {
+    var m = M.pick(LPQ);
+    return { q: "Kolik <b>volných elektronových párů</b> je v celé částici <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
+      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[1]; }, ans: String(m[1]), how: m[2] + "." };
+  }
+  function gCentral() {
+    var m = M.pick(B);
+    return { q: "Kolik <b>volných elektronových párů</b> má centrální atom <b>" + m[2] + "</b> v <span class=\"big-q\">" + m[0] + "</span>?", input: "číslo",
+      check: function (v) { v = v.trim(); if (!/^\d+$/.test(v)) return "Napiš jedno číslo."; return +v === m[5]; }, ans: String(m[5]), how: m[6] + ". Tvar: " + SHAPE[m[4] + "," + m[5]][0] + "." };
+  }
 
   var QUIZ = [
-    { q: "Který zákon hlavně upravuje ochranu osobnosti?", opts: [["občanský zákoník (§ 81 a dál)", 1], ["trestní zákoník", 0, "ten nastupuje až u závažných zásahů"], ["zákoník práce", 0], ["Listina je jediná, zákon žádný", 0]] },
-    { q: "Co z toho zákon NEJMENUJE mezi chráněnými hodnotami osobnosti?", opts: [["výše platu", 1, "plat není jmenovaný mezi hodnotami osobnosti v § 81"], ["čest a vážnost", 0], ["soukromí", 0], ["projevy osobní povahy", 0]] },
-    { q: "Co jsou „soukromé prostory“ podle občanského zákoníku?", opts: [["širší pojem než obydlí, i zahrada", 1], ["jen byt nebo rodinný dům", 0, "tak to bylo podle starého zákoníku (obydlí)"], ["jen ložnice a koupelna", 0], ["jen prostory zapsané v katastru", 0]] },
-    { q: "Co je zpravodajská licence?", opts: [["přiměřené použití podobizny bez svolení pro zprávy", 1, "§ 89 OZ"], ["povolení, které novinář potřebuje k práci", 0], ["licence k vysílání televize nebo rádia", 0], ["právo fotit kohokoli kdekoli bez omezení", 0, "musí jít o přiměřené použití"]] },
-    { q: "Který úřad dohlíží na ochranu osobních údajů?", opts: [["Úřad pro ochranu osobních údajů", 1], ["Český telekomunikační úřad", 0], ["Česká obchodní inspekce", 0], ["Úřad pro ochranu hospodářské soutěže", 0]] },
-    { q: "Jak definuje věc § 489 občanského zákoníku?", opts: [["vše rozdílné od osoby, co slouží lidem", 1], ["vše, co se dá koupit nebo prodat", 0], ["jen hmotné předměty, které lze vzít", 0, "věci mohou být i nehmotné"], ["vše, co je zapsané v katastru", 0]] },
-    { q: "Co z toho je nehmotná věc?", opts: [["vynález", 1, "produkt lidského myšlení"], ["lednička", 0], ["pozemek", 0], ["auto", 0]] },
-    { q: "Jak zákon zachází s elektřinou?", opts: [["jako s ovladatelnou přírodní silou", 1], ["jako s nemovitou věcí", 0], ["jako s nehmotnou věcí bez pravidel", 0], ["vůbec, není předmětem práva", 0]] },
-    { q: "Absolutní majetková práva působí:", opts: [["vůči každému", 1, "např. vlastnické právo – nikdo mi nesmí věc vzít"], ["jen mezi stranami smlouvy", 0, "to jsou relativní práva"], ["jen vůči státu", 0], ["jen mezi manželi", 0]] },
-    { q: "Relativní majetková práva vznikají typicky:", opts: [["ze smlouvy mezi konkrétními subjekty", 1], ["zápisem do katastru nemovitostí", 0], ["narozením nebo úmrtím", 0], ["vůči všem bez rozdílu", 0]] },
-    { q: "Co je vlastnické právo?", opts: [["právní panství osoby nad věcí", 1], ["právo užívat cizí věc", 0, "to je třeba nájem nebo věcné břemeno"], ["právo na ochranu osobnosti", 0], ["povinnost platit daně", 0]] },
-    { q: "Které jednání NEMĚNÍ vlastníka věci?", opts: [["pronájem", 1, "nájemce věc jen užívá"], ["prodej", 0], ["darování", 0], ["odkaz v závěti", 0]] },
-    { q: "Kde se dá zjistit, kdo vlastní pozemek?", opts: [["v katastru nemovitostí", 1, "veřejný seznam, online nahlizenidokn.cuzk.cz"], ["v obchodním rejstříku", 0], ["na matrice", 0], ["u Úřadu pro ochranu osobních údajů", 0]] },
-    { q: "Hlavní povinnost vlastníka zní:", opts: [["užívat věc tak, aby nikoho nepoškozoval", 1], ["věc každý rok přihlásit na úřadě", 0], ["věc nikdy neprodat ani nedarovat", 0], ["půjčovat věc sousedům, když potřebují", 0]] },
-    { q: "Mezi kým může vzniknout společné jmění?", opts: [["jen mezi manželi", 1], ["mezi kýmkoli, kdo spolu bydlí", 0], ["mezi sourozenci", 0, "ti mohou mít podílové spoluvlastnictví"], ["mezi spoluvlastníky firmy", 0]] },
-    { q: "Kdy vzniká společné jmění manželů?", opts: [["dnem uzavření manželství", 1], ["dnem zasnoubení", 0], ["narozením prvního dítěte", 0], ["po roce manželství", 0]] },
-    { q: "Jakou formu musí mít předmanželská smlouva?", opts: [["notářského zápisu", 1], ["ústní dohody", 0], ["obyčejné písemné smlouvy", 0], ["e-mailu s podpisem", 0]] },
-    { q: "Co určuje podíl v podílovém spoluvlastnictví?", opts: [["míru práv a povinností spoluvlastníka", 1], ["kterou fyzickou část věci vlastní", 0, "podíl je ideální, ne konkrétní pokoj"], ["kdo z nich smí prodat celou věc", 0], ["nic, všichni mají vždy stejně", 0]] },
-    { q: "Co je předkupní právo spoluvlastníka?", opts: [["přednost při koupi podílu jiného spoluvlastníka", 1], ["právo koupit věc levněji než ostatní", 0], ["právo zakázat prodej celé věci", 0], ["povinnost koupit podíl jiného spoluvlastníka", 0]] },
-    { q: "Který způsob nabytí vlastnictví je nejčastější?", opts: [["koupě", 1], ["vydržení", 0], ["restituce", 0], ["nález", 0]] },
-    { q: "Za jak dlouho se vydrží nemovitost při řádné držbě?", opts: [["10 let", 1], ["3 roky", 0, "to je u movitých věcí"], ["1 rok", 0], ["30 let", 0]] },
-    { q: "Za jak dlouho se vydrží movitá věc při řádné držbě?", opts: [["3 roky", 1], ["10 let", 0, "to je u nemovitostí"], ["6 měsíců", 0], ["20 let", 0]] },
-    { q: "Co jsou Incoterms?", opts: [["mezinárodní dodací doložky v obchodě", 1, "vydává je Mezinárodní obchodní komora"], ["evropský zákon o osobních údajích", 0, "to je GDPR"], ["typ kupní smlouvy na nemovitost", 0], ["mezinárodní katastr nemovitostí", 0]] }
+    { q: "Co znamená zkratka VSEPR?", opts: [["Odpuzování elektronových párů valenční sféry", 1], ["Výpočet energie vazeb valenční sféry", 0], ["Spojování valenčních orbitalů do hybridů", 0, "to je hybridizace"], ["Polarita vazeb mezi valenčními elektrony", 0]] },
+    { q: "Proč se elektronové páry kolem centrálního atomu rozmístí co nejdál od sebe?", opts: [["Navzájem se odpuzují", 1], ["Navzájem se přitahují", 0], ["Odpuzuje je jádro", 0], ["Aby vznikla iontová vazba", 0]] },
+    { q: "Co je hybridizace?", opts: [["Sjednocení různých orbitalů atomu do rovnocenných", 1], ["Vznik iontu odtržením nebo přijetím elektronu", 0], ["Překryv orbitalů dvou různých atomů", 0, "to je vznik kovalentní vazby"], ["Přechod elektronu na vyšší energetickou hladinu", 0, "to je excitace, ta hybridizaci často předchází"]] },
+    { q: "Které orbitaly se nehybridizují?", opts: [["Ty, které tvoří vazbu π", 1], ["Orbitaly s volnými páry", 0, "ty se hybridizují (např. N v NH₃)"], ["Orbitaly s", 0], ["Všechny se hybridizují", 0]] },
+    { q: "Kolik hybridních orbitalů vznikne při hybridizaci sp³?", opts: [["4", 1, "1 s + 3 p"], ["3", 0], ["2", 0], ["5", 0]] },
+    { q: "Vazebný úhel v molekule s hybridizací sp² je:", opts: [["120°", 1], ["180°", 0, "to je sp"], ["109,5°", 0, "to je sp³"], ["90°", 0]] },
+    { q: "Proč je úhel v H₂O (≈ 105°) menší než v CH₄ (109,5°)?", opts: [["Volné páry odpuzují silněji než vazebné", 1], ["Kyslík je menší atom než uhlík", 0], ["Voda je za běžných podmínek kapalina", 0], ["Kyslík v H₂O má hybridizaci sp²", 0, "O ve vodě má sp³"]] },
+    { q: "Atom C v kyanovodíku H–C≡N má hybridizaci:", opts: [["sp", 1, "2 σ vazby; 2 nehybridizované p orbitaly tvoří 2 π vazby"], ["sp²", 0], ["sp³", 0], ["žádnou", 0]] },
+    { q: "Atom C v ethenu H₂C=CH₂ má hybridizaci:", opts: [["sp²", 1, "3 σ vazby + 1 π vazba z nehybridizovaného p orbitalu"], ["sp", 0], ["sp³", 0], ["sp³d", 0]] },
+    { q: "Které uspořádání odpovídá 5 elektronovým párům?", opts: [["Trigonální bipyramida", 1], ["Oktaedr (osmistěn)", 0, "to je 6"], ["Tetraedr (čtyřstěn)", 0, "to je 4"], ["Čtvercová pyramida", 0]] },
+    { q: "Excitovaný stav Be* před hybridizací sp:", opts: [["[He] 2s¹ 2p¹", 1, "jeden elektron z 2s přeskočí do 2p, vzniknou 2 nepárové elektrony"], ["[He] 2s²", 0, "to je základní stav"], ["[He] 2p²", 0], ["[He] 2s² 2p¹", 0]] },
+    { q: "Kolik volných elektronových párů má N v amoniaku?", opts: [["1", 1], ["0", 0], ["2", 0], ["3", 0]] },
+    { q: "Do tvaru molekuly se počítají:", opts: [["jen polohy atomů", 1], ["atomy i volné páry", 0, "volné páry určují uspořádání, ale tvar popisuje jen atomy"], ["jen vazby π", 0], ["jen atomy vodíku", 0]] }
   ];
+  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
+  for (var i = 0; i < 4; i++) { QUIZ.push(qShape); QUIZ.push(qHyb); }
+  QUIZ.push(qAngle, qAngle, qFig, qFig);
 
   var CARDS = [
-    ["Ochrana osobnosti", "§ 81 OZ: chráněn je život a důstojnost, zdraví, právo na příznivé životní prostředí, vážnost, čest, soukromí a projevy osobní povahy."],
-    ["Neoprávněný zásah – co můžu chtít", "aby od zásahu upustil a aby se odstranil následek (omluva, stažení, zadostiučinění)."],
-    ["Ochrana po smrti", "mohou ji uplatnit osoby blízké zemřelého."],
-    ["Podobizna a záznam", "smí se pořídit a zveřejnit jen se svolením člověka."],
-    ["Soukromé prostory", "širší než obydlí: byt, ale i zahrada nebo pracoviště."],
-    ["Zpravodajská licence", "§ 89 OZ: pro zpravodajství, vědu a umění i bez svolení, ale přiměřeně."],
-    ["Pomluva", "trestný čin podle § 184 trestního zákoníku; nastupuje, když zásah přesáhne občanské právo."],
-    ["ÚOOÚ", "Úřad pro ochranu osobních údajů; dnes podle GDPR a zákona 110/2019 Sb."],
-    ["Věc (§ 489)", "vše, co je rozdílné od osoby a slouží potřebě lidí."],
-    ["Movité věci", "dají se přemístit: auto, lednička, nábytek."],
-    ["Nemovité věci", "pozemky, podzemní stavby se samostatným účelem, věcná práva k nim; stavba je obvykle součástí pozemku."],
-    ["Nehmotné věci", "práva a produkty myšlení: vynálezy, know-how, literární, hudební a výtvarná díla."],
-    ["Ovladatelné přírodní síly", "elektřina, plyn, teplo; § 497 – použijí se pravidla pro hmotné věci."],
-    ["Absolutní majetková práva", "působí vůči každému: vlastnické, spoluvlastnické, držba, zástavní právo, práva k cizím věcem."],
-    ["Relativní majetková práva", "jen mezi stranami smlouvy → závazky a povinnosti."],
-    ["Vlastnické právo", "právní panství osoby nad věcí; nejvýznamnější věcné právo."],
-    ["Co vlastník smí", "věc držet, užívat (i brát plody), nakládat s ní (prodat, darovat, odkázat, pronajmout) a vyloučit ostatní."],
-    ["Katastr nemovitostí", "veřejný seznam pozemků a staveb; neznalost zapsaného údaje nikoho neomlouvá."],
-    ["Povinnost vlastníka", "řádně se starat a nikoho nepoškozovat; neohrozit veřejný zájem, zdraví, životní prostředí."],
-    ["Vlastnictví vs. autorské právo", "koupí knihy vlastním výtisk, ne práva k dílu."],
-    ["Podílové spoluvlastnictví", "víc vlastníků jedné věci; podíl = míra práv a povinností; k věci jako celku nerozdílně."],
-    ["Řešení sporu spoluvlastníků", "přednostně rozdělení věci podle podílů; jinak jeden vyplatí ostatní."],
-    ["Společné jmění manželů", "§ 708–753 OZ; jen manželé, vzniká uzavřením manželství; nezáleží, kdo vydělal."],
-    ["Co do SJM nepatří", "věci před svatbou, dědictví, dary jednomu, věci osobní potřeby, restituce. Zisk z nich ale ano."],
-    ["Smluvený režim", "manželé si smlouvou rozšíří nebo zúží SJM; před svatbou = předmanželská smlouva; notářský zápis."],
-    ["Způsoby nabytí vlastnictví", "koupě, dědění, dar, vydržení, rozhodnutí orgánu veřejné moci."],
-    ["Vydržení", "řádná poctivá držba: movitá věc 3 roky, nemovitost 10 let."],
-    ["Nabytí movité věci", "vlastníkem jsem už uzavřením (účinností) kupní smlouvy, převzetí není nutné."],
-    ["Incoterms", "doložky Mezinárodní obchodní komory; určují okamžik předání, přechod nákladů a rizik (např. FAS)."]
+    ["VSEPR", "Odpuzování elektronových párů valenční sféry: páry kolem centrálního atomu jsou co nejdál od sebe."],
+    ["Elektronová doména", "Vazba (jednoduchá i násobná se počítá jednou) nebo volný elektronový pár na centrálním atomu."],
+    ["AXₙEₘ", "A = centrální atom, X = navázané atomy, E = volné páry. Např. NH₃ = AX₃E."],
+    ["2 domény", "lineární, 180°, hybridizace sp (BeCl₂, CO₂, C₂H₂)"],
+    ["3 domény", "rovnostranný trojúhelník, 120°, sp² (BF₃, C₂H₄); s 1 volným párem lomená (SO₂)"],
+    ["4 domény", "tetraedr, 109,5°, sp³ (CH₄); NH₃ trigonální pyramida 107°; H₂O lomená 105°"],
+    ["5 domén", "trigonální bipyramida, 90° a 120°, sp³d (PCl₅)"],
+    ["6 domén", "oktaedr, 90°, sp³d² (SF₆)"],
+    ["Hybridizace", "Energetické sjednocení orbitalů atomu: vznikají rovnocenné orbitaly se stejnou energií a tvarem, jinak orientované než původní."],
+    ["Co se hybridizuje", "Všechny valenční orbitaly s elektrony kromě těch, které tvoří vazbu π."],
+    ["Násobné vazby", "σ vazby tvoří hybridní orbitaly, π vazby nehybridizované p orbitaly (HCN: C je sp, 2 π vazby)."],
+    ["Volné páry a úhel", "Volný pár odpuzuje víc než vazba, úhel se zmenší: CH₄ 109,5° > NH₃ 107° > H₂O 105°."]
   ];
 
   function paper() {
-    var t = [];
-    [qVec, qVec, qSjm, qSjm, qSjm].concat(M.shuffle(SIT).slice(0, 6), M.shuffle(QUIZ).slice(0, 7)).forEach(function (g) {
+    var t = [gLP(), gCentral(), gCentral()];
+    [qShape, qShape, qFig, qHyb, qHyb, qAngle].concat(M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 3)).forEach(function (g) {
       var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+      t.push({ q: q.q, fig: q.fig, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
     });
+    t.forEach(function (x) { x.q = x.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"); });
     return t;
   }
+
+  /* obrázky ve výpiscích */
+  [].forEach.call(document.querySelectorAll("[data-mol]"), function (el) { var d = JSON.parse(el.dataset.mol); mol(el, d[0], d[1], d[2], d[3].split(","), { name: d[4] }); });
+  [].forEach.call(document.querySelectorAll("[data-hyb]"), function (el) { var d = JSON.parse(el.dataset.hyb); hyb(el, d[0], d[1]); });
 
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  M.quiz(document.getElementById("d-vec"), [qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec, qVec], 10);
-  M.quiz(document.getElementById("d-sjm"), [qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm, qSjm], 10);
-  M.quiz(document.getElementById("d-sit"), SIT, 10);
+  M.quiz(document.getElementById("d-tvar"), [qShape, qShape, qShape, qFig, qFig, qFig, qShape, qFig, qShape, qFig], 10);
+  M.quiz(document.getElementById("d-hyb"), [qHyb, qHyb, qHyb, qAngle, qAngle, qHyb, qAngle, qHyb, qAngle, qHyb], 10);
+  M.drill(document.getElementById("d-lp"), gLP, "Sečti volné páry na všech atomech.");
+  M.drill(document.getElementById("d-cen"), gCentral, "Jen volné páry na centrálním atomu.");
   M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
   M.paper(document.getElementById("pisemka"), paper, 20);
-  window.__OBC = { VECI: VECI, SJM: SJM, SIT: SIT, QUIZ: QUIZ, gens: [qVec, qSjm], paper: paper };
+  window.__TVARY = { B: B, SHAPE: SHAPE, HYB: HYB, LPQ: LPQ, gens: [qShape, qHyb, qAngle, qFig, gLP, gCentral] };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#2f4fb3;--accent-soft:#e6ecfb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#8ea8ff;--accent-soft:#232d48;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#1f5fa8;--accent-soft:#e6eef8;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7aaef0;--accent-soft:#1d2a3d;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)

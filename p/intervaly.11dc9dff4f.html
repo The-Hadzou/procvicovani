@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Principy českého pravopisu</title>
+<title>Intervaly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -345,33 +345,23 @@ ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; column
 
 main > section, main > * { min-width: 0; }
 
-.big-q { font: 600 1.35rem var(--f-display); letter-spacing: .01em; }
-.hw-intro { border: 2px solid var(--accent); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; background: var(--accent-soft); }
-.hw-intro p { margin: .25rem 0; }
-.hw-slide { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
-.hw-slide h3 { margin: 0 0 .4rem; }
-.hw-n { font-family: var(--f-mono); font-size: .8rem; color: var(--on-accent); background: var(--accent); padding: .1rem .45rem; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
-.hw-tasks { padding-left: 1.3rem; margin: .3rem 0; }
-.hw-tasks > li + li { margin-top: .9rem; }
-.hw-q { margin: 0 0 .3rem; font-weight: 600; }
-.hw-pre { margin: .2rem 0 .4rem; padding: .4rem .7rem; border-left: 3px solid var(--line); font-style: italic; }
-.hw-f { margin: .2rem 0; line-height: 2.1; }
-.hw-f input.b { font: 600 1rem var(--f-mono); padding: .1rem .3rem; border: 1px solid var(--line); border-bottom: 2px solid var(--accent); border-radius: 3px; background: var(--sheet); color: var(--ink); text-align: center; min-width: 2.2em; }
-.hw-f select, .hw-pt select { font: inherit; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 3px; background: var(--sheet); color: var(--ink); }
-.hw-long { display: block; width: 100%; max-width: 640px; box-sizing: border-box; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); resize: vertical; margin: .3rem 0; }
-.hw-sol { border-left: 3px solid var(--good); background: var(--good-soft); padding: .45rem .8rem; margin-top: .4rem; max-width: 640px; }
-.hw-prow { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); max-width: 640px; }
-.hw-prow span { min-width: 12rem; font-weight: 600; }
-.hw-btns { margin-top: .6rem; align-items: center; }
-.hw-redres { margin-top: .3rem; }
-.ptable td:first-child { font-weight: 600; white-space: nowrap; }
-@media print { .hw-long { min-height: 3.2em; } .hw-f input.b { border: 0; border-bottom: 1px solid #000; } }
+.tbl table.rmx { width: auto; min-width: 0; border-collapse: collapse; }
+.tbl .rmx th, .tbl .rmx td { width: 2.4rem; min-width: 2.4rem; height: 2.2rem; text-align: center; padding: 0 .3rem !important; text-transform: none; border: 1px solid var(--line); font-family: var(--f-mono); }
+.rmx td.dg { background: var(--accent-soft); }
+.rmx td.on { color: var(--accent); font-weight: 700; }
+p.cap { font-size: .95rem; color: var(--muted); margin: .3rem 0 0; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .4rem .8rem; max-width: 640px; }
+.props label { display: flex; gap: .45rem; align-items: center; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.props label.okp { border-color: var(--good); background: var(--good-soft); }
+.props label.badp { border-color: var(--mark); background: var(--mark-soft); }
+.props input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Čeština · 1. ročník</span>
-    <h1>Principy českého pravopisu</h1>
-    <p class="lede">Proč nepíšeme vždy tak, jak slyšíme: fonologický, morfologický, historický, syntaktický a lexikální princip. Podle prezentace z hodiny, s domácím úkolem a procvičováním.</p>
+    <span class="eyebrow">Matematika</span>
+    <h1>Intervaly</h1>
+    <p class="lede">Zápis intervalů, číselná osa, průnik, sjednocení, rozdíl a doplněk (negace), nerovnice. Podle výpisků z hodiny, doplněno o vysvětlení a příklady.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -379,121 +369,117 @@ main > section, main > * { min-width: 0; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#zadani">Zadání úkolu</a></li><li><a href="#proc">Pět principů</a></li><li><a href="#fono">Fonologický</a></li><li><a href="#morfo">Morfologický</a></li><li><a href="#hist">Historický</a></li><li><a href="#synt">Syntaktický</a></li><li><a href="#lex">Lexikální</a></li><li><a href="#zaver">Co si odnést</a></li><li><a href="#ukol">Domácí úkol</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#co">Co je interval</a></li><li><a href="#druhy">Druhy intervalů</a></li><li><a href="#operace">Operace s intervaly</a></li><li><a href="#nerovnice">Nerovnice a intervaly</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <div class="hw-intro" id="zadani">
-      <p><b>Domácí úkol (dobrovolný):</b> z prezentace k principům českého pravopisu vypracovat <b>slidy č. 4, 6, 8, 10, 12 a 13</b>. Odevzdat <b>během příštího týdne</b> (7.–11. 12.).</p>
-      <p>Všechny úlohy jsou níže v části <a href="#ukol">Domácí úkol</a>. Můžeš je vyplnit přímo tady a nechat si je zkontrolovat; vyplněné odpovědi si stránka pamatuje v tomhle prohlížeči.</p>
-    </div>
-    <section id="proc" class="notes">
-      <h2>Proč nepíšeme, jak slyšíme</h2>
+    <section id="co" class="notes">
+      <h2>Co je interval</h2>
 
-      <p>Některé dvojice <b>znějí stejně</b>, a přesto se píšou jinak: <span class="m">led × let</span>, <span class="m">být × bít</span>, <span class="m">muži přišli × ženy přišly</span>. Český pravopis tedy není jen přepis výslovnosti. O zápisu rozhoduje víc věcí najednou: zvuk, stavba slova, historie, vztahy ve větě a ustálená podoba slova.</p>
-      <p>Proto mluvíme o pěti <span class="term">principech pravopisu</span>. Často se překrývají, jeden jev jde někdy vysvětlit dvěma způsoby.</p>
-      <div class="tbl"><table class="ptable"><thead><tr><th>Princip</th><th>O co jde</th><th>Otázka, kterou si položím</th></tr></thead><tbody>
-        <tr><td>fonologický</td><td>rozlišování hlásek</td><td>Slyším rozdíl?</td></tr>
-        <tr><td>morfologický</td><td>stavba a tvary slov</td><td>Pomůže jiný tvar slova?</td></tr>
-        <tr><td>historický</td><td>dědictví vývoje jazyka</td><td>Jde o historický zápis?</td></tr>
-        <tr><td>syntaktický</td><td>vztahy ve větě</td><td>Rozhoduje vztah ve větě?</td></tr>
-        <tr><td>lexikální (tradiční)</td><td>ustálený zápis slov</td><td>Musím podobu slova znát / ověřit?</td></tr>
-      </tbody></table></div>
-    </section>
-    <section id="fono" class="notes">
-      <h2>1. Fonologický princip</h2>
-
-      <p>Písmo zachycuje zvukové jednotky, které <b>rozlišují význam</b>. Taková jednotka se jmenuje <span class="term">foném</span>: když ho vyměním, vznikne jiné slovo.</p>
+      <p><span class="term">Interval</span> je množina všech reálných čísel, která leží mezi dvěma čísly, takzvanými <span class="term">mezemi</span>. Na rozdíl od výčtu {1, 2, 3} obsahuje interval <b>nekonečně mnoho</b> čísel, i všechna desetinná.</p>
+      <p>Závorka říká, jestli krajní bod do intervalu patří:</p>
       <div class="pairs">
-        <div class="pair"><div class="k">jiná hláska</div><div class="v">pes × pas, les × lis</div></div>
-        <div class="pair"><div class="k">jiná délka</div><div class="v">rád × rad, drahá × dráha, vila × víla</div></div>
+        <div class="pair"><div class="k">⟨ ⟩ lomená závorka</div><div class="v">krajní bod <b>patří</b> do intervalu, v nerovnosti ≤ nebo ≥, na ose <b>plný kroužek</b></div></div>
+        <div class="pair"><div class="k">( ) kulatá závorka</div><div class="v">krajní bod <b>nepatří</b>, v nerovnosti &lt; nebo &gt;, na ose <b>prázdný kroužek</b></div></div>
       </div>
-      <p>Neplatí ale vždy <b>jeden znak = jedna hláska</b>:</p>
-      <ul>
-        <li><span class="term">ch</span> je <span class="term">spřežka</span>: jedna hláska, dvě písmena (chata má 5 znaků, ale 4 hlásky).</li>
-        <li><span class="term">x</span> je jeden znak, ale dvě hlásky [ks] (taxi má 5 hlásek).</li>
-      </ul>
+      <div class="add"><p>V sešitě se lomená závorka píše jako &lt; a &gt; (třeba &lt;−50; 50&gt;). Tady na webu můžeš psát obojí. Meze odděluj středníkem, protože čárka je v češtině desetinná: ⟨0,5; 3).</p></div>
     </section>
-    <section id="morfo" class="notes">
-      <h2>2. Morfologický princip</h2>
+    <section id="druhy" class="notes">
+      <h2>Druhy intervalů</h2>
 
-      <p>Zápis zachovává podobu <span class="term">morfému</span> (části slova: předpony, kořene, koncovky), i když se výslovnost mění. Na konci slova a před jinou souhláskou se znělé souhlásky vyslovují jako neznělé (spodoba), ale píšeme původní písmeno.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Interval</th><th>Nerovnost</th><th>Název</th></tr></thead>
+        <tbody>
+          <tr><td>⟨a; b⟩</td><td>a ≤ x ≤ b</td><td>uzavřený</td></tr>
+          <tr><td>(a; b)</td><td>a &lt; x &lt; b</td><td>otevřený</td></tr>
+          <tr><td>⟨a; b)</td><td>a ≤ x &lt; b</td><td>zleva uzavřený, zprava otevřený</td></tr>
+          <tr><td>(a; b⟩</td><td>a &lt; x ≤ b</td><td>zleva otevřený, zprava uzavřený</td></tr>
+          <tr><td>⟨a; ∞)</td><td>x ≥ a</td><td>neomezený zprava</td></tr>
+          <tr><td>(a; ∞)</td><td>x &gt; a</td><td>neomezený zprava</td></tr>
+          <tr><td>(−∞; b⟩</td><td>x ≤ b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; b)</td><td>x &lt; b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; ∞)</td><td>x ∈ ℝ</td><td>všechna reálná čísla</td></tr>
+        </tbody>
+      </table></div>
+      <div class="add warn"><p><b>U nekonečna je vždy kulatá závorka.</b> Nekonečno není číslo, takže do intervalu „patřit“ nemůže. Zápis ⟨−∞; 4⟩ je chyba.</p></div>
+      <h3>Na číselné ose</h3>
+      <p>Interval ⟨−3; 2) má plný kroužek u −3 a prázdný u 2. Interval (1; ∞) končí šipkou:</p>
+      <div class="nlf" data-nl='[["", "<-3;2)"]]'></div><div class="nlf" data-nl='[["", "(1;inf)", 1]]'></div>
+      <h3>Množinový zápis</h3>
+      <p>Interval lze zapsat i jako množinu: <span class="m">{x ∈ ℝ; −7 ≤ x &lt; 1}</span> čti „všechna reálná x, pro která platí −7 ≤ x &lt; 1“. Je to interval <b>⟨−7; 1)</b>.</p>
+    </section>
+    <section id="operace" class="notes">
+      <h2>Operace s intervaly</h2>
+
+      <p>Nejjistější postup: <b>oba intervaly nakresli nad sebe na jednu osu</b>, vyznač kroužky a výsledek čti z obrázku.</p>
       <div class="pairs">
-        <div class="pair"><div class="k">ověřím jiným tvarem</div><div class="v">led [let] → ledu, dub [dup] → duby, odpad [otpat] → odpadu</div></div>
-        <div class="pair"><div class="k">hranice morfémů</div><div class="v">roz + sypat → rozsypat, bez + zubý → bezzubý, cen-a + -ný → cenný</div></div>
-        <div class="pair"><div class="k">koncovky podle vzorů</div><div class="v">s pány × se psy (vzor pán), s muži (vzor muž)</div></div>
+        <div class="pair"><div class="k"><span class="term">Průnik</span> A ∩ B</div><div class="v">čísla, která patří do A <b>i</b> do B (kde se úsečky překrývají)</div></div>
+        <div class="pair"><div class="k"><span class="term">Sjednocení</span> A ∪ B</div><div class="v">čísla, která patří do A <b>nebo</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Rozdíl</span> A \ B</div><div class="v">čísla z A, která <b>nepatří</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Doplněk</span> A′ <span class="cz">v hodině: negace</span></div><div class="v">všechna čísla (ze základní množiny), která nepatří do A</div></div>
       </div>
-      <p>Morfémy mohou mít i různé varianty: ruka – ruce, kámen – kamenný.</p>
+      <div class="add"><p><b>Doplněk, nebo negace?</b> V hodině se A′ říká <b>negace</b>, v učebnicích a v testech Cermatu <b>doplněk</b>. Myslí se tím totéž: všechno (ze základní množiny), co do A nepatří. Název negace pochází z výroků: x patří do A′ právě tehdy, když platí negace výroku „x patří do A“.</p></div>
+      <h3>Příklad z hodiny</h3>
+      <p>I₁ = (−5; 7⟩, I₂ = (0; 15), I₃ = (15; 20), I₄ = ⟨−50; 50⟩</p>
+      <div class="nlf" data-nl='[["I₁", "(-5;7>"], ["I₂", "(0;15)"], ["I₃", "(15;20)", 2]]'></div>
+      <p class="src">I₄ je mnohem delší, proto má vlastní osu (I₂ je pro srovnání):</p>
+      <div class="nlf" data-nl='[["I₄", "<-50;50>", 3], ["I₂", "(0;15)", 1]]'></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Zadání</th><th>Výsledek</th><th>Proč</th></tr></thead>
+        <tbody>
+          <tr><td>I₁ ∩ I₂</td><td>(0; 7⟩</td><td>společná část začíná u 0 (do I₂ nepatří) a končí u 7 (patří do obou)</td></tr>
+          <tr><td>I₂ ∪ I₃</td><td>(0; 15) ∪ (15; 20)</td><td>číslo 15 nepatří ani do jednoho, je to tedy (0; 20) bez bodu 15, píše se i (0; 20) \ {15}</td></tr>
+          <tr><td>I₄ ∩ I₂</td><td>(0; 15)</td><td>I₂ leží celý uvnitř I₄</td></tr>
+          <tr><td>I₁ ∩ I₃</td><td>∅</td><td>nemají společný bod, průnik je prázdná množina { }</td></tr>
+          <tr><td>I₄′ (v ℝ)</td><td>(−∞; −50) ∪ (50; ∞)</td><td>−50 a 50 patřily do I₄, takže do doplňku nepatří</td></tr>
+          <tr><td>(I₁ ∩ I₂)′ v I₄</td><td>⟨−50; 0⟩ ∪ (7; 50⟩</td><td>z I₄ odebereme (0; 7⟩; 0 tam zůstane, 7 ne</td></tr>
+        </tbody>
+      </table></div>
+      <div class="add"><p><b>Pravidlo pro kroužky u rozdílu a doplňku:</b> co bylo plné, se změní na prázdné, a naopak. Bod, který z intervalu „vyřízneš“, už do výsledku nepatří.</p></div>
     </section>
-    <section id="hist" class="notes">
-      <h2>3. Historický a etymologický princip</h2>
+    <section id="nerovnice" class="notes">
+      <h2>Nerovnice a intervaly</h2>
 
-      <p>Dříve se <b>i a y</b> vyslovovalo odlišně. Dnes zní stejně, ale v písmu zůstaly a odlišují význam nebo příbuznost slov:</p>
-      <div class="pairs">
-        <div class="pair"><div class="k">být × bít</div><div class="v">existovat × tlouct</div></div>
-        <div class="pair"><div class="k">výr × vír</div><div class="v">sova × točící se voda</div></div>
-        <div class="pair"><div class="k">bydlo × bidlo</div><div class="v">obydlí, živobytí × tyč, hřad</div></div>
-      </div>
-      <p><span class="term">ů</span> vzniklo ze starého ó přes dvojhlásku uo: <span class="m">kóň → kuoň → kůň</span>. Dnes ú a ů znějí úplně stejně; <b>ú</b> píšeme na začátku slova a po předponě (úkol, neúspěch), <b>ů</b> uvnitř a na konci (dům, domů). Výjimkou jsou hlavně přejatá slova (túra).</p>
-      <div class="add"><p><b>Historický × etymologický:</b> historický princip = zápis jako stopa vývoje češtiny (i/y, ů). Etymologický = zápis podle původu slova, typicky u přejatých slov (filozofie, psychologie). Souvisejí spolu, ale nejsou totéž.</p></div>
+      <p>Řešení nerovnice se zapisuje právě intervalem.</p>
+      <h3>Lineární nerovnice</h3>
+      <p><span class="m">2x − 3 ≤ 5</span> → <span class="m">2x ≤ 8</span> → <span class="m">x ≤ 4</span> → <b>(−∞; 4⟩</b></p>
+      <div class="add warn"><p>Když násobíš nebo dělíš <b>záporným</b> číslem, otoč znak nerovnosti: −3x &lt; 6 → x &gt; −2.</p></div>
+      <h3>Součin dvou závorek</h3>
+      <p><span class="m">{x ∈ ℝ; (x − 2)(x + 4) &gt; 0}</span></p>
+      <ol>
+        <li>Najdi <b>nulové body</b>: x = 2 a x = −4.</li>
+        <li>Rozdělí osu na tři části. V každé zjisti znaménko, třeba dosazením: x = −5 → (−7)(−1) = 7 &gt; 0; x = 0 → (−2)(4) = −8 &lt; 0; x = 3 → (1)(7) = 7 &gt; 0.</li>
+        <li>Vyber části se správným znaménkem: <b>(−∞; −4) ∪ (2; ∞)</b>. Nulové body nepatří, protože je tam ostrá nerovnost &gt;.</li>
+      </ol>
+      <div class="nlf" data-nl='[["", "(-inf;-4) u (2;inf)"]]'></div>
+      <p>Pro „&lt; 0“ by vyšla prostřední část (−4; 2), pro „≤ 0“ uzavřená ⟨−4; 2⟩.</p>
     </section>
-    <section id="synt" class="notes">
-      <h2>4. Syntaktický princip</h2>
-
-      <p>O zápisu rozhodují <b>vztahy mezi větnými členy a větami</b>.</p>
-      <p><b><span class="term">Shoda přísudku s podmětem</span>:</b></p>
-      <div class="tbl"><table><thead><tr><th>Podmět</th><th>Koncovka</th><th>Příklad</th></tr></thead><tbody>
-        <tr><td>rod mužský životný</td><td>-i</td><td>Chlapci se smáli.</td></tr>
-        <tr><td>mužský neživotný, ženský</td><td>-y</td><td>Stromy kvetly. Dívky se smály. Děti běžely.</td></tr>
-        <tr><td>střední</td><td>-a</td><td>Koťata si hrála. Děvčata zpívala.</td></tr>
-        <tr><td>několik podmětů</td><td>je-li mezi nimi mužský životný → -i</td><td>Petr a Jana odešli. Kniha a sešit ležely.</td></tr>
-      </tbody></table></div>
-      <p><b><span class="term">Interpunkce</span></b> vyjadřuje stavbu souvětí: <span class="m" style="white-space:normal">Knihu, kterou jsem dostal, jsem přečetl.</span> Čárky neklademe podle pauz při čtení, ale podle hranic vět. Vložená vedlejší věta má čárku z obou stran.</p>
-      <div class="add"><p>Shoda má i morfologickou stránku: koncovku volím podle rodu a čísla podmětu (tvarosloví), ale to, co je podmět, určuje stavba věty. Pozor na „Davy lidí se rozešly“: podmět je davy, ne lidí.</p></div>
-    </section>
-    <section id="lex" class="notes">
-      <h2>5. Lexikální a tradiční princip</h2>
-
-      <p>Některé zápisy se nedají odvodit; slovo je potřeba <b>znát nebo ověřit ve slovníku</b>.</p>
-      <ul>
-        <li>Přejatá slova mohou zachovávat původní zápis: <span class="m">revue, interview, whisky</span>.</li>
-        <li>Jiná se pravopisně přizpůsobila češtině: <span class="m">fotbal, džem</span>.</li>
-        <li>Někdy existují dvě spisovné <span class="term">varianty</span>: filozofie i filosofie, diskuse i diskuze, kurz i kurs.</li>
-      </ul>
-      <p>Pomůcka: <b>Internetová jazyková příručka</b>, <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">prirucka.ujc.cas.cz</a>.</p>
-    </section>
-    <section id="zaver" class="notes">
-      <h2>Co si odnést</h2>
+    <section id="chyby" class="notes">
+      <h2>Časté chyby</h2>
 
       <ul>
-        <li>Slyším rozdíl? → <b>fonologický</b></li>
-        <li>Pomůže jiný tvar? → <b>morfologický</b></li>
-        <li>Jde o historický zápis? → <b>historický</b></li>
-        <li>Rozhoduje vztah ve větě? → <b>syntaktický</b></li>
-        <li>Musím ověřit podobu slova? → <b>lexikální</b></li>
+        <li>Lomená závorka u nekonečna: ⟨−∞; 3) je špatně, správně (−∞; 3).</li>
+        <li>Prohozené meze: menší číslo je vždy vlevo, (7; −5) neexistuje.</li>
+        <li>Sjednocení „slepené“ přes bod, který nepatří ani do jednoho: (0; 15) ∪ (15; 20) není (0; 20).</li>
+        <li>U průniku vezmi u každého kraje <b>přísnější</b> závorku: (0; 15) ∩ ⟨0; 7⟩ = (0; 7⟩.</li>
+        <li>Zapomenutý otočený znak při dělení záporným číslem.</li>
       </ul>
-      <p><b>Proč čeština není čistě fonetickým pravopisem?</b> Protože zápis kromě výslovnosti řídí i stavba slova (led), historie (být × bít, ů), vztahy ve větě (shoda, čárky) a ustálená podoba slov (interview). Čistě fonetický pravopis by psal „let“, „bít“ i „intervijú“.</p>
-    </section>
-    <section id="ukol" class="notes">
-      <h2>Domácí úkol: slidy 4, 6, 8, 10, 12, 13</h2>
-      <p class="src">Vyplň, co jde, a dej <b>Zkontrolovat</b>. U otevřených otázek napiš vlastní odpověď a porovnej ji s řešením. Odpovědi se ukládají jen v tomhle prohlížeči; odevzdat je musíš tak, jak to chce vyučující.</p>
-      <div id="du-tasks"></div>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Příklady se losují z větší sady, každé kolo je trochu jiné.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-princip">Který princip?</button><button class="tab" type="button" data-p="d-iy">i/y</button><button class="tab" type="button" data-p="d-uu">ú/ů</button><button class="tab" type="button" data-p="d-sh">Stavba slova</button><button class="tab" type="button" data-p="d-shoda">Shoda</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-princip" hidden></div><div class="panel" id="d-iy" hidden></div><div class="panel" id="d-uu" hidden></div><div class="panel" id="d-sh" hidden></div><div class="panel" id="d-shoda" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-write">Zápis intervalu</button><button class="tab" type="button" data-p="d-op">Operace</button><button class="tab" type="button" data-p="d-ineq">Nerovnice</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-write" hidden></div><div class="panel" id="d-op" hidden></div><div class="panel" id="d-ineq" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
-        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i vysvětlení.</p></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
       <ol class="items"></ol>
       <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
         <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle prezentace „Principy českého pravopisu“ z hodiny češtiny (texty přepsané). Ověřování pravopisu: <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">Internetová jazyková příručka</a>.</footer>
+  <footer>Podle výpisků z hodiny matematiky (intervaly). Příklady v procvičování jsou generované.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -677,275 +663,284 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Principy českého pravopisu: domácí úkol s kontrolou, procvičování z banky příkladů, kvíz, písemka. */
+<script>/* Intervals: set algebra, parser, number line drawing, generators. */
 (function () {
   "use strict";
-  var norm = function (s) { return String(s).toLowerCase().replace(/[\s ]+/g, " ").replace(/^[\s.,!?–-]+|[\s.!?–-]+$/g, "").trim(); };
-  var PR = ["fonologický", "morfologický", "historický", "syntaktický", "lexikální"];
-  var store = (function () { try { var k = "__t"; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
-  var KEY = "pravopis-du-v1";
-
-  /* ---------------- domácí úkol ----------------
-     V textu úlohy: {a|b} = pole, správně je a nebo b; {=věta} = dlouhé pole na celou větu; {?x/y/z!y} = výběr, správně y. */
-  function fieldHtml(spec, id) {
-    if (spec[0] === "=") return '<textarea class="hw-long" rows="3" data-id="' + id + '" data-ans="' + M.esc(spec.slice(1)) + '" aria-label="Přepiš větu"></textarea>';
-    if (spec[0] === "?") {
-      var p = spec.slice(1).split("!"), o = p[0].split("/");
-      return '<select data-id="' + id + '" data-ans="' + M.esc(p[1]) + '" aria-label="Vyber"><option value="">vyber…</option>' +
-        o.map(function (x) { return '<option>' + M.esc(x) + '</option>'; }).join("") + '</select>';
-    }
-    var a = spec.split("|"), w = Math.max.apply(null, a.map(function (x) { return x.length; }));
-    return '<input type="text" class="b" autocomplete="off" spellcheck="false" data-id="' + id + '" data-ans="' + M.esc(spec) + '" size="' + Math.max(2, w + 1) + '" aria-label="Doplň">';
-  }
-  function fill(text, pre) { var n = 0; return text.replace(/\{([^}]+)\}/g, function (_, s) { return fieldHtml(s, pre + "-" + (n++)); }); }
-  function ok(el) {
-    var v = norm(el.value), a = el.dataset.ans;
-    if (el.tagName === "TEXTAREA") return v.replace(/\s*,\s*/g, ", ") === norm(a).replace(/\s*,\s*/g, ", ");
-    if (el.tagName === "SELECT") return el.value === a;
-    return a.split("|").some(function (x) { return norm(x) === v; });
-  }
-
-  var FIX = [ // slide 13: [chybně, správně, princip, vysvětlení]
-    ["se studenti vydaly", "se studenti vydali", "syntaktický", "studenti = rod mužský životný → -i (shoda s podmětem)"],
-    ["vístavu", "výstavu", "historický", "předpona vý- (vystavit); i/y se dnes sluchem nerozliší"],
-    ["Průvodce, kterého jsme potkali u vchodu, nám", "Průvodce, kterého jsme potkali u vchodu, nám", "syntaktický", "vložená vedlejší věta se odděluje čárkou z obou stran"],
-    ["intervijú", "interview", "lexikální", "přejaté slovo s ustáleným anglickým zápisem"],
-    ["pohlet", "pohled", "morfologický", "ověřím tvarem pohledy, pohledu"],
-    ["domu", "domů", "historický", "ů vzniklo ze starého ó (domóv → domův → domů)"]
-  ];
-  var HW = [
-    { n: 4, h: "Co změní jediná hláska?", tag: "fonologický princip", tasks: [
-      { q: "Přečtěte dvojice vila – víla, rada – ráda, les – lis. Co se mění?", open: "U <b>vila – víla</b> a <b>rada – ráda</b> se mění <b>délka</b> samohlásky, u <b>les – lis</b> se mění samotná samohláska (e → i, kvalita). Pokaždé se tím změní význam, takže jde o různé fonémy." },
-      { q: "Vytvořte dvě další dvojice slov lišící se jediným fonémem.", open: "Například <b>rak – rok</b>, <b>kos – los</b>, <b>pes – pas</b>, <b>dub – zub</b>… Stačí, aby se slova lišila jedinou hláskou a měla jiný význam (třeba i délkou: <b>pila – píla</b>)." },
-      { q: "Kolik hlásek mají slova:", f: "pes {3}, chata {4}, taxi {5}", key: "pes 3 (p-e-s), chata 4 (ch-a-t-a), taxi 5 (t-a-k-s-i, x = ks)" },
-      { q: "Vysvětlete, proč chata nemá tolik hlásek jako jednotlivých napsaných znaků.", open: "Hláska <b>ch</b> se píše dvěma písmeny (je to <b>spřežka</b>). Napsaných znaků je 5, hlásek jen 4. Opačně je to u <b>x</b>: jeden znak, dvě hlásky [ks]." }
-    ] },
-    { n: 6, h: "Odhalte skrytou stavbu slova", tag: "morfologický princip", tasks: [
-      { q: "Doplňte souhlásku a uveďte ověřovací tvar:", f: "le{d} (zmrzlá voda) – {ledu|ledy}<br>du{b} – {dubu|duby|dubem}<br>mrá{z} – {mrazu|mrazy|mrazem|mrazík|mrazivý}<br>hři{b} – {hřibu|hřiby|hřibem}", key: "led – ledu, dub – dubu, mráz – mrazu, hřib – hřibu" },
-      { q: "Rozložte na předponu a základ:", f: "rozsypat = {roz} + {sypat}<br>bezzubý = {bez} + {zubý}", key: "roz-sypat, bez-zubý (proto zz: z předpony a z kořene)" },
-      { q: "Doplňte n/nn:", f: "ce{nn}ý šperk, ra{nn}í vlak, de{nn}í tisk", key: "cenný (cen-a + -ný), ranní (rán-o + -ní), denní (den + -ní)" },
-      { q: "Doplňte koncovky:", f: "se lv{y}, s učitel{i}, bez růž{í}", key: "se lvy (vzor pán), s učiteli (vzor muž), bez růží (vzor růže, 2. pád mn. č.)" }
-    ] },
-    { n: 8, h: "Pravopis jako stopa minulosti", tag: "historický princip", tasks: [
-      { q: "Doplňte i/y:", f: "Výr zahoukal nad vodním v{í}rem.<br>Nab{y}l zkušenosti a nab{i}l pušku.", key: "vírem (vír = točící se voda), nabyl zkušenosti (nabýt = získat), nabil pušku (nabít náboj)" },
-      { q: "Vysvětlete rozdíl: bydlo × bidlo.", open: "<b>bydlo</b> = obydlí, živobytí (příbuzné s být, bydlet); <b>bidlo</b> = tyč, hřad (příbuzné s bít). Znějí stejně, liší se významem a příbuzností." },
-      { q: "Doplňte ú/ů:", f: "{ú}kol, d{ů}m, ne{ú}spěch, pr{ů}vod, t{ú}ra", key: "úkol (ú na začátku slova), dům (ů uvnitř, domy), neúspěch (ú po předponě), průvod (ů), túra (přejaté slovo)" },
-      { q: "Proč nelze správnou volbu i/y ve dvojici být – bít určit sluchem?", open: "Dnes se i a y vyslovují <b>stejně</b>. Rozdíl v písmu je pozůstatek starší výslovnosti; teď rozlišuje <b>význam</b> (být = existovat, bít = tlouct), a ten musím znát." }
-    ] },
-    { n: 10, h: "Najděte vztahy ve větě", tag: "syntaktický princip", tasks: [
-      { q: "Doplňte koncovky:", f: "Děti běžel{y}.<br>Davy lidí se rozešl{y}.<br>Petr a Jana odešl{i}.<br>Děvčata zpíval{a}.", key: "děti běžely, davy se rozešly (podmět je davy, ne lidí), Petr a Jana odešli (je mezi nimi rod mužský životný), děvčata zpívala" },
-      { q: "Doplňte čárky (přepiš celou větu):", pre: "Když jsem zjistil že vlak který měl přijet v osm má zpoždění zavolal jsem domů.", f: "{=Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů.}", key: "Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů." },
-      { q: "Určete podměty a hranice vět.", open: "Podměty ve větách z úlohy 1: <b>děti, davy, Petr a Jana, děvčata</b>.<br>V souvětí: <i>Když jsem zjistil</i> (podmět já, nevyjádřený) | <i>že vlak … má zpoždění</i> (vlak) | <i>který měl přijet v osm</i> (který) | <i>zavolal jsem domů</i> (já). Jsou to 4 věty: hlavní je <i>zavolal jsem domů</i>." }
-    ] },
-    { n: 12, h: "Jazykový detektiv", tag: "lexikální princip", tasks: [
-      { q: "Vyberte správnou podobu:", f: "(a) {?revue/revije!revue}<br>(b) {?interview/intervijú!interview}<br>(c) {?džem/džemm!džem}<br>(d) {?filozofie/filosofie/obě jsou správně!obě jsou správně}", key: "revue, interview, džem; filozofie i filosofie (obě podoby jsou spisovné)" },
-      { q: "Ověřte v příručce, zda jsou přípustné obě podoby:", f: "diskuse / diskuze: {?obě/jen diskuse/jen diskuze!obě}<br>kurz / kurs: {?obě/jen kurz/jen kurs!obě}", key: "diskuse i diskuze, kurz i kurs. Ověřit to můžeš v Internetové jazykové příručce (prirucka.ujc.cas.cz)." },
-      { q: "Proč není dobré přejatá slova zapisovat jen podle sluchu?", open: "Přejatá slova mají <b>ustálenou grafickou podobu</b>, často podle původního jazyka (interview, revue, whisky). Výslovnost z ní nevyčteš; některá slova se počeštila (fotbal, džem), jiná ne. Proto je třeba je znát nebo ověřit ve slovníku." }
-    ] },
-    { n: 13, h: "Redakce školního časopisu", tag: "závěrečné procvičení", tasks: [
-      { q: "Opravte text (přepiš ho celý a oprav chyby):", pre: "Včera se studenti vydaly na vístavu. Průvodce kterého jsme potkali u vchodu nám ukázal vzácný rukopis. Potom jsme vedli intervijú s historikem. Na závěr jsme si koupili pohlet a vydali se domu.", red: true },
-      { q: "U každé opravy určete hlavní pravopisný princip:", princ: true, key: "vydali – syntaktický, výstavu – historický, čárky kolem „kterého jsme potkali u vchodu“ – syntaktický, interview – lexikální, pohled – morfologický, domů – historický. Některé jevy lze vysvětlit i jinak (třeba domů také tvaroslovím)." }
-    ] }
-  ];
-
-  function renderHW(root) {
-    var html = HW.map(function (s) {
-      return '<article class="hw-slide" id="du' + s.n + '" data-s="' + s.n + '"><h3><span class="hw-n">Slide ' + s.n + '</span> ' + s.h + ' <span class="cz">' + s.tag + '</span></h3><ol class="hw-tasks">' +
-        s.tasks.map(function (t, k) {
-          var pre = "s" + s.n + "t" + k, b = '<li><p class="hw-q">' + t.q + '</p>';
-          if (t.pre) b += '<p class="hw-pre">' + t.pre + '</p>';
-          if (t.f) b += '<p class="hw-f">' + fill(t.f, pre) + '</p>';
-          if (t.red) b += '<textarea class="hw-long hw-red" rows="5" data-id="' + pre + '-red" aria-label="Opravený text"></textarea><p class="hw-redres fb" hidden></p>';
-          if (t.princ) b += '<div class="hw-pt">' + FIX.map(function (f, j) {
-            return '<div class="hw-prow"><span>' + (j === 2 ? "čárky (Průvodce kterého…)" : f[0].replace(/^se studenti /, "")) + ' →</span> <select data-id="' + pre + '-' + j + '" data-ans="' + f[2] + '" aria-label="Princip"><option value="">vyber…</option>' +
-              PR.map(function (p) { return "<option>" + p + "</option>"; }).join("") + '</select></div>';
-          }).join("") + '</div>';
-          if (t.open) b += '<textarea class="hw-long" rows="2" data-id="' + pre + '-o" aria-label="Tvoje odpověď"></textarea>';
-          var sol = t.open || (t.key ? t.key : "") || (t.red ? "Včera se studenti <b>vydali</b> na <b>výstavu</b>. Průvodce<b>,</b> kterého jsme potkali u vchodu<b>,</b> nám ukázal vzácný rukopis. Potom jsme vedli <b>interview</b> s historikem. Na závěr jsme si koupili <b>pohled</b> a vydali se <b>domů</b>." : "");
-          return b + '<div class="hw-sol no-pdf" hidden><b>Řešení:</b> ' + sol + '</div></li>';
-        }).join("") + '</ol><div class="row hw-btns"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="sol">Ukázat řešení</button><span class="meter"></span></div></article>';
-    }).join("");
-    root.innerHTML = html;
-    // restore saved answers
-    var saved = {}; try { saved = JSON.parse(store && store.getItem(KEY) || "{}"); } catch (e) {}
-    [].forEach.call(root.querySelectorAll("[data-id]"), function (el) { if (saved[el.dataset.id] != null) el.value = saved[el.dataset.id]; });
-    root.addEventListener("input", function (e) {
-      var el = e.target; if (!el.dataset || !el.dataset.id) return;
-      el.classList.remove("ok-f", "bad-f");
-      saved[el.dataset.id] = el.value; try { store && store.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
+  var INF = Infinity;
+  /* a set is a list of pieces {a, b, ac, bc} (a may be -INF, b may be INF; a===b means the single point {a}) */
+  function I(a, b, ac, bc) { return [{ a: a, b: b, ac: !!ac && a !== -INF, bc: !!bc && b !== INF }]; }
+  function has(S, x) { return S.some(function (p) { return (x > p.a || (x === p.a && p.ac)) && (x < p.b || (x === p.b && p.bc)); }); }
+  function pts(S) { var o = []; S.forEach(function (p) { if (isFinite(p.a)) o.push(p.a); if (isFinite(p.b)) o.push(p.b); }); return o; }
+  function uniq(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.filter(function (x, i) { return i === 0 || x !== a[i - 1]; }); }
+  /* rebuild a canonical set from a membership test and the points where it can change */
+  function fromPred(f, P) {
+    P = uniq(P);
+    if (!P.length) return f(0) ? I(-INF, INF) : [];
+    var el = [{ r: 1, x: P[0] - 1, l: -INF, h: P[0] }];
+    P.forEach(function (p, k) {
+      el.push({ r: 0, x: p });
+      el.push({ r: 1, x: k + 1 < P.length ? (p + P[k + 1]) / 2 : p + 1, l: p, h: k + 1 < P.length ? P[k + 1] : INF });
     });
-    root.addEventListener("change", function (e) { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
-    root.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-a]"); if (!b) return;
-      var s = b.closest(".hw-slide");
-      if (b.dataset.a === "sol") { var on = b.textContent === "Ukázat řešení"; [].forEach.call(s.querySelectorAll(".hw-sol"), function (x) { x.hidden = !on; }); b.textContent = on ? "Skrýt řešení" : "Ukázat řešení"; }
-      if (b.dataset.a === "check") {
-        var good = 0, all = 0;
-        var empty = 0;
-        [].forEach.call(s.querySelectorAll("[data-ans]"), function (el) { all++; var r = ok(el), e0 = !el.value.trim(); if (r) good++; if (e0) empty++; el.classList.toggle("ok-f", r); el.classList.toggle("bad-f", !r && !e0); });
-        var red = s.querySelector(".hw-red");
-        if (red) {
-          var v = red.value.replace(/\s+/g, " "), got = FIX.filter(function (f) { return v.indexOf(f[1]) >= 0 && (f[0] === f[1] || v.indexOf(f[0]) < 0); });
-          all += FIX.length; good += got.length;
-          var res = s.querySelector(".hw-redres"); res.hidden = false; res.className = "hw-redres fb " + (got.length === FIX.length ? "good" : "bad");
-          res.innerHTML = v.trim() ? "Opraveno " + got.length + " z " + FIX.length + " chyb." + (got.length < FIX.length ? " Zbývající najdeš pod „Ukázat řešení“." : " Výborně!") : "Nejdřív text přepiš a oprav.";
-        }
-        s.querySelector(".meter").textContent = all ? "Správně " + good + " z " + all + (empty ? ", nevyplněno " + empty : "") + (s.querySelector(".hw-long:not([data-ans]):not(.hw-red)") ? " (otevřené otázky porovnej s řešením)" : "") : "";
+    var out = [], cur = null;
+    el.forEach(function (e) {
+      var on = f(e.x);
+      if (on && !cur) cur = e.r ? { a: e.l, ac: false } : { a: e.x, ac: true };
+      if (on) { if (e.r) { cur.b = e.h; cur.bc = false; } else { cur.b = e.x; cur.bc = true; } }
+      if (!on && cur) { out.push(cur); cur = null; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function op(A, B, f) { return fromPred(function (x) { return f(has(A, x), has(B, x)); }, pts(A).concat(pts(B))); }
+  var OPS = {
+    "∩": function (a, b) { return a && b; }, "∪": function (a, b) { return a || b; },
+    "\\": function (a, b) { return a && !b; }
+  };
+  function compl(A) { return fromPred(function (x) { return !has(A, x); }, pts(A)); }
+  function same(A, B) {
+    var P = uniq(pts(A).concat(pts(B)));
+    var xs = P.length ? [P[0] - 1, P[P.length - 1] + 1] : [0];
+    P.forEach(function (p, k) { xs.push(p); if (k + 1 < P.length) xs.push((p + P[k + 1]) / 2); });
+    return xs.every(function (x) { return has(A, x) === has(B, x); });
+  }
+  function num(x) {
+    if (x === INF) return "∞"; if (x === -INF) return "−∞";
+    var s = (Math.round(x * 1000) / 1000).toString().replace(".", ",");
+    return s.charAt(0) === "-" ? "−" + s.slice(1) : s;
+  }
+  function fmt(S) {
+    if (!S.length) return "∅";
+    if (S.length === 1 && S[0].a === -INF && S[0].b === INF) return "ℝ";
+    return S.map(function (p) {
+      if (p.a === p.b) return "{" + num(p.a) + "}";
+      return (p.ac ? "⟨" : "(") + num(p.a) + "; " + num(p.b) + (p.bc ? "⟩" : ")");
+    }).join(" ∪ ");
+  }
+  /* inequality text for one piece */
+  function ineq(p, v) {
+    v = v || "x";
+    if (p.a === -INF && p.b === INF) return v + " ∈ ℝ";
+    if (p.a === -INF) return v + (p.bc ? " ≤ " : " < ") + num(p.b);
+    if (p.b === INF) return v + (p.ac ? " ≥ " : " > ") + num(p.a);
+    return num(p.a) + (p.ac ? " ≤ " : " < ") + v + (p.bc ? " ≤ " : " < ") + num(p.b);
+  }
+
+  /* ---------- parser for typed answers ---------- */
+  function pnum(t) {
+    t = t.trim().replace(/\s+/g, "");
+    if (/^[+]?(∞|inf|nekonecno|nekonečno)$/i.test(t)) return INF;
+    if (/^-(∞|inf|nekonecno|nekonečno)$/i.test(t)) return -INF;
+    var m = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[1] / +m[2];
+    if (/^-?\d+(\.\d+)?$/.test(t) || /^-?\.\d+$/.test(t)) return +t;
+    return NaN;
+  }
+  function parse(s) {
+    s = String(s).replace(/[−–—]/g, "-").replace(/ /g, " ").trim();
+    if (!s) return "Napiš odpověď.";
+    if (/^(∅|\{\s*\}|prazdna|prázdná|prázdná množina|prazdna mnozina)$/i.test(s)) return [];
+    if (/^(ℝ|r)$/i.test(s)) return I(-INF, INF);
+    var parts = s.split(/\s*(?:∪|\bU\b|\bu\b|\bsjednoceno\b)\s*|\s*(?<=[\)\]>⟩}])\s*[uU]\s*(?=[\(\[<⟨{])/);
+    var out = [];
+    for (var k = 0; k < parts.length; k++) {
+      var t = parts[k].trim(); if (!t) return "Mezi ∪ chybí interval.";
+      if (/^(ℝ|r)$/i.test(t)) { out = out.concat(I(-INF, INF)); continue; }
+      var m = t.match(/^\{(.*)\}$/);
+      if (m) {
+        var items = m[1].indexOf(";") >= 0 ? m[1].split(";") : m[1].split(",");
+        for (var j = 0; j < items.length; j++) { var v = pnum(items[j].replace(",", ".")); if (!isFinite(v)) return "Nerozumím bodu „" + M.esc(items[j]) + "“."; out.push({ a: v, b: v, ac: true, bc: true }); }
+        continue;
       }
+      m = t.match(/^([\(\[<⟨])(.*)([\)\]>⟩])$/);
+      if (!m) return "Nerozumím zápisu „" + M.esc(t) + "“. Piš třeba ⟨2; 5) nebo &lt;2;5).";
+      var inner = m[2], sep;
+      if (inner.indexOf(";") >= 0) sep = inner.split(";");
+      else if ((inner.match(/,/g) || []).length === 1) sep = inner.split(",");
+      else return "Odděl meze středníkem, např. (0; 7⟩.";
+      if (sep.length !== 2) return "Interval má mít právě dvě meze.";
+      var a = pnum(sep[0].replace(",", ".")), b = pnum(sep[1].replace(",", "."));
+      if (isNaN(a) || isNaN(b)) return "Nerozumím číslům v „" + M.esc(t) + "“.";
+      var ac = /[\[<⟨]/.test(m[1]), bc = /[\]>⟩]/.test(m[3]);
+      if ((a === -INF && ac) || (b === INF && bc)) return "U nekonečna se píše vždy kulatá (otevřená) závorka.";
+      if (a >= b) return "Levá mez musí být menší než pravá.";
+      out.push({ a: a, b: b, ac: ac, bc: bc });
+    }
+    var A = out; return fromPred(function (x) { return has(A, x); }, pts(A));
+  }
+  function checker(S) {
+    return function (v) { var U = parse(v); return typeof U === "string" ? U : same(U, S); };
+  }
+
+  /* ---------- number line ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function axis(el, sets, opt) {
+    opt = opt || {};
+    var P = []; sets.forEach(function (s) { P = P.concat(pts(s.set)); });
+    P = uniq(P.concat(opt.extra || []));
+    if (!P.length) P = [0];
+    var lo = P[0], hi = P[P.length - 1], span = Math.max(hi - lo, 4), pad = span * .18;
+    var W = 600, rowH = 26, top = 14, H = top + sets.length * rowH + 44, x0 = 46, x1 = W - 30;
+    var X = function (x) { return x === -INF ? x0 - 12 : x === INF ? x1 + 12 : x0 + (x - (lo - pad)) / (span + 2 * pad) * (x1 - x0); };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="nl" role="img" aria-label="' + (opt.label || "Číselná osa") + '">';
+    var ay = H - 30;
+    svg += '<line x1="6" y1="' + ay + '" x2="' + (W - 8) + '" y2="' + ay + '" class="ax"/><path d="M' + (W - 8) + ' ' + ay + 'l-9 -5v10z" class="axh"/>';
+    P.forEach(function (p) { svg += '<line x1="' + X(p) + '" x2="' + X(p) + '" y1="' + (ay - 5) + '" y2="' + (ay + 5) + '" class="ax"/><text x="' + X(p) + '" y="' + (ay + 21) + '" class="tl">' + num(p) + '</text>'; });
+    sets.forEach(function (s, k) {
+      var y = top + k * rowH + 8, c = "c" + (s.c || k);
+      if (s.name) svg += '<text x="' + 4 + '" y="' + (y + 4) + '" class="nm ' + c + '">' + s.name + '</text>';
+      s.set.forEach(function (p) {
+        var xa = Math.max(X(p.a), x0 - 18), xb = Math.min(X(p.b), x1 + 18);
+        if (p.a !== p.b) {
+          svg += '<line x1="' + xa + '" x2="' + xb + '" y1="' + y + '" y2="' + y + '" class="seg ' + c + '"/>';
+          if (p.a !== -INF) svg += '<line x1="' + xa + '" x2="' + xa + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.b !== INF) svg += '<line x1="' + xb + '" x2="' + xb + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.a === -INF) svg += '<path d="M' + xa + ' ' + y + 'l9 -5v10z" class="arr ' + c + '"/>';
+          if (p.b === INF) svg += '<path d="M' + xb + ' ' + y + 'l-9 -5v10z" class="arr ' + c + '"/>';
+        }
+        if (p.a !== -INF) svg += '<circle cx="' + xa + '" cy="' + y + '" r="5.5" class="end ' + c + (p.ac ? ' full' : '') + '"/>';
+        if (p.b !== INF && p.b !== p.a) svg += '<circle cx="' + xb + '" cy="' + y + '" r="5.5" class="end ' + c + (p.bc ? ' full' : '') + '"/>';
+      });
     });
+    el.innerHTML = svg + "</svg>";
   }
 
-  /* ---------------- banky pro procvičování: [zadání s _, doplněk, celé slovo/věta, vysvětlení] ---------------- */
-  var IY = [
-    ["Výr zahoukal nad vodním v_rem.", "í", "vírem", "vír = točící se voda (příbuzné s vířit)"],
-    ["Za ty roky nab_l spoustu zkušeností.", "y", "nabyl", "nabýt = získat, vyjmenované slovo po b (být)"],
-    ["Myslivec nab_l pušku.", "i", "nabil", "nabít náboj, od bít"],
-    ["Slepice seděly na b_dle.", "i", "bidle", "bidlo = tyč, hřad (od bít)"],
-    ["Chudák ptáček neměl b_dlo.", "y", "bydlo", "bydlo = obydlí, živobytí (od být, bydlet)"],
-    ["Na stěně v_sel starý obraz.", "i", "visel", "viset, nejde o předponu vy-"],
-    ["Prádlo jsme v_věsili na balkon.", "y", "vyvěsili", "předpona vy-"],
-    ["Před jídlem si um_j ruce.", "y", "umyj", "mýt, vyjmenované slovo po m"],
-    ["Chtěl bych m_t psa.", "í", "mít", "mít = vlastnit (ne mýt)"],
-    ["Venku l_je jako z konve.", "i", "lije", "lít (vodu), ne vyjmenované slovo"],
-    ["Na pastvě se pásl b_k.", "ý", "býk", "býk, vyjmenované slovo po b"],
-    ["Sl_šel jsem zvonek.", "y", "slyšel", "slyšet, vyjmenované slovo po s"],
-    ["Na zahradě rostou t_kve.", "y", "tykve", "tykev, vyjmenované slovo po t (není v základní řadě, ale píše se y)"],
-    ["U řeky žije v_dra.", "y", "vydra", "vydra, vyjmenované slovo po v"],
-    ["Na chleba si dal s_r.", "ý", "sýr", "sýr, vyjmenované slovo po s"],
-    ["Strýc je úplně l_sý.", "y", "lysý", "lysý, vyjmenované slovo po l"],
-  ];
-  var UU = [
-    ["_kol", "ú", "úkol", "ú na začátku slova"], ["d_m", "ů", "dům", "uvnitř slova ů (domy)"], ["ne_spěch", "ú", "neúspěch", "ú po předponě (úspěch)"],
-    ["pr_vod", "ů", "průvod", "uvnitř slova ů"], ["t_ra", "ú", "túra", "přejaté slovo, píše se ú"], ["Šli jsme dom_.", "ů", "domů", "na konci slova ů"],
-    ["_žasný", "ú", "úžasný", "ú na začátku slova"], ["bez_honný", "ú", "bezúhonný", "ú po předponě bez- (úhona)"], ["k_ň", "ů", "kůň", "ů z ó (kóň → kuoň → kůň), koně"],
-    ["m_ra", "ů", "můra", "uvnitř slova ů"], ["_ly", "ú", "úly", "ú na začátku slova"], ["z_stat", "ů", "zůstat", "uvnitř slova ů"],
-    ["pr_jezd", "ů", "průjezd", "uvnitř slova ů"], ["_roda", "ú", "úroda", "ú na začátku slova"], ["n_ž", "ů", "nůž", "uvnitř slova ů (nože)"],
-    ["r_že", "ů", "růže", "uvnitř slova ů"], ["p_l", "ů", "půl", "uvnitř slova ů"], ["ne_nosný", "ú", "neúnosný", "ú po předponě ne-"],
-    ["k_ra", "ů", "kůra", "uvnitř slova ů"]
-  ];
-  var SH = [ // souhlásky uprostřed a na konci slova (spodoba), předpony
-    ["le_ (zmrzlá voda)", "d", "led", "ledu"], ["du_ (strom)", "b", "dub", "duby"], ["mrá_", "z", "mráz", "mrazu"], ["hři_", "b", "hřib", "hřibu"],
-    ["ha_ (plaz)", "d", "had", "hada"], ["chlé_", "b", "chléb", "chleba"], ["kre_", "v", "krev", "krve"], ["zpě_", "v", "zpěv", "zpěvu"],
-    ["sní_", "h", "sníh", "sněhu"], ["zu_", "b", "zub", "zuby"], ["plo_ (ovoce)", "d", "plod", "plody"], ["obra_", "z", "obraz", "obrazu"],
-    ["nů_", "ž", "nůž", "nože"], ["mu_", "ž", "muž", "muže"], ["pohle_", "d", "pohled", "pohledy"], ["odpa_", "d", "odpad", "odpadu"],
-    ["ry_ka", "b", "rybka", "ryba"], ["lo_ka (malá loď)", "ď", "loďka", "loď"], ["be_ubý", "zz", "bezzubý", "bez + zubý"], ["ro_ypat", "zs", "rozsypat", "roz + sypat"],
-    ["o_táhnout", "dt", "odtáhnout", "od + táhnout"], ["po_pis", "dp", "podpis", "pod + pis"], ["ro_trhat", "zt", "roztrhat", "roz + trhat"], ["o_pověď", "dp", "odpověď", "od + pověď"]
-  ];
-  var NN = [
-    ["ce_ý šperk", "nn", "cenný", "cena + -ný"], ["ra_í vlak", "nn", "ranní", "ráno + -ní"], ["de_í tisk", "nn", "denní", "den + -ní"],
-    ["kame_ý most", "nn", "kamenný", "kámen + -ný"], ["telefo_í číslo", "nn", "telefonní", "telefon + -ní"], ["ra_é brambory", "n", "rané", "raný = časný, kořen ran- + -ý"],
-    ["zele_ý list", "n", "zelený", "přípona -ený, jen jedno n"], ["dřevě_ý stůl", "n", "dřevěný", "přípona -ěný"], ["stude_ý čaj", "n", "studený", "přípona -ený"],
-    ["povi_ý předmět", "nn", "povinný", "povinen + -ný"], ["vlaste_ecký", "n", "vlastenecký", "jedno n"], ["slu_ý den", "nn", "slunný", "slunce → slun- + -ný"]
-  ];
-  var KO = [
-    ["se lv_ (7. p. mn. č.)", "y", "se lvy", "vzor pán: s pány"], ["s učitel_ (7. p. mn. č.)", "i", "s učiteli", "vzor muž: s muži"], ["bez růž_ (2. p. mn. č.)", "í", "bez růží", "vzor růže"],
-    ["s pán_ (7. p. mn. č.)", "y", "s pány", "vzor pán"], ["se ps_ (7. p. mn. č.)", "y", "se psy", "vzor pán (psy, ne psi)"], ["s muž_ (7. p. mn. č.)", "i", "s muži", "vzor muž"],
-    ["s kluk_ (7. p. mn. č.)", "y", "s kluky", "vzor pán"], ["mezi strom_ (7. p. mn. č.)", "y", "mezi stromy", "vzor hrad"], ["s klíč_ (7. p. mn. č.)", "i", "s klíči", "vzor stroj"],
-    ["bez kost_ (2. p. mn. č.)", "í", "bez kostí", "vzor kost"], ["nad mrak_ (7. p. mn. č.)", "y", "nad mraky", "vzor hrad"], ["s nož_ (7. p. mn. č.)", "i", "s noži", "vzor stroj"]
-  ];
-  var SHODA = [
-    ["Děti běžel_.", "y", "běžely", "děti jsou rodu ženského (ta dítě → ty děti) → -y"], ["Davy lidí se rozešl_.", "y", "rozešly", "podmět je davy (mužský neživotný) → -y"],
-    ["Petr a Jana odešl_.", "i", "odešli", "v podmětu je mužský životný → -i"], ["Děvčata zpíval_.", "a", "zpívala", "děvčata = střední rod → -a"],
-    ["Chlapci se smál_.", "i", "smáli", "mužský životný → -i"], ["Dívky se smál_.", "y", "smály", "ženský rod → -y"], ["Koťata si hrál_.", "a", "hrála", "střední rod → -a"],
-    ["Studenti se vydal_ na výstavu.", "i", "vydali", "mužský životný → -i"], ["Psi štěkal_.", "i", "štěkali", "mužský životný → -i"], ["Kočky mňoukal_.", "y", "mňoukaly", "ženský rod → -y"],
-    ["Stromy kvetl_.", "y", "kvetly", "mužský neživotný → -y"], ["Jablka spadl_.", "a", "spadla", "střední rod → -a"], ["Lidé čekal_.", "i", "čekali", "mužský životný → -i"],
-    ["Kniha a sešit ležel_ na stole.", "y", "ležely", "ženský + mužský neživotný → -y"], ["Auta a kola stál_ před školou.", "a", "stála", "jen střední rod → -a"],
-    ["Holky a kluci se smál_.", "i", "smáli", "je tam mužský životný (kluci) → -i"], ["Maminka a tatínek přijel_.", "i", "přijeli", "je tam mužský životný → -i"], ["Hrady stál_ na kopcích.", "y", "stály", "mužský neživotný → -y"]
-  ];
-
-  function bankGen(bank, label, howTpl) {
-    var last = [];
-    return function () {
-      var it; do { it = M.pick(bank); } while (last.indexOf(it) >= 0 && bank.length > 4);
-      last.push(it); if (last.length > Math.min(6, bank.length - 2)) last.shift();
-      return { q: label + '<br><span class="big-q">' + M.esc(it[0]).replace(/_/g, "<b>_</b>") + '</span>', input: "chybějící písmeno, nebo celé slovo",
-        check: function (v) { v = norm(v); if (!v) return "Napiš odpověď."; var full = norm(it[0].replace(/\s*\(.*?\)/g, "").replace("_", it[1])), w = norm(it[2]).split(" ");
-          return v === norm(it[1]) || v === norm(it[2]) || v === w[w.length - 1] || v === full; },
-        ans: it[1] + " (" + it[2] + ")", how: howTpl(it) };
-    };
+  /* ---------- generators ---------- */
+  var R = M.rnd, pick = M.pick;
+  function randInt(opt) {
+    opt = opt || {};
+    var a = R(-10, 8), b = R(a + 1, Math.min(a + 12, 12)), ac = Math.random() < .5, bc = Math.random() < .5;
+    if (opt.inf && Math.random() < .3) { if (Math.random() < .5) { a = -INF; ac = false; } else { b = INF; bc = false; } }
+    return I(a, b, ac, bc);
   }
-  var gIY = bankGen(IY, "Doplň i/í, nebo y/ý:", function (it) { return it[3] + "."; });
-  var gUU = bankGen(UU, "Doplň ú, nebo ů:", function (it) { return it[3] + "."; });
-  SH.forEach(function (x) { x[3] = x[3].indexOf("+") > 0 ? "Stavba slova: <b>" + x[3] + "</b>" : "Ověřím tvarem <b>" + x[3] + "</b>"; });
-  var gSH = bankGen(SH.concat(NN, KO), "Doplň (souhláska, n/nn, koncovka):", function (it) { return it[3] + ". Princip: morfologický."; });
-  var gSHODA = bankGen(SHODA, "Doplň koncovku příčestí (shoda s podmětem):", function (it) { return it[3] + ". Princip: syntaktický."; });
-
-  var JEV = [ // [jev, princip, proč]
-    ["led, i když slyším [let]", 1, "ověřím tvarem ledu"], ["být × bít", 2, "i/y dnes zní stejně, rozdíl je historický"], ["muži přišli × ženy přišly", 3, "rozhoduje podmět ve větě"],
-    ["interview, revue", 4, "ustálený zápis přejatého slova"], ["pes × pas", 0, "jiná hláska = jiný význam"], ["dům (ů)", 2, "ů vzniklo ze starého ó"],
-    ["čárka před který ve větě", 3, "čárka ukazuje stavbu souvětí"], ["bezzubý (zz)", 1, "bez + zubý, zachovám obě části slova"], ["drahá × dráha", 0, "délka samohlásky mění význam"],
-    ["whisky", 4, "přejaté slovo, zápis se musí znát"], ["s pány × se psy", 1, "koncovka podle vzoru (tvarosloví)"], ["pohled s d na konci", 1, "ověřím tvarem pohledy"],
-    ["filozofie i filosofie", 4, "dvě spisovné podoby, ověřím v příručce"], ["výr × vír", 2, "i/y odlišuje význam, sluchem se nepozná"], ["koťata si hrála", 3, "shoda přísudku s podmětem"],
-    ["rozsypat (zs)", 1, "roz + sypat"], ["rád × rad", 0, "délka samohlásky rozlišuje slova"], ["fotbal, džem", 4, "přejaté slovo, které se počeštilo"],
-    ["Knihu, kterou jsem dostal, jsem přečetl.", 3, "vložená vedlejší věta, čárky z obou stran"], ["les × lis", 0, "jiná samohláska = jiné slovo"]
-  ];
-  function principleItem(j) {
-    return function () { return { q: "Který princip hlavně rozhoduje o zápisu? <b>" + j[0] + "</b>", opts: PR.map(function (p, k) { return [p, k === j[1], k === j[1] ? j[2] : ""]; }) }; };
+  function overlapPair() {
+    for (;;) {
+      var A = randInt({ inf: true }), B = randInt({ inf: true });
+      if (A[0].a === -INF && B[0].a === -INF) continue;
+      if (A[0].b === INF && B[0].b === INF) continue;
+      var P = uniq(pts(A).concat(pts(B))); if (P.length < 3) continue;
+      if (Math.random() < .8 && !op(A, B, OPS["∩"]).length) continue;
+      return [A, B];
+    }
   }
+  var ANS_HINT = "Piš např. ⟨2; 5), &lt;2;5), (−∞; 3⟩ nebo (0; 7) ∪ (9; 12). Prázdná množina: ∅ nebo {}. Nekonečno: ∞ nebo inf.";
+
+  function genWrite() {
+    var mode = R(0, 2), S = randInt({ inf: true }), p = S[0];
+    if (mode === 0) return { q: "Zapiš jako interval: <b>" + ineq(p) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: (p.ac || p.bc ? "≤ / ≥ znamená, že krajní bod patří do intervalu → lomená závorka ⟨ ⟩. " : "") + "< / > znamená, že krajní bod nepatří → kulatá závorka ( )." };
+    if (mode === 1) return { q: "Který interval je vyznačený na ose?", fig: function (el) { axis(el, [{ set: S, c: 0 }]); }, input: "interval", check: checker(S), ans: fmt(S),
+      how: "Plný kroužek = bod patří do intervalu (⟨ ⟩), prázdný kroužek = nepatří (( )). Šipka = interval pokračuje do nekonečna." };
+    return { q: "Zapiš jako interval: <b>{x ∈ ℝ; " + ineq(p) + "}</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: "Množinový zápis čteš jako „všechna reálná x, pro která platí …“. Stačí přepsat nerovnost na interval." };
+  }
+  function opQuestion() {
+    var pr = overlapPair(), A = pr[0], B = pr[1], kind = pick(["∩", "∩", "∪", "∪", "A\\B", "B\\A", "A′", "B′"]), S, txt;
+    if (kind === "∩") { S = op(A, B, OPS["∩"]); txt = "A ∩ B"; }
+    else if (kind === "∪") { S = op(A, B, OPS["∪"]); txt = "A ∪ B"; }
+    else if (kind === "A\\B") { S = op(A, B, OPS["\\"]); txt = "A \\ B"; }
+    else if (kind === "B\\A") { S = op(B, A, OPS["\\"]); txt = "B \\ A"; }
+    else if (kind === "A′") { S = compl(A); txt = "A′ (doplněk = negace A v ℝ)"; }
+    else { S = compl(B); txt = "B′ (doplněk = negace B v ℝ)"; }
+    var how = { "∩": "Průnik = jen to, co patří do A <b>i</b> do B (kde se úsečky překrývají).", "∪": "Sjednocení = vše, co patří do A <b>nebo</b> do B. Když se intervaly nepřekrývají, zůstane zápis se znakem ∪.",
+      "A\\B": "Rozdíl A \\ B = z A odeber všechno, co patří do B. Krajní bod B, který do B patří, z A vypadne (a naopak).", "B\\A": "Rozdíl B \\ A = z B odeber všechno, co patří do A.",
+      "A′": "Doplněk (v hodině negace) = všechno na ose kromě A. Plný kroužek se mění na prázdný a naopak.", "B′": "Doplněk (v hodině negace) = všechno na ose kromě B. Plný kroužek se mění na prázdný a naopak." }[kind];
+    return { q: "A = " + fmt(A) + ", B = " + fmt(B) + ". Urči <b>" + txt + "</b>.", A: A, B: B, S: S,
+      fig: function (el) { axis(el, [{ set: A, name: "A", c: 0 }, { set: B, name: "B", c: 1 }]); }, input: "výsledek", check: checker(S), ans: fmt(S),
+      how: how + '<div class="ansfig"></div>' };
+  }
+  function genOp() {
+    var t = opQuestion(), how = t.how;
+    t.how = how; var origCheck = t.check;
+    t.check = function (v) { var r = origCheck(v); setTimeout(function () { var f = document.querySelector("#d-op .ansfig"); if (f) axis(f, [{ set: t.S, name: "výsl.", c: 2 }], { extra: pts(t.A).concat(pts(t.B)) }); }); return r; };
+    return t;
+  }
+  function genIneq() {
+    var mode = R(0, 2);
+    if (mode === 0) { // linear  k·x + q (<,≤,>,≥) r
+      var k = pick([2, 3, 4, 5, -2, -3]), x = R(-6, 6), q = R(-9, 9), rel = pick(["<", "≤", ">", "≥"]), rhs = k * x + q;
+      var flip = k < 0, r2 = flip ? { "<": ">", "≤": "≥", ">": "<", "≥": "≤" }[rel] : rel;
+      var S = r2 === "<" ? I(-INF, x, 0, 0) : r2 === "≤" ? I(-INF, x, 0, 1) : r2 === ">" ? I(x, INF, 0, 0) : I(x, INF, 1, 0);
+      var lhs = (k === 1 ? "" : k === -1 ? "−" : num(k)) + "x" + (q ? (q > 0 ? " + " + q : " − " + (-q)) : "");
+      return { q: "Vyřeš v ℝ a výsledek zapiš intervalem: <b>" + lhs + " " + rel + " " + num(rhs) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+        how: num(k) + "x " + rel + " " + num(rhs - q) + " → x " + r2 + " " + num(x) + (flip ? " (dělíš záporným číslem, proto se znak nerovnosti otočí)" : "") };
+    }
+    var p = R(-7, 5), s = R(p + 1, p + 8), rel2 = pick([">", "<", "≥", "≤"]);
+    var f = function (x) { var v = (x - p) * (x - s); return rel2 === ">" ? v > 0 : rel2 === "<" ? v < 0 : rel2 === "≥" ? v >= 0 : v <= 0; };
+    var S2 = fromPred(f, [p, s]);
+    var fac = function (r) { return r === 0 ? "x" : "(x " + (r > 0 ? "− " + r : "+ " + (-r)) + ")"; };
+    return { q: "Vyřeš v ℝ: <b>" + fac(p) + " · " + fac(s) + " " + rel2 + " 0</b>", input: "interval", check: checker(S2), ans: fmt(S2),
+      how: "Nulové body jsou " + num(p) + " a " + num(s) + ". Součin je kladný, když jsou obě závorky stejného znaménka (vlevo od " + num(p) + " nebo vpravo od " + num(s) +
+        "), a záporný mezi nulovými body. " + (rel2 === "≥" || rel2 === "≤" ? "Kvůli „=“ patří nulové body do výsledku (lomené závorky)." : "Nulové body do výsledku nepatří (kulaté závorky).") };
+  }
+
+  /* ---------- fixed quiz ---------- */
   var QUIZ = [
-    { q: "Proč čeština není čistě fonetickým pravopisem?", opts: [["Zápis ovlivňuje i stavba slova a tradice", 1, "přesně o tom je pět principů"], ["Protože nemá dlouhé samohlásky ani ů", 0], ["Protože se píše vždy podle výslovnosti", 0, "to by byl právě čistě fonetický pravopis"], ["Protože nemá spřežky ani diakritiku", 0, "spřežku ch naopak má"]] },
-    { q: "Co je foném?", opts: [["Zvuková jednotka rozlišující význam", 1], ["Písmeno, kterým zapisujeme hlásku", 0, "písmeno a hláska nejsou totéž (ch, x)"], ["Nejmenší významová část slova", 0, "to je morfém"], ["Slabika, která nese přízvuk", 0]] },
-    { q: "Kolik hlásek má slovo taxi?", opts: [["5", 1, "t-a-k-s-i, x = [ks]"], ["4", 0, "x jsou dvě hlásky"], ["3", 0], ["6", 0]] },
-    { q: "Co je ch?", opts: [["Spřežka", 1], ["Dvě hlásky", 0], ["Morfém", 0], ["Dvojhláska", 0, "dvojhlásky jsou ou, au, eu"]] },
-    { q: "Morfologický princip znamená, že:", opts: [["zápis zachovává podobu morfému", 1, "led – ledu"], ["píšeme přesně tak, jak slyšíme", 0], ["zápis určuje shoda podmětu s přísudkem", 0, "to je syntaktický princip"], ["přejatá slova píšeme podle originálu", 0]] },
-    { q: "Jak vzniklo dnešní ů?", opts: [["Ze starého ó přes dvojhlásku uo", 1], ["Z dlouhého ú přes dvojhlásku ou", 0, "ú a ů dnes znějí stejně, ale vznikly jinak"], ["Z přejatých slov z němčiny", 0], ["Ze spojení ou ve staré češtině", 0]] },
-    { q: "Dívky se ___ (smát).", opts: [["smály", 1, "ženský rod → -y"], ["smáli", 0], ["smála", 0], ["smálý", 0]] },
-    { q: "Petr a Jana ___ (odejít).", opts: [["odešli", 1, "je tam mužský životný → -i"], ["odešly", 0], ["odešla", 0], ["odešlí", 0]] },
-    { q: "Podle čeho klademe čárky?", opts: [["Podle stavby věty a souvětí", 1, "čárka odděluje věty a vložené části"], ["Podle pauz při čtení", 0, "pauzy nerozhodují"], ["Před každým a", 0], ["Podle délky věty", 0]] },
-    { q: "Kde si ověříš správný zápis přejatého slova?", opts: [["V Internetové jazykové příručce", 1], ["Podle toho, jak slovo vyslovujeme", 0, "u přejatých slov zápis z výslovnosti nepoznáš"], ["Nijak, přejatá slova nemají pravidla", 0], ["Ve slovníku cizích slov z roku 1950", 0]] },
-    { q: "Která dvojice jsou obě spisovné podoby?", opts: [["diskuse – diskuze", 1], ["revue – revije", 0], ["interview – intervijú", 0], ["džem – džemm", 0]] },
-    { q: "Proč píšeme bezzubý se dvěma z?", opts: [["Předpona bez- + základ zub-", 1, "morfologický princip"], ["Protože se z vyslovuje dlouze", 0], ["Je to výjimka z pravidel", 0], ["Kvůli přízvuku na 1. slabice", 0]] },
-    { q: "Které slovo je správně?", opts: [["ranní", 1, "ráno + -ní"], ["raní", 0], ["rannní", 0], ["raný vlak (z rána)", 0, "raný = časný (rané brambory)"]] },
-    { q: "Se ___ (pes, 7. p. mn. č.)", opts: [["psy", 1, "vzor pán: s pány → se psy"], ["psi", 0, "psi je 1. pád: psi štěkají"], ["psý", 0], ["psama", 0]] }
+    { q: "Co znamená lomená závorka ⟨ u čísla 3?", opts: [["Číslo 3 do intervalu patří", 1, "Lomená = uzavřená = krajní bod patří (≤, ≥)."], ["Číslo 3 do intervalu nepatří", 0, "to platí pro kulatou závorku"], ["Interval začíná v nekonečnu", 0], ["Číslo 3 je jediný prvek", 0]] },
+    { q: "Který zápis je chybný?", opts: [["⟨−∞; 4⟩", 1, "U nekonečna musí být vždy kulatá závorka: (−∞; 4⟩."], ["(−∞; 4⟩", 0], ["(4; ∞)", 0], ["⟨4; 4,5)", 0]] },
+    { q: "Nerovnost −2 &lt; x ≤ 5 jako interval:", opts: [["(−2; 5⟩", 1, "< → kulatá, ≤ → lomená."], ["⟨−2; 5)", 0], ["⟨−2; 5⟩", 0], ["(−2; 5)", 0]] },
+    { q: "Interval ⟨1; 6) jako nerovnost:", opts: [["1 ≤ x &lt; 6", 1], ["1 &lt; x ≤ 6", 0], ["1 ≤ x ≤ 6", 0], ["1 &lt; x &lt; 6", 0]] },
+    { q: "(−5; 7⟩ ∩ (0; 15) =", opts: [["(0; 7⟩", 1, "Společná část je od 0 (nepatří) do 7 (patří)."], ["(−5; 15)", 0, "to je sjednocení"], ["⟨0; 7⟩", 0, "0 do průniku nepatří, protože nepatří do (0; 15)"], ["(0; 7)", 0, "7 patří do obou, takže i do průniku"]] },
+    { q: "(0; 15) ∪ (15; 20) =", opts: [["(0; 20) bez čísla 15", 1, "Číslo 15 nepatří ani do jednoho intervalu."], ["(0; 20) včetně čísla 15", 0, "15 by tam patřilo, ale nepatří ani do jednoho"], ["⟨0; 20⟩ bez čísla 15", 0], ["(15; 20) bez čísla 15", 0]] },
+    { q: "(−5; 7⟩ ∩ (15; 20) =", opts: [["∅", 1, "Intervaly nemají společný bod, průnik je prázdná množina."], ["(7; 15)", 0, "to je mezera mezi nimi"], ["(−5; 20)", 0], ["{7}", 0]] },
+    { q: "Doplněk (negace) intervalu ⟨−50; 50⟩ v ℝ je:", opts: [["(−∞; −50) ∪ (50; ∞)", 1, "Krajní body patřily do intervalu, takže do doplňku nepatří."], ["(−∞; −50⟩ ∪ ⟨50; ∞)", 0], ["(−50; 50)", 0], ["∅", 0]] },
+    { q: "⟨1; 8⟩ \\ (3; 5) =", opts: [["⟨1; 3⟩ ∪ ⟨5; 8⟩", 1, "3 a 5 do (3; 5) nepatří, takže v rozdílu zůstanou."], ["⟨1; 3) ∪ (5; 8⟩", 0], ["(3; 5)", 0], ["⟨1; 8⟩", 0]] },
+    { q: "Co je ℝ⁺ zapsané intervalem?", opts: [["(0; ∞)", 1, "Kladná čísla, nula mezi ně nepatří."], ["⟨0; ∞)", 0, "to jsou nezáporná čísla"], ["(−∞; 0)", 0], ["⟨1; ∞)", 0]] },
+    { q: "Kolik celých čísel leží v intervalu (−2; 3⟩?", opts: [["5", 1, "−1, 0, 1, 2, 3"], ["6", 0, "−2 tam nepatří"], ["4", 0], ["3", 0]] },
+    { q: "Které číslo patří do intervalu ⟨−7; 1)?", opts: [["sin 60° ≈ 0,87", 1, "0,87 je mezi −7 a 1."], ["1", 0, "1 nepatří, závorka je kulatá"], ["−8", 0], ["√2 ≈ 1,41", 0]] },
+    { q: "Řešení (x − 2)(x + 4) > 0 je:", opts: [["(−∞; −4) ∪ (2; ∞)", 1, "Součin je kladný vně nulových bodů −4 a 2."], ["(−4; 2) ∪ (2; ∞)", 0, "tady je součin záporný"], ["⟨−4; 2⟩", 0], ["(−∞; −4⟩ ∪ ⟨2; ∞)", 0, "chybí část vlevo od −4"]] },
+    { q: "Na ose je u čísla 4 prázdný kroužek. Co to znamená?", opts: [["4 do intervalu nepatří", 1], ["4 do intervalu patří", 0], ["Interval končí v nekonečnu", 0], ["Je to chyba", 0]] },
+    { q: "Interval (a; b) je:", opts: [["otevřený", 1], ["uzavřený", 0], ["zleva uzavřený", 0], ["neomezený", 0]] },
+    { q: "Pro x &lt; 3 je správný interval:", opts: [["(−∞; 3)", 1], ["(−∞; 3⟩", 0], ["(3; ∞)", 0], ["⟨−∞; 3)", 0, "u nekonečna nikdy lomená"]] },
+    { q: "Co platí pro A ∩ B, když A ⊂ B?", opts: [["A ∩ B = A", 1, "Průnik s nadmnožinou je ta menší množina."], ["A ∩ B = B", 0, "to platí pro sjednocení"], ["A ∩ B = ∅", 0], ["A ∩ B = ℝ", 0]] }
   ];
-  JEV.forEach(function (j) { QUIZ.push(principleItem(j)); });
-  QUIZ.forEach(function (q) { if (q.opts) q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
+  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
 
   var CARDS = [
-    ["Fonologický princip", "Písmo zachycuje hlásky, které rozlišují význam: pes × pas, rád × rad. Otázka: <i>Slyším rozdíl?</i>"],
-    ["Morfologický princip", "Zachovává se podoba morfému: led [let] – ledu, bezzubý. Otázka: <i>Pomůže jiný tvar slova?</i>"],
-    ["Historický princip", "Zápis jako stopa vývoje: i/y (být × bít), ů ze starého ó (kůň). Otázka: <i>Jde o historický zápis?</i>"],
-    ["Syntaktický princip", "Rozhodují vztahy ve větě: shoda (ženy přišly) a čárky v souvětí. Otázka: <i>Rozhoduje vztah ve větě?</i>"],
-    ["Lexikální (tradiční) princip", "Zápis slova se musí znát nebo ověřit: interview, revue, whisky. Otázka: <i>Musím ověřit podobu slova?</i>"],
-    ["Foném", "Zvuková jednotka schopná rozlišit význam (p × b v pije × bije)."],
-    ["Morfém", "Nejmenší významová část slova: předpona, kořen, přípona, koncovka (roz-syp-a-t)."],
-    ["Spřežka", "Jedna hláska zapsaná dvěma písmeny: ch."],
-    ["x", "Jeden znak, dvě hlásky [ks]: taxi má 5 hlásek."],
-    ["ú × ů", "ú na začátku slova a po předponě (úkol, neúspěch), ů uvnitř a na konci (dům, domů). Znějí stejně."],
-    ["Shoda přísudku s podmětem", "muži přišli, ženy přišly, děti běžely, děvčata zpívala, stromy kvetly."],
-    ["Smíšený podmět", "Je tam mužský životný → -i (Petr a Jana odešli); jinak mužský neživotný/ženský → -y; jen střední → -a."],
-    ["Čárky", "Neklademe podle pauz, ale podle stavby souvětí: Knihu, kterou jsem dostal, jsem přečetl."],
-    ["Dvojí podoby", "filozofie i filosofie, diskuse i diskuze, kurz i kurs: obě spisovné."],
-    ["Internetová jazyková příručka", "prirucka.ujc.cas.cz: ověřování pravopisu, tvarů a přejatých slov."]
+    ["Interval", "Množina všech reálných čísel mezi dvěma mezemi (případně až do nekonečna)."],
+    ["⟨a; b⟩", "Uzavřený interval: a ≤ x ≤ b. Obě meze patří do intervalu."],
+    ["(a; b)", "Otevřený interval: a &lt; x &lt; b. Meze do intervalu nepatří."],
+    ["⟨a; b)", "Zleva uzavřený, zprava otevřený: a ≤ x &lt; b."],
+    ["(a; b⟩", "Zleva otevřený, zprava uzavřený: a &lt; x ≤ b."],
+    ["(−∞; b⟩", "Všechna x ≤ b. U nekonečna je vždy kulatá závorka."],
+    ["(a; ∞)", "Všechna x &gt; a."],
+    ["Plný × prázdný kroužek", "Plný = krajní bod patří (⟨ ⟩, ≤). Prázdný = nepatří (( ), &lt;)."],
+    ["A ∩ B", "Průnik: čísla, která patří do A <b>i</b> do B. Na ose místo, kde se úsečky překrývají."],
+    ["A ∪ B", "Sjednocení: čísla, která patří do A <b>nebo</b> do B (stačí do jednoho)."],
+    ["A \\ B", "Rozdíl: čísla z A, která nepatří do B."],
+    ["A′", "Doplněk, v hodině negace (v ℝ): všechna čísla, která nepatří do A."],
+    ["∅", "Prázdná množina, píše se také { }. Výsledek průniku intervalů bez společného bodu."],
+    ["{x ∈ ℝ; −7 ≤ x &lt; 1}", "Množinový zápis intervalu ⟨−7; 1)."],
+    ["(x − 2)(x + 4) &gt; 0", "Součin je kladný vně nulových bodů: (−∞; −4) ∪ (2; ∞)."]
   ];
 
   function paper() {
-    var t = [], pickN = function (g, n) { for (var i = 0; i < n; i++) t.push(g()); };
-    pickN(gIY, 2); pickN(gUU, 2); pickN(gSH, 2); pickN(gSHODA, 2);
-    M.shuffle(QUIZ).slice(0, 4).forEach(function (q) {
-      q = typeof q === "function" ? q() : q;
-      var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
-    });
-    t.forEach(function (x) { if (!x.opts) x.q = x.q.replace(/<br><span class="big-q">/, " ").replace("</span>", ""); });
+    var t = [];
+    for (var i = 0; i < 2; i++) t.push(genWrite());
+    for (i = 0; i < 4; i++) t.push(opQuestion());
+    t.push(genIneq()); t.push(genIneq());
+    var q = M.pick(QUIZ), opts = M.shuffle(q.opts);
+    t.push({ q: q.q, opts: opts.map(function (o) { return o[0]; }), right: opts.findIndex(function (o) { return o[1]; }), ans: opts.filter(function (o) { return o[1]; })[0][0], how: opts.filter(function (o) { return o[1]; })[0][2] });
+    t.forEach(function (x) { if (x.how) x.how = x.how.replace('<div class="ansfig"></div>', ""); });
     return t;
   }
 
-  renderHW(document.getElementById("du-tasks"));
+  /* ---------- notes figures ---------- */
+  [].forEach.call(document.querySelectorAll("[data-nl]"), function (el) {
+    var sets = JSON.parse(el.dataset.nl).map(function (s, k) { var P = parse(s[1]); return { set: P, name: s[0], c: s.length > 2 ? s[2] : k }; });
+    axis(el, sets);
+  });
+
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  M.quiz(document.getElementById("d-princip"), JEV.map(principleItem), 10);
-  M.drill(document.getElementById("d-iy"), gIY, "Stačí napsat chybějící písmeno (i, í, y, ý), nebo celé slovo.");
-  M.drill(document.getElementById("d-uu"), gUU, "Napiš ú, nebo ů (případně celé slovo).");
-  M.drill(document.getElementById("d-sh"), gSH, "Napiš chybějící písmena, nebo celé slovo.");
-  M.drill(document.getElementById("d-shoda"), gSHODA, "Napiš koncovku (i, y, a), nebo celé slovo.");
-  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
-  M.paper(document.getElementById("pisemka"), paper, 20);
-  window.__PRAV = { banks: { IY: IY, UU: UU, SH: SH, NN: NN, KO: KO, SHODA: SHODA }, gens: [gIY, gUU, gSH, gSHODA], HW: HW, ok: ok, FIX: FIX };
+  M.drill(document.getElementById("d-write"), genWrite, ANS_HINT);
+  M.drill(document.getElementById("d-op"), genOp, ANS_HINT);
+  M.drill(document.getElementById("d-ineq"), genIneq, ANS_HINT);
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
+  M.paper(document.getElementById("pisemka"), paper, 25);
+  window.__INT = { parse: parse, fmt: fmt, same: same, op: op, compl: compl, I: I, genWrite: genWrite, genOp: opQuestion, genIneq: genIneq, ineq: ineq };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#8a3b8f;--accent-soft:#f6e9f6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
