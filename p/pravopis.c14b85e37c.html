@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Výroková logika</title>
+<title>Principy českého pravopisu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -402,12 +402,40 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .tt .cell.okc { background: var(--good-soft); border-color: var(--good); } .tt .cell.badc { background: var(--mark-soft); border-color: var(--mark); }
 .tt.sol { margin-top: .4rem; }
 .pg .rh { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
+.mopts { display: grid; gap: .4rem; max-width: 520px; }
+.mopts .opt { text-align: left; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; font: inherit; }
+.mopts .opt:hover:not(:disabled) { border-color: var(--accent); }
+.mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.hsw { max-width: 260px; margin-top: .5rem; }
+.agw { max-width: 280px; }
+
+.big-q { font: 600 1.35rem var(--f-display); letter-spacing: .01em; }
+.hw-intro { border: 2px solid var(--accent); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; background: var(--accent-soft); }
+.hw-intro p { margin: .25rem 0; }
+.hw-slide { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.hw-slide h3 { margin: 0 0 .4rem; }
+.hw-n { font-family: var(--f-mono); font-size: .8rem; color: var(--on-accent); background: var(--accent); padding: .1rem .45rem; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
+.hw-tasks { padding-left: 1.3rem; margin: .3rem 0; }
+.hw-tasks > li + li { margin-top: .9rem; }
+.hw-q { margin: 0 0 .3rem; font-weight: 600; }
+.hw-pre { margin: .2rem 0 .4rem; padding: .4rem .7rem; border-left: 3px solid var(--line); font-style: italic; }
+.hw-f { margin: .2rem 0; line-height: 2.1; }
+.hw-f input.b { font: 600 1rem var(--f-mono); padding: .1rem .3rem; border: 1px solid var(--line); border-bottom: 2px solid var(--accent); border-radius: 3px; background: var(--sheet); color: var(--ink); text-align: center; min-width: 2.2em; }
+.hw-f select, .hw-pt select { font: inherit; padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 3px; background: var(--sheet); color: var(--ink); }
+.hw-long { display: block; width: 100%; max-width: 640px; box-sizing: border-box; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); resize: vertical; margin: .3rem 0; }
+.hw-sol { border-left: 3px solid var(--good); background: var(--good-soft); padding: .45rem .8rem; margin-top: .4rem; max-width: 640px; }
+.hw-prow { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); max-width: 640px; }
+.hw-prow span { min-width: 12rem; font-weight: 600; }
+.hw-btns { margin-top: .6rem; align-items: center; }
+.hw-redres { margin-top: .3rem; }
+.ptable td:first-child { font-weight: 600; white-space: nowrap; }
+@media print { .hw-long { min-height: 3.2em; } .hw-f input.b { border: 0; border-bottom: 1px solid #000; } }
 </style>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">Matematika</span>
-    <h1>Výroková logika</h1>
-    <p class="lede">Výroky, logické spojky, pravdivostní tabulky, tautologie, De Morganova pravidla, negace složených výroků a kvantifikátory. Podle výpisků z hodiny.</p>
+    <span class="eyebrow">Čeština · 1. ročník</span>
+    <h1>Principy českého pravopisu</h1>
+    <p class="lede">Proč nepíšeme vždy tak, jak slyšíme: fonologický, morfologický, historický, syntaktický a lexikální princip. Podle prezentace z hodiny, s domácím úkolem a procvičováním.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -415,123 +443,121 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#vyrok">Výrok a negace</a></li><li><a href="#spojky">Logické spojky</a></li><li><a href="#tabulky">Pravdivostní tabulky</a></li><li><a href="#pravidla">Pravidla</a></li><li><a href="#negace">Negace složeného výroku</a></li><li><a href="#kvantifikatory">Kvantifikátory</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#zadani">Zadání úkolu</a></li><li><a href="#proc">Pět principů</a></li><li><a href="#fono">Fonologický</a></li><li><a href="#morfo">Morfologický</a></li><li><a href="#hist">Historický</a></li><li><a href="#synt">Syntaktický</a></li><li><a href="#lex">Lexikální</a></li><li><a href="#zaver">Co si odnést</a></li><li><a href="#ukol">Domácí úkol</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="vyrok" class="notes">
-      <h2>Výrok a negace</h2>
+    <div class="hw-intro" id="zadani">
+      <p><b>Domácí úkol (dobrovolný):</b> z prezentace k principům českého pravopisu vypracovat <b>slidy č. 4, 6, 8, 10, 12 a 13</b>. Odevzdat <b>během příštího týdne</b> (7.–11. 12.).</p>
+      <p>Všechny úlohy jsou níže v části <a href="#ukol">Domácí úkol</a>. Můžeš je vyplnit přímo tady a nechat si je zkontrolovat; vyplněné odpovědi si stránka pamatuje v tomhle prohlížeči.</p>
+    </div>
+    <section id="proc" class="notes">
+      <h2>Proč nepíšeme, jak slyšíme</h2>
 
-      <p><span class="term">Výrok</span> je tvrzení, o kterém má smysl říct, jestli je <b>pravdivé (1)</b>, nebo <b>nepravdivé (0)</b>. „Praha je hlavní město ČR.“ je výrok (1). „Zavři okno!“ ani „Je x větší než 3?“ výroky nejsou.</p>
-      <p><span class="term">Negace</span> výroku A se píše <b>A′</b> (jinde také ¬A) a má opačnou hodnotu. Čte se „není pravda, že A“.</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th class=res>A′</th></tr></thead><tbody><tr><td>1</td><td class=res>0</td></tr><tr><td>0</td><td class=res>1</td></tr></tbody></table></div>
-      <p>Řádky tabulky píšeme stejně jako v hodině: první proměnná se střídá nejrychleji (A: 1 0 1 0, B: 1 1 0 0). Výrok s n proměnnými má <b>2ⁿ řádků</b>: 2 proměnné 4 řádky, 3 proměnné 8 řádků.</p>
-    </section>
-    <section id="spojky" class="notes">
-      <h2>Logické spojky</h2>
-
-      <div class="tbl"><table><thead><tr><th>Spojka</th><th>Znak</th><th>Čte se</th><th>Pravdivá, když…</th></tr></thead><tbody>
-        <tr><td><span class="term">konjunkce</span></td><td>A ∧ B</td><td>A a (zároveň) B</td><td>platí obě</td></tr>
-        <tr><td><span class="term">disjunkce</span></td><td>A ∨ B</td><td>A nebo B</td><td>platí aspoň jedna (klidně obě)</td></tr>
-        <tr><td><span class="term">vylučovací disjunkce</span></td><td>A ⊻ B</td><td>buď A, nebo B</td><td>platí právě jedna</td></tr>
-        <tr><td><span class="term">implikace</span></td><td>A ⇒ B</td><td>jestliže (když) A, pak B</td><td>vždy kromě A = 1, B = 0</td></tr>
-        <tr><td><span class="term">ekvivalence</span></td><td>A ⇔ B</td><td>A právě tehdy, když B</td><td>A a B mají stejnou hodnotu</td></tr>
+      <p>Některé dvojice <b>znějí stejně</b>, a přesto se píšou jinak: <span class="m">led × let</span>, <span class="m">být × bít</span>, <span class="m">muži přišli × ženy přišly</span>. Český pravopis tedy není jen přepis výslovnosti. O zápisu rozhoduje víc věcí najednou: zvuk, stavba slova, historie, vztahy ve větě a ustálená podoba slova.</p>
+      <p>Proto mluvíme o pěti <span class="term">principech pravopisu</span>. Často se překrývají, jeden jev jde někdy vysvětlit dvěma způsoby.</p>
+      <div class="tbl"><table class="ptable"><thead><tr><th>Princip</th><th>O co jde</th><th>Otázka, kterou si položím</th></tr></thead><tbody>
+        <tr><td>fonologický</td><td>rozlišování hlásek</td><td>Slyším rozdíl?</td></tr>
+        <tr><td>morfologický</td><td>stavba a tvary slov</td><td>Pomůže jiný tvar slova?</td></tr>
+        <tr><td>historický</td><td>dědictví vývoje jazyka</td><td>Jde o historický zápis?</td></tr>
+        <tr><td>syntaktický</td><td>vztahy ve větě</td><td>Rozhoduje vztah ve větě?</td></tr>
+        <tr><td>lexikální (tradiční)</td><td>ustálený zápis slov</td><td>Musím podobu slova znát / ověřit?</td></tr>
       </tbody></table></div>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th><th>A ⊻ B</th><th>A ⇒ B</th><th class=res>A ⇔ B</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class=res>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <h3>Proč je implikace s nepravdivým předpokladem pravdivá</h3>
-      <p>Implikace je jako slib: „<i>Když bude pršet, vezmu si deštník.</i>“ Slib porušíš jen tehdy, když prší (A = 1) a deštník nemáš (B = 0). Když neprší, slib porušit nejde, ať deštník vezmeš, nebo ne. Proto je A ⇒ B pro A = 0 vždy pravdivá.</p>
-      <div class="add"><p>V matematice „nebo“ znamená <b>aspoň jedno</b> (∨). Když se myslí „jen jedno z toho“, je to vylučovací disjunkce ⊻ („buď…, nebo…“).</p></div>
     </section>
-    <section id="tabulky" class="notes">
-      <h2>Pravdivostní tabulky</h2>
+    <section id="fono" class="notes">
+      <h2>1. Fonologický princip</h2>
 
-      <p>U složeného výroku postupuješ <b>od vnitřních závorek ven</b> a pro každou část si uděláš sloupec. Poslední sloupec je výsledek.</p>
-      <p>Příklad: (A ⇒ B) ∧ C′</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>B</th><th>C</th><th>A ⇒ B</th><th>C′</th><th class=res>(A ⇒ B) ∧ C′</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td class=res>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td class=res>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <p><span class="term">Tautologie</span> je výrok, který je pravdivý v <b>každém</b> řádku (např. A ∨ A′). <span class="term">Kontradikce</span> je nepravdivá v každém řádku (např. A ∧ A′).</p>
-      <div class="tbl"><table class="tt"><thead><tr><th>A</th><th>A′</th><th class=res>A ∨ A′</th></tr></thead><tbody><tr><td>1</td><td>0</td><td class=res>1</td></tr><tr><td>0</td><td>1</td><td class=res>1</td></tr></tbody></table></div>
-      <p>Dva výroky jsou <b>ekvivalentní</b> (⇔), když mají stejný výsledný sloupec. Pak je jejich ekvivalence tautologie. Tak se ověřují všechna pravidla níže: na konec tabulky dáš sloupec „⇔“ a musí v něm být samé 1.</p>
+      <p>Písmo zachycuje zvukové jednotky, které <b>rozlišují význam</b>. Taková jednotka se jmenuje <span class="term">foném</span>: když ho vyměním, vznikne jiné slovo.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">jiná hláska</div><div class="v">pes × pas, les × lis</div></div>
+        <div class="pair"><div class="k">jiná délka</div><div class="v">rád × rad, drahá × dráha, vila × víla</div></div>
+      </div>
+      <p>Neplatí ale vždy <b>jeden znak = jedna hláska</b>:</p>
+      <ul>
+        <li><span class="term">ch</span> je <span class="term">spřežka</span>: jedna hláska, dvě písmena (chata má 5 znaků, ale 4 hlásky).</li>
+        <li><span class="term">x</span> je jeden znak, ale dvě hlásky [ks] (taxi má 5 hlásek).</li>
+      </ul>
     </section>
-    <section id="pravidla" class="notes">
-      <h2>Pravidla (zákony)</h2>
+    <section id="morfo" class="notes">
+      <h2>2. Morfologický princip</h2>
 
-      <div class="tbl"><table><thead><tr><th>Název</th><th>Pravidlo</th></tr></thead><tbody>
-        <tr><td>komutativnost</td><td>A ∧ B ⇔ B ∧ A, A ∨ B ⇔ B ∨ A</td></tr>
-        <tr><td>asociativnost</td><td>(A ∧ B) ∧ C ⇔ A ∧ (B ∧ C), totéž pro ∨</td></tr>
-        <tr><td>distributivnost</td><td>A ∧ (B ∨ C) ⇔ (A ∧ B) ∨ (A ∧ C), A ∨ (B ∧ C) ⇔ (A ∨ B) ∧ (A ∨ C)</td></tr>
-        <tr><td>idempotence</td><td>A ∧ A ⇔ A, A ∨ A ⇔ A</td></tr>
-        <tr><td>dvojitá negace</td><td>(A′)′ ⇔ A</td></tr>
-        <tr><td><b>De Morganova pravidla</b></td><td>(A ∧ B)′ ⇔ A′ ∨ B′<br>(A ∨ B)′ ⇔ A′ ∧ B′</td></tr>
-        <tr><td>implikace přes ∨</td><td>(A ⇒ B) ⇔ A′ ∨ B</td></tr>
-        <tr><td>negace implikace</td><td>(A ⇒ B)′ ⇔ A ∧ B′</td></tr>
-        <tr><td>obměna</td><td>(A ⇒ B) ⇔ (B′ ⇒ A′)</td></tr>
-        <tr><td>negace ekvivalence</td><td>(A ⇔ B)′ ⇔ A ⊻ B</td></tr>
+      <p>Zápis zachovává podobu <span class="term">morfému</span> (části slova: předpony, kořene, koncovky), i když se výslovnost mění. Na konci slova a před jinou souhláskou se znělé souhlásky vyslovují jako neznělé (spodoba), ale píšeme původní písmeno.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">ověřím jiným tvarem</div><div class="v">led [let] → ledu, dub [dup] → duby, odpad [otpat] → odpadu</div></div>
+        <div class="pair"><div class="k">hranice morfémů</div><div class="v">roz + sypat → rozsypat, bez + zubý → bezzubý, cen-a + -ný → cenný</div></div>
+        <div class="pair"><div class="k">koncovky podle vzorů</div><div class="v">s pány × se psy (vzor pán), s muži (vzor muž)</div></div>
+      </div>
+      <p>Morfémy mohou mít i různé varianty: ruka – ruce, kámen – kamenný.</p>
+    </section>
+    <section id="hist" class="notes">
+      <h2>3. Historický a etymologický princip</h2>
+
+      <p>Dříve se <b>i a y</b> vyslovovalo odlišně. Dnes zní stejně, ale v písmu zůstaly a odlišují význam nebo příbuznost slov:</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">být × bít</div><div class="v">existovat × tlouct</div></div>
+        <div class="pair"><div class="k">výr × vír</div><div class="v">sova × točící se voda</div></div>
+        <div class="pair"><div class="k">bydlo × bidlo</div><div class="v">obydlí, živobytí × tyč, hřad</div></div>
+      </div>
+      <p><span class="term">ů</span> vzniklo ze starého ó přes dvojhlásku uo: <span class="m">kóň → kuoň → kůň</span>. Dnes ú a ů znějí úplně stejně; <b>ú</b> píšeme na začátku slova a po předponě (úkol, neúspěch), <b>ů</b> uvnitř a na konci (dům, domů). Výjimkou jsou hlavně přejatá slova (túra).</p>
+      <div class="add"><p><b>Historický × etymologický:</b> historický princip = zápis jako stopa vývoje češtiny (i/y, ů). Etymologický = zápis podle původu slova, typicky u přejatých slov (filozofie, psychologie). Souvisejí spolu, ale nejsou totéž.</p></div>
+    </section>
+    <section id="synt" class="notes">
+      <h2>4. Syntaktický princip</h2>
+
+      <p>O zápisu rozhodují <b>vztahy mezi větnými členy a větami</b>.</p>
+      <p><b><span class="term">Shoda přísudku s podmětem</span>:</b></p>
+      <div class="tbl"><table><thead><tr><th>Podmět</th><th>Koncovka</th><th>Příklad</th></tr></thead><tbody>
+        <tr><td>rod mužský životný</td><td>-i</td><td>Chlapci se smáli.</td></tr>
+        <tr><td>mužský neživotný, ženský</td><td>-y</td><td>Stromy kvetly. Dívky se smály. Děti běžely.</td></tr>
+        <tr><td>střední</td><td>-a</td><td>Koťata si hrála. Děvčata zpívala.</td></tr>
+        <tr><td>několik podmětů</td><td>je-li mezi nimi mužský životný → -i</td><td>Petr a Jana odešli. Kniha a sešit ležely.</td></tr>
       </tbody></table></div>
-      <div class="add"><p><b>Pozor:</b> obrácená implikace B ⇒ A s A ⇒ B ekvivalentní <b>není</b>. „Když prší, je mokro“ neznamená „když je mokro, prší“ (mohl jet kropicí vůz).</p></div>
+      <p><b><span class="term">Interpunkce</span></b> vyjadřuje stavbu souvětí: <span class="m" style="white-space:normal">Knihu, kterou jsem dostal, jsem přečetl.</span> Čárky neklademe podle pauz při čtení, ale podle hranic vět. Vložená vedlejší věta má čárku z obou stran.</p>
+      <div class="add"><p>Shoda má i morfologickou stránku: koncovku volím podle rodu a čísla podmětu (tvarosloví), ale to, co je podmět, určuje stavba věty. Pozor na „Davy lidí se rozešly“: podmět je davy, ne lidí.</p></div>
     </section>
-    <section id="negace" class="notes">
-      <h2>Negace složeného výroku</h2>
+    <section id="lex" class="notes">
+      <h2>5. Lexikální a tradiční princip</h2>
 
-      <p>Postup: celý výrok rozdělíš na jednoduché výroky (A, B, C…), zapíšeš ho symboly a negaci rozepíšeš podle pravidel. Nakonec ji přeložíš zpátky do češtiny.</p>
-      <div class="ex"><b>Příklad</b>
-        <p>„Půjdu do kina nebo do divadla, a když bude pršet, vezmu si deštník.“</p>
-        <p>K … půjdu do kina, D … půjdu do divadla, P … bude pršet, U … vezmu si deštník</p>
-        <p class="m">V = (K ∨ D) ∧ (P ⇒ U)</p>
-        <p class="m">V′ ⇔ (K ∨ D)′ ∨ (P ⇒ U)′ ⇔ (K′ ∧ D′) ∨ (P ∧ U′)</p>
-        <p>„Nepůjdu ani do kina, ani do divadla, nebo bude pršet a deštník si nevezmu.“</p></div>
-      <div class="ex"><b>Příklad s čísly</b>
-        <p>„Číslo n je sudé a větší než 10, a když je dělitelné pěti, končí nulou.“</p>
-        <p class="m">V = (S ∧ G) ∧ (D ⇒ N), &nbsp; V′ ⇔ (S′ ∨ G′) ∨ (D ∧ N′)</p>
-        <p>„Číslo n je liché nebo nejvýš 10, nebo je dělitelné pěti a nekončí nulou.“</p></div>
-      <p>Když má výrok pravdivostní hodnotu 0, má jeho negace hodnotu 1 a naopak: p(V) = 0 ⇔ p(V′) = 1.</p>
+      <p>Některé zápisy se nedají odvodit; slovo je potřeba <b>znát nebo ověřit ve slovníku</b>.</p>
+      <ul>
+        <li>Přejatá slova mohou zachovávat původní zápis: <span class="m">revue, interview, whisky</span>.</li>
+        <li>Jiná se pravopisně přizpůsobila češtině: <span class="m">fotbal, džem</span>.</li>
+        <li>Někdy existují dvě spisovné <span class="term">varianty</span>: filozofie i filosofie, diskuse i diskuze, kurz i kurs.</li>
+      </ul>
+      <p>Pomůcka: <b>Internetová jazyková příručka</b>, <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">prirucka.ujc.cas.cz</a>.</p>
     </section>
-    <section id="kvantifikatory" class="notes">
-      <h2>Kvantifikátory</h2>
-
-      <div class="tbl"><table><thead><tr><th>Znak</th><th>Název</th><th>Čte se</th></tr></thead><tbody>
-        <tr><td>∀</td><td>obecný (všeobecný) kvantifikátor</td><td>pro každé, všechna</td></tr>
-        <tr><td>∃</td><td>existenční kvantifikátor</td><td>existuje (aspoň jedno)</td></tr>
-        <tr><td>∃!</td><td></td><td>existuje právě jedno</td></tr>
-      </tbody></table></div>
-      <p>Příklad zápisu: ∀x ∈ ℝ: x² ≥ 0 („pro každé reálné x platí x² ≥ 0“, pravda). ∃x ∈ ℕ: x + 3 = 1 („existuje přirozené x, že x + 3 = 1“, nepravda).</p>
-      <h3>Negace kvantifikovaných výroků</h3>
-      <div class="tbl"><table><thead><tr><th>Výrok</th><th>Negace</th></tr></thead><tbody>
-        <tr><td>∀x: V(x) (všichni jsou)</td><td>∃x: V′(x) (aspoň jeden není)</td></tr>
-        <tr><td>∃x: V(x) (aspoň jeden je)</td><td>∀x: V′(x) (žádný není)</td></tr>
-        <tr><td>aspoň n</td><td>nejvýše n − 1</td></tr>
-        <tr><td>nejvýše n</td><td>aspoň n + 1</td></tr>
-        <tr><td>právě n</td><td>nejvýše n − 1 nebo aspoň n + 1</td></tr>
-      </tbody></table></div>
-      <p>Pomůže číselná osa počtů 0, 1, 2, …, n − 1, n, n + 1, …: výrok si na ní vyznač, negace je <b>všechno ostatní</b>.</p>
-      <div class="add"><p>Negace „Všichni žáci mají úkol“ není „Žádný žák nemá úkol“. To je jen krajní případ. Správně: „Aspoň jeden žák nemá úkol.“</p></div>
-    </section>
-    <section id="chyby" class="notes">
-      <h2>Časté chyby</h2>
+    <section id="zaver" class="notes">
+      <h2>Co si odnést</h2>
 
       <ul>
-        <li>Při negaci ∧ nebo ∨ se zapomene spojku otočit: (A ∧ B)′ není A′ ∧ B′.</li>
-        <li>Negace implikace se napíše jako implikace (A′ ⇒ B′). Správně je A ∧ B′.</li>
-        <li>Implikace s nepravdivým předpokladem se označí za nepravdivou. Je pravdivá.</li>
-        <li>Obrácená implikace se bere jako ekvivalentní. Ekvivalentní je jen obměna B′ ⇒ A′.</li>
-        <li>„Aspoň 5“ se neguje jako „nejvýše 5“. Správně „nejvýše 4“.</li>
-        <li>Neguje se sloveso místo počtu: negace „aspoň 5 přišlo“ není „aspoň 5 nepřišlo“.</li>
+        <li>Slyším rozdíl? → <b>fonologický</b></li>
+        <li>Pomůže jiný tvar? → <b>morfologický</b></li>
+        <li>Jde o historický zápis? → <b>historický</b></li>
+        <li>Rozhoduje vztah ve větě? → <b>syntaktický</b></li>
+        <li>Musím ověřit podobu slova? → <b>lexikální</b></li>
       </ul>
+      <p><b>Proč čeština není čistě fonetickým pravopisem?</b> Protože zápis kromě výslovnosti řídí i stavba slova (led), historie (být × bít, ů), vztahy ve větě (shoda, čárky) a ustálená podoba slov (interview). Čistě fonetický pravopis by psal „let“, „bít“ i „intervijú“.</p>
+    </section>
+    <section id="ukol" class="notes">
+      <h2>Domácí úkol: slidy 4, 6, 8, 10, 12, 13</h2>
+      <p class="src">Vyplň, co jde, a dej <b>Zkontrolovat</b>. U otevřených otázek napiš vlastní odpověď a porovnej ji s řešením. Odpovědi se ukládají jen v tomhle prohlížeči; odevzdat je musíš tak, jak to chce vyučující.</p>
+      <div id="du-tasks"></div>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
-      <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-tt">Tabulka</button><button class="tab" type="button" data-p="d-eval">Vyhodnoť</button><button class="tab" type="button" data-p="d-neg">Negace</button><button class="tab" type="button" data-p="d-taut">Tautologie</button><button class="tab" type="button" data-p="d-quant">Kvantifikátory</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-tt" hidden></div><div class="panel" id="d-eval" hidden></div><div class="panel" id="d-neg" hidden></div><div class="panel" id="d-taut" hidden></div><div class="panel" id="d-quant" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <p class="src">Příklady se losují z větší sady, každé kolo je trochu jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-princip">Který princip?</button><button class="tab" type="button" data-p="d-iy">i/y</button><button class="tab" type="button" data-p="d-uu">ú/ů</button><button class="tab" type="button" data-p="d-sh">Stavba slova</button><button class="tab" type="button" data-p="d-shoda">Shoda</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-princip" hidden></div><div class="panel" id="d-iy" hidden></div><div class="panel" id="d-uu" hidden></div><div class="panel" id="d-sh" hidden></div><div class="panel" id="d-shoda" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
-        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i správné postupy.</p></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i vysvětlení.</p></div>
       <ol class="items"></ol>
       <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
         <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle výpisků z hodiny matematiky (výroková logika). Příklady jsou vlastní, procvičování se generuje.</footer>
+  <footer>Podle prezentace „Principy českého pravopisu“ z hodiny češtiny (texty přepsané). Ověřování pravopisu: <a href="https://prirucka.ujc.cas.cz" target="_blank" rel="noopener">Internetová jazyková příručka</a>.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -715,267 +741,275 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Propositional logic: formula engine, truth tables, negations, tautologies, quantifiers. */
+<script>/* Principy českého pravopisu: domácí úkol s kontrolou, procvičování z banky příkladů, kvíz, písemka. */
 (function () {
   "use strict";
-  var R = M.rnd, pick = M.pick;
-  /* ---------- formulas: ["v","A"] ["n",f] ["and"|"or"|"xor"|"imp"|"eq", f, g] ---------- */
-  var SYM = { and: "∧", or: "∨", xor: "⊻", imp: "⇒", eq: "⇔" };
-  function V(x) { return ["v", x]; }
-  function N(f) { return ["n", f]; }
-  function B(op, a, b) { return [op, a, b]; }
-  function str(f, top) {
-    if (f[0] === "v") return f[1];
-    if (f[0] === "n") return f[1][0] === "v" ? f[1][1] + "′" : "(" + str(f[1], true) + ")′";
-    var s = str(f[1]) + " " + SYM[f[0]] + " " + str(f[2]);
-    return top ? s : "(" + s + ")";
-  }
-  function ev(f, e) {
-    switch (f[0]) {
-      case "v": return e[f[1]];
-      case "n": return !ev(f[1], e);
-      case "and": return ev(f[1], e) && ev(f[2], e);
-      case "or": return ev(f[1], e) || ev(f[2], e);
-      case "xor": return ev(f[1], e) !== ev(f[2], e);
-      case "imp": return !ev(f[1], e) || ev(f[2], e);
-      case "eq": return ev(f[1], e) === ev(f[2], e);
+  var norm = function (s) { return String(s).toLowerCase().replace(/[\s ]+/g, " ").replace(/^[\s.,!?–-]+|[\s.!?–-]+$/g, "").trim(); };
+  var PR = ["fonologický", "morfologický", "historický", "syntaktický", "lexikální"];
+  var store = (function () { try { var k = "__t"; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+  var KEY = "pravopis-du-v1";
+
+  /* ---------------- domácí úkol ----------------
+     V textu úlohy: {a|b} = pole, správně je a nebo b; {=věta} = dlouhé pole na celou větu; {?x/y/z!y} = výběr, správně y. */
+  function fieldHtml(spec, id) {
+    if (spec[0] === "=") return '<textarea class="hw-long" rows="3" data-id="' + id + '" data-ans="' + M.esc(spec.slice(1)) + '" aria-label="Přepiš větu"></textarea>';
+    if (spec[0] === "?") {
+      var p = spec.slice(1).split("!"), o = p[0].split("/");
+      return '<select data-id="' + id + '" data-ans="' + M.esc(p[1]) + '" aria-label="Vyber"><option value="">vyber…</option>' +
+        o.map(function (x) { return '<option>' + M.esc(x) + '</option>'; }).join("") + '</select>';
     }
+    var a = spec.split("|"), w = Math.max.apply(null, a.map(function (x) { return x.length; }));
+    return '<input type="text" class="b" autocomplete="off" spellcheck="false" data-id="' + id + '" data-ans="' + M.esc(spec) + '" size="' + Math.max(2, w + 1) + '" aria-label="Doplň">';
   }
-  function vars(f, o) { o = o || {}; if (f[0] === "v") o[f[1]] = 1; else for (var i = 1; i < f.length; i++) vars(f[i], o); return Object.keys(o).sort(); }
-  // rows in the order used in class: first variable alternates fastest (A: 1 0 1 0, B: 1 1 0 0, …)
-  function rows(vs) {
-    var n = vs.length, out = [];
-    for (var r = 0; r < (1 << n); r++) { var e = {}; vs.forEach(function (v, i) { e[v] = !((r >> i) & 1); }); out.push(e); }
-    return out;
-  }
-  function col(f, vs) { return rows(vs).map(function (e) { return ev(f, e) ? 1 : 0; }); }
-  function same(f, g) { var vs = vars(B("and", f, g)); return col(f, vs).join("") === col(g, vs).join(""); }
-  function kind(f) { var c = col(f, vars(f)).join(""); return /^1+$/.test(c) ? "t" : /^0+$/.test(c) ? "k" : "n"; }
-  // subformulas bottom-up (for solution tables), without duplicates and plain variables
-  function subs(f, out, seen) {
-    out = out || []; seen = seen || {};
-    if (f[0] !== "v") { for (var i = 1; i < f.length; i++) subs(f[i], out, seen); var k = str(f, true); if (!seen[k]) { seen[k] = 1; out.push(f); } }
-    return out;
-  }
-  function negate(f) { // correct negation pushed inwards one level (what the class does by hand)
-    switch (f[0]) {
-      case "v": return N(f);
-      case "n": return f[1];
-      case "and": return B("or", negate(f[1]), negate(f[2]));
-      case "or": return B("and", negate(f[1]), negate(f[2]));
-      case "imp": return B("and", f[1], negate(f[2]));
-      case "eq": return B("xor", f[1], f[2]);
-      case "xor": return B("eq", f[1], f[2]);
-    }
-  }
-  function lit(vs) { var v = V(pick(vs)); return R(0, 3) ? v : N(v); }
-  function rnd(depth, vs, ops) {
-    if (depth <= 0) return lit(vs);
-    var op = pick(ops), a = rnd(depth - 1 - R(0, 1), vs, ops), b = rnd(depth - 1, vs, ops);
-    var f = B(op, a, b); return R(0, 6) ? f : N(f);
-  }
-  function silly(f) { // A ⇒ A, B ∨ B′ … or the same part twice
-    if (f[0] === "v") return false; if (f[0] === "n") return silly(f[1]);
-    var a = f[1][0] === "n" ? f[1][1] : f[1], b = f[2][0] === "n" ? f[2][1] : f[2];
-    return str(a, true) === str(b, true) || silly(f[1]) || silly(f[2]);
-  }
-  function genFormula(nv, depth, ops) {
-    var vs = "ABC".slice(0, nv).split("");
-    for (;;) { var f = rnd(depth, vs, ops || ["and", "or", "imp"]); if (silly(f)) continue; if (vars(f).length === nv && kind(f) === "n" || (vars(f).length === nv && R(0, 4) === 0)) return f; }
-  }
-  function tableHTML(f, vs, cols, cls) {
-    var rs = rows(vs);
-    return '<div class="tbl"><table class="tt ' + (cls || "") + '"><thead><tr>' + vs.map(function (v) { return "<th>" + v + "</th>"; }).join("") +
-      cols.map(function (g, i) { return '<th' + (i === cols.length - 1 ? ' class="res"' : "") + ">" + str(g, true) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      rs.map(function (e) { return "<tr>" + vs.map(function (v) { return "<td>" + (e[v] ? 1 : 0) + "</td>"; }).join("") +
-        cols.map(function (g, i) { return '<td' + (i === cols.length - 1 ? ' class="res"' : "") + ">" + (ev(g, e) ? 1 : 0) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+  function fill(text, pre) { var n = 0; return text.replace(/\{([^}]+)\}/g, function (_, s) { return fieldHtml(s, pre + "-" + (n++)); }); }
+  function ok(el) {
+    var v = norm(el.value), a = el.dataset.ans;
+    if (el.tagName === "TEXTAREA") return v.replace(/\s*,\s*/g, ", ") === norm(a).replace(/\s*,\s*/g, ", ");
+    if (el.tagName === "SELECT") return el.value === a;
+    return a.split("|").some(function (x) { return norm(x) === v; });
   }
 
-  /* ---------- drill: fill the result column of a truth table ---------- */
-  function ttDrill(root) {
-    var cur, ok = 0, all = 0, done;
-    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="qfig"></div>' +
-      '<div class="row"><button class="btn primary" type="button" data-a="chk">Zkontrolovat</button> <button class="btn" type="button" data-a="new">Další příklad →</button></div>' +
-      '<p class="hint">Klikáním na políčko ve sloupci výsledku přepínáš ? → 1 → 0. Pomocné sloupce si můžeš psát na papír.</p><div class="fb" hidden></div>';
-    var fig = root.querySelector(".qfig"), fb = root.querySelector(".fb");
-    function next() {
-      var nv = R(0, 2) ? 2 : 3; cur = genFormula(nv, 2); cur = { f: cur, vs: vars(cur) }; done = false; fb.hidden = true;
-      root.querySelector(".q").innerHTML = "Doplň pravdivostní tabulku výroku <b>" + str(cur.f, true) + "</b>.";
-      var rs = rows(cur.vs);
-      fig.innerHTML = '<div class="tbl"><table class="tt"><thead><tr>' + cur.vs.map(function (v) { return "<th>" + v + "</th>"; }).join("") + '<th class="res">' + str(cur.f, true) + "</th></tr></thead><tbody>" +
-        rs.map(function (e, i) { return "<tr>" + cur.vs.map(function (v) { return "<td>" + (e[v] ? 1 : 0) + "</td>"; }).join("") + '<td class="res"><button type="button" class="cell" data-i="' + i + '">?</button></td></tr>'; }).join("") + "</tbody></table></div>";
-      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
-    }
-    fig.addEventListener("click", function (e) { var b = e.target.closest(".cell"); if (!b || done) return; b.textContent = b.textContent === "?" ? "1" : b.textContent === "1" ? "0" : "?"; });
-    root.querySelector('[data-a="chk"]').addEventListener("click", function () {
-      if (done) { next(); return; }
-      var cells = [].slice.call(fig.querySelectorAll(".cell")), want = col(cur.f, cur.vs);
-      if (cells.some(function (c) { return c.textContent === "?"; })) { fb.hidden = false; fb.className = "fb warn"; fb.textContent = "Vyplň všechna políčka."; return; }
-      done = true; all++; var good = 0;
-      cells.forEach(function (c, i) { var r = +c.textContent === want[i]; if (r) good++; c.classList.add(r ? "okc" : "badc"); c.disabled = true; });
-      if (good === cells.length) ok++;
-      fb.hidden = false; fb.className = "fb " + (good === cells.length ? "good" : "bad");
-      fb.innerHTML = (good === cells.length ? "<b>Správně!</b>" : "<b>" + good + " z " + cells.length + " řádků správně.</b>") + ' Celý postup po krocích:' + tableHTML(cur.f, cur.vs, subs(cur.f), "sol");
-      root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+  var FIX = [ // slide 13: [chybně, správně, princip, vysvětlení]
+    ["se studenti vydaly", "se studenti vydali", "syntaktický", "studenti = rod mužský životný → -i (shoda s podmětem)"],
+    ["vístavu", "výstavu", "historický", "předpona vý- (vystavit); i/y se dnes sluchem nerozliší"],
+    ["Průvodce, kterého jsme potkali u vchodu, nám", "Průvodce, kterého jsme potkali u vchodu, nám", "syntaktický", "vložená vedlejší věta se odděluje čárkou z obou stran"],
+    ["intervijú", "interview", "lexikální", "přejaté slovo s ustáleným anglickým zápisem"],
+    ["pohlet", "pohled", "morfologický", "ověřím tvarem pohledy, pohledu"],
+    ["domu", "domů", "historický", "ů vzniklo ze starého ó (domóv → domův → domů)"]
+  ];
+  var HW = [
+    { n: 4, h: "Co změní jediná hláska?", tag: "fonologický princip", tasks: [
+      { q: "Přečtěte dvojice vila – víla, rada – ráda, les – lis. Co se mění?", open: "U <b>vila – víla</b> a <b>rada – ráda</b> se mění <b>délka</b> samohlásky, u <b>les – lis</b> se mění samotná samohláska (e → i, kvalita). Pokaždé se tím změní význam, takže jde o různé fonémy." },
+      { q: "Vytvořte dvě další dvojice slov lišící se jediným fonémem.", open: "Například <b>rak – rok</b>, <b>kos – los</b>, <b>pes – pas</b>, <b>dub – zub</b>… Stačí, aby se slova lišila jedinou hláskou a měla jiný význam (třeba i délkou: <b>pila – píla</b>)." },
+      { q: "Kolik hlásek mají slova:", f: "pes {3}, chata {4}, taxi {5}", key: "pes 3 (p-e-s), chata 4 (ch-a-t-a), taxi 5 (t-a-k-s-i, x = ks)" },
+      { q: "Vysvětlete, proč chata nemá tolik hlásek jako jednotlivých napsaných znaků.", open: "Hláska <b>ch</b> se píše dvěma písmeny (je to <b>spřežka</b>). Napsaných znaků je 5, hlásek jen 4. Opačně je to u <b>x</b>: jeden znak, dvě hlásky [ks]." }
+    ] },
+    { n: 6, h: "Odhalte skrytou stavbu slova", tag: "morfologický princip", tasks: [
+      { q: "Doplňte souhlásku a uveďte ověřovací tvar:", f: "le{d} (zmrzlá voda) – {ledu|ledy}<br>du{b} – {dubu|duby|dubem}<br>mrá{z} – {mrazu|mrazy|mrazem|mrazík|mrazivý}<br>hři{b} – {hřibu|hřiby|hřibem}", key: "led – ledu, dub – dubu, mráz – mrazu, hřib – hřibu" },
+      { q: "Rozložte na předponu a základ:", f: "rozsypat = {roz} + {sypat}<br>bezzubý = {bez} + {zubý}", key: "roz-sypat, bez-zubý (proto zz: z předpony a z kořene)" },
+      { q: "Doplňte n/nn:", f: "ce{nn}ý šperk, ra{nn}í vlak, de{nn}í tisk", key: "cenný (cen-a + -ný), ranní (rán-o + -ní), denní (den + -ní)" },
+      { q: "Doplňte koncovky:", f: "se lv{y}, s učitel{i}, bez růž{í}", key: "se lvy (vzor pán), s učiteli (vzor muž), bez růží (vzor růže, 2. pád mn. č.)" }
+    ] },
+    { n: 8, h: "Pravopis jako stopa minulosti", tag: "historický princip", tasks: [
+      { q: "Doplňte i/y:", f: "Výr zahoukal nad vodním v{í}rem.<br>Nab{y}l zkušenosti a nab{i}l pušku.", key: "vírem (vír = točící se voda), nabyl zkušenosti (nabýt = získat), nabil pušku (nabít náboj)" },
+      { q: "Vysvětlete rozdíl: bydlo × bidlo.", open: "<b>bydlo</b> = obydlí, živobytí (příbuzné s být, bydlet); <b>bidlo</b> = tyč, hřad (příbuzné s bít). Znějí stejně, liší se významem a příbuzností." },
+      { q: "Doplňte ú/ů:", f: "{ú}kol, d{ů}m, ne{ú}spěch, pr{ů}vod, t{ú}ra", key: "úkol (ú na začátku slova), dům (ů uvnitř, domy), neúspěch (ú po předponě), průvod (ů), túra (přejaté slovo)" },
+      { q: "Proč nelze správnou volbu i/y ve dvojici být – bít určit sluchem?", open: "Dnes se i a y vyslovují <b>stejně</b>. Rozdíl v písmu je pozůstatek starší výslovnosti; teď rozlišuje <b>význam</b> (být = existovat, bít = tlouct), a ten musím znát." }
+    ] },
+    { n: 10, h: "Najděte vztahy ve větě", tag: "syntaktický princip", tasks: [
+      { q: "Doplňte koncovky:", f: "Děti běžel{y}.<br>Davy lidí se rozešl{y}.<br>Petr a Jana odešl{i}.<br>Děvčata zpíval{a}.", key: "děti běžely, davy se rozešly (podmět je davy, ne lidí), Petr a Jana odešli (je mezi nimi rod mužský životný), děvčata zpívala" },
+      { q: "Doplňte čárky (přepiš celou větu):", pre: "Když jsem zjistil že vlak který měl přijet v osm má zpoždění zavolal jsem domů.", f: "{=Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů.}", key: "Když jsem zjistil, že vlak, který měl přijet v osm, má zpoždění, zavolal jsem domů." },
+      { q: "Určete podměty a hranice vět.", open: "Podměty ve větách z úlohy 1: <b>děti, davy, Petr a Jana, děvčata</b>.<br>V souvětí: <i>Když jsem zjistil</i> (podmět já, nevyjádřený) | <i>že vlak … má zpoždění</i> (vlak) | <i>který měl přijet v osm</i> (který) | <i>zavolal jsem domů</i> (já). Jsou to 4 věty: hlavní je <i>zavolal jsem domů</i>." }
+    ] },
+    { n: 12, h: "Jazykový detektiv", tag: "lexikální princip", tasks: [
+      { q: "Vyberte správnou podobu:", f: "(a) {?revue/revije!revue}<br>(b) {?interview/intervijú!interview}<br>(c) {?džem/džemm!džem}<br>(d) {?filozofie/filosofie/obě jsou správně!obě jsou správně}", key: "revue, interview, džem; filozofie i filosofie (obě podoby jsou spisovné)" },
+      { q: "Ověřte v příručce, zda jsou přípustné obě podoby:", f: "diskuse / diskuze: {?obě/jen diskuse/jen diskuze!obě}<br>kurz / kurs: {?obě/jen kurz/jen kurs!obě}", key: "diskuse i diskuze, kurz i kurs. Ověřit to můžeš v Internetové jazykové příručce (prirucka.ujc.cas.cz)." },
+      { q: "Proč není dobré přejatá slova zapisovat jen podle sluchu?", open: "Přejatá slova mají <b>ustálenou grafickou podobu</b>, často podle původního jazyka (interview, revue, whisky). Výslovnost z ní nevyčteš; některá slova se počeštila (fotbal, džem), jiná ne. Proto je třeba je znát nebo ověřit ve slovníku." }
+    ] },
+    { n: 13, h: "Redakce školního časopisu", tag: "závěrečné procvičení", tasks: [
+      { q: "Opravte text (přepiš ho celý a oprav chyby):", pre: "Včera se studenti vydaly na vístavu. Průvodce kterého jsme potkali u vchodu nám ukázal vzácný rukopis. Potom jsme vedli intervijú s historikem. Na závěr jsme si koupili pohlet a vydali se domu.", red: true },
+      { q: "U každé opravy určete hlavní pravopisný princip:", princ: true, key: "vydali – syntaktický, výstavu – historický, čárky kolem „kterého jsme potkali u vchodu“ – syntaktický, interview – lexikální, pohled – morfologický, domů – historický. Některé jevy lze vysvětlit i jinak (třeba domů také tvaroslovím)." }
+    ] }
+  ];
+
+  function renderHW(root) {
+    var html = HW.map(function (s) {
+      return '<article class="hw-slide" id="du' + s.n + '" data-s="' + s.n + '"><h3><span class="hw-n">Slide ' + s.n + '</span> ' + s.h + ' <span class="cz">' + s.tag + '</span></h3><ol class="hw-tasks">' +
+        s.tasks.map(function (t, k) {
+          var pre = "s" + s.n + "t" + k, b = '<li><p class="hw-q">' + t.q + '</p>';
+          if (t.pre) b += '<p class="hw-pre">' + t.pre + '</p>';
+          if (t.f) b += '<p class="hw-f">' + fill(t.f, pre) + '</p>';
+          if (t.red) b += '<textarea class="hw-long hw-red" rows="5" data-id="' + pre + '-red" aria-label="Opravený text"></textarea><p class="hw-redres fb" hidden></p>';
+          if (t.princ) b += '<div class="hw-pt">' + FIX.map(function (f, j) {
+            return '<div class="hw-prow"><span>' + (j === 2 ? "čárky (Průvodce kterého…)" : f[0].replace(/^se studenti /, "")) + ' →</span> <select data-id="' + pre + '-' + j + '" data-ans="' + f[2] + '" aria-label="Princip"><option value="">vyber…</option>' +
+              PR.map(function (p) { return "<option>" + p + "</option>"; }).join("") + '</select></div>';
+          }).join("") + '</div>';
+          if (t.open) b += '<textarea class="hw-long" rows="2" data-id="' + pre + '-o" aria-label="Tvoje odpověď"></textarea>';
+          var sol = t.open || (t.key ? t.key : "") || (t.red ? "Včera se studenti <b>vydali</b> na <b>výstavu</b>. Průvodce<b>,</b> kterého jsme potkali u vchodu<b>,</b> nám ukázal vzácný rukopis. Potom jsme vedli <b>interview</b> s historikem. Na závěr jsme si koupili <b>pohled</b> a vydali se <b>domů</b>." : "");
+          return b + '<div class="hw-sol no-pdf" hidden><b>Řešení:</b> ' + sol + '</div></li>';
+        }).join("") + '</ol><div class="row hw-btns"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="sol">Ukázat řešení</button><span class="meter"></span></div></article>';
+    }).join("");
+    root.innerHTML = html;
+    // restore saved answers
+    var saved = {}; try { saved = JSON.parse(store && store.getItem(KEY) || "{}"); } catch (e) {}
+    [].forEach.call(root.querySelectorAll("[data-id]"), function (el) { if (saved[el.dataset.id] != null) el.value = saved[el.dataset.id]; });
+    root.addEventListener("input", function (e) {
+      var el = e.target; if (!el.dataset || !el.dataset.id) return;
+      el.classList.remove("ok-f", "bad-f");
+      saved[el.dataset.id] = el.value; try { store && store.setItem(KEY, JSON.stringify(saved)); } catch (x) {}
     });
-    root.querySelector('[data-a="new"]').addEventListener("click", next);
-    next();
+    root.addEventListener("change", function (e) { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var s = b.closest(".hw-slide");
+      if (b.dataset.a === "sol") { var on = b.textContent === "Ukázat řešení"; [].forEach.call(s.querySelectorAll(".hw-sol"), function (x) { x.hidden = !on; }); b.textContent = on ? "Skrýt řešení" : "Ukázat řešení"; }
+      if (b.dataset.a === "check") {
+        var good = 0, all = 0;
+        var empty = 0;
+        [].forEach.call(s.querySelectorAll("[data-ans]"), function (el) { all++; var r = ok(el), e0 = !el.value.trim(); if (r) good++; if (e0) empty++; el.classList.toggle("ok-f", r); el.classList.toggle("bad-f", !r && !e0); });
+        var red = s.querySelector(".hw-red");
+        if (red) {
+          var v = red.value.replace(/\s+/g, " "), got = FIX.filter(function (f) { return v.indexOf(f[1]) >= 0 && (f[0] === f[1] || v.indexOf(f[0]) < 0); });
+          all += FIX.length; good += got.length;
+          var res = s.querySelector(".hw-redres"); res.hidden = false; res.className = "hw-redres fb " + (got.length === FIX.length ? "good" : "bad");
+          res.innerHTML = v.trim() ? "Opraveno " + got.length + " z " + FIX.length + " chyb." + (got.length < FIX.length ? " Zbývající najdeš pod „Ukázat řešení“." : " Výborně!") : "Nejdřív text přepiš a oprav.";
+        }
+        s.querySelector(".meter").textContent = all ? "Správně " + good + " z " + all + (empty ? ", nevyplněno " + empty : "") + (s.querySelector(".hw-long:not([data-ans]):not(.hw-red)") ? " (otevřené otázky porovnej s řešením)" : "") : "";
+      }
+    });
   }
 
-  /* ---------- drill: evaluate for given values ---------- */
-  function genEval() {
-    var nv = R(2, 3), f = genFormula(nv, 2, ["and", "or", "imp", "eq", "xor"]), vs = vars(f), e = {};
-    vs.forEach(function (v) { e[v] = !!R(0, 1); });
-    var val = ev(f, e) ? 1 : 0, steps = subs(f).map(function (g) { return str(g, true) + " = " + (ev(g, e) ? 1 : 0); });
-    return { q: vs.map(function (v) { return v + " = " + (e[v] ? 1 : 0); }).join(", ") + ". Jakou pravdivostní hodnotu má <b>" + str(f, true) + "</b>?", input: "0 nebo 1",
-      check: function (v) { v = String(v).trim(); if (!/^[01]$/.test(v)) return "Napiš 1 (pravda) nebo 0 (nepravda)."; return +v === val; }, ans: String(val), how: "Postupuj od vnitřních závorek: " + steps.join("; ") + "." };
-  }
-
-  /* ---------- generated multiple-choice sets ---------- */
-  function mcFrom(right, wrongs, why) {
-    var seen = {}, o = [[right, true, why]]; seen[right] = 1;
-    wrongs.forEach(function (w) { if (o.length < 4 && !seen[w[0]]) { seen[w[0]] = 1; o.push([w[0], false, w[1] || ""]); } });
-    return o.length >= 3 ? o : null;
-  }
-  function genNeg() {
-    for (;;) {
-      var f = genFormula(R(2, 3), 2, ["and", "or", "imp"]);
-      if (f[0] === "n" || f[0] === "v") continue;
-      var r = negate(f), a = f[1], b = f[2], op = f[0];
-      var cand = [
-        [op === "imp" ? B("imp", negate(a), negate(b)) : B(op, negate(a), negate(b)), op === "imp" ? "negace implikace není implikace" : "při negaci se ∧ mění na ∨ a naopak"],
-        [B(op, negate(a), b), "neguje se jen část"],
-        [B(op === "and" ? "or" : op === "or" ? "and" : "or", a, b), "zapomenuté negace u částí"],
-        [B("imp", negate(b), negate(a)), "to je obměna, ta je s původním výrokem ekvivalentní"],
-        [B("or", negate(a), b), "to je jen jiný zápis implikace"]
-      ].filter(function (c) { return !same(c[0], r); }).map(function (c) { return [str(c[0], true), c[1]]; });
-      var o = mcFrom(str(r, true), cand, op === "imp" ? "(A ⇒ B)′ ⇔ A ∧ B′: implikace neplatí, jen když předpoklad platí a závěr ne" : "De Morganovo pravidlo: neguj obě části a ∧ změň na ∨ (a naopak)");
-      if (o) return { q: "Která formule je negací výroku <b>" + str(f, true) + "</b>?", opts: o };
-    }
-  }
-  var TAUT = [
-    [B("or", V("A"), N(V("A"))), "zákon vyloučení třetího: A nebo A′ platí vždy"],
-    [B("and", V("A"), N(V("A"))), "A a zároveň A′ nemůže platit nikdy"],
-    [B("imp", B("and", V("A"), V("B")), V("A")), "když platí A i B, platí jistě A"],
-    [B("imp", V("A"), B("or", V("A"), V("B"))), "když platí A, platí i „A nebo cokoli“"],
-    [B("eq", B("imp", V("A"), V("B")), B("imp", N(V("B")), N(V("A")))), "obměna implikace je s ní ekvivalentní"],
-    [B("eq", N(B("and", V("A"), V("B"))), B("or", N(V("A")), N(V("B")))), "De Morganovo pravidlo"],
-    [B("eq", N(B("or", V("A"), V("B"))), B("and", N(V("A")), N(V("B")))), "De Morganovo pravidlo"],
-    [B("eq", B("imp", V("A"), V("B")), B("or", N(V("A")), V("B"))), "implikace zapsaná pomocí ∨"],
-    [B("and", B("imp", V("A"), V("B")), B("and", V("A"), N(V("B")))), "implikace a její negace zároveň: nikdy"],
-    [B("imp", V("A"), V("B")), "pro A = 1, B = 0 je nepravdivá"],
-    [B("eq", B("imp", V("A"), V("B")), B("imp", V("B"), V("A"))), "obrácená implikace není s původní ekvivalentní"],
-    [B("eq", N(B("and", V("A"), V("B"))), B("and", N(V("A")), N(V("B")))), "špatně použité De Morganovo pravidlo"],
-    [B("imp", B("and", B("imp", V("A"), V("B")), V("A")), V("B")), "platí A ⇒ B a platí A, tedy platí B"],
-    [B("or", V("A"), B("imp", V("A"), V("B"))), "když A neplatí, platí implikace"]
+  /* ---------------- banky pro procvičování: [zadání s _, doplněk, celé slovo/věta, vysvětlení] ---------------- */
+  var IY = [
+    ["Výr zahoukal nad vodním v_rem.", "í", "vírem", "vír = točící se voda (příbuzné s vířit)"],
+    ["Za ty roky nab_l spoustu zkušeností.", "y", "nabyl", "nabýt = získat, vyjmenované slovo po b (být)"],
+    ["Myslivec nab_l pušku.", "i", "nabil", "nabít náboj, od bít"],
+    ["Slepice seděly na b_dle.", "i", "bidle", "bidlo = tyč, hřad (od bít)"],
+    ["Chudák ptáček neměl b_dlo.", "y", "bydlo", "bydlo = obydlí, živobytí (od být, bydlet)"],
+    ["Na stěně v_sel starý obraz.", "i", "visel", "viset, nejde o předponu vy-"],
+    ["Prádlo jsme v_věsili na balkon.", "y", "vyvěsili", "předpona vy-"],
+    ["Před jídlem si um_j ruce.", "y", "umyj", "mýt, vyjmenované slovo po m"],
+    ["Chtěl bych m_t psa.", "í", "mít", "mít = vlastnit (ne mýt)"],
+    ["Venku l_je jako z konve.", "i", "lije", "lít (vodu), ne vyjmenované slovo"],
+    ["Na pastvě se pásl b_k.", "ý", "býk", "býk, vyjmenované slovo po b"],
+    ["Sl_šel jsem zvonek.", "y", "slyšel", "slyšet, vyjmenované slovo po s"],
+    ["Na zahradě rostou t_kve.", "y", "tykve", "tykev, vyjmenované slovo po t (není v základní řadě, ale píše se y)"],
+    ["U řeky žije v_dra.", "y", "vydra", "vydra, vyjmenované slovo po v"],
+    ["Na chleba si dal s_r.", "ý", "sýr", "sýr, vyjmenované slovo po s"],
+    ["Strýc je úplně l_sý.", "y", "lysý", "lysý, vyjmenované slovo po l"],
   ];
-  var KIND = { t: "tautologie (vždy 1)", k: "kontradikce (vždy 0)", n: "ani jedno" };
-  function tautItem(f, why) {
-    var k = kind(f), c = col(f, vars(f)).join(" ");
-    return { q: "Výrok <b>" + str(f, true) + "</b> je:", opts: ["t", "k", "n"].map(function (x) { return [KIND[x], x === k, (why ? why + ". " : "") + "Výsledný sloupec tabulky: " + c + "."]; }) };
-  }
-  // quantifier negations (phrased so that Czech agreement works for every n)
-  var SUBJ = [
-    { c: "žáků, kteří přišli na trénink", cn: "žáků, kteří nepřišli na trénink", all: "Všichni žáci přišli na trénink", allN: "Všichni žáci nepřišli na trénink", one: "Aspoň jeden žák přišel na trénink", oneN: "Aspoň jeden žák nepřišel na trénink", none: "Žádný žák nepřišel na trénink" },
-    { c: "aut, která parkují před školou", cn: "aut, která neparkují před školou", all: "Všechna auta parkují před školou", allN: "Všechna auta neparkují před školou", one: "Aspoň jedno auto parkuje před školou", oneN: "Aspoň jedno auto neparkuje před školou", none: "Žádné auto neparkuje před školou" },
-    { c: "dní, kdy pršelo", cn: "dní, kdy nepršelo", all: "Pršelo každý den", allN: "Nepršelo ani jeden den", one: "Aspoň jeden den pršelo", oneN: "Aspoň jeden den nepršelo", none: "Ani jeden den nepršelo" },
-    { c: "kluků, kteří umí plavat", cn: "kluků, kteří neumí plavat", all: "Všichni kluci umí plavat", allN: "Všichni kluci neumí plavat", one: "Aspoň jeden kluk umí plavat", oneN: "Aspoň jeden kluk neumí plavat", none: "Žádný kluk neumí plavat" }
+  var UU = [
+    ["_kol", "ú", "úkol", "ú na začátku slova"], ["d_m", "ů", "dům", "uvnitř slova ů (domy)"], ["ne_spěch", "ú", "neúspěch", "ú po předponě (úspěch)"],
+    ["pr_vod", "ů", "průvod", "uvnitř slova ů"], ["t_ra", "ú", "túra", "přejaté slovo, píše se ú"], ["Šli jsme dom_.", "ů", "domů", "na konci slova ů"],
+    ["_žasný", "ú", "úžasný", "ú na začátku slova"], ["bez_honný", "ú", "bezúhonný", "ú po předponě bez- (úhona)"], ["k_ň", "ů", "kůň", "ů z ó (kóň → kuoň → kůň), koně"],
+    ["m_ra", "ů", "můra", "uvnitř slova ů"], ["_ly", "ú", "úly", "ú na začátku slova"], ["z_stat", "ů", "zůstat", "uvnitř slova ů"],
+    ["pr_jezd", "ů", "průjezd", "uvnitř slova ů"], ["_roda", "ú", "úroda", "ú na začátku slova"], ["n_ž", "ů", "nůž", "uvnitř slova ů (nože)"],
+    ["r_že", "ů", "růže", "uvnitř slova ů"], ["p_l", "ů", "půl", "uvnitř slova ů"], ["ne_nosný", "ú", "neúnosný", "ú po předponě ne-"],
+    ["k_ra", "ů", "kůra", "uvnitř slova ů"]
   ];
-  function genQuant() {
-    var s = pick(SUBJ), n = R(2, 6), t = R(0, 4), P = function (x, k) { return "Počet " + (x ? s.cn : s.c) + ", je " + k + "."; }, q, r, w;
-    if (t === 0) { q = P(0, "aspoň " + n); r = P(0, "nejvýše " + (n - 1));
-      w = [[P(0, "nejvýše " + n), "počet " + n + " splňuje i původní výrok"], [P(1, "aspoň " + n), "neguje se počet, ne sloveso"], [P(0, "0"), "to je jen jeden z možných případů"], [P(0, "menší než " + (n + 1)), "to je „nejvýše " + n + "“ a " + n + " splňuje i původní výrok"]]; }
-    else if (t === 1) { q = P(0, "nejvýše " + n); r = P(0, "aspoň " + (n + 1));
-      w = [[P(0, "aspoň " + n), "počet " + n + " splňuje i původní výrok"], [P(1, "nejvýše " + n), "neguje se počet, ne sloveso"], [P(0, "právě " + (n + 1)), "i víc než " + (n + 1) + " patří do negace"], [P(0, "nejvýše " + (n - 1)), "to splňuje i původní výrok"]]; }
-    else if (t === 2) { q = P(0, "právě " + n); r = P(0, "nejvýše " + (n - 1) + " nebo aspoň " + (n + 1));
-      w = [[P(0, "nejvýše " + (n - 1)), "chybí možnost „víc než " + n + "“"], [P(0, "aspoň " + (n + 1)), "chybí možnost „méně než " + n + "“"], [P(1, "právě " + n), "neguje se počet, ne sloveso"]]; }
-    else if (t === 3) { q = s.all + "."; r = s.oneN + ".";
-      w = [[s.none + ".", "to je jen krajní případ (opak), negace připouští i to, že většina ano"], [s.one + ".", "to může platit současně s původním výrokem"], [s.oneN.replace("Aspoň jeden", "Právě jeden").replace("Aspoň jedno", "Právě jedno") + ".", "může jich být i víc než jeden"]]; }
-    else { q = s.one + "."; r = s.none + ".";
-      w = [[s.oneN + ".", "to může platit současně s původním výrokem"], [s.all + ".", "to splňuje i původní výrok"], [s.one.replace("Aspoň jeden", "Právě jeden").replace("Aspoň jedno", "Právě jedno") + ".", "to splňuje i původní výrok"]]; }
-    var o = mcFrom(r, w, "Negace platí přesně tehdy, když původní výrok neplatí. Pomůže číselná osa: 0, 1, …, n − 1 | n, n + 1, …");
-    return { q: "Negace výroku <b>„" + q + "“</b>:", opts: o };
-  }
+  var SH = [ // souhlásky uprostřed a na konci slova (spodoba), předpony
+    ["le_ (zmrzlá voda)", "d", "led", "ledu"], ["du_ (strom)", "b", "dub", "duby"], ["mrá_", "z", "mráz", "mrazu"], ["hři_", "b", "hřib", "hřibu"],
+    ["ha_ (plaz)", "d", "had", "hada"], ["chlé_", "b", "chléb", "chleba"], ["kre_", "v", "krev", "krve"], ["zpě_", "v", "zpěv", "zpěvu"],
+    ["sní_", "h", "sníh", "sněhu"], ["zu_", "b", "zub", "zuby"], ["plo_ (ovoce)", "d", "plod", "plody"], ["obra_", "z", "obraz", "obrazu"],
+    ["nů_", "ž", "nůž", "nože"], ["mu_", "ž", "muž", "muže"], ["pohle_", "d", "pohled", "pohledy"], ["odpa_", "d", "odpad", "odpadu"],
+    ["ry_ka", "b", "rybka", "ryba"], ["lo_ka (malá loď)", "ď", "loďka", "loď"], ["be_ubý", "zz", "bezzubý", "bez + zubý"], ["ro_ypat", "zs", "rozsypat", "roz + sypat"],
+    ["o_táhnout", "dt", "odtáhnout", "od + táhnout"], ["po_pis", "dp", "podpis", "pod + pis"], ["ro_trhat", "zt", "roztrhat", "roz + trhat"], ["o_pověď", "dp", "odpověď", "od + pověď"]
+  ];
+  var NN = [
+    ["ce_ý šperk", "nn", "cenný", "cena + -ný"], ["ra_í vlak", "nn", "ranní", "ráno + -ní"], ["de_í tisk", "nn", "denní", "den + -ní"],
+    ["kame_ý most", "nn", "kamenný", "kámen + -ný"], ["telefo_í číslo", "nn", "telefonní", "telefon + -ní"], ["ra_é brambory", "n", "rané", "raný = časný, kořen ran- + -ý"],
+    ["zele_ý list", "n", "zelený", "přípona -ený, jen jedno n"], ["dřevě_ý stůl", "n", "dřevěný", "přípona -ěný"], ["stude_ý čaj", "n", "studený", "přípona -ený"],
+    ["povi_ý předmět", "nn", "povinný", "povinen + -ný"], ["vlaste_ecký", "n", "vlastenecký", "jedno n"], ["slu_ý den", "nn", "slunný", "slunce → slun- + -ný"]
+  ];
+  var KO = [
+    ["se lv_ (7. p. mn. č.)", "y", "se lvy", "vzor pán: s pány"], ["s učitel_ (7. p. mn. č.)", "i", "s učiteli", "vzor muž: s muži"], ["bez růž_ (2. p. mn. č.)", "í", "bez růží", "vzor růže"],
+    ["s pán_ (7. p. mn. č.)", "y", "s pány", "vzor pán"], ["se ps_ (7. p. mn. č.)", "y", "se psy", "vzor pán (psy, ne psi)"], ["s muž_ (7. p. mn. č.)", "i", "s muži", "vzor muž"],
+    ["s kluk_ (7. p. mn. č.)", "y", "s kluky", "vzor pán"], ["mezi strom_ (7. p. mn. č.)", "y", "mezi stromy", "vzor hrad"], ["s klíč_ (7. p. mn. č.)", "i", "s klíči", "vzor stroj"],
+    ["bez kost_ (2. p. mn. č.)", "í", "bez kostí", "vzor kost"], ["nad mrak_ (7. p. mn. č.)", "y", "nad mraky", "vzor hrad"], ["s nož_ (7. p. mn. č.)", "i", "s noži", "vzor stroj"]
+  ];
+  var SHODA = [
+    ["Děti běžel_.", "y", "běžely", "děti jsou rodu ženského (ta dítě → ty děti) → -y"], ["Davy lidí se rozešl_.", "y", "rozešly", "podmět je davy (mužský neživotný) → -y"],
+    ["Petr a Jana odešl_.", "i", "odešli", "v podmětu je mužský životný → -i"], ["Děvčata zpíval_.", "a", "zpívala", "děvčata = střední rod → -a"],
+    ["Chlapci se smál_.", "i", "smáli", "mužský životný → -i"], ["Dívky se smál_.", "y", "smály", "ženský rod → -y"], ["Koťata si hrál_.", "a", "hrála", "střední rod → -a"],
+    ["Studenti se vydal_ na výstavu.", "i", "vydali", "mužský životný → -i"], ["Psi štěkal_.", "i", "štěkali", "mužský životný → -i"], ["Kočky mňoukal_.", "y", "mňoukaly", "ženský rod → -y"],
+    ["Stromy kvetl_.", "y", "kvetly", "mužský neživotný → -y"], ["Jablka spadl_.", "a", "spadla", "střední rod → -a"], ["Lidé čekal_.", "i", "čekali", "mužský životný → -i"],
+    ["Kniha a sešit ležel_ na stole.", "y", "ležely", "ženský + mužský neživotný → -y"], ["Auta a kola stál_ před školou.", "a", "stála", "jen střední rod → -a"],
+    ["Holky a kluci se smál_.", "i", "smáli", "je tam mužský životný (kluci) → -i"], ["Maminka a tatínek přijel_.", "i", "přijeli", "je tam mužský životný → -i"], ["Hrady stál_ na kopcích.", "y", "stály", "mužský neživotný → -y"]
+  ];
 
+  function bankGen(bank, label, howTpl) {
+    var last = [];
+    return function () {
+      var it; do { it = M.pick(bank); } while (last.indexOf(it) >= 0 && bank.length > 4);
+      last.push(it); if (last.length > Math.min(6, bank.length - 2)) last.shift();
+      return { q: label + '<br><span class="big-q">' + M.esc(it[0]).replace(/_/g, "<b>_</b>") + '</span>', input: "chybějící písmeno, nebo celé slovo",
+        check: function (v) { v = norm(v); if (!v) return "Napiš odpověď."; var full = norm(it[0].replace(/\s*\(.*?\)/g, "").replace("_", it[1])), w = norm(it[2]).split(" ");
+          return v === norm(it[1]) || v === norm(it[2]) || v === w[w.length - 1] || v === full; },
+        ans: it[1] + " (" + it[2] + ")", how: howTpl(it) };
+    };
+  }
+  var gIY = bankGen(IY, "Doplň i/í, nebo y/ý:", function (it) { return it[3] + "."; });
+  var gUU = bankGen(UU, "Doplň ú, nebo ů:", function (it) { return it[3] + "."; });
+  SH.forEach(function (x) { x[3] = x[3].indexOf("+") > 0 ? "Stavba slova: <b>" + x[3] + "</b>" : "Ověřím tvarem <b>" + x[3] + "</b>"; });
+  var gSH = bankGen(SH.concat(NN, KO), "Doplň (souhláska, n/nn, koncovka):", function (it) { return it[3] + ". Princip: morfologický."; });
+  var gSHODA = bankGen(SHODA, "Doplň koncovku příčestí (shoda s podmětem):", function (it) { return it[3] + ". Princip: syntaktický."; });
+
+  var JEV = [ // [jev, princip, proč]
+    ["led, i když slyším [let]", 1, "ověřím tvarem ledu"], ["být × bít", 2, "i/y dnes zní stejně, rozdíl je historický"], ["muži přišli × ženy přišly", 3, "rozhoduje podmět ve větě"],
+    ["interview, revue", 4, "ustálený zápis přejatého slova"], ["pes × pas", 0, "jiná hláska = jiný význam"], ["dům (ů)", 2, "ů vzniklo ze starého ó"],
+    ["čárka před který ve větě", 3, "čárka ukazuje stavbu souvětí"], ["bezzubý (zz)", 1, "bez + zubý, zachovám obě části slova"], ["drahá × dráha", 0, "délka samohlásky mění význam"],
+    ["whisky", 4, "přejaté slovo, zápis se musí znát"], ["s pány × se psy", 1, "koncovka podle vzoru (tvarosloví)"], ["pohled s d na konci", 1, "ověřím tvarem pohledy"],
+    ["filozofie i filosofie", 4, "dvě spisovné podoby, ověřím v příručce"], ["výr × vír", 2, "i/y odlišuje význam, sluchem se nepozná"], ["koťata si hrála", 3, "shoda přísudku s podmětem"],
+    ["rozsypat (zs)", 1, "roz + sypat"], ["rád × rad", 0, "délka samohlásky rozlišuje slova"], ["fotbal, džem", 4, "přejaté slovo, které se počeštilo"],
+    ["Knihu, kterou jsem dostal, jsem přečetl.", 3, "vložená vedlejší věta, čárky z obou stran"], ["les × lis", 0, "jiná samohláska = jiné slovo"]
+  ];
+  function principleItem(j) {
+    return function () { return { q: "Který princip hlavně rozhoduje o zápisu? <b>" + j[0] + "</b>", opts: PR.map(function (p, k) { return [p, k === j[1], k === j[1] ? j[2] : ""]; }) }; };
+  }
   var QUIZ = [
-    { q: "Kdy je implikace A ⇒ B nepravdivá?", opts: [["Jen když A = 1 a B = 0", 1, "slib „když…, pak…“ se poruší jen tak"], ["Když A = 0", 0, "z nepravdivého předpokladu plyne cokoli, implikace je pravdivá"], ["Když B = 1", 0], ["Když A a B mají různé hodnoty", 0, "to je negace ekvivalence"]] },
-    { q: "Negace výroku „Prší a je zima.“", opts: [["Neprší nebo není zima.", 1, "(A ∧ B)′ ⇔ A′ ∨ B′"], ["Neprší a není zima.", 0, "∧ se musí změnit na ∨"], ["Prší nebo je zima.", 0], ["Když prší, není zima.", 0, "to je jen jiný zápis negace, ale ne tento… pozor: A ⇒ B′ ⇔ A′ ∨ B′, takže je to vlastně správně, ale hledáme tvar z De Morgana"]] },
-    { q: "Negace výroku „Když se učím, dostanu jedničku.“", opts: [["Učím se a nedostanu jedničku.", 1, "(A ⇒ B)′ ⇔ A ∧ B′"], ["Když se neučím, nedostanu jedničku.", 0, "negace implikace není implikace"], ["Neučím se a dostanu jedničku.", 0], ["Když nedostanu jedničku, neučil jsem se.", 0, "to je obměna, ta s původním výrokem souhlasí"]] },
-    { q: "Výrok A ∨ A′ je:", opts: [["tautologie", 1, "vždy pravdivý"], ["kontradikce", 0], ["ani jedno", 0], ["ekvivalence", 0]] },
-    { q: "Kolik řádků má pravdivostní tabulka výroku se 3 proměnnými?", opts: [["8", 1, "2³ = 8"], ["6", 0, "není 2 · 3, ale 2³"], ["9", 0], ["4", 0]] },
-    { q: "Vylučovací disjunkce A ⊻ B je pravdivá, když:", opts: [["platí právě jeden z výroků", 1], ["platí aspoň jeden", 0, "to je obyčejná disjunkce ∨"], ["platí oba", 0, "pak je ⊻ nepravdivá"], ["neplatí žádný", 0]] },
-    { q: "S výrokem A ⇒ B je ekvivalentní:", opts: [["B′ ⇒ A′", 1, "obměna"], ["B ⇒ A", 0, "obrácená implikace obecně neplatí"], ["A′ ⇒ B′", 0], ["A ∧ B", 0]] },
-    { q: "Negace výroku „Všichni žáci mají úkol.“", opts: [["Aspoň jeden žák nemá úkol.", 1, "(∀x: V)′ ⇔ ∃x: V′"], ["Žádný žák nemá úkol.", 0, "to je opak, ne negace"], ["Všichni žáci nemají úkol.", 0], ["Někteří žáci mají úkol.", 0]] },
-    { q: "Co znamená ∃! x?", opts: [["existuje právě jedno x", 1], ["existuje aspoň jedno x", 0, "to je ∃"], ["pro všechna x", 0], ["neexistuje žádné x", 0]] },
-    { q: "Negace výroku „Aspoň 5 žáků chybí.“", opts: [["Nejvýše 4 žáci chybí.", 1, "0, 1, 2, 3, 4 | 5, 6, …"], ["Nejvýše 5 žáků chybí.", 0, "5 by splňovalo i původní výrok"], ["Aspoň 5 žáků nechybí.", 0], ["Právě 4 žáci chybí.", 0]] },
-    { q: "(A′)′ ⇔ ?", opts: [["A", 1, "dvojitá negace"], ["A′", 0], ["0", 0], ["1", 0]] },
-    { q: "A ∧ A ⇔ ?", opts: [["A", 1, "idempotence"], ["1", 0], ["A′", 0], ["0", 0]] }
+    { q: "Proč čeština není čistě fonetickým pravopisem?", opts: [["Zápis ovlivňuje i stavba slova a tradice", 1, "přesně o tom je pět principů"], ["Protože nemá dlouhé samohlásky ani ů", 0], ["Protože se píše vždy podle výslovnosti", 0, "to by byl právě čistě fonetický pravopis"], ["Protože nemá spřežky ani diakritiku", 0, "spřežku ch naopak má"]] },
+    { q: "Co je foném?", opts: [["Zvuková jednotka rozlišující význam", 1], ["Písmeno, kterým zapisujeme hlásku", 0, "písmeno a hláska nejsou totéž (ch, x)"], ["Nejmenší významová část slova", 0, "to je morfém"], ["Slabika, která nese přízvuk", 0]] },
+    { q: "Kolik hlásek má slovo taxi?", opts: [["5", 1, "t-a-k-s-i, x = [ks]"], ["4", 0, "x jsou dvě hlásky"], ["3", 0], ["6", 0]] },
+    { q: "Co je ch?", opts: [["Spřežka", 1], ["Dvě hlásky", 0], ["Morfém", 0], ["Dvojhláska", 0, "dvojhlásky jsou ou, au, eu"]] },
+    { q: "Morfologický princip znamená, že:", opts: [["zápis zachovává podobu morfému", 1, "led – ledu"], ["píšeme přesně tak, jak slyšíme", 0], ["zápis určuje shoda podmětu s přísudkem", 0, "to je syntaktický princip"], ["přejatá slova píšeme podle originálu", 0]] },
+    { q: "Jak vzniklo dnešní ů?", opts: [["Ze starého ó přes dvojhlásku uo", 1], ["Z dlouhého ú přes dvojhlásku ou", 0, "ú a ů dnes znějí stejně, ale vznikly jinak"], ["Z přejatých slov z němčiny", 0], ["Ze spojení ou ve staré češtině", 0]] },
+    { q: "Dívky se ___ (smát).", opts: [["smály", 1, "ženský rod → -y"], ["smáli", 0], ["smála", 0], ["smálý", 0]] },
+    { q: "Petr a Jana ___ (odejít).", opts: [["odešli", 1, "je tam mužský životný → -i"], ["odešly", 0], ["odešla", 0], ["odešlí", 0]] },
+    { q: "Podle čeho klademe čárky?", opts: [["Podle stavby věty a souvětí", 1, "čárka odděluje věty a vložené části"], ["Podle pauz při čtení", 0, "pauzy nerozhodují"], ["Před každým a", 0], ["Podle délky věty", 0]] },
+    { q: "Kde si ověříš správný zápis přejatého slova?", opts: [["V Internetové jazykové příručce", 1], ["Podle toho, jak slovo vyslovujeme", 0, "u přejatých slov zápis z výslovnosti nepoznáš"], ["Nijak, přejatá slova nemají pravidla", 0], ["Ve slovníku cizích slov z roku 1950", 0]] },
+    { q: "Která dvojice jsou obě spisovné podoby?", opts: [["diskuse – diskuze", 1], ["revue – revije", 0], ["interview – intervijú", 0], ["džem – džemm", 0]] },
+    { q: "Proč píšeme bezzubý se dvěma z?", opts: [["Předpona bez- + základ zub-", 1, "morfologický princip"], ["Protože se z vyslovuje dlouze", 0], ["Je to výjimka z pravidel", 0], ["Kvůli přízvuku na 1. slabice", 0]] },
+    { q: "Které slovo je správně?", opts: [["ranní", 1, "ráno + -ní"], ["raní", 0], ["rannní", 0], ["raný vlak (z rána)", 0, "raný = časný (rané brambory)"]] },
+    { q: "Se ___ (pes, 7. p. mn. č.)", opts: [["psy", 1, "vzor pán: s pány → se psy"], ["psi", 0, "psi je 1. pád: psi štěkají"], ["psý", 0], ["psama", 0]] }
   ];
-  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
-  QUIZ[1].opts[3][2] = "A ⇒ B′ je s negací ekvivalentní, ale v De Morganově tvaru je to „neprší nebo není zima“";
-  QUIZ[1].opts[3][1] = false;
-  QUIZ[1].opts.splice(3, 1, ["Prší a není zima.", false, "neguje se jen jedna část"]);
+  JEV.forEach(function (j) { QUIZ.push(principleItem(j)); });
+  QUIZ.forEach(function (q) { if (q.opts) q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
+
   var CARDS = [
-    ["Výrok", "Tvrzení, o kterém má smysl říct, jestli je pravdivé (1), nebo nepravdivé (0)."],
-    ["Negace A′", "Opačná pravdivostní hodnota. Čte se „není pravda, že A“."],
-    ["Konjunkce A ∧ B", "„A a zároveň B“. Pravdivá, jen když platí obě."],
-    ["Disjunkce A ∨ B", "„A nebo B“. Pravdivá, když platí aspoň jedna (klidně obě)."],
-    ["Vylučovací disjunkce A ⊻ B", "„buď A, nebo B“. Pravdivá, když platí právě jedna."],
-    ["Implikace A ⇒ B", "„Jestliže A, pak B“. Nepravdivá jen pro A = 1, B = 0."],
-    ["Ekvivalence A ⇔ B", "„A právě tehdy, když B“. Pravdivá, když mají A a B stejnou hodnotu."],
-    ["Tautologie", "Výrok pravdivý pro všechny hodnoty proměnných, např. A ∨ A′."],
-    ["Kontradikce", "Výrok vždy nepravdivý, např. A ∧ A′."],
-    ["De Morgan 1", "(A ∧ B)′ ⇔ A′ ∨ B′"],
-    ["De Morgan 2", "(A ∨ B)′ ⇔ A′ ∧ B′"],
-    ["Implikace přes ∨", "(A ⇒ B) ⇔ A′ ∨ B"],
-    ["Negace implikace", "(A ⇒ B)′ ⇔ A ∧ B′"],
-    ["Obměna", "(A ⇒ B) ⇔ (B′ ⇒ A′)"],
-    ["Komutativnost", "A ∧ B ⇔ B ∧ A, A ∨ B ⇔ B ∨ A"],
-    ["Idempotence", "A ∧ A ⇔ A, A ∨ A ⇔ A"],
-    ["Dvojitá negace", "(A′)′ ⇔ A"],
-    ["∀ a ∃", "∀ obecný kvantifikátor (pro každé), ∃ existenční (existuje), ∃! existuje právě jedno."],
-    ["Negace „aspoň n“", "„nejvýše n − 1“"],
-    ["Negace „nejvýše n“", "„aspoň n + 1“"],
-    ["Negace „právě n“", "„nejvýše n − 1 nebo aspoň n + 1“"],
-    ["Negace „každý je“", "„aspoň jeden není“"]
+    ["Fonologický princip", "Písmo zachycuje hlásky, které rozlišují význam: pes × pas, rád × rad. Otázka: <i>Slyším rozdíl?</i>"],
+    ["Morfologický princip", "Zachovává se podoba morfému: led [let] – ledu, bezzubý. Otázka: <i>Pomůže jiný tvar slova?</i>"],
+    ["Historický princip", "Zápis jako stopa vývoje: i/y (být × bít), ů ze starého ó (kůň). Otázka: <i>Jde o historický zápis?</i>"],
+    ["Syntaktický princip", "Rozhodují vztahy ve větě: shoda (ženy přišly) a čárky v souvětí. Otázka: <i>Rozhoduje vztah ve větě?</i>"],
+    ["Lexikální (tradiční) princip", "Zápis slova se musí znát nebo ověřit: interview, revue, whisky. Otázka: <i>Musím ověřit podobu slova?</i>"],
+    ["Foném", "Zvuková jednotka schopná rozlišit význam (p × b v pije × bije)."],
+    ["Morfém", "Nejmenší významová část slova: předpona, kořen, přípona, koncovka (roz-syp-a-t)."],
+    ["Spřežka", "Jedna hláska zapsaná dvěma písmeny: ch."],
+    ["x", "Jeden znak, dvě hlásky [ks]: taxi má 5 hlásek."],
+    ["ú × ů", "ú na začátku slova a po předponě (úkol, neúspěch), ů uvnitř a na konci (dům, domů). Znějí stejně."],
+    ["Shoda přísudku s podmětem", "muži přišli, ženy přišly, děti běžely, děvčata zpívala, stromy kvetly."],
+    ["Smíšený podmět", "Je tam mužský životný → -i (Petr a Jana odešli); jinak mužský neživotný/ženský → -y; jen střední → -a."],
+    ["Čárky", "Neklademe podle pauz, ale podle stavby souvětí: Knihu, kterou jsem dostal, jsem přečetl."],
+    ["Dvojí podoby", "filozofie i filosofie, diskuse i diskuze, kurz i kurs: obě spisovné."],
+    ["Internetová jazyková příručka", "prirucka.ujc.cas.cz: ověřování pravopisu, tvarů a přejatých slov."]
   ];
 
   function paper() {
-    var t = [], e1 = genEval(), e2 = genEval();
-    t.push(e1, e2);
-    var f = genFormula(2, 2), vs = vars(f), c = col(f, vs).join("");
-    t.push({ q: "Napiš výsledný sloupec tabulky výroku <b>" + str(f, true) + "</b> (řádky " + vs.join(", ") + " = " + rows(vs).map(function (e) { return vs.map(function (v) { return e[v] ? 1 : 0; }).join(""); }).join(", ") + ").", input: "např. 1011",
-      check: function (v) { v = String(v).replace(/[\s,;]/g, ""); if (!/^[01]+$/.test(v) || v.length !== c.length) return "Napiš " + c.length + " číslic 0/1."; return v === c; }, ans: c, how: tableHTML(f, vs, subs(f), "sol"), pts: 2 });
-    var n = genNeg(), o = M.shuffle(n.opts), r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: n.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2], pts: 2 });
-    var tq = genQuant(); o = M.shuffle(tq.opts); r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: tq.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
-    var ta = pick(TAUT), ti = tautItem(ta[0], ta[1]); o = ti.opts; r = o.filter(function (x) { return x[1]; })[0];
-    t.push({ q: ti.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
-    M.shuffle(QUIZ).slice(0, 3).forEach(function (q) { var o2 = M.shuffle(q.opts), r2 = o2.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q, opts: o2.map(function (x) { return x[0]; }), right: o2.indexOf(r2), ans: r2[0], how: r2[2] }); });
+    var t = [], pickN = function (g, n) { for (var i = 0; i < n; i++) t.push(g()); };
+    pickN(gIY, 2); pickN(gUU, 2); pickN(gSH, 2); pickN(gSHODA, 2);
+    M.shuffle(QUIZ).slice(0, 4).forEach(function (q) {
+      q = typeof q === "function" ? q() : q;
+      var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q, opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    });
+    t.forEach(function (x) { if (!x.opts) x.q = x.q.replace(/<br><span class="big-q">/, " ").replace("</span>", ""); });
     return t;
   }
 
-  var NEGS = [], TAUTS = [], QUANTS = [];
-  for (var i = 0; i < 40; i++) { NEGS.push(genNeg()); QUANTS.push(genQuant()); }
-  TAUT.forEach(function (x) { TAUTS.push(tautItem(x[0], x[1])); });
-  for (i = 0; i < 12; i++) { var g = genFormula(R(2, 3), 2, ["and", "or", "imp", "eq"]); TAUTS.push(tautItem(g)); }
-
+  renderHW(document.getElementById("du-tasks"));
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  ttDrill(document.getElementById("d-tt"));
-  M.drill(document.getElementById("d-eval"), genEval, "Odpověz 1 (pravda) nebo 0 (nepravda).");
-  M.quiz(document.getElementById("d-neg"), NEGS, 10);
-  M.quiz(document.getElementById("d-taut"), TAUTS, 10);
-  M.quiz(document.getElementById("d-quant"), QUANTS, 10);
-  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
-  M.paper(document.getElementById("pisemka"), paper, 25);
-  window.__LOG = { str: str, ev: ev, col: col, negate: negate, same: same, kind: kind, genNeg: genNeg, genQuant: genQuant, genEval: genEval, genFormula: genFormula, rows: rows, TAUT: TAUT };
+  M.quiz(document.getElementById("d-princip"), JEV.map(principleItem), 10);
+  M.drill(document.getElementById("d-iy"), gIY, "Stačí napsat chybějící písmeno (i, í, y, ý), nebo celé slovo.");
+  M.drill(document.getElementById("d-uu"), gUU, "Napiš ú, nebo ů (případně celé slovo).");
+  M.drill(document.getElementById("d-sh"), gSH, "Napiš chybějící písmena, nebo celé slovo.");
+  M.drill(document.getElementById("d-shoda"), gSHODA, "Napiš koncovku (i, y, a), nebo celé slovo.");
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
+  M.paper(document.getElementById("pisemka"), paper, 20);
+  window.__PRAV = { banks: { IY: IY, UU: UU, SH: SH, NN: NN, KO: KO, SHODA: SHODA }, gens: [gIY, gUU, gSH, gSHODA], HW: HW, ok: ok, FIX: FIX };
 })();
 </script>
-<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#8a3b8f;--accent-soft:#f6e9f6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#d38ad8;--accent-soft:#3a2340;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
 <style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
 <script id="hub-hashfix">
 // scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)

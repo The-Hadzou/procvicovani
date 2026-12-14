@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Vennovy diagramy</title>
+<title>Intervaly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -402,12 +402,18 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .tt .cell.okc { background: var(--good-soft); border-color: var(--good); } .tt .cell.badc { background: var(--mark-soft); border-color: var(--mark); }
 .tt.sol { margin-top: .4rem; }
 .pg .rh { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
+.mopts { display: grid; gap: .4rem; max-width: 520px; }
+.mopts .opt { text-align: left; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; font: inherit; }
+.mopts .opt:hover:not(:disabled) { border-color: var(--accent); }
+.mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.hsw { max-width: 260px; margin-top: .5rem; }
+.agw { max-width: 280px; }
 </style>
 <div class="wrap">
   <header class="top">
     <span class="eyebrow">Matematika</span>
-    <h1>Množiny a Vennovy diagramy</h1>
-    <p class="lede">Operace s množinami, vybarvování oblastí, zjednodušování zápisů a slovní úlohy. Podle výpisků a pracovního listu z hodiny, s vyřešenými postupy.</p>
+    <h1>Intervaly</h1>
+    <p class="lede">Zápis intervalů, číselná osa, průnik, sjednocení, rozdíl a doplněk (negace), nerovnice. Podle výpisků z hodiny, doplněno o vysvětlení a příklady.</p>
     <div class="toolbar">
       <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
       <a class="btn primary" href="#procvicovani">Procvičovat</a>
@@ -415,105 +421,106 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#mnoziny">Množiny</a></li><li><a href="#operace">Operace a jak vypadají</a></li><li><a href="#pravidla">Pravidla pro zjednodušování</a></li><li><a href="#pocet">Počet prvků</a></li><li><a href="#postup">Slovní úlohy: postup</a></li><li><a href="#priklady">Vyřešené úlohy</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#co">Co je interval</a></li><li><a href="#druhy">Druhy intervalů</a></li><li><a href="#operace">Operace s intervaly</a></li><li><a href="#nerovnice">Nerovnice a intervaly</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
-    <section id="mnoziny" class="notes">
-      <h2>Množiny</h2>
+    <section id="co" class="notes">
+      <h2>Co je interval</h2>
 
-      <p><span class="term">Množina</span> je soubor prvků. Značí se velkým písmenem, prvky se píšou do složených závorek: A = {1, 2, 3}.</p>
+      <p><span class="term">Interval</span> je množina všech reálných čísel, která leží mezi dvěma čísly, takzvanými <span class="term">mezemi</span>. Na rozdíl od výčtu {1, 2, 3} obsahuje interval <b>nekonečně mnoho</b> čísel, i všechna desetinná.</p>
+      <p>Závorka říká, jestli krajní bod do intervalu patří:</p>
       <div class="pairs">
-        <div class="pair"><div class="k">x ∈ A</div><div class="v">x je prvkem A (x ∉ A: není prvkem)</div></div>
-        <div class="pair"><div class="k">A ⊂ B</div><div class="v"><span class="term">podmnožina</span>: každý prvek A je i v B</div></div>
-        <div class="pair"><div class="k">∅ nebo { }</div><div class="v"><span class="term">prázdná množina</span>, nemá žádný prvek</div></div>
-        <div class="pair"><div class="k">U</div><div class="v"><span class="term">základní množina</span>: všechno, o čem v úloze mluvíme</div></div>
-        <div class="pair"><div class="k">|A|</div><div class="v">počet prvků množiny A</div></div>
-        <div class="pair"><div class="k">A ∩ B = ∅</div><div class="v">množiny jsou <span class="term">disjunktní</span> (nemají společný prvek)</div></div>
+        <div class="pair"><div class="k">⟨ ⟩ lomená závorka</div><div class="v">krajní bod <b>patří</b> do intervalu, v nerovnosti ≤ nebo ≥, na ose <b>plný kroužek</b></div></div>
+        <div class="pair"><div class="k">( ) kulatá závorka</div><div class="v">krajní bod <b>nepatří</b>, v nerovnosti &lt; nebo &gt;, na ose <b>prázdný kroužek</b></div></div>
       </div>
-      <p><span class="term">Vennův diagram</span> kreslí základní množinu jako obdélník a množiny jako kruhy (ovály) uvnitř. Překryv kruhů je prvek, který patří do obou.</p>
+      <div class="add"><p>V sešitě se lomená závorka píše jako &lt; a &gt; (třeba &lt;−50; 50&gt;). Tady na webu můžeš psát obojí. Meze odděluj středníkem, protože čárka je v češtině desetinná: ⟨0,5; 3).</p></div>
     </section>
-    <section id="operace" class="notes">
-      <h2>Operace a jak vypadají</h2>
-
-      <div class="vgrid"><figure><div data-venn="A ∩ B" data-n="2"></div><figcaption>A ∩ B<small>průnik: v A i v B</small></figcaption></figure><figure><div data-venn="A ∪ B" data-n="2"></div><figcaption>A ∪ B<small>sjednocení: v A nebo v B</small></figcaption></figure><figure><div data-venn="A \ B" data-n="2"></div><figcaption>A \ B<small>rozdíl: v A, ale ne v B</small></figcaption></figure><figure><div data-venn="B \ A" data-n="2"></div><figcaption>B \ A<small>rozdíl: v B, ale ne v A</small></figcaption></figure><figure><div data-venn="A′" data-n="2"></div><figcaption>A′<small>doplněk (negace): mimo A</small></figcaption></figure><figure><div data-venn="(A ∪ B)′" data-n="2"></div><figcaption>(A ∪ B)′<small>mimo obě</small></figcaption></figure></div>
-      <div class="add"><p><b>Doplněk, nebo negace?</b> V hodině se A′ říká <b>negace</b>, v učebnicích a v testech Cermatu <b>doplněk</b>. Myslí se tím totéž: všechno (ze základní množiny), co do A nepatří. Název negace pochází z výroků: x patří do A′ právě tehdy, když platí negace výroku „x patří do A“.</p></div>
-      <h3>Tři množiny</h3>
-      <p>Tři kruhy rozdělí obdélník na <b>8 oblastí</b>. Ukázky:</p>
-      <div class="vgrid"><figure><div data-venn="A ∩ B ∩ C" data-n="3"></div><figcaption>A ∩ B ∩ C<small></small></figcaption></figure><figure><div data-venn="(A ∪ B) ∩ C" data-n="3"></div><figcaption>(A ∪ B) ∩ C<small></small></figcaption></figure><figure><div data-venn="A \ (B ∪ C)" data-n="3"></div><figcaption>A \ (B ∪ C)<small></small></figcaption></figure><figure><div data-venn="(A ∩ B) ∪ C" data-n="3"></div><figcaption>(A ∩ B) ∪ C<small></small></figcaption></figure></div>
-    </section>
-    <section id="pravidla" class="notes">
-      <h2>Pravidla pro zjednodušování</h2>
+    <section id="druhy" class="notes">
+      <h2>Druhy intervalů</h2>
 
       <div class="tbl"><table>
-        <thead><tr><th>Pravidlo</th><th>Proč to platí</th></tr></thead>
+        <thead><tr><th>Interval</th><th>Nerovnost</th><th>Název</th></tr></thead>
         <tbody>
-          <tr><td>A ∪ A = A, A ∩ A = A</td><td>se sebou samou se nic nezmění</td></tr>
-          <tr><td>A ∪ ∅ = A, A ∩ ∅ = ∅</td><td>prázdná množina nic nepřidá, s ničím nemá společné prvky</td></tr>
-          <tr><td>A ∪ A′ = U, A ∩ A′ = ∅</td><td>každý prvek je buď v A, nebo v doplňku</td></tr>
-          <tr><td>A ∪ (A ∩ B) = A</td><td>A ∩ B leží celé uvnitř A (absorpce)</td></tr>
-          <tr><td>A ∩ (A ∪ B) = A</td><td>A leží celé uvnitř A ∪ B (absorpce)</td></tr>
-          <tr><td>(A ∪ B)′ = A′ ∩ B′</td><td>De Morgan: „mimo A nebo B“ = „mimo A i mimo B“</td></tr>
-          <tr><td>(A ∩ B)′ = A′ ∪ B′</td><td>De Morgan</td></tr>
-          <tr><td>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</td><td>roznásobení jako u čísel (distributivita)</td></tr>
+          <tr><td>⟨a; b⟩</td><td>a ≤ x ≤ b</td><td>uzavřený</td></tr>
+          <tr><td>(a; b)</td><td>a &lt; x &lt; b</td><td>otevřený</td></tr>
+          <tr><td>⟨a; b)</td><td>a ≤ x &lt; b</td><td>zleva uzavřený, zprava otevřený</td></tr>
+          <tr><td>(a; b⟩</td><td>a &lt; x ≤ b</td><td>zleva otevřený, zprava uzavřený</td></tr>
+          <tr><td>⟨a; ∞)</td><td>x ≥ a</td><td>neomezený zprava</td></tr>
+          <tr><td>(a; ∞)</td><td>x &gt; a</td><td>neomezený zprava</td></tr>
+          <tr><td>(−∞; b⟩</td><td>x ≤ b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; b)</td><td>x &lt; b</td><td>neomezený zleva</td></tr>
+          <tr><td>(−∞; ∞)</td><td>x ∈ ℝ</td><td>všechna reálná čísla</td></tr>
         </tbody>
       </table></div>
-      <div class="ex"><b>Příklad.</b> Zjednoduš [C ∪ (A ∩ C)] ∪ [A ∪ [B ∩ (A ∪ B)]].
-        <details class="sol-s"><summary>Řešení</summary>
-        <p>C ∪ (A ∩ C) = C, protože A ∩ C leží uvnitř C. B ∩ (A ∪ B) = B, protože B leží uvnitř A ∪ B. Zbude C ∪ [A ∪ B] = <b>A ∪ B ∪ C</b>.</p></details></div>
-      <p>Když si nejsi jistý, nakresli obě strany do Vennova diagramu. Pokud vyjdou stejné oblasti, rovnost platí.</p>
+      <div class="add warn"><p><b>U nekonečna je vždy kulatá závorka.</b> Nekonečno není číslo, takže do intervalu „patřit“ nemůže. Zápis ⟨−∞; 4⟩ je chyba.</p></div>
+      <h3>Na číselné ose</h3>
+      <p>Interval ⟨−3; 2) má plný kroužek u −3 a prázdný u 2. Interval (1; ∞) končí šipkou:</p>
+      <div class="nlf" data-nl='[["", "<-3;2)"]]'></div><div class="nlf" data-nl='[["", "(1;inf)", 1]]'></div>
+      <h3>Množinový zápis</h3>
+      <p>Interval lze zapsat i jako množinu: <span class="m">{x ∈ ℝ; −7 ≤ x &lt; 1}</span> čti „všechna reálná x, pro která platí −7 ≤ x &lt; 1“. Je to interval <b>⟨−7; 1)</b>.</p>
     </section>
-    <section id="pocet" class="notes">
-      <h2>Počet prvků</h2>
+    <section id="operace" class="notes">
+      <h2>Operace s intervaly</h2>
 
-      <p class="eq">|A ∪ B| = |A| + |B| − |A ∩ B|</p>
-      <p>Průnik se v |A| i |B| počítá dvakrát, proto se jednou odečte. Pro tři množiny:</p>
-      <p class="eq">|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|</p>
-      <p>Ve slovních úlohách je ale jednodušší vyplňovat přímo <b>oblasti</b> diagramu.</p>
+      <p>Nejjistější postup: <b>oba intervaly nakresli nad sebe na jednu osu</b>, vyznač kroužky a výsledek čti z obrázku.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k"><span class="term">Průnik</span> A ∩ B</div><div class="v">čísla, která patří do A <b>i</b> do B (kde se úsečky překrývají)</div></div>
+        <div class="pair"><div class="k"><span class="term">Sjednocení</span> A ∪ B</div><div class="v">čísla, která patří do A <b>nebo</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Rozdíl</span> A \ B</div><div class="v">čísla z A, která <b>nepatří</b> do B</div></div>
+        <div class="pair"><div class="k"><span class="term">Doplněk</span> A′ <span class="cz">v hodině: negace</span></div><div class="v">všechna čísla (ze základní množiny), která nepatří do A</div></div>
+      </div>
+      <div class="add"><p><b>Doplněk, nebo negace?</b> V hodině se A′ říká <b>negace</b>, v učebnicích a v testech Cermatu <b>doplněk</b>. Myslí se tím totéž: všechno (ze základní množiny), co do A nepatří. Název negace pochází z výroků: x patří do A′ právě tehdy, když platí negace výroku „x patří do A“.</p></div>
+      <h3>Příklad z hodiny</h3>
+      <p>I₁ = (−5; 7⟩, I₂ = (0; 15), I₃ = (15; 20), I₄ = ⟨−50; 50⟩</p>
+      <div class="nlf" data-nl='[["I₁", "(-5;7>"], ["I₂", "(0;15)"], ["I₃", "(15;20)", 2]]'></div>
+      <p class="src">I₄ je mnohem delší, proto má vlastní osu (I₂ je pro srovnání):</p>
+      <div class="nlf" data-nl='[["I₄", "<-50;50>", 3], ["I₂", "(0;15)", 1]]'></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Zadání</th><th>Výsledek</th><th>Proč</th></tr></thead>
+        <tbody>
+          <tr><td>I₁ ∩ I₂</td><td>(0; 7⟩</td><td>společná část začíná u 0 (do I₂ nepatří) a končí u 7 (patří do obou)</td></tr>
+          <tr><td>I₂ ∪ I₃</td><td>(0; 15) ∪ (15; 20)</td><td>číslo 15 nepatří ani do jednoho, je to tedy (0; 20) bez bodu 15, píše se i (0; 20) \ {15}</td></tr>
+          <tr><td>I₄ ∩ I₂</td><td>(0; 15)</td><td>I₂ leží celý uvnitř I₄</td></tr>
+          <tr><td>I₁ ∩ I₃</td><td>∅</td><td>nemají společný bod, průnik je prázdná množina { }</td></tr>
+          <tr><td>I₄′ (v ℝ)</td><td>(−∞; −50) ∪ (50; ∞)</td><td>−50 a 50 patřily do I₄, takže do doplňku nepatří</td></tr>
+          <tr><td>(I₁ ∩ I₂)′ v I₄</td><td>⟨−50; 0⟩ ∪ (7; 50⟩</td><td>z I₄ odebereme (0; 7⟩; 0 tam zůstane, 7 ne</td></tr>
+        </tbody>
+      </table></div>
+      <div class="add"><p><b>Pravidlo pro kroužky u rozdílu a doplňku:</b> co bylo plné, se změní na prázdné, a naopak. Bod, který z intervalu „vyřízneš“, už do výsledku nepatří.</p></div>
     </section>
-    <section id="postup" class="notes">
-      <h2>Slovní úlohy: postup</h2>
+    <section id="nerovnice" class="notes">
+      <h2>Nerovnice a intervaly</h2>
 
+      <p>Řešení nerovnice se zapisuje právě intervalem.</p>
+      <h3>Lineární nerovnice</h3>
+      <p><span class="m">2x − 3 ≤ 5</span> → <span class="m">2x ≤ 8</span> → <span class="m">x ≤ 4</span> → <b>(−∞; 4⟩</b></p>
+      <div class="add warn"><p>Když násobíš nebo dělíš <b>záporným</b> číslem, otoč znak nerovnosti: −3x &lt; 6 → x &gt; −2.</p></div>
+      <h3>Součin dvou závorek</h3>
+      <p><span class="m">{x ∈ ℝ; (x − 2)(x + 4) &gt; 0}</span></p>
       <ol>
-        <li>Nakresli obdélník (všichni) a kruh pro každou vlastnost.</li>
-        <li>Oblasti označ písmeny: <b>a</b> = jen A, <b>b</b> = A i B, <b>c</b> = jen B, <b>d</b> = ani jedno.</li>
-        <li>Každou větu zadání přepiš na rovnici: „12 má A“ znamená a + b = 12 (ne a = 12!), „celkem 25“ znamená a + b + c + d = 25.</li>
-        <li>Začni tím, co víš nejjistěji (často průnik nebo „ani jedno“) a dopočítej zbytek.</li>
-        <li>Na konci zkontroluj, že součet všech oblastí sedí na celkový počet.</li>
+        <li>Najdi <b>nulové body</b>: x = 2 a x = −4.</li>
+        <li>Rozdělí osu na tři části. V každé zjisti znaménko, třeba dosazením: x = −5 → (−7)(−1) = 7 &gt; 0; x = 0 → (−2)(4) = −8 &lt; 0; x = 3 → (1)(7) = 7 &gt; 0.</li>
+        <li>Vyber části se správným znaménkem: <b>(−∞; −4) ∪ (2; ∞)</b>. Nulové body nepatří, protože je tam ostrá nerovnost &gt;.</li>
       </ol>
-      <div data-venn="" data-n="2" data-nums='{"1":"a","3":"b","2":"c","0":"d"}' class="vfig done"></div>
-      <div class="add warn"><p>Nejčastější chyba: číslo „kolik má A“ zapsat jen do oblasti „jen A“. Do A patří i průnik.</p></div>
+      <div class="nlf" data-nl='[["", "(-inf;-4) u (2;inf)"]]'></div>
+      <p>Pro „&lt; 0“ by vyšla prostřední část (−4; 2), pro „≤ 0“ uzavřená ⟨−4; 2⟩.</p>
     </section>
-    <section id="priklady" class="notes no-pdf">
-      <h2>Vyřešené úlohy</h2>
+    <section id="chyby" class="notes">
+      <h2>Časté chyby</h2>
 
-      <div class="ex"><b>1. Průkazy.</b> Firma má 25 zaměstnanců, 12 má řidičský průkaz, 8 svářečský a 10 nemá žádný. Kolik má oba?
-        <details class="sol-s"><summary>Řešení</summary>
-        <p>a + b = 12, b + c = 8, d = 10, a + b + c + d = 25 → a + b + c = 15. Sečtu první dvě: a + 2b + c = 20, odečtu 15: <b>b = 5</b>. Pak a = 7, c = 3.</p>
-        <div data-venn="" data-n="2" data-nums='{"1":7,"3":5,"2":3,"0":10}' data-names='["Ř","S"]' class="vfig done"></div></details></div>
-      <div class="ex"><b>2. Hudební škola.</b> 200 žáků; 80 hraje na housle nebo na klavír; 189 hraje nejvýše na jeden z nástrojů; na klavír hraje o 13 víc než na housle. Kolik hraje na oba a kolik klavíristů nehraje na housle?
-        <details class="sol-s"><summary>Řešení</summary>
-        <p>„Nejvýše jeden“ = všichni kromě těch, kdo hrají oba: 200 − b = 189 → <b>b = 11</b>. „Housle nebo klavír“ = a + b + c = 80 → a + c = 69, nikdo d = 200 − 80 = 120.
-        Klavír (a + b) je o 13 víc než housle (b + c) → a = c + 13. Pak 2c + 13 = 69 → c = 28, <b>a = 41</b>. Na oba hraje 11 žáků, jen klavír 41.</p>
-        <div data-venn="" data-n="2" data-nums='{"1":41,"3":11,"2":28,"0":120}' data-names='["K","H"]' class="vfig done"></div></details></div>
-      <div class="ex"><b>3. Autosalon.</b> Prodali 61 aut. Aut s klimatizací bylo 3× víc než škodovek. Škodovek bez klimatizace bylo o 6 méně než škodovek s klimatizací. Aut jiné značky bez klimatizace bylo o 3 víc než škodovek bez klimatizace. Kolik prodali škodovek a kolik klimatizovaných aut jiné značky?
-        <details class="sol-s"><summary>Řešení</summary>
-        <p>Š = škoda, K = klimatizace. a = Škoda bez klimy, b = Škoda s klimou, c = jiná s klimou, d = jiná bez klimy.</p>
-        <p>a = b − 6, tedy b = a + 6; d = a + 3; klima <b>b + c</b> = 3 · (a + b) → c = 3(2a + 6) − (a + 6) = 5a + 12.<br>
-        a + (a + 6) + (5a + 12) + (a + 3) = 61 → 8a + 21 = 61 → <b>a = 5</b>, b = 11, c = 37, d = 8.</p>
-        <p>Škodovek se prodalo <b>16</b>, klimatizovaných aut jiné značky <b>37</b>. Kontrola: s klimou 11 + 37 = 48 = 3 · 16. ✓</p>
-        <div class="add warn"><p>Pozor: „3× víc než škodovek“ je <b>celá</b> klimatizace (b + c), ne jen c.</p></div>
-        <div data-venn="" data-n="2" data-nums='{"1":5,"3":11,"2":37,"0":8}' data-names='["Š","K"]' class="vfig done"></div></details></div>
-      <div class="ex"><b>4. Kroužky (tři množiny).</b> Třída má 30 žáků. Hudební školu navštěvuje 6, modelářský kroužek o 5 víc (11), dramatický o 3 méně než modelářský (8). Modelářský i hudební mají 2 žáci, nikdo nechodí zároveň do dramatického a modelářského. 10 žáků nechodí nikam. Kolik žáků má dvě činnosti?
-        <details class="sol-s"><summary>Řešení</summary>
-        <p>Do kroužků chodí 30 − 10 = 20 žáků. Protože D ∩ M = ∅, nikdo nemá všechny tři. Podle vzorce: 20 = 6 + 11 + 8 − 2 − |H ∩ D| − 0 → |H ∩ D| = 3.</p>
-        <p>Dvě činnosti: H i M = 2, H i D = 3 → <b>5 žáků</b>.</p>
-        <div data-venn="" data-n="3" data-nums='{"1":1,"2":9,"4":5,"3":2,"5":3,"6":0,"7":0,"0":10}' data-names='["H","M","D"]' class="vfig done"></div></details></div>
+      <ul>
+        <li>Lomená závorka u nekonečna: ⟨−∞; 3) je špatně, správně (−∞; 3).</li>
+        <li>Prohozené meze: menší číslo je vždy vlevo, (7; −5) neexistuje.</li>
+        <li>Sjednocení „slepené“ přes bod, který nepatří ani do jednoho: (0; 15) ∪ (15; 20) není (0; 20).</li>
+        <li>U průniku vezmi u každého kraje <b>přísnější</b> závorku: (0; 15) ∩ ⟨0; 7⟩ = (0; 7⟩.</li>
+        <li>Zapomenutý otočený znak při dělení záporným číslem.</li>
+      </ul>
     </section>
 
     <section id="procvicovani">
       <h2>Procvičování</h2>
       <p class="src">Příklady se generují náhodně, takže jich je nekonečně mnoho.</p>
-      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-shade">Vybarvi</button><button class="tab" type="button" data-p="d-word">Slovní úlohy</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
-      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-shade" hidden></div><div class="panel" id="d-word" hidden></div><div class="panel" id="d-quiz" hidden></div>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-write">Zápis intervalu</button><button class="tab" type="button" data-p="d-op">Operace</button><button class="tab" type="button" data-p="d-ineq">Nerovnice</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-write" hidden></div><div class="panel" id="d-op" hidden></div><div class="panel" id="d-ineq" hidden></div><div class="panel" id="d-quiz" hidden></div>
     </section>
     <section id="pisemka" data-tq-after>
       <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
@@ -524,7 +531,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
     </section>
   </main>
-  <footer>Podle výpisků z hodiny matematiky a pracovního listu se slovními úlohami (zadání přepsané). Příklady v procvičování jsou generované.</footer>
+  <footer>Podle výpisků z hodiny matematiky (intervaly). Příklady v procvičování jsou generované.</footer>
 </div>
 <script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
 var M = (function () {
@@ -708,256 +715,281 @@ var M = (function () {
   return M;
 })();
 </script>
-<script>/* Venn diagrams: canvas drawing, shading exercise, word problem generators. */
+<script>/* Intervals: set algebra, parser, number line drawing, generators. */
 (function () {
   "use strict";
-  var R = M.rnd, pick = M.pick;
-  var GEO = {
-    2: { c: [[140, 135, 85], [220, 135, 85]], lab: [[78, 52], [282, 52]],
-         pos: { 1: [100, 135], 3: [180, 135], 2: [260, 135], 0: [36, 232] } },
-    3: { c: [[140, 105, 72], [220, 105, 72], [180, 170, 72]], lab: [[64, 46], [296, 46], [262, 236]],
-         pos: { 1: [108, 84], 2: [252, 84], 4: [180, 212], 3: [180, 74], 5: [144, 152], 6: [216, 152], 7: [180, 124], 0: [36, 232] } }
+  var INF = Infinity;
+  /* a set is a list of pieces {a, b, ac, bc} (a may be -INF, b may be INF; a===b means the single point {a}) */
+  function I(a, b, ac, bc) { return [{ a: a, b: b, ac: !!ac && a !== -INF, bc: !!bc && b !== INF }]; }
+  function has(S, x) { return S.some(function (p) { return (x > p.a || (x === p.a && p.ac)) && (x < p.b || (x === p.b && p.bc)); }); }
+  function pts(S) { var o = []; S.forEach(function (p) { if (isFinite(p.a)) o.push(p.a); if (isFinite(p.b)) o.push(p.b); }); return o; }
+  function uniq(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.filter(function (x, i) { return i === 0 || x !== a[i - 1]; }); }
+  /* rebuild a canonical set from a membership test and the points where it can change */
+  function fromPred(f, P) {
+    P = uniq(P);
+    if (!P.length) return f(0) ? I(-INF, INF) : [];
+    var el = [{ r: 1, x: P[0] - 1, l: -INF, h: P[0] }];
+    P.forEach(function (p, k) {
+      el.push({ r: 0, x: p });
+      el.push({ r: 1, x: k + 1 < P.length ? (p + P[k + 1]) / 2 : p + 1, l: p, h: k + 1 < P.length ? P[k + 1] : INF });
+    });
+    var out = [], cur = null;
+    el.forEach(function (e) {
+      var on = f(e.x);
+      if (on && !cur) cur = e.r ? { a: e.l, ac: false } : { a: e.x, ac: true };
+      if (on) { if (e.r) { cur.b = e.h; cur.bc = false; } else { cur.b = e.x; cur.bc = true; } }
+      if (!on && cur) { out.push(cur); cur = null; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function op(A, B, f) { return fromPred(function (x) { return f(has(A, x), has(B, x)); }, pts(A).concat(pts(B))); }
+  var OPS = {
+    "∩": function (a, b) { return a && b; }, "∪": function (a, b) { return a || b; },
+    "\\": function (a, b) { return a && !b; }
   };
-  var NAMES = ["A", "B", "C"];
-  function code(n, x, y) {
-    var g = GEO[n], k = 0;
-    g.c.forEach(function (c, i) { var dx = x - c[0], dy = y - c[1]; if (dx * dx + dy * dy <= c[2] * c[2]) k |= 1 << i; });
-    return k;
+  function compl(A) { return fromPred(function (x) { return !has(A, x); }, pts(A)); }
+  function same(A, B) {
+    var P = uniq(pts(A).concat(pts(B)));
+    var xs = P.length ? [P[0] - 1, P[P.length - 1] + 1] : [0];
+    P.forEach(function (p, k) { xs.push(p); if (k + 1 < P.length) xs.push((p + P[k + 1]) / 2); });
+    return xs.every(function (x) { return has(A, x) === has(B, x); });
   }
-  function cssv(el, v, fb) { return getComputedStyle(el).getPropertyValue(v).trim() || fb; }
-  function rgb(ctx, col) { ctx.fillStyle = "#000"; ctx.fillStyle = col; var s = ctx.fillStyle; if (s[0] === "#") return [parseInt(s.substr(1, 2), 16), parseInt(s.substr(3, 2), 16), parseInt(s.substr(5, 2), 16)]; var m = s.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2]] : [0, 0, 0]; }
+  function num(x) {
+    if (x === INF) return "∞"; if (x === -INF) return "−∞";
+    var s = (Math.round(x * 1000) / 1000).toString().replace(".", ",");
+    return s.charAt(0) === "-" ? "−" + s.slice(1) : s;
+  }
+  function fmt(S) {
+    if (!S.length) return "∅";
+    if (S.length === 1 && S[0].a === -INF && S[0].b === INF) return "ℝ";
+    return S.map(function (p) {
+      if (p.a === p.b) return "{" + num(p.a) + "}";
+      return (p.ac ? "⟨" : "(") + num(p.a) + "; " + num(p.b) + (p.bc ? "⟩" : ")");
+    }).join(" ∪ ");
+  }
+  /* inequality text for one piece */
+  function ineq(p, v) {
+    v = v || "x";
+    if (p.a === -INF && p.b === INF) return v + " ∈ ℝ";
+    if (p.a === -INF) return v + (p.bc ? " ≤ " : " < ") + num(p.b);
+    if (p.b === INF) return v + (p.ac ? " ≥ " : " > ") + num(p.a);
+    return num(p.a) + (p.ac ? " ≤ " : " < ") + v + (p.bc ? " ≤ " : " < ") + num(p.b);
+  }
 
-  /* draw(el, n, {fill(code) -> null|"sel"|"ok"|"bad"|"miss", nums:{code:value}, names, onClick(code)}) */
-  function venn(el, n, opt) {
+  /* ---------- parser for typed answers ---------- */
+  function pnum(t) {
+    t = t.trim().replace(/\s+/g, "");
+    if (/^[+]?(∞|inf|nekonecno|nekonečno)$/i.test(t)) return INF;
+    if (/^-(∞|inf|nekonecno|nekonečno)$/i.test(t)) return -INF;
+    var m = t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); if (m) return +m[1] / +m[2];
+    if (/^-?\d+(\.\d+)?$/.test(t) || /^-?\.\d+$/.test(t)) return +t;
+    return NaN;
+  }
+  function parse(s) {
+    s = String(s).replace(/[−–—]/g, "-").replace(/ /g, " ").trim();
+    if (!s) return "Napiš odpověď.";
+    if (/^(∅|\{\s*\}|prazdna|prázdná|prázdná množina|prazdna mnozina)$/i.test(s)) return [];
+    if (/^(ℝ|r)$/i.test(s)) return I(-INF, INF);
+    var parts = s.split(/\s*(?:∪|\bU\b|\bu\b|\bsjednoceno\b)\s*|\s*(?<=[\)\]>⟩}])\s*[uU]\s*(?=[\(\[<⟨{])/);
+    var out = [];
+    for (var k = 0; k < parts.length; k++) {
+      var t = parts[k].trim(); if (!t) return "Mezi ∪ chybí interval.";
+      if (/^(ℝ|r)$/i.test(t)) { out = out.concat(I(-INF, INF)); continue; }
+      var m = t.match(/^\{(.*)\}$/);
+      if (m) {
+        var items = m[1].indexOf(";") >= 0 ? m[1].split(";") : m[1].split(",");
+        for (var j = 0; j < items.length; j++) { var v = pnum(items[j].replace(",", ".")); if (!isFinite(v)) return "Nerozumím bodu „" + M.esc(items[j]) + "“."; out.push({ a: v, b: v, ac: true, bc: true }); }
+        continue;
+      }
+      m = t.match(/^([\(\[<⟨])(.*)([\)\]>⟩])$/);
+      if (!m) return "Nerozumím zápisu „" + M.esc(t) + "“. Piš třeba ⟨2; 5) nebo &lt;2;5).";
+      var inner = m[2], sep;
+      if (inner.indexOf(";") >= 0) sep = inner.split(";");
+      else if ((inner.match(/,/g) || []).length === 1) sep = inner.split(",");
+      else return "Odděl meze středníkem, např. (0; 7⟩.";
+      if (sep.length !== 2) return "Interval má mít právě dvě meze.";
+      var a = pnum(sep[0].replace(",", ".")), b = pnum(sep[1].replace(",", "."));
+      if (isNaN(a) || isNaN(b)) return "Nerozumím číslům v „" + M.esc(t) + "“.";
+      var ac = /[\[<⟨]/.test(m[1]), bc = /[\]>⟩]/.test(m[3]);
+      if ((a === -INF && ac) || (b === INF && bc)) return "U nekonečna se píše vždy kulatá (otevřená) závorka.";
+      if (a >= b) return "Levá mez musí být menší než pravá.";
+      out.push({ a: a, b: b, ac: ac, bc: bc });
+    }
+    var A = out; return fromPred(function (x) { return has(A, x); }, pts(A));
+  }
+  function checker(S) {
+    return function (v) { var U = parse(v); return typeof U === "string" ? U : same(U, S); };
+  }
+
+  /* ---------- number line ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function axis(el, sets, opt) {
     opt = opt || {};
-    var W = 360, H = 260, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var cv = el.querySelector("canvas.venn");
-    if (!cv) {
-      cv = document.createElement("canvas"); cv.className = "venn"; cv.width = W * dpr; cv.height = H * dpr;
-      cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Vennův diagram");
-      el.appendChild(cv);
-      if (opt.onClick) {
-        cv.style.cursor = "pointer";
-        cv.addEventListener("click", function (e) {
-          var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-          if (x < 10 || x > W - 10 || y < 10 || y > H - 10) return;
-          cv._opt.onClick(code(n, x, y));
-        });
-      }
-    }
-    cv._opt = opt; cv._n = n;
-    var ctx = cv.getContext("2d");
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    var ink = cssv(el, "--ink", "#1b1f1a"), sheet = cssv(el, "--sheet", "#fff"), acc = cssv(el, "--accent", "#4338ca"),
-        good = cssv(el, "--good", "#2c7a4b"), mark = cssv(el, "--mark", "#c23a62"), muted = cssv(el, "--muted", "#666");
-    var COL = { sel: rgb(ctx, acc), ok: rgb(ctx, good), bad: rgb(ctx, mark), miss: rgb(ctx, mark) }, BG = rgb(ctx, sheet);
-    var img = ctx.createImageData(cv.width, cv.height), d = img.data, cache = {};
-    for (var py = 0; py < cv.height; py++) for (var px = 0; px < cv.width; px++) {
-      var x = px / dpr, y = py / dpr, o = (py * cv.width + px) * 4, f = null;
-      if (x >= 10 && x <= W - 10 && y >= 10 && y <= H - 10 && opt.fill) { var k = code(n, x, y); f = k in cache ? cache[k] : (cache[k] = opt.fill(k)); }
-      var c = BG, a = 1;
-      if (f) { c = COL[f]; a = f === "miss" ? .0 : f === "sel" ? .42 : .5; }
-      var striped = f === "miss" && ((px + py) / dpr) % 10 < 4;
-      if (striped) { c = COL.miss; a = .55; }
-      d[o] = Math.round(BG[0] * (1 - a) + c[0] * a); d[o + 1] = Math.round(BG[1] * (1 - a) + c[1] * a); d[o + 2] = Math.round(BG[2] * (1 - a) + c[2] * a); d[o + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    ctx.scale(dpr, dpr);
-    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(10, 10, W - 20, H - 20);
-    GEO[n].c.forEach(function (c) { ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, 7); ctx.stroke(); });
-    ctx.fillStyle = ink; ctx.font = "600 20px 'Bricolage Grotesque', system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    var names = opt.names || NAMES;
-    GEO[n].lab.forEach(function (p, i) { ctx.fillText(names[i], p[0], p[1]); });
-    ctx.font = "500 15px 'IBM Plex Mono', monospace"; ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.fillText(opt.u || "U", W - 18, 24);
-    if (opt.nums) {
-      ctx.font = "600 16px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.fillStyle = ink;
-      Object.keys(opt.nums).forEach(function (k) { var p = GEO[n].pos[k]; if (p) ctx.fillText(opt.nums[k], p[0], p[1]); });
-    }
-    return cv;
-  }
-
-  var E2 = [
-    ["A ∩ B", function (a, b) { return a && b; }], ["A ∪ B", function (a, b) { return a || b; }],
-    ["A \\ B", function (a, b) { return a && !b; }], ["B \\ A", function (a, b) { return b && !a; }],
-    ["A′", function (a) { return !a; }], ["B′", function (a, b) { return !b; }],
-    ["(A ∪ B)′", function (a, b) { return !(a || b); }], ["(A ∩ B)′", function (a, b) { return !(a && b); }],
-    ["(A \\ B) ∪ (B \\ A)", function (a, b) { return a !== b; }], ["A ∪ B′", function (a, b) { return a || !b; }],
-    ["A′ ∩ B", function (a, b) { return !a && b; }]
-  ];
-  var E3 = [
-    ["A ∩ B ∩ C", function (a, b, c) { return a && b && c; }], ["A ∪ B ∪ C", function (a, b, c) { return a || b || c; }],
-    ["(A ∪ B) ∩ C", function (a, b, c) { return (a || b) && c; }], ["(A ∩ B) ∪ C", function (a, b, c) { return (a && b) || c; }],
-    ["A \\ (B ∪ C)", function (a, b, c) { return a && !b && !c; }], ["(A ∩ B) \\ C", function (a, b, c) { return a && b && !c; }],
-    ["A ∩ (B ∪ C)", function (a, b, c) { return a && (b || c); }], ["(A ∪ B ∪ C)′", function (a, b, c) { return !(a || b || c); }],
-    ["C \\ (A ∩ B)", function (a, b, c) { return c && !(a && b); }], ["A′ ∩ B ∩ C", function (a, b, c) { return !a && b && c; }],
-    ["(A \\ B) ∪ C", function (a, b, c) { return (a && !b) || c; }], ["A ∪ (B ∩ C)", function (a, b, c) { return a || (b && c); }],
-    ["(A ∩ B) ∪ (A ∩ C) ∪ (B ∩ C)", function (a, b, c) { return (a && b) || (a && c) || (b && c); }]
-  ];
-  function truth(n, f) { var t = []; for (var k = 0; k < (1 << n); k++) t.push(!!f(!!(k & 1), !!(k & 2), !!(k & 4))); return t; }
-  function key(n, f) { return truth(n, f).map(Number).join(""); }
-
-  /* ---------- shading exercise ---------- */
-  function shadeTask(root) {
-    var n, ex, sel, done, ok = 0, all = 0;
-    root.innerHTML = '<span class="meter"></span><p class="q"></p><p class="hint">Klikáním do oblastí vybarvi množinu. Druhým kliknutím barvu zrušíš.</p><div class="qfig"></div>' +
-      '<div class="row"><button class="btn primary" type="button" data-a="check">Zkontrolovat</button><button class="btn" type="button" data-a="new">Další →</button>' +
-      '<label class="hint"><input type="checkbox" data-a="three"> jen 3 množiny</label></div><div class="fb" hidden></div>';
-    var fig = root.querySelector(".qfig"), fb = root.querySelector(".fb");
-    function draw() {
-      var t = truth(n, ex[1]);
-      venn(fig, n, { onClick: function (k) { if (done) return; sel[k] = !sel[k]; draw(); },
-        fill: function (k) { if (!done) return sel[k] ? "sel" : null; return t[k] && sel[k] ? "ok" : t[k] ? "miss" : sel[k] ? "bad" : null; } });
-    }
-    function next() {
-      var only3 = root.querySelector('[data-a="three"]').checked;
-      n = only3 || Math.random() < .55 ? 3 : 2; ex = pick(n === 2 ? E2 : E3); sel = {}; done = false; fb.hidden = true;
-      fig.innerHTML = "";
-      root.querySelector(".q").innerHTML = "Vybarvi: <b>" + ex[0] + "</b>";
-      draw();
-    }
-    root.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-a]"); if (!b) return;
-      if (b.dataset.a === "new") next();
-      if (b.dataset.a === "check" && !done) {
-        var t = truth(n, ex[1]), right = t.every(function (v, k) { return v === !!sel[k]; });
-        done = true; all++; if (right) ok++;
-        fb.hidden = false; fb.className = "fb " + (right ? "good" : "bad");
-        fb.innerHTML = right ? "<b>Správně!</b>" : "<b>Není to ono.</b> Zeleně jsou správně vybarvené oblasti, červeně vybarvené navíc, šrafovaně ty, které chyběly.";
-        root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
-        draw();
-      }
+    var P = []; sets.forEach(function (s) { P = P.concat(pts(s.set)); });
+    P = uniq(P.concat(opt.extra || []));
+    if (!P.length) P = [0];
+    var lo = P[0], hi = P[P.length - 1], span = Math.max(hi - lo, 4), pad = span * .18;
+    var W = 600, rowH = 26, top = 14, H = top + sets.length * rowH + 44, x0 = 46, x1 = W - 30;
+    var X = function (x) { return x === -INF ? x0 - 12 : x === INF ? x1 + 12 : x0 + (x - (lo - pad)) / (span + 2 * pad) * (x1 - x0); };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="nl" role="img" aria-label="' + (opt.label || "Číselná osa") + '">';
+    var ay = H - 30;
+    svg += '<line x1="6" y1="' + ay + '" x2="' + (W - 8) + '" y2="' + ay + '" class="ax"/><path d="M' + (W - 8) + ' ' + ay + 'l-9 -5v10z" class="axh"/>';
+    P.forEach(function (p) { svg += '<line x1="' + X(p) + '" x2="' + X(p) + '" y1="' + (ay - 5) + '" y2="' + (ay + 5) + '" class="ax"/><text x="' + X(p) + '" y="' + (ay + 21) + '" class="tl">' + num(p) + '</text>'; });
+    sets.forEach(function (s, k) {
+      var y = top + k * rowH + 8, c = "c" + (s.c || k);
+      if (s.name) svg += '<text x="' + 4 + '" y="' + (y + 4) + '" class="nm ' + c + '">' + s.name + '</text>';
+      s.set.forEach(function (p) {
+        var xa = Math.max(X(p.a), x0 - 18), xb = Math.min(X(p.b), x1 + 18);
+        if (p.a !== p.b) {
+          svg += '<line x1="' + xa + '" x2="' + xb + '" y1="' + y + '" y2="' + y + '" class="seg ' + c + '"/>';
+          if (p.a !== -INF) svg += '<line x1="' + xa + '" x2="' + xa + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.b !== INF) svg += '<line x1="' + xb + '" x2="' + xb + '" y1="' + y + '" y2="' + ay + '" class="drop ' + c + '"/>';
+          if (p.a === -INF) svg += '<path d="M' + xa + ' ' + y + 'l9 -5v10z" class="arr ' + c + '"/>';
+          if (p.b === INF) svg += '<path d="M' + xb + ' ' + y + 'l-9 -5v10z" class="arr ' + c + '"/>';
+        }
+        if (p.a !== -INF) svg += '<circle cx="' + xa + '" cy="' + y + '" r="5.5" class="end ' + c + (p.ac ? ' full' : '') + '"/>';
+        if (p.b !== INF && p.b !== p.a) svg += '<circle cx="' + xb + '" cy="' + y + '" r="5.5" class="end ' + c + (p.bc ? ' full' : '') + '"/>';
+      });
     });
-    next();
+    el.innerHTML = svg + "</svg>";
   }
 
-  /* "which expression is shaded" multiple choice */
-  function whichShaded() {
-    var n = Math.random() < .5 ? 2 : 3, L = n === 2 ? E2 : E3, ex = pick(L), k0 = key(n, ex[1]), seen = {}; seen[k0] = 1;
-    var wrong = M.shuffle(L).filter(function (e) { var k = key(n, e[1]); if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 3);
-    return { q: "Která množina je vybarvená?", fig: function (el) { var t = truth(n, ex[1]); venn(el, n, { fill: function (k) { return t[k] ? "sel" : null; } }); },
-      opts: [[ex[0], true, "Vybarvené je " + ex[0] + "."]].concat(wrong.map(function (w) { return [w[0], false, ""]; })) };
+  /* ---------- generators ---------- */
+  var R = M.rnd, pick = M.pick;
+  function randInt(opt) {
+    opt = opt || {};
+    var a = R(-10, 8), b = R(a + 1, Math.min(a + 12, 12)), ac = Math.random() < .5, bc = Math.random() < .5;
+    if (opt.inf && Math.random() < .3) { if (Math.random() < .5) { a = -INF; ac = false; } else { b = INF; bc = false; } }
+    return I(a, b, ac, bc);
+  }
+  function overlapPair() {
+    for (;;) {
+      var A = randInt({ inf: true }), B = randInt({ inf: true });
+      if (A[0].a === -INF && B[0].a === -INF) continue;
+      if (A[0].b === INF && B[0].b === INF) continue;
+      var P = uniq(pts(A).concat(pts(B))); if (P.length < 3) continue;
+      if (Math.random() < .8 && !op(A, B, OPS["∩"]).length) continue;
+      return [A, B];
+    }
+  }
+  var ANS_HINT = "Piš např. ⟨2; 5), &lt;2;5), (−∞; 3⟩ nebo (0; 7) ∪ (9; 12). Prázdná množina: ∅ nebo {}. Nekonečno: ∞ nebo inf.";
+
+  function genWrite() {
+    var mode = R(0, 2), S = randInt({ inf: true }), p = S[0];
+    if (mode === 0) return { q: "Zapiš jako interval: <b>" + ineq(p) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: (p.ac || p.bc ? "≤ / ≥ znamená, že krajní bod patří do intervalu → lomená závorka ⟨ ⟩. " : "") + "< / > znamená, že krajní bod nepatří → kulatá závorka ( )." };
+    if (mode === 1) return { q: "Který interval je vyznačený na ose?", fig: function (el) { axis(el, [{ set: S, c: 0 }]); }, input: "interval", check: checker(S), ans: fmt(S),
+      how: "Plný kroužek = bod patří do intervalu (⟨ ⟩), prázdný kroužek = nepatří (( )). Šipka = interval pokračuje do nekonečna." };
+    return { q: "Zapiš jako interval: <b>{x ∈ ℝ; " + ineq(p) + "}</b>", input: "interval", check: checker(S), ans: fmt(S),
+      how: "Množinový zápis čteš jako „všechna reálná x, pro která platí …“. Stačí přepsat nerovnost na interval." };
+  }
+  function opQuestion() {
+    var pr = overlapPair(), A = pr[0], B = pr[1], kind = pick(["∩", "∩", "∪", "∪", "A\\B", "B\\A", "A′", "B′"]), S, txt;
+    if (kind === "∩") { S = op(A, B, OPS["∩"]); txt = "A ∩ B"; }
+    else if (kind === "∪") { S = op(A, B, OPS["∪"]); txt = "A ∪ B"; }
+    else if (kind === "A\\B") { S = op(A, B, OPS["\\"]); txt = "A \\ B"; }
+    else if (kind === "B\\A") { S = op(B, A, OPS["\\"]); txt = "B \\ A"; }
+    else if (kind === "A′") { S = compl(A); txt = "A′ (doplněk = negace A v ℝ)"; }
+    else { S = compl(B); txt = "B′ (doplněk = negace B v ℝ)"; }
+    var how = { "∩": "Průnik = jen to, co patří do A <b>i</b> do B (kde se úsečky překrývají).", "∪": "Sjednocení = vše, co patří do A <b>nebo</b> do B. Když se intervaly nepřekrývají, zůstane zápis se znakem ∪.",
+      "A\\B": "Rozdíl A \\ B = z A odeber všechno, co patří do B. Krajní bod B, který do B patří, z A vypadne (a naopak).", "B\\A": "Rozdíl B \\ A = z B odeber všechno, co patří do A.",
+      "A′": "Doplněk (v hodině negace) = všechno na ose kromě A. Plný kroužek se mění na prázdný a naopak.", "B′": "Doplněk (v hodině negace) = všechno na ose kromě B. Plný kroužek se mění na prázdný a naopak." }[kind];
+    return { q: "A = " + fmt(A) + ", B = " + fmt(B) + ". Urči <b>" + txt + "</b>.", A: A, B: B, S: S,
+      fig: function (el) { axis(el, [{ set: A, name: "A", c: 0 }, { set: B, name: "B", c: 1 }]); }, input: "výsledek", check: checker(S), ans: fmt(S),
+      how: how + '<div class="ansfig"></div>' };
+  }
+  function genOp() {
+    var t = opQuestion(), how = t.how;
+    t.how = how; var origCheck = t.check;
+    t.check = function (v) { var r = origCheck(v); setTimeout(function () { var f = document.querySelector("#d-op .ansfig"); if (f) axis(f, [{ set: t.S, name: "výsl.", c: 2 }], { extra: pts(t.A).concat(pts(t.B)) }); }); return r; };
+    return t;
+  }
+  function genIneq() {
+    var mode = R(0, 2);
+    if (mode === 0) { // linear  k·x + q (<,≤,>,≥) r
+      var k = pick([2, 3, 4, 5, -2, -3]), x = R(-6, 6), q = R(-9, 9), rel = pick(["<", "≤", ">", "≥"]), rhs = k * x + q;
+      var flip = k < 0, r2 = flip ? { "<": ">", "≤": "≥", ">": "<", "≥": "≤" }[rel] : rel;
+      var S = r2 === "<" ? I(-INF, x, 0, 0) : r2 === "≤" ? I(-INF, x, 0, 1) : r2 === ">" ? I(x, INF, 0, 0) : I(x, INF, 1, 0);
+      var lhs = (k === 1 ? "" : k === -1 ? "−" : num(k)) + "x" + (q ? (q > 0 ? " + " + q : " − " + (-q)) : "");
+      return { q: "Vyřeš v ℝ a výsledek zapiš intervalem: <b>" + lhs + " " + rel + " " + num(rhs) + "</b>", input: "interval", check: checker(S), ans: fmt(S),
+        how: num(k) + "x " + rel + " " + num(rhs - q) + " → x " + r2 + " " + num(x) + (flip ? " (dělíš záporným číslem, proto se znak nerovnosti otočí)" : "") };
+    }
+    var p = R(-7, 5), s = R(p + 1, p + 8), rel2 = pick([">", "<", "≥", "≤"]);
+    var f = function (x) { var v = (x - p) * (x - s); return rel2 === ">" ? v > 0 : rel2 === "<" ? v < 0 : rel2 === "≥" ? v >= 0 : v <= 0; };
+    var S2 = fromPred(f, [p, s]);
+    var fac = function (r) { return r === 0 ? "x" : "(x " + (r > 0 ? "− " + r : "+ " + (-r)) + ")"; };
+    return { q: "Vyřeš v ℝ: <b>" + fac(p) + " · " + fac(s) + " " + rel2 + " 0</b>", input: "interval", check: checker(S2), ans: fmt(S2),
+      how: "Nulové body jsou " + num(p) + " a " + num(s) + ". Součin je kladný, když jsou obě závorky stejného znaménka (vlevo od " + num(p) + " nebo vpravo od " + num(s) +
+        "), a záporný mezi nulovými body. " + (rel2 === "≥" || rel2 === "≤" ? "Kvůli „=“ patří nulové body do výsledku (lomené závorky)." : "Nulové body do výsledku nepatří (kulaté závorky).") };
   }
 
-  /* ---------- word problems ---------- */
-  var CTX = [
-    { g: "Ve třídě je {T} žáků.", u: "žáků", A: "hraje fotbal", B: "hraje florbal", both: "hraje fotbal i florbal", none: "nehraje ani fotbal, ani florbal", oA: "hraje jen fotbal", oB: "hraje jen florbal", tot: "Kolik žáků je ve třídě?", nA: "F", nB: "Fl" },
-    { g: "Firma má {T} zaměstnanců.", u: "zaměstnanců", A: "má řidičský průkaz", B: "má svářečský průkaz", both: "má řidičský i svářečský průkaz", none: "nemá ani jeden z průkazů", oA: "má jen řidičský průkaz", oB: "má jen svářečský průkaz", tot: "Kolik zaměstnanců má firma?", nA: "Ř", nB: "S" },
-    { g: "V ročníku je {T} žáků.", u: "žáků", A: "umí anglicky", B: "umí německy", both: "umí anglicky i německy", none: "neumí ani anglicky, ani německy", oA: "umí jen anglicky", oB: "umí jen německy", tot: "Kolik žáků je v ročníku?", nA: "AJ", nB: "NJ" },
-    { g: "Anketu vyplnilo {T} lidí.", u: "lidí", A: "má psa", B: "má kočku", both: "má psa i kočku", none: "nemá ani psa, ani kočku", oA: "má jen psa", oB: "má jen kočku", tot: "Kolik lidí anketu vyplnilo?", nA: "P", nB: "K" },
-    { g: "Hudební škola má {T} žáků.", u: "žáků", A: "hraje na klavír", B: "hraje na housle", both: "hraje na klavír i na housle", none: "nehraje ani na klavír, ani na housle", oA: "hraje jen na klavír", oB: "hraje jen na housle", tot: "Kolik žáků má hudební škola?", nA: "K", nB: "H" }
-  ];
-  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
-  function word2() {
-    var c = pick(CTX), a = R(5, 15), b = R(5, 12), cc = R(5, 15), d = R(5, 12), T = a + b + cc + d, nA = a + b, nB = b + cc;
-    var t = R(0, 3), q, ans, step;
-    var head = fill(c.g, { T: T });
-    if (t === 0) { q = head + " Z nich " + nA + " " + c.A + " a " + nB + " " + c.B + ". " + d + " " + c.u + " " + c.none + ". Kolik " + c.u + " " + c.both + "?"; ans = b;
-      step = "Aspoň jedno: " + T + " − " + d + " = " + (T - d) + ". Oboje: " + nA + " + " + nB + " − " + (T - d) + " = <b>" + b + "</b> (průnik jsme sečetli dvakrát)."; }
-    else if (t === 1) { q = head + " Z nich " + nA + " " + c.A + ", " + nB + " " + c.B + " a " + b + " " + c.both + ". Kolik " + c.u + " " + c.none + "?"; ans = d;
-      step = "Aspoň jedno: " + nA + " + " + nB + " − " + b + " = " + (T - d) + ". Ani jedno: " + T + " − " + (T - d) + " = <b>" + d + "</b>."; }
-    else if (t === 2) { q = head + " Z nich " + nA + " " + c.A + ", " + b + " " + c.both + " a " + d + " " + c.none + ". Kolik " + c.u + " " + c.oB + "?"; ans = cc;
-      step = "Jen B = celkem − A − ani jedno = " + T + " − " + nA + " − " + d + " = <b>" + cc + "</b>."; }
-    else { q = nA + " " + c.u + " " + c.A + ", " + nB + " " + c.B + ", " + b + " " + c.both + " a " + d + " " + c.none + ". " + c.tot; ans = T;
-      step = "Celkem = " + nA + " + " + nB + " − " + b + " + " + d + " = <b>" + T + "</b>."; }
-    var nums = { 1: a, 3: b, 2: cc, 0: d };
-    return { q: q, input: "číslo", ans: String(ans), check: numCheck(ans),
-      how: "Oblasti: jen " + c.nA + " = " + a + ", oboje = " + b + ", jen " + c.nB + " = " + cc + ", ani jedno = " + d + ". " + step + '<div class="vfig" data-n="2" data-nums=\'' + JSON.stringify(nums) + '\' data-names=\'' + JSON.stringify([c.nA, c.nB]) + '\'></div>' };
-  }
-  function word3() {
-    var r = [R(3, 10), R(0, 6), R(0, 6), R(0, 5), R(0, 6), R(0, 5), R(0, 5), R(0, 4)];
-    // r[k] = region with code k (bit0 A, bit1 B, bit2 C); r[1], r[2], r[4] = only one
-    r[1] = R(2, 9); r[2] = R(2, 9); r[4] = R(2, 9);
-    var nm = pick([["hudba", "výtvarka", "sport", "H", "V", "S", "kroužků", "Do kroužků chodí žáci jedné třídy"], ["angličtina", "němčina", "španělština", "A", "N", "Š", "jazyků", "Žáci ročníku se učí jazyky"]]);
-    var size = function (bit) { var s = 0; for (var k = 0; k < 8; k++) if (k & bit) s += r[k]; return s; };
-    var pair = function (m) { var s = 0; for (var k = 0; k < 8; k++) if ((k & m) === m) s += r[k]; return s; };
-    var T = r.reduce(function (x, y) { return x + y; }, 0);
-    var two = r[3] + r[5] + r[6], one = r[1] + r[2] + r[4];
-    var list = "<ul class='data'><li>" + nm[0] + ": " + size(1) + "</li><li>" + nm[1] + ": " + size(2) + "</li><li>" + nm[2] + ": " + size(4) + "</li>" +
-      "<li>" + nm[0] + " i " + nm[1] + ": " + pair(3) + "</li><li>" + nm[0] + " i " + nm[2] + ": " + pair(5) + "</li><li>" + nm[1] + " i " + nm[2] + ": " + pair(6) + "</li>" +
-      "<li>všechny tři: " + r[7] + "</li><li>nic z toho: " + r[0] + "</li></ul>";
-    var asks = [["Kolik je žáků celkem?", T], ["Kolik žáků má právě dvě z těchto aktivit?", two], ["Kolik žáků má právě jednu z těchto aktivit?", one], ["Kolik žáků patří jen do skupiny „" + nm[0] + "“?", r[1]]];
-    var A = pick(asks);
-    var nums = {}; for (var k = 0; k < 8; k++) nums[k] = r[k];
-    return { q: nm[7] + " (údaje „X i Y“ zahrnují i ty, kdo mají všechny tři):" + list + A[0], input: "číslo", ans: String(A[1]), check: numCheck(A[1]),
-      how: "Vyplňuj od středu: všechny tři = " + r[7] + ", pak dvojice bez středu (" + r[3] + ", " + r[5] + ", " + r[6] + "), pak „jen jedna“ (" + r[1] + ", " + r[2] + ", " + r[4] + "), nakonec nic = " + r[0] + "." +
-        '<div class="vfig" data-n="3" data-nums=\'' + JSON.stringify(nums) + '\' data-names=\'' + JSON.stringify(nm.slice(3, 6)) + '\'></div>' };
-  }
-  function numCheck(n) { return function (v) { v = String(v).replace(/\s/g, "").replace(",", "."); if (!/^-?\d+(\.\d+)?$/.test(v)) return "Napiš jedno číslo."; return +v === n; }; }
-  function wordGen() { return Math.random() < .65 ? word2() : word3(); }
-  // draw the region diagrams that appear inside explanations
-  new MutationObserver(function () {
-    [].forEach.call(document.querySelectorAll(".vfig:not(.done)"), function (el) {
-      if (el.closest("[hidden]")) return; el.classList.add("done");
-      venn(el, +el.dataset.n, { nums: JSON.parse(el.dataset.nums), names: JSON.parse(el.dataset.names) });
-    });
-  }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden"] });
-
-  /* ---------- quiz ---------- */
+  /* ---------- fixed quiz ---------- */
   var QUIZ = [
-    { q: "Zjednoduš: [C ∪ (A ∩ C)] ∪ [A ∪ [B ∩ (A ∪ B)]]", opts: [["A ∪ B ∪ C", 1, "C ∪ (A ∩ C) = C a B ∩ (A ∪ B) = B, zbude C ∪ A ∪ B."], ["A ∩ B ∩ C", 0], ["C", 0], ["A ∪ C", 0, "B nezmizí"]] },
-    { q: "A ∪ (A ∩ B) =", opts: [["A", 1, "A ∩ B leží celé uvnitř A, sjednocením nic nepřibude."], ["B", 0], ["A ∩ B", 0], ["A ∪ B", 0]] },
-    { q: "A ∩ (A ∪ B) =", opts: [["A", 1, "A je celé uvnitř A ∪ B, průnik je tedy A."], ["A ∪ B", 0], ["B", 0], ["∅", 0]] },
-    { q: "(A ∪ B)′ =", opts: [["A′ ∩ B′", 1, "De Morganův zákon: doplněk sjednocení = průnik doplňků."], ["A′ ∪ B′", 0, "to je (A ∩ B)′"], ["A ∩ B", 0], ["A′ ∪ B", 0]] },
-    { q: "(A ∩ B)′ =", opts: [["A′ ∪ B′", 1, "De Morganův zákon: doplněk průniku = sjednocení doplňků."], ["A′ ∩ B′", 0, "to je (A ∪ B)′"], ["A ∪ B", 0], ["∅", 0]] },
-    { q: "A ∩ ∅ =", opts: [["∅", 1], ["A", 0], ["U", 0], ["A′", 0]] },
-    { q: "A ∪ A′ =", opts: [["U (základní množina)", 1, "Každý prvek patří buď do A, nebo do doplňku."], ["∅", 0, "to je A ∩ A′"], ["A", 0], ["A′", 0]] },
-    { q: "|A| = 12, |B| = 8, |A ∩ B| = 5. Kolik je |A ∪ B|?", opts: [["15", 1, "12 + 8 − 5 = 15"], ["20", 0, "průnik se počítá dvakrát, musí se odečíst"], ["25", 0], ["5", 0]] },
-    { q: "25 zaměstnanců, 12 má řidičák, 8 svářečák, 10 nemá žádný. Kolik má oba?", opts: [["5", 1, "Aspoň jeden má 25 − 10 = 15; 12 + 8 − 15 = 5."], ["0", 0], ["10", 0], ["2", 0]] },
-    { q: "Co znamená A \\ B?", opts: [["Prvky A, které nepatří do B", 1], ["Prvky B, které nepatří do A", 0, "to je B \\ A"], ["Prvky, které patří do A i do B", 0, "to je průnik"], ["Prvky mimo A i B", 0]] },
-    { q: "Množiny A a B jsou disjunktní, když:", opts: [["A ∩ B = ∅", 1, "Nemají žádný společný prvek."], ["A ∪ B = ∅", 0], ["A = B", 0], ["A ⊂ B", 0]] },
-    { q: "Kolik oblastí (včetně oblasti mimo všechny kruhy) má Vennův diagram tří množin?", opts: [["8", 1, "2³ = 8"], ["7", 0, "zapomněl jsi oblast mimo kruhy"], ["6", 0], ["9", 0]] },
-    { q: "Ve slovní úloze o dvou množinách označíme oblasti a (jen A), b (obojí), c (jen B), d (ani jedno). Co je |A|?", opts: [["a + b", 1], ["a", 0, "a je jen A"], ["a + b + c", 0, "to je A ∪ B"], ["b", 0]] },
-    { q: "Když A ⊂ B, potom A ∪ B =", opts: [["B", 1], ["A", 0], ["∅", 0], ["A ∩ B", 0]] },
-    whichShaded, whichShaded, whichShaded, whichShaded
+    { q: "Co znamená lomená závorka ⟨ u čísla 3?", opts: [["Číslo 3 do intervalu patří", 1, "Lomená = uzavřená = krajní bod patří (≤, ≥)."], ["Číslo 3 do intervalu nepatří", 0, "to platí pro kulatou závorku"], ["Interval začíná v nekonečnu", 0], ["Číslo 3 je jediný prvek", 0]] },
+    { q: "Který zápis je chybný?", opts: [["⟨−∞; 4⟩", 1, "U nekonečna musí být vždy kulatá závorka: (−∞; 4⟩."], ["(−∞; 4⟩", 0], ["(4; ∞)", 0], ["⟨4; 4,5)", 0]] },
+    { q: "Nerovnost −2 &lt; x ≤ 5 jako interval:", opts: [["(−2; 5⟩", 1, "< → kulatá, ≤ → lomená."], ["⟨−2; 5)", 0], ["⟨−2; 5⟩", 0], ["(−2; 5)", 0]] },
+    { q: "Interval ⟨1; 6) jako nerovnost:", opts: [["1 ≤ x &lt; 6", 1], ["1 &lt; x ≤ 6", 0], ["1 ≤ x ≤ 6", 0], ["1 &lt; x &lt; 6", 0]] },
+    { q: "(−5; 7⟩ ∩ (0; 15) =", opts: [["(0; 7⟩", 1, "Společná část je od 0 (nepatří) do 7 (patří)."], ["(−5; 15)", 0, "to je sjednocení"], ["⟨0; 7⟩", 0, "0 do průniku nepatří, protože nepatří do (0; 15)"], ["(0; 7)", 0, "7 patří do obou, takže i do průniku"]] },
+    { q: "(0; 15) ∪ (15; 20) =", opts: [["(0; 20) bez čísla 15", 1, "Číslo 15 nepatří ani do jednoho intervalu."], ["(0; 20) včetně čísla 15", 0, "15 by tam patřilo, ale nepatří ani do jednoho"], ["⟨0; 20⟩ bez čísla 15", 0], ["(15; 20) bez čísla 15", 0]] },
+    { q: "(−5; 7⟩ ∩ (15; 20) =", opts: [["∅", 1, "Intervaly nemají společný bod, průnik je prázdná množina."], ["(7; 15)", 0, "to je mezera mezi nimi"], ["(−5; 20)", 0], ["{7}", 0]] },
+    { q: "Doplněk (negace) intervalu ⟨−50; 50⟩ v ℝ je:", opts: [["(−∞; −50) ∪ (50; ∞)", 1, "Krajní body patřily do intervalu, takže do doplňku nepatří."], ["(−∞; −50⟩ ∪ ⟨50; ∞)", 0], ["(−50; 50)", 0], ["∅", 0]] },
+    { q: "⟨1; 8⟩ \\ (3; 5) =", opts: [["⟨1; 3⟩ ∪ ⟨5; 8⟩", 1, "3 a 5 do (3; 5) nepatří, takže v rozdílu zůstanou."], ["⟨1; 3) ∪ (5; 8⟩", 0], ["(3; 5)", 0], ["⟨1; 8⟩", 0]] },
+    { q: "Co je ℝ⁺ zapsané intervalem?", opts: [["(0; ∞)", 1, "Kladná čísla, nula mezi ně nepatří."], ["⟨0; ∞)", 0, "to jsou nezáporná čísla"], ["(−∞; 0)", 0], ["⟨1; ∞)", 0]] },
+    { q: "Kolik celých čísel leží v intervalu (−2; 3⟩?", opts: [["5", 1, "−1, 0, 1, 2, 3"], ["6", 0, "−2 tam nepatří"], ["4", 0], ["3", 0]] },
+    { q: "Které číslo patří do intervalu ⟨−7; 1)?", opts: [["sin 60° ≈ 0,87", 1, "0,87 je mezi −7 a 1."], ["1", 0, "1 nepatří, závorka je kulatá"], ["−8", 0], ["√2 ≈ 1,41", 0]] },
+    { q: "Řešení (x − 2)(x + 4) > 0 je:", opts: [["(−∞; −4) ∪ (2; ∞)", 1, "Součin je kladný vně nulových bodů −4 a 2."], ["(−4; 2) ∪ (2; ∞)", 0, "tady je součin záporný"], ["⟨−4; 2⟩", 0], ["(−∞; −4⟩ ∪ ⟨2; ∞)", 0, "chybí část vlevo od −4"]] },
+    { q: "Na ose je u čísla 4 prázdný kroužek. Co to znamená?", opts: [["4 do intervalu nepatří", 1], ["4 do intervalu patří", 0], ["Interval končí v nekonečnu", 0], ["Je to chyba", 0]] },
+    { q: "Interval (a; b) je:", opts: [["otevřený", 1], ["uzavřený", 0], ["zleva uzavřený", 0], ["neomezený", 0]] },
+    { q: "Pro x &lt; 3 je správný interval:", opts: [["(−∞; 3)", 1], ["(−∞; 3⟩", 0], ["(3; ∞)", 0], ["⟨−∞; 3)", 0, "u nekonečna nikdy lomená"]] },
+    { q: "Co platí pro A ∩ B, když A ⊂ B?", opts: [["A ∩ B = A", 1, "Průnik s nadmnožinou je ta menší množina."], ["A ∩ B = B", 0, "to platí pro sjednocení"], ["A ∩ B = ∅", 0], ["A ∩ B = ℝ", 0]] }
   ];
-  QUIZ = QUIZ.map(function (q) { if (typeof q === "function") return q; q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); return q; });
+  QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
 
   var CARDS = [
-    ["Množina", "Soubor prvků. Zapisuje se velkým písmenem, prvky do složených závorek: A = {1, 2, 3}."],
-    ["x ∈ A", "x je prvkem množiny A. (x ∉ A = není prvkem)"],
-    ["A ⊂ B", "A je podmnožina B: každý prvek A je i v B."],
-    ["∅", "Prázdná množina, nemá žádný prvek."],
-    ["Základní množina U", "Všechny prvky, o kterých v úloze mluvíme. Ve Vennově diagramu obdélník."],
-    ["A ∩ B", "Průnik: prvky, které jsou v A <b>i</b> v B."],
-    ["A ∪ B", "Sjednocení: prvky, které jsou v A <b>nebo</b> v B (aspoň v jedné)."],
-    ["A \\ B", "Rozdíl: prvky A, které nejsou v B."],
-    ["A′", "Doplněk, v hodině negace: prvky základní množiny U, které nejsou v A."],
-    ["Disjunktní množiny", "Nemají společný prvek: A ∩ B = ∅."],
-    ["|A ∪ B|", "|A| + |B| − |A ∩ B| (průnik bychom jinak počítali dvakrát)."],
-    ["De Morganovy zákony", "(A ∪ B)′ = A′ ∩ B′ a (A ∩ B)′ = A′ ∪ B′."],
-    ["Absorpce", "A ∪ (A ∩ B) = A a A ∩ (A ∪ B) = A."],
-    ["Postup slovní úlohy", "Nakresli diagram, oblasti označ a, b, c, d, z textu sestav rovnice a začni vyplňovat od průniku."],
-    ["Tři množiny", "Diagram má 8 oblastí. Vyplňuj od středu (všechny tři) směrem ven."]
+    ["Interval", "Množina všech reálných čísel mezi dvěma mezemi (případně až do nekonečna)."],
+    ["⟨a; b⟩", "Uzavřený interval: a ≤ x ≤ b. Obě meze patří do intervalu."],
+    ["(a; b)", "Otevřený interval: a &lt; x &lt; b. Meze do intervalu nepatří."],
+    ["⟨a; b)", "Zleva uzavřený, zprava otevřený: a ≤ x &lt; b."],
+    ["(a; b⟩", "Zleva otevřený, zprava uzavřený: a &lt; x ≤ b."],
+    ["(−∞; b⟩", "Všechna x ≤ b. U nekonečna je vždy kulatá závorka."],
+    ["(a; ∞)", "Všechna x &gt; a."],
+    ["Plný × prázdný kroužek", "Plný = krajní bod patří (⟨ ⟩, ≤). Prázdný = nepatří (( ), &lt;)."],
+    ["A ∩ B", "Průnik: čísla, která patří do A <b>i</b> do B. Na ose místo, kde se úsečky překrývají."],
+    ["A ∪ B", "Sjednocení: čísla, která patří do A <b>nebo</b> do B (stačí do jednoho)."],
+    ["A \\ B", "Rozdíl: čísla z A, která nepatří do B."],
+    ["A′", "Doplněk, v hodině negace (v ℝ): všechna čísla, která nepatří do A."],
+    ["∅", "Prázdná množina, píše se také { }. Výsledek průniku intervalů bez společného bodu."],
+    ["{x ∈ ℝ; −7 ≤ x &lt; 1}", "Množinový zápis intervalu ⟨−7; 1)."],
+    ["(x − 2)(x + 4) &gt; 0", "Součin je kladný vně nulových bodů: (−∞; −4) ∪ (2; ∞)."]
   ];
 
   function paper() {
-    var t = [word2(), word2(), word3()];
-    var mk = function (it) { if (typeof it === "function") it = it(); var o = M.shuffle(it.opts); return { q: it.q, fig: it.fig, opts: o.map(function (x) { return x[0]; }), right: o.findIndex(function (x) { return x[1]; }), ans: o.filter(function (x) { return x[1]; })[0][0], how: o.filter(function (x) { return x[1]; })[0][2] }; };
-    t.push(mk(whichShaded), mk(whichShaded));
-    M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 3).forEach(function (q) { t.push(mk(q)); });
-    t[2].pts = 2;
+    var t = [];
+    for (var i = 0; i < 2; i++) t.push(genWrite());
+    for (i = 0; i < 4; i++) t.push(opQuestion());
+    t.push(genIneq()); t.push(genIneq());
+    var q = M.pick(QUIZ), opts = M.shuffle(q.opts);
+    t.push({ q: q.q, opts: opts.map(function (o) { return o[0]; }), right: opts.findIndex(function (o) { return o[1]; }), ans: opts.filter(function (o) { return o[1]; })[0][0], how: opts.filter(function (o) { return o[1]; })[0][2] });
+    t.forEach(function (x) { if (x.how) x.how = x.how.replace('<div class="ansfig"></div>', ""); });
     return t;
   }
 
-  /* notes figures */
-  [].forEach.call(document.querySelectorAll("[data-venn]"), function (el) {
-    var n = +el.dataset.n || 2, L = n === 2 ? E2 : E3, ex = L.filter(function (e) { return e[0] === el.dataset.venn; })[0];
-    var t = ex ? truth(n, ex[1]) : [];
-    venn(el, n, { fill: function (k) { return t[k] ? "sel" : null; }, nums: el.dataset.nums ? JSON.parse(el.dataset.nums) : null, names: el.dataset.names ? JSON.parse(el.dataset.names) : null });
+  /* ---------- notes figures ---------- */
+  [].forEach.call(document.querySelectorAll("[data-nl]"), function (el) {
+    var sets = JSON.parse(el.dataset.nl).map(function (s, k) { var P = parse(s[1]); return { set: P, name: s[0], c: s.length > 2 ? s[2] : k }; });
+    axis(el, sets);
   });
-  // redraw canvases when the colour scheme changes
-  function redrawAll() { [].forEach.call(document.querySelectorAll("canvas.venn"), function (cv) { venn(cv.parentNode, cv._n, cv._opt); }); }
-  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
-  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
 
   M.hideTerms();
   M.tabs(document.getElementById("procvicovani"));
   M.cards(document.getElementById("d-cards"), CARDS);
-  shadeTask(document.getElementById("d-shade"));
-  M.drill(document.getElementById("d-word"), wordGen, "Odpověz jedním číslem. Po kontrole uvidíš celý postup i s diagramem.");
-  M.quiz(document.getElementById("d-quiz"), QUIZ, 12);
-  M.paper(document.getElementById("pisemka"), paper, 30);
-  window.__VENN = { E2: E2, E3: E3, truth: truth, word2: word2, word3: word3, code: code };
+  M.drill(document.getElementById("d-write"), genWrite, ANS_HINT);
+  M.drill(document.getElementById("d-op"), genOp, ANS_HINT);
+  M.drill(document.getElementById("d-ineq"), genIneq, ANS_HINT);
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 10);
+  M.paper(document.getElementById("pisemka"), paper, 25);
+  window.__INT = { parse: parse, fmt: fmt, same: same, op: op, compl: compl, I: I, genWrite: genWrite, genOp: opQuestion, genIneq: genIneq, ineq: ineq };
 })();
 </script>
 <style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#4338ca;--accent-soft:#e8e9fb;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#a5b4fc;--accent-soft:#272a4a;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>

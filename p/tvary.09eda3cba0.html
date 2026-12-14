@@ -402,6 +402,12 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .tt .cell.okc { background: var(--good-soft); border-color: var(--good); } .tt .cell.badc { background: var(--mark-soft); border-color: var(--mark); }
 .tt.sol { margin-top: .4rem; }
 .pg .rh { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
+.mopts { display: grid; gap: .4rem; max-width: 520px; }
+.mopts .opt { text-align: left; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; font: inherit; }
+.mopts .opt:hover:not(:disabled) { border-color: var(--accent); }
+.mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.hsw { max-width: 260px; margin-top: .5rem; }
+.agw { max-width: 280px; }
 
 .big-q { font: 600 1.35rem var(--f-display); }
 svg.mol { width: 100%; max-width: 190px; height: auto; display: block; margin: 0 auto; }
