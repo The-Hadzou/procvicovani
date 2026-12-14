@@ -401,6 +401,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 .tt .cell { width: 2.2rem; height: 1.8rem; font: 700 1rem var(--f-mono); border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; }
 .tt .cell.okc { background: var(--good-soft); border-color: var(--good); } .tt .cell.badc { background: var(--mark-soft); border-color: var(--mark); }
 .tt.sol { margin-top: .4rem; }
+.pg .rh { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
 </style>
 <div class="wrap">
   <header class="top">
@@ -414,7 +415,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
     </div>
   </header>
-  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#dvojice">Uspořádaná dvojice</a></li><li><a href="#soucin">Kartézský součin</a></li><li><a href="#relace">Binární relace</a></li><li><a href="#vrelaci">Být v relaci</a></li><li><a href="#znaky">Znaky</a></li><li><a href="#vlastnosti">Vlastnosti relací</a></li><li><a href="#grafy">Grafy relací</a></li><li><a href="#zadob">Grafy relace z A do B</a></li><li><a href="#operace">Operace s relacemi</a></li><li><a href="#formy">Grafy z výrokových forem</a></li><li><a href="#vyroky">Úloha s výroky</a></li><li><a href="#pocty">Počítání</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#dvojice">Uspořádaná dvojice</a></li><li><a href="#soucin">Kartézský součin</a></li><li><a href="#relace">Binární relace</a></li><li><a href="#inverzni">Obrácená relace</a></li><li><a href="#ntice">n-tice a n-ární relace</a></li><li><a href="#vrelaci">Být v relaci</a></li><li><a href="#znaky">Znaky</a></li><li><a href="#vlastnosti">Vlastnosti relací</a></li><li><a href="#grafy">Grafy relací</a></li><li><a href="#zadob">Grafy relace z A do B</a></li><li><a href="#operace">Operace s relacemi</a></li><li><a href="#formy">Grafy z výrokových forem</a></li><li><a href="#vyroky">Úloha s výroky</a></li><li><a href="#pocty">Počítání</a></li><li><a href="#chyby">Časté chyby</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
   <main>
     <section id="dvojice" class="notes">
       <h2>Uspořádaná dvojice</h2>
@@ -441,6 +442,14 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
         <div class="pair"><div class="k">A × A = A²</div><div class="v">obě složky ze stejné množiny, např. ℝ × ℝ je rovina</div></div>
         <div class="pair"><div class="k">A × ∅ = ∅</div><div class="v">není z čeho vzít druhý prvek</div></div>
       </div>
+      <h3>Vlastnosti kartézského součinu</h3>
+      <div class="tbl"><table><thead><tr><th>Pravidlo</th><th>Proč</th></tr></thead><tbody>
+        <tr><td>A × B = ∅ ⇔ A = ∅ ∨ B = ∅</td><td>dvojice nevznikne, jen když jedna množina nemá prvky</td></tr>
+        <tr><td>A × B = B × A ⇔ A = B ∨ A = ∅ ∨ B = ∅</td><td>jinak se liší pořadím prvků ve dvojicích</td></tr>
+        <tr><td>(A × C) ∩ (B × C) = (A ∩ B) × C</td><td>dvojice je v obou, když její první prvek je v A i v B</td></tr>
+        <tr><td>(A × C) ∪ (B × C) = (A ∪ B) × C</td><td>první prvek je v A nebo v B</td></tr>
+      </tbody></table></div>
+      <p>Ověření na příkladu: A = {1, 2}, B = {2, 3}, C = {x}. (A × C) ∩ (B × C) = {[1, x], [2, x]} ∩ {[2, x], [3, x]} = {[2, x]} a (A ∩ B) × C = {2} × {x} = {[2, x]}. ✓</p>
     </section>
     <section id="relace" class="notes">
       <h2>Binární relace</h2>
@@ -456,6 +465,28 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <p>A = {1, 2, 3}, B = {2, 4, 6}, P = {[a, b] ∈ A × B; a &lt; b}</p>
       <p class="m">P = {[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]}</p>
       <div class="kgrid"><figure><div data-kg='{"A": [1, 2, 3], "B": [2, 4, 6], "R": [[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]]}'></div><figcaption>Malé body = A × B, velké body = relace a &lt; b (7 dvojic).</figcaption></figure></div>
+    </section>
+    <section id="inverzni" class="notes">
+      <h2>Obrácená (inverzní) relace</h2>
+
+      <p>Relace P z A do B je podmnožina A × B. Obecně proto <b>není</b> relací z B do A, protože její dvojice mají první prvek z A. Když ve všech dvojicích prohodíš pořadí, dostaneš <b>obrácenou (inverzní) relaci</b>:</p>
+      <p class="eq">P⁻¹ = {[y, x]; [x, y] ∈ P} ⊆ B × A</p>
+      <p>Příklad: P = {[1, a], [2, a], [2, c]} ⇒ P⁻¹ = {[a, 1], [a, 2], [c, 2]}. Inverze k „x &lt; y“ je „x &gt; y“. V kartézském grafu relace na ℝ je graf P⁻¹ souměrný s grafem P podle přímky y = x. V uzlovém grafu se jen otočí šipky.</p>
+      <p>Relace P na A je symetrická právě tehdy, když P = P⁻¹.</p>
+    </section>
+    <section id="ntice" class="notes">
+      <h2>Uspořádané n-tice a n-ární relace</h2>
+
+      <p>Někdy potřebuješ víc než dva prvky v daném pořadí, třeba řešení soustavy tří rovnic [x, y, z]. To je <b>uspořádaná trojice</b>, obecně <b>uspořádaná n-tice</b> [a₁, a₂, …, aₙ].</p>
+      <p class="eq">A₁ × A₂ × … × Aₙ = {[a₁, a₂, …, aₙ]; a₁ ∈ A₁, …, aₙ ∈ Aₙ}</p>
+      <p>Součin tří množin se bere postupně: A₁ × A₂ × A₃ = (A₁ × A₂) × A₃. Počet prvků je součin počtů: |A × B × C| = |A| · |B| · |C|.</p>
+      <div class="pairs">
+        <div class="pair"><div class="k">Aⁿ = A × A × … × A</div><div class="v">n-tá kartézská mocnina, např. ℝ³ = prostor [x, y, z]</div></div>
+        <div class="pair"><div class="k">n-ární relace v A</div><div class="v">libovolná podmnožina Aⁿ</div></div>
+        <div class="pair"><div class="k">n = 1, 2, 3</div><div class="v">unární, binární, ternární relace</div></div>
+      </div>
+      <p><b>Příklady:</b> unární relace v ℤ je třeba „x je sudé“ (prostě podmnožina ℤ). Ternární relace v ℤ: [x, y, z] ∈ S ⇔ x + y = z („sčítání“), např. [2, 5, 7] ∈ S, [5, 2, 6] ∉ S. Ternární relace v ℝ: „x leží mezi y a z“ ⇔ y &lt; x &lt; z.</p>
+      <p>Dál se pracuje skoro jen s binárními relacemi, a když nehrozí nedorozumění, říká se jim prostě „relace“.</p>
     </section>
     <section id="vrelaci" class="notes">
       <h2>Co znamená „být v relaci“</h2>
@@ -602,6 +633,14 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <h3>Oblast ohraničená úsečkami</h3>
       <p>Trojúhelník s vrcholy [0, 0], [3, 0], [0, 3] (i s vnitřkem) je průnik tří polorovin: x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 3. Jen vnitřek dostaneš ostrými nerovnostmi (&gt;, &lt;). Jen obvod jsou body, které leží na některé straně a zároveň v trojúhelníku.</p>
       <div class="kgrid"><figure><div data-pg="troj"></div><figcaption>x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 3</figcaption></figure></div>
+      <h3>Oblast omezená intervaly</h3>
+      <p>Podmínky pro x a y zvlášť ořežou oblast svislými a vodorovnými čarami. Například P = {[x, y] ∈ ℝ × ℝ; y ≥ x − 1 ∧ x ∈ ⟨−2; 3) ∧ y ∈ (0; 3⟩}:</p>
+      <ul>
+        <li>kraj, který do intervalu patří (⟨ ⟩, ≥), kresli <b>plnou</b> čarou;</li>
+        <li>kraj, který nepatří (( ), &gt;, &lt;), kresli <b>čárkovaně</b>;</li>
+        <li>vrchol je <b>plný</b> bod, jen když patří do obou svých hran, jinak <b>prázdné</b> kolečko.</li>
+      </ul>
+      <div class="kgrid"><figure><div data-pg="intv"></div><figcaption>y ≥ x − 1 ∧ x ∈ ⟨−2; 3) ∧ y ∈ (0; 3⟩</figcaption></figure></div>
       <h3>Kružnice a kruh</h3>
       <p>(x − m)² + (y − n)² = r² je <b>kružnice</b> se středem [m, n] a poloměrem r. S nerovností ≤ dostaneš celý <b>kruh</b> (i s kružnicí), s &lt; jen vnitřek. Pozor na znaménka: (y + 1)² znamená n = −1.</p>
       <div class="kgrid"><figure><div data-pg="kruz"></div><figcaption>x² + y² = 4: kružnice, střed [0, 0], r = 2</figcaption></figure><figure><div data-pg="kruh"></div><figcaption>(x − 1)² + (y + 1)² ≤ 4: kruh, střed [1, −1], r = 2</figcaption></figure></div>
@@ -944,6 +983,7 @@ var M = (function () {
   function comb(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
   function genCount() {
     var m = R(2, 5), n = R(2, 5), mode = R(0, 3);
+    if (mode === 0 && R(0, 2) === 0) { var c3 = R(2, 4); return { q: "|A| = " + m + ", |B| = " + n + ", |C| = " + c3 + ". Kolik uspořádaných trojic má <b>A × B × C</b>?", input: "číslo", check: numCheck(m * n * c3), ans: String(m * n * c3), how: "|A × B × C| = " + m + " · " + n + " · " + c3 + " = " + m * n * c3 + "." }; }
     if (mode === 0) return { q: "|A| = " + m + ", |B| = " + n + ". Kolik prvků má <b>A × B</b>?", input: "číslo", check: numCheck(m * n), ans: String(m * n), how: "|A × B| = |A| · |B| = " + m + " · " + n + " = " + m * n + "." };
     if (mode === 1) return { q: "|A| = " + m + ". Kolik prvků má <b>A × A</b>?", input: "číslo", check: numCheck(m * m), ans: String(m * m), how: m + " · " + m + " = " + m * m + "." };
     if (mode === 2) { m = R(1, 3); n = R(1, 3); var e = m * n;
@@ -1011,8 +1051,9 @@ var M = (function () {
     "kvx": { nodg: 1, vx: [{ c: 1 }, { c: 2 }] },
     "abs": { nodg: 1, pred: function (x, y) { return y <= Math.abs(x) - 1; }, bd: [{ f: function (x) { return Math.abs(x) - 1; } }] },
     "troj": { nodg: 1, pred: function (x, y) { return x >= 0 && y >= 0 && x + y <= 3; }, bd: [{ f: function (x) { return x >= 0 && x <= 3 ? 3 - x : NaN; } }], seg: [[0, 0, 3, 0], [0, 0, 0, 3]], pts: [[0, 0], [3, 0], [0, 3]] },
-    "kruz": { nodg: 1, bd: [{ f: function (x) { return Math.abs(x) <= 2 ? Math.sqrt(4 - x * x) : NaN; } }, { f: function (x) { return Math.abs(x) <= 2 ? -Math.sqrt(4 - x * x) : NaN; } }] },
-    "kruh": { nodg: 1, pred: function (x, y) { return (x - 1) * (x - 1) + (y + 1) * (y + 1) <= 4; }, bd: [{ f: function (x) { return Math.abs(x - 1) <= 2 ? -1 + Math.sqrt(4 - (x - 1) * (x - 1)) : NaN; } }, { f: function (x) { return Math.abs(x - 1) <= 2 ? -1 - Math.sqrt(4 - (x - 1) * (x - 1)) : NaN; } }] },
+    "intv": { nodg: 1, pred: function (x, y) { return x >= -2 && x < 3 && y > 0 && y <= 3 && y >= x - 1; }, seg: [[1, 0, 3, 2], [-2, 3, 3, 3], [-2, 0, -2, 3]], segd: [[-2, 0, 1, 0], [3, 2, 3, 3]], pts: [[-2, 3]], hpts: [[-2, 0], [1, 0], [3, 2], [3, 3]] },
+    "kruz": { nodg: 1, circ: [[0, 0, 2]] },
+    "kruh": { nodg: 1, pred: function (x, y) { return (x - 1) * (x - 1) + (y + 1) * (y + 1) <= 4; }, circ: [[1, -1, 2]] },
     "x dělí y": { dots: function (x, y) { return y % x === 0; }, nat: 1, cap: "body [x, y], kde y je násobek x" }
   };
   function planeGraph(el, sp, noCap) {
@@ -1036,7 +1077,10 @@ var M = (function () {
       if (q.length) s += '<path d="M' + q.join("L") + '" class="rl' + (b.d ? " dash" : "") + '" fill="none"/>'; });
     (sp.vx || []).forEach(function (v) { s += '<line x1="' + X(v.c) + '" x2="' + X(v.c) + '" y1="' + Y(lo) + '" y2="' + Y(hi) + '" class="rl' + (v.d ? " dash" : "") + '"/>'; });
     (sp.hy || []).forEach(function (v) { s += '<line y1="' + Y(v.c) + '" y2="' + Y(v.c) + '" x1="' + X(lo) + '" x2="' + X(hi) + '" class="rl' + (v.d ? " dash" : "") + '"/>'; });
+    (sp.circ || []).forEach(function (c) { s += '<circle cx="' + X(c[0]) + '" cy="' + Y(c[1]) + '" r="' + (c[2] * k).toFixed(1) + '" class="rl" fill="none"/>'; });
+    (sp.segd || []).forEach(function (q) { s += '<line x1="' + X(q[0]) + '" y1="' + Y(q[1]) + '" x2="' + X(q[2]) + '" y2="' + Y(q[3]) + '" class="rl dash"/>'; });
     (sp.pts || []).forEach(function (q) { s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="4" class="rd"/>'; });
+    (sp.hpts || []).forEach(function (q) { s += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="4" class="rh"/>'; });
     if (sp.fn) { var pts = []; for (var x = lo; x <= hi; x += .05) pts.push(X(x) + " " + Y(sp.fn(x))); s += '<path d="M' + pts.join("L") + '" class="rl" fill="none"/>'; }
     if (sp.dots) for (var a = nat ? 1 : lo; a <= hi; a++) for (var b = nat ? 1 : lo; b <= hi; b++) if (sp.dots(a, b)) s += '<circle cx="' + X(a) + '" cy="' + Y(b) + '" r="3.6" class="rd"/>';
     s += '</g>' + (sp.nodg ? '' : '<text x="' + (+X(hi) - 4) + '" y="' + (+Y(hi) + 14) + '" class="dgt">y = x</text>');
@@ -1212,6 +1256,11 @@ var M = (function () {
     { q: "Co je doplněk relace U ⊆ A × A?", opts: [["Všechny dvojice z A × A, které v U nejsou", 1], ["Relace s prohozenými dvojicemi", 0, "to je inverzní relace"], ["Prázdná množina", 0], ["Relace U ∪ A", 0]] },
     { q: "Kartézský graf relace (y − 1)(x + 2) = 0 v ℝ je:", opts: [["přímky y = 1 a x = −2", 1, "součin je 0, když je 0 aspoň jeden činitel"], ["jen bod [−2, 1]", 0, "to by byl průnik, ale platí „nebo“"], ["přímka y = x + 3", 0], ["prázdná množina", 0]] },
     { q: "Jak se v kartézském grafu odliší y &gt; x od y ≥ x?", opts: [["Hranice y = x je čárkovaná (nepatří)", 1], ["Vybarví se druhá polorovina", 0, "obě jsou nad přímkou"], ["Nijak", 0], ["Graf y &gt; x je přímka", 0]] },
+    { q: "Kdy je A × B = ∅?", opts: [["Když A = ∅ nebo B = ∅", 1], ["Jen když A = B = ∅", 0, "stačí jedna prázdná"], ["Když A ∩ B = ∅", 0, "např. {1} × {2} = {[1, 2]} ≠ ∅"], ["Nikdy", 0]] },
+    { q: "(A × C) ∩ (B × C) =", opts: [["(A ∩ B) × C", 1], ["(A ∪ B) × C", 0, "to je sjednocení"], ["A × B × C", 0], ["(A × B) ∩ C", 0]] },
+    { q: "P = {[1, a], [2, c]}. Obrácená relace P⁻¹ =", opts: [["{[a, 1], [c, 2]}", 1, "v každé dvojici se prohodí pořadí"], ["{[1, a], [2, c]}", 0], ["{[a, c], [1, 2]}", 0], ["{[2, c], [1, a]}", 0, "to je tatáž množina, jen jinak seřazená"]] },
+    { q: "|A| = 2, |B| = 3, |C| = 4. Kolik prvků má A × B × C?", opts: [["24", 1, "2 · 3 · 4"], ["9", 0, "prvky se násobí"], ["12", 0], ["14", 0]] },
+    { q: "Ternární relace v A je podmnožina:", opts: [["A × A × A", 1, "trojice prvků z A"], ["A × A", 0, "to je binární relace"], ["A", 0, "to je unární relace"], ["3 · A", 0]] },
     { q: "Relace R ⊂ D × P, kde D = děti a P = předměty, obsahuje [Nela, m]. Co to znamená?", opts: [["Nela je v relaci s předmětem m", 1], ["Předmět m je v relaci s Nelou", 0, "pořadí: první je dítě, druhý předmět"], ["Nela s předmětem m v relaci není", 0], ["Nic, dvojice do D × P nepatří", 0]] }
   ];
   QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
@@ -1240,6 +1289,10 @@ var M = (function () {
     ["U₁ ∪ U₂, U₁ ∩ U₂", "Relace jsou množiny, takže je jde sjednotit (dvojice aspoň v jedné) a protnout (dvojice v obou)."],
     ["Doplněk relace U′", "Všechny dvojice z A × B (nebo A × A), které v U nejsou. Hranice se mění z plné na čárkovanou a naopak."],
     ["Součin = 0", "a · b = 0 ⇔ a = 0 ∨ b = 0. Graf je sjednocení grafů obou rovnic."],
+    ["Obrácená relace P⁻¹", "{[y, x]; [x, y] ∈ P}. Prohodí se pořadí v každé dvojici, graf je souměrný podle y = x."],
+    ["Uspořádaná n-tice", "[a₁, a₂, …, aₙ], záleží na pořadí. A₁ × … × Aₙ jsou všechny takové n-tice."],
+    ["n-ární relace", "Podmnožina Aⁿ. Unární (n = 1), binární (n = 2), ternární (n = 3)."],
+    ["A × B = ∅", "právě když A = ∅ nebo B = ∅"],
     ["Negace „žádný není“", "„Aspoň jeden je“ (existuje)."],
     ["Negace „všichni jsou“", "„Aspoň jeden není“ (existuje někdo, kdo není)."]
   ];
