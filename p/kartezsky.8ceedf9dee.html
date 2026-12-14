@@ -400,7 +400,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
     <section id="relace" class="notes">
       <h2>Binární relace</h2>
 
-      <p><span class="term">Binární relace</span> z A do B je <b>libovolná podmnožina</b> A × B, tedy jen některé dvojice, obvykle ty, které splňují nějakou podmínku. Když [a, b] ∈ R, říkáme, že a je v relaci s b.</p>
+      <p><span class="term">Binární relace</span> z A do B je <b>libovolná podmnožina</b> A × B, tedy jen některé dvojice, obvykle ty, které splňují nějakou podmínku. Když [a, b] ∈ P, říkáme, že a je v relaci s b (píše se aPb). Relaci značíme <b>P</b>.</p>
       <p>Relaci můžeš zapsat <b>výčtem</b> dvojic, <b>grafem</b> (vyznačené body v mřížce) nebo <b>podmínkou</b>.</p>
       <h3>Dítě a předmět</h3>
       <p>D = {Š, T, N, M} (děti), P = {m, f} (předměty). D × P má 4 · 2 = 8 dvojic. Relace „dítě má rádo předmět“ je jen jejich část:</p>
@@ -408,8 +408,8 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       <div class="kgrid"><figure><div data-kg='{"A": ["Š", "T", "N", "M"], "B": ["m", "f"], "R": [["Š", "m"], ["T", "m"], ["N", "m"], ["N", "f"], ["M", "f"]], "o": {"xn": "D", "yn": "P"}}'></div><figcaption>Graf relace R ⊂ D × P: velké body jsou v relaci.</figcaption></figure></div>
       <p>Pozor na pořadí: D × P ≠ P × D. V P × D by dvojice byly [m, Š] atd.</p>
       <h3>Relace a &lt; b</h3>
-      <p>A = {1, 2, 3}, B = {2, 4, 6}, R = {[a, b] ∈ A × B; a &lt; b}</p>
-      <p class="m">R = {[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]}</p>
+      <p>A = {1, 2, 3}, B = {2, 4, 6}, P = {[a, b] ∈ A × B; a &lt; b}</p>
+      <p class="m">P = {[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]}</p>
       <div class="kgrid"><figure><div data-kg='{"A": [1, 2, 3], "B": [2, 4, 6], "R": [[1, 2], [1, 4], [1, 6], [2, 4], [2, 6], [3, 4], [3, 6]]}'></div><figcaption>Malé body = A × B, velké body = relace a &lt; b (7 dvojic).</figcaption></figure></div>
     </section>
     <section id="vrelaci" class="notes">
@@ -417,8 +417,8 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
 
       <p>Relace je <b>pravidlo</b>, které o každé uspořádané dvojici [x, y] řekne jen <b>ano</b>, nebo <b>ne</b>.</p>
       <div class="pairs">
-        <div class="pair"><div class="k">xRy</div><div class="v">x <b>je</b> v relaci s y, tedy [x, y] ∈ R</div></div>
-        <div class="pair"><div class="k">x R̸ y</div><div class="v">x <b>není</b> v relaci s y, tedy [x, y] ∉ R</div></div>
+        <div class="pair"><div class="k">xPy</div><div class="v">x <b>je</b> v relaci s y, tedy [x, y] ∈ P</div></div>
+        <div class="pair"><div class="k">x P̸ y</div><div class="v">x <b>není</b> v relaci s y, tedy [x, y] ∉ P</div></div>
       </div>
       <p>Bereš <b>uspořádanou dvojici</b>, ne množinu: u relace &lt; je 2 v relaci s 5, ale 5 s 2 není. Množina {2, 5} by tyhle dva případy nerozlišila.</p>
       <div class="tbl"><table><thead><tr><th>Dvojice</th><th>Platí x &lt; y?</th><th>Výsledek</th></tr></thead><tbody>
@@ -426,7 +426,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
         <tr><td>[5, 2]</td><td>5 &lt; 2 ne</td><td>5 není v relaci s 2</td></tr>
         <tr><td>[3, 3]</td><td>3 &lt; 3 ne</td><td>3 není v relaci samo se sebou</td></tr>
       </tbody></table></div>
-      <p>Písmeno relace si volíš sám (R, P, ρ…). Relace <b>na množině A</b> je podmnožina A × A, obě složky jsou z téže množiny.</p>
+      <p>Písmeno relace se volí libovolně; u nás ve škole se relace značí <b>P</b> (jinde často R nebo ρ). Relace <b>na množině A</b> je podmnožina A × A, obě složky jsou z téže množiny.</p>
     </section>
     <section id="znaky" class="notes">
       <h2>Znaky a jak je číst</h2>
@@ -445,26 +445,26 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
         <tr><td>⇔</td><td>právě tehdy, když</td><td>obě strany mají stejnou pravdivost</td></tr>
         <tr><td>ℕ, ℤ, ℝ</td><td>přirozená, celá, reálná čísla</td><td></td></tr>
       </tbody></table></div>
-      <p><b>Příklad čtení:</b> ∀x, y ∈ A, x ≠ y: xRy ∨ yRx zní „pro každá dvě různá x a y z množiny A platí, že x je v relaci s y, nebo y je v relaci s x“.</p>
+      <p><b>Příklad čtení:</b> ∀x, y ∈ A, x ≠ y: xPy ∨ yPx zní „pro každá dvě různá x a y z množiny A platí, že x je v relaci s y, nebo y je v relaci s x“.</p>
     </section>
     <section id="vlastnosti" class="notes">
       <h2>Vlastnosti relací</h2>
 
-      <p>Vlastnosti se zkoumají u relace R <b>na jedné množině A</b> (R ⊆ A × A).</p>
+      <p>Vlastnosti se zkoumají u relace P <b>na jedné množině A</b> (P ⊆ A × A).</p>
       <div class="tbl"><table><thead><tr><th>Vlastnost</th><th>Definice</th><th>V tabulce relace</th><th>Příklad</th></tr></thead><tbody>
-        <tr><td><span class="term">reflexivní</span></td><td>∀x: xRx</td><td>celá diagonála je ×</td><td>=, ≥, ⊆</td></tr>
-        <tr><td><span class="term">antireflexivní</span></td><td>∀x: x R̸ x</td><td>diagonála je prázdná</td><td>&gt;, „je sourozenec“</td></tr>
-        <tr><td><span class="term">symetrická</span></td><td>xRy ⇒ yRx</td><td>souměrná podle diagonály</td><td>=, „bydlí ve stejném městě“</td></tr>
-        <tr><td><span class="term">antisymetrická</span></td><td>xRy ∧ yRx ⇒ x = y<br><small>(totéž: x ≠ y, xRy ⇒ y R̸ x)</small></td><td>mimo diagonálu nikdy × na obou zrcadlových místech</td><td>≥, &gt;, „dělí“ v ℕ</td></tr>
-        <tr><td><span class="term">tranzitivní</span></td><td>xRy ∧ yRz ⇒ xRz</td><td>musí se ověřit řetízky</td><td>&gt;, ≥, =, ⊆</td></tr>
-        <tr><td><span class="term">souvislá</span></td><td>∀x ≠ y: xRy ∨ yRx<br><small>(totéž: x R̸ y ⇒ yRx)</small></td><td>mimo diagonálu aspoň jedno ze dvou zrcadlových míst ×</td><td>&gt;, ≥ v ℝ</td></tr>
+        <tr><td><span class="term">reflexivní</span></td><td>∀x: xPx</td><td>celá diagonála je ×</td><td>=, ≥, ⊆</td></tr>
+        <tr><td><span class="term">antireflexivní</span></td><td>∀x: x P̸ x</td><td>diagonála je prázdná</td><td>&gt;, „je sourozenec“</td></tr>
+        <tr><td><span class="term">symetrická</span></td><td>xPy ⇒ yPx</td><td>souměrná podle diagonály</td><td>=, „bydlí ve stejném městě“</td></tr>
+        <tr><td><span class="term">antisymetrická</span></td><td>xPy ∧ yPx ⇒ x = y<br><small>(totéž: x ≠ y, xPy ⇒ y P̸ x)</small></td><td>mimo diagonálu nikdy × na obou zrcadlových místech</td><td>≥, &gt;, „dělí“ v ℕ</td></tr>
+        <tr><td><span class="term">tranzitivní</span></td><td>xPy ∧ yPz ⇒ xPz</td><td>musí se ověřit řetízky</td><td>&gt;, ≥, =, ⊆</td></tr>
+        <tr><td><span class="term">souvislá</span></td><td>∀x ≠ y: xPy ∨ yPx<br><small>(totéž: x P̸ y ⇒ yPx)</small></td><td>mimo diagonálu aspoň jedno ze dvou zrcadlových míst ×</td><td>&gt;, ≥ v ℝ</td></tr>
       </tbody></table></div>
       <h3>Jak to ověřit</h3>
       <ol>
         <li>Vlastnost <b>platí</b>, jen když platí pro <b>všechny</b> prvky. Na to potřebuješ obecné zdůvodnění.</li>
         <li>Vlastnost <b>neplatí</b>, když najdeš <b>jeden protipříklad</b>.</li>
         <li>U čísel zkoušej i 0, záporná čísla a desetinná čísla. Hodně relací se tam chová jinak.</li>
-        <li>Když předpoklad implikace nikdy nenastane (třeba žádné xRy ∧ yRx pro x ≠ y), implikace platí. Taková relace je antisymetrická „automaticky“.</li>
+        <li>Když předpoklad implikace nikdy nenastane (třeba žádné xPy ∧ yPx pro x ≠ y), implikace platí. Taková relace je antisymetrická „automaticky“.</li>
       </ol>
       <h3>Příklad: „x dělí y“ na A = {1, 2, 3, 4}</h3>
       <div class="tbl"><table class="rmx"><thead><tr><th>x \ y</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><th>1</th><td class="on dg">×</td><td class="on">×</td><td class="on">×</td><td class="on">×</td></tr><tr><th>2</th><td></td><td class="on dg">×</td><td></td><td class="on">×</td></tr><tr><th>3</th><td></td><td></td><td class="on dg">×</td><td></td></tr><tr><th>4</th><td></td><td></td><td></td><td class="on dg">×</td></tr></tbody></table></div><p class="cap">Řádek x, sloupec y; × = x dělí y. Diagonála je zvýrazněná.</p>
@@ -498,7 +498,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
       </tbody></table></div>
       <p><b>a) Vypiš všechny dvojice [X, Y] ∈ V × V, kde výrok X je negací výroku Y.</b></p>
       <p>Negace „nikdo není slušný“ je „aspoň jeden je slušný“. Skupina {A, E} je tedy negací skupiny {C, F, G} a naopak. Negace „všichni jsou slušní“ (B, D, H) by byla „aspoň jeden <b>není</b> slušný“, a ta v seznamu není.</p>
-      <p class="m" style="white-space:normal">R = {[A, C], [A, F], [A, G], [E, C], [E, F], [E, G], [C, A], [F, A], [G, A], [C, E], [F, E], [G, E]}, tedy 12 dvojic.</p>
+      <p class="m" style="white-space:normal">P = {[A, C], [A, F], [A, G], [E, C], [E, F], [E, G], [C, A], [F, A], [G, A], [C, E], [F, E], [G, E]}, tedy 12 dvojic.</p>
       <div class="kgrid"><figure><div data-kg='{"A": ["A", "B", "C", "D", "E", "F", "G", "H"], "B": ["A", "B", "C", "D", "E", "F", "G", "H"], "R": [["A", "C"], ["A", "F"], ["A", "G"], ["C", "A"], ["C", "E"], ["E", "C"], ["E", "F"], ["E", "G"], ["F", "A"], ["F", "E"], ["G", "A"], ["G", "E"]], "o": {"xn": "X", "yn": "Y"}}'></div><figcaption>Graf relace „X je negací Y“ ve V × V.</figcaption></figure></div>
       <div class="add"><p>C, F a G říkají totéž (aspoň jeden student je slušný), stejně tak A a E, a také B, D a H. Proto stačí najít negace mezi skupinami.</p></div>
       <p><b>b) Kolik podmnožin V × V má 4 prvky?</b> V × V má 8 · 8 = 64 prvků. Vybíráme 4 z nich bez ohledu na pořadí:</p>
@@ -522,7 +522,7 @@ ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
         <li>Prohozené pořadí ve dvojici: v A × B je první vždy prvek z A.</li>
         <li>Zapomenuté dvojice se stejnými prvky, např. [2, 2] v A × A.</li>
         <li>Sčítání místo násobení: |A × B| je |A| · |B|, ne |A| + |B|.</li>
-        <li>Relace není celý součin, jen dvojice, které splňují podmínku.</li>
+        <li>Relace (P) není celý součin, jen dvojice, které splňují podmínku.</li>
         <li>Složené závorky {1, 2} (množina) místo hranatých [1, 2] (dvojice).</li>
       </ul>
     </section>
@@ -804,13 +804,13 @@ var M = (function () {
   }
   function genRel() {
     var t = relTask();
-    return { q: "A = " + fmtSet(t.A) + ", B = " + fmtSet(t.B) + ". Vypiš relaci <b>R = {[a, b] ∈ A × B; " + t.c[0] + "}</b>.", input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
+    return { q: "A = " + fmtSet(t.A) + ", B = " + fmtSet(t.B) + ". Vypiš relaci <b>P = {[a, b] ∈ A × B; " + t.c[0] + "}</b>.", input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
       how: "Projdi všech " + t.A.length * t.B.length + " dvojic z A × B a nech jen ty, kde " + t.c[2] + '.<div class="kfig"></div>',
       after: function (el) { graph(el, t.A, t.B, t.P); } };
   }
   function genGraph() {
     var t = relTask();
-    return { q: "Graf ukazuje relaci R ⊂ A × B (velké body). Zapiš ji výčtem.", fig: function (el) { graph(el, t.A, t.B, t.P); }, input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
+    return { q: "Graf ukazuje relaci P ⊂ A × B (velké body). Zapiš ji výčtem.", fig: function (el) { graph(el, t.A, t.B, t.P); }, input: "{[1, 2], …}", check: checker(t.P), ans: fmtPairs(t.P),
       how: "Každý velký bod = jedna dvojice [hodnota na vodorovné ose, hodnota na svislé ose]. Tady platí " + t.c[0] + "." };
   }
   function comb(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
@@ -858,16 +858,16 @@ var M = (function () {
     var A = sample([1, 2, 3, 4, 5, 6], R(3, 4)), P, label;
     if (R(0, 2) === 0) {
       var c = pick(FIN.filter(function (x) { return x[1]; }));
-      P = prod(A, A).filter(function (p) { return c[1](p[0], p[1]); }); label = "R = {[x, y] ∈ A × A; " + c[0] + "}";
+      P = prod(A, A).filter(function (p) { return c[1](p[0], p[1]); }); label = "P = {[x, y] ∈ A × A; " + c[0] + "}";
     } else {
       P = prod(A, A).filter(function () { return Math.random() < .38; });
       if (R(0, 1)) P = P.concat(P.map(function (p) { return [p[1], p[0]]; })); // sometimes symmetric
       if (R(0, 2) === 0) A.forEach(function (a) { P.push([a, a]); });            // sometimes reflexive
       var seen = {}; P = P.filter(function (p) { var k = p[0] + "|" + p[1]; if (seen[k]) return false; seen[k] = 1; return true; });
-      P.sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; }); label = "R = " + fmtPairs(P);
+      P.sort(function (p, q) { return p[0] - q[0] || p[1] - q[1]; }); label = "P = " + fmtPairs(P);
     }
     var pr = props(A, P);
-    return { q: "A = " + fmtSet(A) + ", " + label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + ". Které vlastnosti má relace R na A?", fig: mtxHTML(A, P), ans: pr.v, why: pr.why };
+    return { q: "A = " + fmtSet(A) + ", " + label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + ". Které vlastnosti má relace P na A?", fig: mtxHTML(A, P), ans: pr.v, why: pr.why };
   }
   // [name, set, answers R AR S AS T SO, reasons]
   var WORD = [
@@ -876,7 +876,7 @@ var M = (function () {
     ["|x| = |y|", "ℝ", [1,0,1,0,1,0], ["|x| = |x|", "|1| = |1|", "rovnost se dá otočit", "|2| = |−2| i |−2| = |2|, ale 2 ≠ −2", "|x| = |y| = |z| ⇒ |x| = |z|", "1 a 2: |1| ≠ |2|"]],
     ["x · y &gt; 0", "ℝ", [0,0,1,0,1,0], ["0 · 0 &gt; 0 neplatí", "1 · 1 &gt; 0", "x · y = y · x", "1 · 2 &gt; 0 i 2 · 1 &gt; 0, ale 1 ≠ 2", "x, y stejné znaménko a y, z také ⇒ x, z stejné znaménko", "0 a 1: 0 · 1 = 0"]],
     ["y = x²", "ℝ", [0,0,0,1,0,0], ["2² = 4 ≠ 2", "1 = 1²", "4 = 2², ale 2 ≠ 4²", "y = x² a x = y² ⇒ x = x⁴ ⇒ x ∈ {0, 1}, tedy x = y", "2 → 4 → 16, ale 16 ≠ 2²", "2 a 3: 3 ≠ 4 a 2 ≠ 9"]],
-    ["x − y je sudé číslo", "ℤ", [1,0,1,0,1,0], ["x − x = 0 je sudé", "0 je sudé, takže 1 R 1", "y − x = −(x − y) je také sudé", "1 R 3 i 3 R 1, ale 1 ≠ 3", "součet dvou sudých je sudý: x − z = (x − y) + (y − z)", "1 a 2: rozdíl je lichý"]],
+    ["x − y je sudé číslo", "ℤ", [1,0,1,0,1,0], ["x − x = 0 je sudé", "0 je sudé, takže 1 P 1", "y − x = −(x − y) je také sudé", "1 P 3 i 3 P 1, ale 1 ≠ 3", "součet dvou sudých je sudý: x − z = (x − y) + (y − z)", "1 a 2: rozdíl je lichý"]],
     ["x dělí y", "ℕ", [1,0,0,1,1,0], ["x dělí x", "1 dělí 1", "1 dělí 2, ale 2 nedělí 1", "x | y a y | x ⇒ x = y (v ℕ)", "y = kx, z = ly ⇒ z = klx", "2 a 3: ani jedno nedělí druhé"]],
     ["x = y + 1", "ℤ", [0,1,0,1,0,0], ["x = x + 1 nikdy", "x = x + 1 nikdy", "2 = 1 + 1, ale 1 ≠ 2 + 1", "x = y + 1 a y = x + 1 nastat nemůže, implikace platí", "3 = 2 + 1, 2 = 1 + 1, ale 3 ≠ 1 + 1", "1 a 5 nejsou v relaci"]],
     ["X ⊆ Y", "podmnožiny {1, 2}", [1,0,0,1,1,0], ["každá množina je podmnožinou sebe", "{1} ⊆ {1}", "∅ ⊆ {1}, ale {1} ⊄ ∅", "X ⊆ Y a Y ⊆ X ⇒ X = Y", "X ⊆ Y ⊆ Z ⇒ X ⊆ Z", "{1} a {2}: ani jedna není podmnožinou druhé"]],
@@ -888,7 +888,7 @@ var M = (function () {
   ];
   function genWord() {
     var w = pick(WORD);
-    return { q: "Relace <b>x R y ⇔ " + w[0] + "</b> na množině <b>" + w[1] + "</b>. Které vlastnosti má?", ans: w[2].map(Boolean), why: w[2].map(function (v, i) { return (v ? "ano" : "ne") + ": " + w[3][i]; }) };
+    return { q: "Relace <b>x P y ⇔ " + w[0] + "</b> na množině <b>" + w[1] + "</b>. Které vlastnosti má?", ans: w[2].map(Boolean), why: w[2].map(function (v, i) { return (v ? "ano" : "ne") + ": " + w[3][i]; }) };
   }
   function propDrill(root) {
     var cur, ok = 0, all = 0, done;
@@ -923,7 +923,7 @@ var M = (function () {
     { q: "Která dvojice patří do A × B pro A = {1, 2}, B = {a, b}?", opts: [["[2, a]", 1, "první prvek z A, druhý z B"], ["[a, 2]", 0, "to je prvek B × A"], ["[1, 2]", 0], ["[a, b]", 0]] },
     { q: "Kdy platí A × B = B × A?", opts: [["Když A = B nebo je jedna prázdná", 1], ["Vždy, pro libovolné A, B", 0, "dvojice by měly prohozené pořadí"], ["Nikdy, ani pro prázdné množiny", 0, "pro A = B to platí"], ["Když mají A i B stejně prvků", 0, "nestačí, např. {1} × {2} ≠ {2} × {1}"]] },
     { q: "Co je binární relace z A do B?", opts: [["Libovolná podmnožina A × B", 1], ["Jen celý součin A × B", 0, "to je jen jedna z možných relací"], ["Průnik množin A ∩ B", 0], ["Jen funkce z A do B", 0, "funkce je zvláštní případ relace"]] },
-    { q: "A = {1, 2, 3}, B = {2, 4, 6}, R = {[a, b]; a &lt; b}. Kolik prvků má R?", opts: [["7", 1, "[1,2], [1,4], [1,6], [2,4], [2,6], [3,4], [3,6]"], ["9", 0, "[2,2] a [3,2] nesplňují a &lt; b"], ["6", 0], ["8", 0]] },
+    { q: "A = {1, 2, 3}, B = {2, 4, 6}, P = {[a, b]; a &lt; b}. Kolik prvků má P?", opts: [["7", 1, "[1,2], [1,4], [1,6], [2,4], [2,6], [3,4], [3,6]"], ["9", 0, "[2,2] a [3,2] nesplňují a &lt; b"], ["6", 0], ["8", 0]] },
     { q: "A × ∅ =", opts: [["∅", 1, "není z čeho vzít druhý prvek"], ["A", 0], ["{∅}", 0], ["A × A", 0]] },
     { q: "Kolik prvků má V × V pro V = {A, B, …, H} (8 výroků)?", opts: [["64", 1, "8 · 8"], ["16", 0], ["8", 0], ["56", 0, "56 by bylo bez dvojic [X, X]"]] },
     { q: "Jak se kartézský součin zakreslí do grafu?", opts: [["Jako mřížka bodů", 1], ["Jako Vennův diagram", 0], ["Jako úsečka na ose", 0], ["Jako jedna šipka", 0, "šipkový diagram se používá pro relace, ale graf A × B je mřížka"]] },
@@ -932,8 +932,8 @@ var M = (function () {
     { q: "Relace na A, která má v tabulce celou diagonálu ×, je:", opts: [["reflexivní", 1], ["antireflexivní", 0, "ta má diagonálu prázdnou"], ["symetrická", 0, "symetrie je o souměrnosti podle diagonály"], ["souvislá", 0, "souvislost se týká dvojic mimo diagonálu"]] },
     { q: "Může být relace symetrická i antisymetrická zároveň?", opts: [["Ano, např. rovnost =", 1, "nemá žádné dvojice mimo diagonálu"], ["Ne, vylučují se", 0, "rovnost je obojí"], ["Jen když je prázdná", 0, "prázdná ano, ale i rovnost"], ["Jen na prázdné množině", 0]] },
     { q: "Relace „x je sourozenec y“ není tranzitivní, protože:", opts: [["Eva ~ Jan a Jan ~ Eva, ale Eva není sourozencem sama sebe", 1], ["sourozenectví není symetrické", 0, "je symetrické"], ["každý je svým sourozencem", 0, "to neplatí"], ["je souvislá", 0]] },
-    { q: "Jak dokážeš, že relace NENÍ tranzitivní?", opts: [["Najdu jeden řetízek xRy, yRz, kde neplatí xRz", 1], ["Ukážu, že není symetrická", 0, "s tranzitivitou to nesouvisí"], ["Ukážu jeden řetízek, kde xRz platí", 0, "to nic nedokazuje"], ["Spočítám prvky relace", 0]] },
-    { q: "Co znamená zápis x R̸ y?", opts: [["x není v relaci s y", 1, "[x, y] ∉ R"], ["y není v relaci s x", 0, "pořadí: první je x"], ["x se nerovná y", 0], ["relace R je prázdná", 0]] },
+    { q: "Jak dokážeš, že relace NENÍ tranzitivní?", opts: [["Najdu jeden řetízek xPy, yPz, kde neplatí xPz", 1], ["Ukážu, že není symetrická", 0, "s tranzitivitou to nesouvisí"], ["Ukážu jeden řetízek, kde xPz platí", 0, "to nic nedokazuje"], ["Spočítám prvky relace", 0]] },
+    { q: "Co znamená zápis x P̸ y?", opts: [["x není v relaci s y", 1, "[x, y] ∉ P"], ["y není v relaci s x", 0, "pořadí: první je x"], ["x se nerovná y", 0], ["relace P je prázdná", 0]] },
     { q: "Relace R ⊂ D × P, kde D = děti a P = předměty, obsahuje [Nela, m]. Co to znamená?", opts: [["Nela je v relaci s předmětem m", 1], ["Předmět m je v relaci s Nelou", 0, "pořadí: první je dítě, druhý předmět"], ["Nela s předmětem m v relaci není", 0], ["Nic, dvojice do D × P nepatří", 0]] }
   ];
   QUIZ.forEach(function (q) { q.opts = q.opts.map(function (o) { return [o[0], !!o[1], o[2] || ""]; }); });
@@ -944,17 +944,17 @@ var M = (function () {
     ["A × B a B × A", "Obecně různé: v A × B je první prvek z A, v B × A z B."],
     ["A × A", "Dvojice prvků téže množiny, píše se i A². Např. ℝ × ℝ = rovina."],
     ["Graf A × B", "Mřížka bodů: prvky A na vodorovné ose, prvky B na svislé."],
-    ["Binární relace z A do B", "Libovolná podmnožina R ⊂ A × B. Zapisuje se výčtem, grafem nebo podmínkou."],
-    ["[a, b] ∈ R", "a je v relaci R s b, píše se i a R b."],
+    ["Binární relace z A do B", "Libovolná podmnožina P ⊂ A × B. Zapisuje se výčtem, grafem nebo podmínkou."],
+    ["[a, b] ∈ P", "a je v relaci P s b, píše se i aPb."],
     ["Relace v množině A", "Podmnožina A × A, např. „je menší než“ v {1, 2, 3}."],
     ["Počet relací z A do B", "2^(|A| · |B|), protože každá dvojice v relaci buď je, nebo není."],
     ["Podmnožiny s k prvky", "Z n prvků vybírám k: C(n, k) = n! / (k! · (n − k)!)."],
-    ["Reflexivní", "∀x: xRx. V tabulce je celá diagonála ×."],
-    ["Antireflexivní", "∀x: x R̸ x. Diagonála je prázdná. Není to opak reflexivní!"],
-    ["Symetrická", "xRy ⇒ yRx. Tabulka je souměrná podle diagonály."],
-    ["Antisymetrická", "xRy ∧ yRx ⇒ x = y. Mimo diagonálu nikdy oba směry."],
-    ["Tranzitivní", "xRy ∧ yRz ⇒ xRz. Každý řetízek se „uzavře“."],
-    ["Souvislá", "∀x ≠ y: xRy ∨ yRx. Každá dvě různá jsou v relaci aspoň jedním směrem."],
+    ["Reflexivní", "∀x: xPx. V tabulce je celá diagonála ×."],
+    ["Antireflexivní", "∀x: x P̸ x. Diagonála je prázdná. Není to opak reflexivní!"],
+    ["Symetrická", "xPy ⇒ yPx. Tabulka je souměrná podle diagonály."],
+    ["Antisymetrická", "xPy ∧ yPx ⇒ x = y. Mimo diagonálu nikdy oba směry."],
+    ["Tranzitivní", "xPy ∧ yPz ⇒ xPz. Každý řetízek se „uzavře“."],
+    ["Souvislá", "∀x ≠ y: xPy ∨ yPx. Každá dvě různá jsou v relaci aspoň jedním směrem."],
     ["∀ / ∃", "pro každé / existuje"],
     ["⇒ / ⇔", "jestliže…, pak… / právě tehdy, když"],
     ["Negace „žádný není“", "„Aspoň jeden je“ (existuje)."],
