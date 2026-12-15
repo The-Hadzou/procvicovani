@@ -1,0 +1,1218 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fotosyntéza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+/* Layout: one reading column on a microscope-slide grid; sidebar contents on wide screens; colours from the Gram stain (crystal violet + safranin) */
+:root {
+  --paper: #f4f3f7;
+  --sheet: #ffffff;
+  --grid: #e6e3ee;
+  --ink: #1f1b2b;
+  --muted: #615b72;
+  --accent: #5b3fa8;      /* crystal violet */
+  --accent-soft: #eee8fa;
+  --on-accent: #ffffff;
+  --mark: #c23a62;        /* safranin */
+  --mark-soft: #fbe9ef;
+  --good: #2c7a4b;
+  --good-soft: #e5f4ea;
+  --hl: #ffeaa0;
+  --line: #d9d4e4;
+           /* prokaryota column */
+  
+  
+  
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+    --ink: #ebe7f4; --muted: #a59db8;
+    --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+    --mark: #ff8aae; --mark-soft: #3b1f2a;
+    --good: #6fd39a; --good-soft: #1b3326;
+    --hl: #5c4a12; --line: #322c40;
+       
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14121b; --sheet: #1c1925; --grid: #221e2d;
+  --ink: #ebe7f4; --muted: #a59db8;
+  --accent: #b49cff; --accent-soft: #2b2342; --on-accent: #15121c;
+  --mark: #ff8aae; --mark-soft: #3b1f2a;
+  --good: #6fd39a; --good-soft: #1b3326;
+  --hl: #5c4a12; --line: #322c40;
+     
+}
+th.pro, td.pro { background: var(--pro-soft); }
+th.pro { color: var(--pro); }
+th.eu { color: var(--accent); }
+.gram { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 560px) { .gram { grid-template-columns: 1fr; } }
+.gram > div { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; }
+.gram .dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.gram .plus .dot { background: var(--accent); }
+.gram .minus .dot { background: var(--mark); }
+.gram h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.gram ul { margin: 0; font-size: 1rem; }
+.yes { color: var(--good); font-weight: 600; }
+.no { color: var(--mark); font-weight: 600; }
+.eq { font-family: var(--f-mono); font-size: .95rem; background: var(--accent-soft); padding: .5rem .8rem; border-radius: 4px; display: inline-block; max-width: 100%; overflow-x: auto; }
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static !important; } }
+
+header.top { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0; }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; font-family: var(--f-display); font-size: .92rem; }
+nav.toc strong { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+main { display: grid; gap: 1.5rem; min-width: 0; }
+section { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 1.6rem clamp(1rem, 3vw, 2.2rem); }
+h2 { font-family: var(--f-display); font-size: 1.6rem; margin: 0 0 .2rem; text-wrap: balance; }
+.src { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .04em; }
+h3 { font-family: var(--f-display); font-size: 1.12rem; margin: 1.6rem 0 .5rem; color: var(--accent); }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 1.3rem; }
+li + li { margin-top: .25rem; }
+b, strong { font-weight: 600; }
+.term { font-weight: 600; background: linear-gradient(transparent 60%, var(--hl) 60%); }
+.quote { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem 1rem; font-style: italic; margin: 1rem 0; }
+.quote cite { display: block; font-style: normal; font-family: var(--f-mono); font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+
+.add { background: var(--mark-soft); border-left: 3px solid var(--mark); padding: .7rem 1rem; margin: 1rem 0; border-radius: 0 4px 4px 0; }
+.add::before { content: "Doplnění"; display: block; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mark); margin-bottom: .2rem; }
+.add.warn::before { content: "Pozor / ověř"; }
+.add p, .add ul { margin: .2rem 0; }
+
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; margin: .8rem 0; }
+.pair { border: 1px solid var(--line); border-radius: 4px; padding: .7rem .9rem; }
+.pair .k { font-family: var(--f-display); font-weight: 600; }
+.pair .v { color: var(--muted); font-size: 1rem; }
+.cz { font-family: var(--f-mono); font-size: .68rem; background: var(--accent-soft); color: var(--accent); padding: .1rem .35rem; border-radius: 3px; margin-left: .3rem; vertical-align: middle; }
+
+.tbl { overflow-x: auto; margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; min-width: 480px; font-size: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+th { font-family: var(--f-display); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .8rem 0; font-family: var(--f-display); }
+.flow span { border: 1px solid var(--line); padding: .3rem .7rem; border-radius: 4px; }
+.flow i { color: var(--muted); font-style: normal; }
+
+.ladder { display: grid; gap: 4px; margin: 1rem 0; max-width: 560px; }
+.ladder div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .9rem; border-radius: 4px; background: var(--accent-soft); font-family: var(--f-display); }
+.ladder div small { font-family: var(--f-body); color: var(--muted); font-size: .9rem; text-align: right; }
+.ladder div:nth-child(1) { margin: 0 24%; } .ladder div:nth-child(2) { margin: 0 16%; } .ladder div:nth-child(3) { margin: 0 8%; }
+@media (max-width: 520px) { .ladder div { margin: 0 !important; flex-direction: column; } .ladder div small { text-align: left; } }
+
+ol.rank { counter-reset: r; list-style: none; padding: 0; display: grid; gap: .35rem; }
+ol.rank li { counter-increment: r; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; align-items: baseline; }
+ol.rank li::before { content: counter(r) "."; font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+ol.rank li em { color: var(--muted); font-size: .95rem; }
+
+.powers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .8rem 0; }
+@media (max-width: 640px) { .powers { grid-template-columns: 1fr; } }
+.powers > div { border-top: 3px solid var(--accent); padding-top: .5rem; }
+.powers h4 { font-family: var(--f-display); margin: 0 0 .3rem; font-size: 1.05rem; }
+.powers ul { margin: 0; font-size: 1rem; }
+footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+
+/* --- controls --- */
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .5rem; }
+.btn { font-family: var(--f-display); font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .9rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.4; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { color: var(--muted); font-size: .95rem; }
+body.hide-terms main .notes .term:not(.shown) { color: transparent; background: var(--accent-soft); border-radius: 3px; cursor: pointer; user-select: none; }
+body.hide-terms main .notes .term:not(.shown):hover { outline: 1px dashed var(--accent); }
+
+/* --- practice --- */
+#procvicovani { border-color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: .2rem; border-bottom: 1px solid var(--line); margin: 1rem 0 1.2rem; }
+.tab { font-family: var(--f-display); font-weight: 600; border: 0; background: none; color: var(--muted); padding: .55rem .8rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; font-size: 1rem; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); }
+.best { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-left: .25rem; font-weight: 400; }
+.panel { display: grid; gap: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.meter { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select { font-family: var(--f-display); font-size: .95rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); max-width: 100%; }
+
+.card { perspective: 1000px; height: 230px; cursor: pointer; max-width: 600px; width: 100%; border: 0; padding: 0; background: none; text-align: center; color: var(--ink); font: inherit; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+.card-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2rem 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
+.face.back { transform: rotateY(180deg); background: var(--accent-soft); }
+.face .small { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .6rem; }
+.face .big { font-family: var(--f-display); font-size: 1.4rem; font-weight: 700; text-wrap: balance; line-height: 1.25; }
+.face .body { font-size: 1.1rem; text-wrap: pretty; }
+
+.q { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; text-wrap: balance; margin: 0; max-width: 640px; }
+.opts { display: grid; gap: .5rem; max-width: 640px; }
+.opt { text-align: left; font-family: var(--f-body); font-size: 1.05rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .65rem .9rem; border-radius: 4px; cursor: pointer; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.opt:disabled { cursor: default; }
+.explain { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .9rem; font-size: 1rem; max-width: 640px; margin: 0; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 640px; }
+.progress > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 2.6rem; max-width: 640px; }
+.chip { font-family: var(--f-display); font-size: .98rem; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); padding: .45rem .75rem; border-radius: 4px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ol.answer { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; max-width: 600px; counter-reset: a; }
+ol.answer li { counter-increment: a; display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; border: 1px dashed var(--line); border-radius: 4px; padding: .35rem .7rem; font-family: var(--f-display); min-height: 2.5rem; margin: 0; max-width: none; }
+ol.answer li::before { content: counter(a) "."; font-family: var(--f-mono); color: var(--accent); font-size: .85rem; }
+ol.answer li.filled { border-style: solid; }
+ol.answer li.ok { border-color: var(--good); background: var(--good-soft); }
+ol.answer li.bad { border-color: var(--mark); background: var(--mark-soft); }
+ol.answer li button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 .3rem; }
+ol.answer li button:focus-visible { outline: 2px solid var(--accent); }
+
+.sort-term { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; text-align: center; max-width: 600px; text-wrap: balance; }
+.sort-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .5rem; max-width: 600px; }
+.feedback { font-size: 1rem; min-height: 1.6em; max-width: 600px; margin: 0; }
+.feedback.ok { color: var(--good); }
+.feedback.bad { color: var(--mark); }
+.result { font-family: var(--f-display); font-size: 1.25rem; font-weight: 700; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .card-inner, .progress > i { transition: none; } }
+
+/* --- cvičná písemka (scoped) --- */
+#pisemka { border: 2px solid var(--ink); display: grid; gap: 2rem; }
+#pisemka .p-head { display: grid; gap: .5rem; border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+#pisemka .p-head h2 { margin: 0; }
+#pisemka .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--f-mono); font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .meta b { color: var(--ink); font-weight: 500; }
+#pisemka .intro { margin: 0; color: var(--muted); }
+#pisemka .task { display: grid; gap: .9rem; }
+#pisemka .task-h { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+#pisemka .task-h h3 { margin: 0; color: var(--ink); font-size: 1.2rem; text-wrap: balance; }
+#pisemka .pts { font-family: var(--f-mono); font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#pisemka .pts.scored { color: var(--accent); font-weight: 500; }
+#pisemka .instr { margin: 0; color: var(--muted); font-size: 1rem; }
+#pisemka ol.items { margin: 0; padding-left: 1.6rem; display: grid; gap: .7rem; }
+#pisemka ol.items > li { padding-left: .2rem; max-width: none; margin: 0; }
+#pisemka ol.items > li::marker { font-family: var(--f-mono); color: var(--accent); font-size: .9rem; }
+#pisemka input[type="text"], #pisemka select, #pisemka textarea { font-size: 1rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: .3rem .5rem; max-width: 100%; }
+#pisemka input[type="text"] { border-width: 0 0 2px; border-radius: 0; border-color: var(--muted); padding: .1rem .3rem; width: 11em; font-family: var(--f-display); }
+#pisemka input:focus-visible, #pisemka select:focus-visible, #pisemka textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pisemka textarea { width: 100%; min-height: 5.5rem; resize: vertical; font-family: var(--f-body); }
+#pisemka select { font-family: var(--f-display); }
+#pisemka .ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+#pisemka .bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+#pisemka .fix { font-family: var(--f-display); font-size: .9rem; color: var(--mark); margin-left: .4rem; }
+#pisemka .fix::before { content: "→ "; }
+#pisemka .p-opts { display: grid; gap: .3rem; margin-top: .35rem; }
+#pisemka .p-opts label { display: flex; gap: .55rem; align-items: baseline; padding: .3rem .55rem; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+#pisemka .p-opts label:hover { border-color: var(--line); }
+#pisemka .p-opts input, #pisemka .tf input { accent-color: var(--accent); }
+#pisemka .letter { font-family: var(--f-mono); color: var(--muted); font-size: .9rem; }
+#pisemka .match { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .5rem 1rem; align-items: center; }
+#pisemka .match .k { font-family: var(--f-display); font-weight: 600; }
+#pisemka .match select { width: 100%; }
+@media (max-width: 560px) { #pisemka .match { grid-template-columns: 1fr; gap: .2rem; } #pisemka .match select { margin-bottom: .6rem; } }
+#pisemka .figure { display: grid; gap: 1rem; }
+#pisemka .figure svg { width: 100%; max-width: 640px; height: auto; display: block; }
+#pisemka .fill-cap { fill: var(--cap); stroke: var(--muted); stroke-width: 1.5; }
+#pisemka .wall { fill: none; stroke: var(--accent); stroke-width: 7; }
+#pisemka .memb { fill: var(--cyto); stroke: var(--mark); stroke-width: 2; }
+#pisemka .dna { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .ribo { fill: var(--muted); }
+#pisemka .plas { fill: none; stroke: var(--good); stroke-width: 2.5; }
+#pisemka .flag, #pisemka .fimb { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+#pisemka .lead { stroke: var(--ink); stroke-width: 1.3; }
+#pisemka .tip { fill: var(--ink); stroke: var(--sheet); stroke-width: 1.5; }
+#pisemka .num circle { fill: var(--accent); }
+#pisemka .num text { fill: var(--on-accent); font-family: var(--f-mono); font-size: 14px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+#pisemka .labels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1rem; }
+#pisemka .labels label { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+#pisemka .labels .n { font-family: var(--f-mono); background: var(--accent); color: var(--on-accent); border-radius: 50%; width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+#pisemka .labels select { flex: 1; min-width: 0; }
+#pisemka table { min-width: 420px; }
+#pisemka td { vertical-align: middle; }
+#pisemka .tf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; align-items: baseline; }
+#pisemka .tf .s { flex: 1 1 22rem; min-width: 0; }
+#pisemka .tf .choice { display: flex; gap: .4rem; }
+#pisemka .tf .choice label { font-family: var(--f-display); border: 1px solid var(--line); border-radius: 4px; padding: .1rem .6rem; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center; }
+#pisemka .open { display: grid; gap: .5rem; }
+#pisemka .model { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: .6rem .9rem; border-radius: 0 4px 4px 0; font-size: 1rem; display: grid; gap: .4rem; }
+#pisemka .model .lab { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+#pisemka .model ul { margin: 0; padding-left: 1.2rem; }
+#pisemka .self { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-family: var(--f-display); font-size: .95rem; }
+#pisemka .result-box { border: 2px solid var(--ink); border-radius: 6px; padding: 1rem 1.2rem; display: grid; gap: .5rem; }
+#pisemka .grade-row { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+#pisemka .grade { font-family: var(--f-display); font-size: 3rem; font-weight: 700; line-height: 1; color: var(--mark); }
+#pisemka .score { font-family: var(--f-display); font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pisemka .note { font-size: .95rem; color: var(--muted); margin: 0; }
+#pisemka .breakdown { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+#pisemka .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* maths pages: number lines, Venn canvases, answer boxes */
+:root { --c0: var(--accent); --c1: var(--mark); --c2: var(--good); --c3: #c2700c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c3: #f0a850; } }
+:root[data-theme="dark"] { --c3: #f0a850; }
+.nl { width: 100%; max-width: 640px; height: auto; display: block; margin: .4rem 0; }
+.nl .ax { stroke: var(--ink); stroke-width: 1.5; }
+.nl .axh { fill: var(--ink); }
+.nl .tl { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.nl .nm { font: 700 14px var(--f-display); }
+.nl .seg { stroke-width: 4; stroke-linecap: butt; }
+.nl .drop { stroke-width: 1; stroke-dasharray: 3 3; }
+.nl .end { stroke-width: 2.2; fill: var(--sheet); }
+.nl .c0 { stroke: var(--c0); fill: var(--c0); } .nl .c1 { stroke: var(--c1); fill: var(--c1); } .nl .c2 { stroke: var(--c2); fill: var(--c2); } .nl .c3 { stroke: var(--c3); fill: var(--c3); }
+.nl .seg, .nl .drop { fill: none; }
+.nl .end:not(.full) { fill: var(--sheet); }
+.nl text.nm.c0, .nl text.nm.c1, .nl text.nm.c2, .nl text.nm.c3 { stroke: none; }
+.nl .arr { stroke: none; }
+canvas.venn { width: 100%; max-width: 360px; height: auto; display: block; border-radius: 4px; touch-action: manipulation; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem 1rem; margin: .8rem 0; }
+.vgrid figure { margin: 0; }
+.vgrid figcaption { font-family: var(--f-display); font-weight: 600; text-align: center; font-size: 1rem; }
+.vgrid figcaption small { display: block; font-family: var(--f-body); font-weight: 400; color: var(--muted); font-size: .9rem; }
+.vfig { margin-top: .6rem; max-width: 300px; }
+.ans-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; max-width: 640px; }
+.ans-row input, .ptask input[type=text] { flex: 1 1 14rem; min-width: 0; font: 500 1.1rem var(--f-mono); padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); }
+.ans-row input:focus-visible, .ptask input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ok-f { border-color: var(--good) !important; background: var(--good-soft) !important; }
+.bad-f { border-color: var(--mark) !important; background: var(--mark-soft) !important; }
+.fb, .sol { border-left: 3px solid var(--accent); padding: .45rem .9rem; max-width: 640px; font-size: 1rem; margin: 0; }
+.fb.good, .sol.good { border-color: var(--good); }
+.fb.bad, .sol.bad { border-color: var(--mark); }
+.fb.warn { border-color: var(--muted); color: var(--muted); }
+.how { margin-top: .35rem; color: var(--ink); }
+.qfig:empty { display: none; }
+.qfig { max-width: 640px; }
+ul.data { font-family: var(--f-mono); font-size: .95rem; margin: .5rem 0; columns: 2 14rem; }
+.ex { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
+.ex > b:first-child { font-family: var(--f-display); color: var(--accent); }
+.ex .sol-s { border-top: 1px dashed var(--line); margin-top: .6rem; padding-top: .5rem; }
+.ex .sol-s > summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; color: var(--accent); }
+.ex .sol-s > summary:focus-visible { outline: 2px solid var(--accent); }
+.m { font-family: var(--f-mono); font-size: .95em; white-space: nowrap; }
+#pisemka .items { list-style: none; padding: 0; }
+#pisemka .ptask { display: grid; gap: .6rem; margin: 0; max-width: none; }
+#pisemka .ptask + .ptask { margin-top: 1.4rem; }
+#pisemka .ptask ul.data { margin: .3rem 0; }
+.pts.scored { color: var(--accent); font-weight: 500; }
+.panel > p.q, .panel > p.hint, .panel > .meter, .panel > .qfig { margin: 0; }
+.panel { gap: .8rem; }
+.kg { width: 100%; max-width: 340px; height: auto; display: block; margin: .4rem 0; }
+.kg .ax { stroke: var(--ink); stroke-width: 1.5; } .kg .axh { fill: var(--ink); }
+.kg .gl { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.kg .tl, .kg .an { fill: var(--ink); font: 500 13px var(--f-mono); text-anchor: middle; }
+.kg .an { font: 700 14px var(--f-display); fill: var(--accent); }
+.kg .pt { fill: var(--muted); } .kg .pt.on { fill: var(--accent); }
+.kgrid { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; }
+.kgrid figure { margin: 0; flex: 1 1 260px; max-width: 340px; }
+.kgrid figcaption { font-size: .95rem; color: var(--muted); }
+
+main > section, main > * { min-width: 0; }
+
+.tbl table.rmx { width: auto; min-width: 0; border-collapse: collapse; }
+.tbl .rmx th, .tbl .rmx td { width: 2.4rem; min-width: 2.4rem; height: 2.2rem; text-align: center; padding: 0 .3rem !important; text-transform: none; border: 1px solid var(--line); font-family: var(--f-mono); }
+.rmx td.dg { background: var(--accent-soft); }
+.rmx td.on { color: var(--accent); font-weight: 700; }
+p.cap { font-size: .95rem; color: var(--muted); margin: .3rem 0 0; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .4rem .8rem; max-width: 640px; }
+.props label { display: flex; gap: .45rem; align-items: center; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.props label.okp { border-color: var(--good); background: var(--good-soft); }
+.props label.badp { border-color: var(--mark); background: var(--mark-soft); }
+.props input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+ul.why { margin: .3rem 0 0; padding-left: 1.2rem; }
+.ag, .pg { width: 100%; max-width: 280px; height: auto; display: block; margin: .2rem 0; }
+.ag .nd { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.ag .nt { fill: var(--ink); font: 600 13px var(--f-mono); text-anchor: middle; }
+.ag .ed { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.ag .ah { fill: var(--ink); }
+.pg .gl { stroke: var(--grid); stroke-width: 1; } .pg .ax { stroke: var(--muted); stroke-width: 1.3; }
+.pg .an { fill: var(--muted); font: 700 13px var(--f-display); } .pg .tl { fill: var(--muted); font: 500 10px var(--f-mono); text-anchor: middle; }
+.pg .rg { fill: var(--accent); fill-opacity: .2; }
+.pg .rl { stroke: var(--accent); stroke-width: 2.4; } .pg .rl.dash { stroke-dasharray: 6 4; }
+.pg .rd { fill: var(--accent); }
+.pg .dgl { stroke: var(--mark); stroke-width: 1; stroke-dasharray: 2 3; } .pg .dgt { fill: var(--mark); font: 500 10px var(--f-mono); text-anchor: end; }
+.rgr { display: flex; flex-wrap: wrap; gap: .6rem 2rem; align-items: flex-start; }
+.rgr .agw { width: 260px; }
+.ag .ed.hl { stroke: var(--mark); stroke-width: 2.2; } .ag .ed.miss { stroke: var(--mark); stroke-dasharray: 4 3; } .ag .ahr { fill: var(--mark); }
+.kg .pt.on.hl { fill: var(--mark); } .kg .pt.miss { fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.kg .dgl { stroke: var(--mark); stroke-width: 1; stroke-dasharray: 2 3; }
+.red { color: var(--mark); font-weight: 600; }
+.vps { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; margin: .6rem 0 1.2rem; }
+.vp { border: 1px solid var(--line); border-radius: 6px; padding: .7rem .9rem; }
+.vp h4 { margin: 0; font-family: var(--f-display); color: var(--accent); }
+.vp > p.m { margin: .1rem 0 .4rem; }
+.vpg { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.vpg figure { margin: 0; min-width: 0; }
+.vpg .vt { display: block; font-family: var(--f-display); font-size: .95rem; }
+.vpg .yes .vt { color: var(--good); } .vpg .no .vt { color: var(--mark); }
+.vpg .ag, .vpg .kg { max-width: 200px; width: 100%; margin: 0; }
+.vpg .ag .nt { font-size: 15px; }
+.vpg figcaption { font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.ag .an2 { fill: var(--accent); font: 700 14px var(--f-display); text-anchor: middle; }
+.fopts { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: .6rem; max-width: 100%; }
+.fopt { min-width: 0; }
+.fopt > div { width: 100%; }
+.fopt { position: relative; background: var(--sheet); border: 2px solid var(--line); border-radius: 6px; padding: .3rem; cursor: pointer; color: var(--ink); text-align: left; }
+.fopt:hover:not(:disabled) { border-color: var(--accent); }
+.fopt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fopt .letter { position: absolute; left: .5rem; top: .3rem; font-family: var(--f-display); font-weight: 700; }
+.fopt.ok { border-color: var(--good); background: var(--good-soft); } .fopt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.fopt .pg { max-width: 100%; }
+.tt { width: auto; border-collapse: collapse; }
+.tbl table.tt { width: auto; min-width: 0; }
+.tbl .tt th, .tbl .tt td { text-align: center; padding: .25rem .6rem !important; font-family: var(--f-mono); text-transform: none; letter-spacing: 0; border: 1px solid var(--line); }
+.tt .res { background: var(--accent-soft); font-weight: 700; }
+.tt .cell { width: 2.2rem; height: 1.8rem; font: 700 1rem var(--f-mono); border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.tt .cell.okc { background: var(--good-soft); border-color: var(--good); } .tt .cell.badc { background: var(--mark-soft); border-color: var(--mark); }
+.tt.sol { margin-top: .4rem; }
+.pg .rh { fill: var(--sheet); stroke: var(--accent); stroke-width: 2; }
+.mopts { display: grid; gap: .4rem; max-width: 520px; }
+.mopts .opt { text-align: left; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); cursor: pointer; font: inherit; }
+.mopts .opt:hover:not(:disabled) { border-color: var(--accent); }
+.mopts .opt.ok { border-color: var(--good); background: var(--good-soft); } .mopts .opt.bad { border-color: var(--mark); background: var(--mark-soft); }
+.hsw { max-width: 260px; margin-top: .5rem; }
+.agw { max-width: 280px; }
+.tbl .zn td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+
+.big-q { font: 600 1.2rem var(--f-display); }
+.eq { font: 600 1.15rem var(--f-display); text-align: center; margin: .9rem 0; padding: .7rem .5rem; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--accent-soft); overflow-x: auto; white-space: nowrap; }
+.eq small { display: block; font: 400 .85rem var(--f-body); color: var(--muted); white-space: normal; margin-top: .25rem; }
+svg.sch { width: 100%; max-width: 520px; height: auto; display: block; margin: .6rem auto; }
+.sch text { font: 500 12px var(--f-body); fill: var(--ink); }
+.sch .b { font-weight: 700; }
+.sch .mu { fill: var(--muted); font-size: 11px; }
+.sch .num { font: 700 11px var(--f-body); fill: var(--on-accent); text-anchor: middle; }
+.sch .nc { fill: var(--accent); }
+.sch .om { fill: none; stroke: var(--ink); stroke-width: 2; }
+.sch .im { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.4; }
+.sch .th { fill: #4f9a52; stroke: #2c6a2f; stroke-width: 1; }
+.sch .lam { stroke: #4f9a52; stroke-width: 3; fill: none; }
+.sch .arc { fill: none; stroke-width: 7; stroke-linecap: round; }
+.sch .a1 { stroke: #3d8b40; } .sch .a2 { stroke: #c28a12; } .sch .a3 { stroke: #5b6fd0; }
+.sch .io { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.legend { columns: 2 14rem; margin: .4rem 0 .8rem; padding-left: 1.3rem; }
+.legend li { break-inside: avoid; margin: .15rem 0; }
+.spec { height: 22px; border-radius: 6px; margin: .5rem 0 .2rem; background: linear-gradient(90deg, #7b2fbf 0%, #3046d8 14%, #1fa3c9 26%, #2fae3c 40%, #d8d21c 55%, #f08a1c 68%, #d8231c 85%, #8a1010 100%); }
+.spec-l { display: flex; justify-content: space-between; font: 500 .8rem var(--f-mono); color: var(--muted); }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .35rem; margin: .8rem 0; }
+.flow .st { flex: 1 1 7.5rem; border: 1.5px solid var(--accent); border-radius: 9px; padding: .4rem .55rem; background: var(--accent-soft); font-size: .92rem; line-height: 1.3; }
+.flow .st b { display: block; font-family: var(--f-display); }
+.flow .st small { color: var(--muted); }
+.flow .ar { align-self: center; color: var(--muted); font-weight: 700; }
+.keep { break-inside: avoid; }
+@media (max-width: 640px) { .flow { flex-direction: column; } .flow .ar { transform: rotate(90deg); } }
+</style>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Biologie</span>
+    <h1>Fotosyntéza</h1>
+    <p class="lede">Pojmy a výpisky: chloroplast, pigmenty, primární a sekundární procesy, fotolýza, cyklická a necyklická fosforylace, Calvinův cyklus, C3, C4 a CAM rostliny. Podle školní prezentace, přepsané vlastními slovy.</p>
+    <div class="toolbar">
+      <button class="btn" id="hideToggle" type="button" aria-pressed="false">Skrýt pojmy</button>
+      <a class="btn primary" href="#procvicovani">Procvičovat</a>
+      <a class="btn" href="#pisemka">Cvičná písemka</a>
+      <span class="hint" id="hideHint" hidden>Zvýrazněné pojmy jsou skryté. Zkus si je vybavit a klikni pro kontrolu.</span>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Obsah"><strong>Obsah</strong><ol><li><a href="#co">Co je fotosyntéza</a></li><li><a href="#kde">Chloroplast</a></li><li><a href="#svetlo">Záření</a></li><li><a href="#pigmenty">Pigmenty</a></li><li><a href="#faze">Primární × sekundární</a></li><li><a href="#fotolyza">Fotolýza vody</a></li><li><a href="#fosforylace">Fosforylace</a></li><li><a href="#atp">ATP a NADPH</a></li><li><a href="#calvin">Calvinův cyklus</a></li><li><a href="#typy">C3, C4, CAM</a></li><li><a href="#faktory">Faktory</a></li><li><a href="#vyznam">Význam</a></li><li><a href="#chyby">Pozor na</a></li><li><a href="#procvicovani">Procvičování</a></li><li><a href="#pisemka">Cvičná písemka</a></li></ol></nav>
+  <main>
+    <section id="co" class="notes">
+      <h2>Co je fotosyntéza</h2>
+
+      <p><span class="term">Fotosyntéza</span> je složitý biochemický děj, při kterém se <b>světelná energie mění na chemickou</b>. Chemická energie se ukládá do vazeb organických látek (hlavně <span class="term">sacharidů</span>). Ty vznikají z jednoduchých anorganických látek: <b>vody</b> a <b>oxidu uhličitého</b>.</p>
+      <p>Fotosyntetizují zelené rostliny, řasy a sinice. Jsou to <span class="term">autotrofní</span> organismy: organické látky si vyrobí samy.</p>
+      <div class="eq">6 CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + 6 H₂O<small>Zjednodušeně taky 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ (vodu na obou stranách zkrátíme).</small></div>
+      <div class="add"><p><b>Proč 12 H₂O?</b> Všechen uvolněný kyslík pochází z <b>vody</b> (z fotolýzy), ne z CO₂. Na 6 molekul O₂ (12 atomů O) je potřeba 12 molekul vody. Kyslík z CO₂ skončí v glukóze a v nové vodě vpravo.</p></div>
+      <p>Rovnice je jen souhrn. Ve skutečnosti jde o velký soubor reakcí, které dělíme na dvě části:</p>
+      <ul><li><span class="term">primární procesy</span> (světelná fáze),</li><li><span class="term">sekundární procesy</span> (temnostní fáze).</li></ul>
+    </section>
+    <section id="kde" class="notes">
+      <h2>Kde probíhá: chloroplast</h2>
+
+      <p>Fotosyntéza probíhá v <span class="term">chloroplastech</span>, organelách rostlinné buňky.</p>
+      <svg class="sch" viewBox="0 0 380 210" role="img" aria-label="Schéma chloroplastu">
+  <ellipse class="om" cx="190" cy="105" rx="175" ry="92"/>
+  <ellipse class="im" cx="190" cy="105" rx="165" ry="83"/>
+  <path class="lam" d="M108 112 C135 95 150 125 178 106 M202 100 C228 118 248 88 272 108 M108 96 C150 70 230 75 272 98"/>
+  <rect class="th" x="75" y="70" width="42" height="9" rx="4.5"/><rect class="th" x="75" y="82" width="42" height="9" rx="4.5"/><rect class="th" x="75" y="94" width="42" height="9" rx="4.5"/><rect class="th" x="75" y="106" width="42" height="9" rx="4.5"/><rect class="th" x="75" y="118" width="42" height="9" rx="4.5"/><rect class="th" x="75" y="130" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="70" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="82" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="94" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="106" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="118" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="130" width="42" height="9" rx="4.5"/><rect class="th" x="169" y="142" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="70" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="82" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="94" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="106" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="118" width="42" height="9" rx="4.5"/><rect class="th" x="263" y="130" width="42" height="9" rx="4.5"/>
+  <g><circle class="nc" cx="18" cy="40" r="9"/><text class="num" x="18" y="44">1</text><line class="io" x1="26" y1="44" x2="48" y2="58"/></g>
+  <g><circle class="nc" cx="38" cy="182" r="9"/><text class="num" x="38" y="186">2</text><line class="io" x1="45" y1="176" x2="62" y2="160"/></g>
+  <g><circle class="nc" cx="150" cy="185" r="9"/><text class="num" x="150" y="189">3</text><line class="io" x1="150" y1="176" x2="150" y2="155"/></g>
+  <g><circle class="nc" cx="248" cy="190" r="9"/><text class="num" x="248" y="194">4</text><line class="io" x1="243" y1="182" x2="206" y2="148"/></g>
+  <g><circle class="nc" cx="330" cy="30" r="9"/><text class="num" x="330" y="34">5</text><line class="io" x1="322" y1="37" x2="290" y2="72"/></g>
+  <g><circle class="nc" cx="240" cy="30" r="9"/><text class="num" x="240" y="34">6</text><line class="io" x1="238" y1="39" x2="236" y2="80"/></g>
+</svg>
+      <ol class="legend">
+        <li><b>vnější membrána</b></li>
+        <li><b>vnitřní membrána</b> (mezi oběma je mezimembránový prostor)</li>
+        <li><b>stroma</b>: vnitřní hmota, tady běží <b>sekundární procesy</b> (Calvinův cyklus)</li>
+        <li><b>granum</b>: sloupeček thylakoidů naskládaných na sebe</li>
+        <li><b>lamely</b>: propojují jednotlivá grana</li>
+        <li><b>thylakoid</b>: plochý váček, na jeho membráně jsou pigmenty a běží <b>primární procesy</b>; uvnitř je prostor thylakoidu</li>
+      </ol>
+      <p class="src">Schéma je zjednodušené a nakreslené pro tuto stránku.</p>
+    </section>
+    <section id="svetlo" class="notes">
+      <h2>Sluneční záření</h2>
+
+      <p>Sluneční záření obsahuje vlnové délky od záření gama přes UV, viditelné světlo a infračervené až po rádiové vlny. Čím kratší vlnová délka, tím víc energie.</p>
+      <p>Rostliny využívají jen <span class="term">fotosynteticky aktivní záření</span>: <b>400–700 nm</b>, tedy skoro celé viditelné světlo.</p>
+      <div class="spec" role="img" aria-label="Viditelné spektrum od fialové 400 nm po červenou 700 nm"></div><div class="spec-l"><span>400 nm</span><span>500</span><span>600</span><span>700 nm</span></div>
+      <div class="add"><p>Chlorofyl pohlcuje hlavně <b>modrou a červenou</b> část spektra. Zelené světlo odráží, proto jsou listy zelené.</p></div>
+    </section>
+    <section id="pigmenty" class="notes">
+      <h2>Fotosyntetické pigmenty</h2>
+
+      <ul>
+        <li>Jsou uložené na <b>membráně thylakoidů</b>.</li>
+        <li>Každý zachytává fotony z jiné části spektra, takže dohromady pokryjí víc světla.</li>
+        <li>Světelnou energii na chemickou umí přeměnit <b>jedině chlorofyl a</b>. Ostatní pigmenty jsou pomocné: energii, kterou pohltí, předají chlorofylu a.</li>
+      </ul>
+      <div class="tbl"><table><thead><tr><th>Skupina</th><th>Barva</th><th>Kde / druhy</th></tr></thead><tbody>
+        <tr><td rowspan="4"><span class="term">chlorofyly</span></td><td rowspan="4">zelené</td><td>vyšší rostliny a zelené řasy: chlorofyl <b>a, b</b></td></tr>
+        <tr><td>hnědé řasy: chlorofyl <b>a, c</b></td></tr>
+        <tr><td>červené řasy: chlorofyl <b>a, d</b></td></tr>
+        <tr><td>bakterie: <b>bakteriochlorofyl</b> a, b</td></tr>
+        <tr><td><span class="term">karotenoidy</span></td><td>žlutooranžové</td><td><b>xantofyly</b> (žluté), <b>karoteny</b> (oranžové)</td></tr>
+        <tr><td><span class="term">fykobiliny</span></td><td>červené a modré</td><td><b>fykoerytrin</b> (červený), <b>fykocyanin</b> (modrý); u sinic a červených řas</td></tr>
+      </tbody></table></div>
+      <p class="src">Na podzim se chlorofyl v listech rozkládá dřív než karotenoidy, proto listy žloutnou a oranžoví.</p>
+    </section>
+    <section id="faze" class="notes">
+      <h2>Primární a sekundární procesy</h2>
+
+      <div class="tbl"><table><thead><tr><th></th><th>Primární (světelné)</th><th>Sekundární (temnostní)</th></tr></thead><tbody>
+        <tr><th>světlo</th><td>potřebují <b>přímé dodávky světla</b></td><td>přímo světlo <b>nepotřebují</b>, běží souběžně s primárními</td></tr>
+        <tr><th>kde</th><td><b>thylakoidy</b> chloroplastů</td><td><b>stroma</b> chloroplastů</td></tr>
+        <tr><th>vstupuje</th><td>světlo, H₂O, ADP + fosfát, NADP⁺</td><td>CO₂, ATP, NADPH + H⁺</td></tr>
+        <tr><th>vzniká</th><td><b>ATP, NADPH + H⁺, O₂</b></td><td><b>glukóza</b> (sacharidy), ADP, NADP⁺</td></tr>
+        <tr><th>děje</th><td>fotolýza vody, cyklická a necyklická fosforylace</td><td>Calvinův cyklus (u C4 a CAM ještě vazba CO₂ předem)</td></tr>
+      </tbody></table></div>
+      <div class="add"><p>„Temnostní“ neznamená, že běží v noci. Světlo jen nepotřebují <b>přímo</b>. Potřebují ale ATP a NADPH + H⁺ z primárních procesů, a ty bez světla nevznikají. Proto oba děje běží hlavně ve dne zároveň.</p></div>
+    </section>
+    <section id="fotolyza" class="notes">
+      <h2>Fotolýza vody</h2>
+
+      <p><span class="term">Fotolýza vody</span> je rozklad vody účinkem světla. Dává tři věci:</p>
+      <ul>
+        <li><b>kyslík</b>, který se uvolňuje do ovzduší,</li>
+        <li><b>vodíkové ionty H⁺</b> pro tvorbu redukčního činidla NADPH + H⁺,</li>
+        <li><b>elektrony</b> pro fotosystém II.</li>
+      </ul>
+      <div class="eq">2 H₂O → 2 H⁺ + 2 OH⁻<br>2 OH⁻ − 2 e⁻ → H₂O + ½ O₂</div>
+      <p><span class="term">Redukční činidlo</span> je látka, která elektrony <b>odevzdává</b>, a tím se sama oxiduje.</p>
+    </section>
+    <section id="fosforylace" class="notes">
+      <h2>Fotosystémy a fosforylace</h2>
+
+      <p>Chlorofyl a je na thylakoidech ve dvou <span class="term">fotosystémech</span>. Pojmenované jsou podle vlnové délky, kterou nejlépe pohlcují:</p>
+      <ul><li><b>fotosystém I</b> = <b>P700</b>,</li><li><b>fotosystém II</b> = <b>P680</b>.</li></ul>
+      <p>Když chlorofyl pohltí kvantum světla, dostane se do <span class="term">excitovaného stavu</span> (energeticky bohatšího) a vyrazí se z něj elektron. Energie elektronu se pak využije. <span class="term">Fosforylace</span> = navázání fosfátu: ADP + fosfát → ATP.</p>
+      <h3>Cyklická fosforylace</h3>
+      <div class="flow"><div class="st"><b>světlo → PS I (P700)</b><small>chlorofyl se excituje</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>elektron vyražen</b><small>z fotosystému I</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>přenašeče</b><small>cestou předají energii na ATP</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>zpět do PS I</b><small>elektron se vrací na původní místo</small></div></div>
+      <ul><li>Elektrony běží v kruhu, proto <b>cyklická</b>. Zapojený je jen fotosystém I.</li>
+      <li>Vzniká <b>jen ATP</b>. Nevzniká NADPH ani kyslík, voda se nerozkládá.</li>
+      <li><b>Význam:</b> hromadí se zásoby ATP. Při trvalém osvětlení by stačila zásobit organismus energií.</li></ul>
+      <h3>Necyklická fosforylace</h3>
+      <div class="flow"><div class="st"><b>H₂O</b><small>fotolýza: O₂, H⁺, e⁻</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>PS II (P680)</b><small>po pohlcení fotonu předá elektrony dál</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>přenašeče</b><small>cestou vzniká ATP</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>PS I (P700)</b><small>znovu excitace světlem</small></div><span class="ar" aria-hidden="true">→</span><div class="st"><b>NADP⁺ → NADPH + H⁺</b><small>elektrony + H⁺ z vody</small></div></div>
+      <ol>
+        <li>Světlo excituje chlorofyl <b>fotosystému I</b> (P700) a vyrazí elektrony.</li>
+        <li>Elektrony se spojí s vodíkovými ionty a vzniklý vodík se naváže na koenzym <b>NADP⁺</b> → <b>NADPH + H⁺</b>. To je redukční činidlo pro sekundární procesy.</li>
+        <li>Elektrony, které fotosystému I chybí, doplní <b>fotosystém II</b> (P680) po pohlcení fotonu. Cestou přes přenašeče předají energii na tvorbu <b>ATP</b>.</li>
+        <li>Elektrony, které chybí fotosystému II, se doplní z iontů <b>OH⁻ z fotolýzy</b>. Vzniklé radikály OH reagují mezi sebou na vodu a <b>kyslík</b>.</li>
+      </ol>
+      <ul><li>Elektrony jdou jednou cestou od vody až na NADP⁺ a nevracejí se, proto <b>necyklická</b>. Zapojené jsou oba fotosystémy.</li>
+      <li><b>Význam:</b> vzniká ATP („energetické konzervy“), redukční činidlo NADPH + H⁺ pro sekundární procesy a do ovzduší se uvolňuje kyslík.</li></ul>
+      <div class="tbl"><table><thead><tr><th></th><th>Cyklická</th><th>Necyklická</th></tr></thead><tbody>
+        <tr><th>fotosystémy</th><td>jen PS I</td><td>PS II i PS I</td></tr>
+        <tr><th>fotolýza vody</th><td>ne</td><td>ano</td></tr>
+        <tr><th>vzniká</th><td>ATP</td><td>ATP, NADPH + H⁺, O₂</td></tr>
+        <tr><th>cesta elektronů</th><td>v kruhu zpět do PS I</td><td>voda → PS II → PS I → NADP⁺</td></tr>
+      </tbody></table></div>
+    </section>
+    <section id="atp" class="notes">
+      <h2>ATP a NADPH</h2>
+
+      <p><span class="term">ATP</span> (adenosintrifosfát) se skládá z <b>adeninu</b> (dusíkatá báze), <b>ribózy</b> (monosacharid) a <b>tří fosfátů</b> (zbytků kyseliny fosforečné). Když se odštěpí poslední fosfát, uvolní se hodně energie a vznikne <span class="term">ADP</span> (adenosindifosfát). ATP je tedy „baterka“ buňky.</p>
+      <p><span class="term">NADP⁺</span> (nikotinamidadenindinukleotidfosfát) je koenzym. Přijme elektrony a vodík a změní se na <b>NADPH + H⁺</b>, redukční činidlo. V Calvinově cyklu je zase odevzdá.</p>
+    </section>
+    <section id="calvin" class="notes">
+      <h2>Calvinův cyklus</h2>
+
+      <p><span class="term">Calvinův cyklus</span> je série enzymových reakcí ve <b>stromatu</b>, při které se z uhlíku CO₂ tvoří organické látky. Produktem je <b>hexóza</b> (sacharid se 6 uhlíky, glukóza). Má <b>3 fáze</b>:</p>
+      <svg class="sch" viewBox="0 0 400 262" role="img" aria-label="Schéma Calvinova cyklu se třemi fázemi">
+  <defs><marker id="ah-a1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d8b40"/></marker><marker id="ah-a2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c28a12"/></marker><marker id="ah-a3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6fd0"/></marker><marker id="ah-io" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8d99"/></marker></defs><path class="arc a1" d="M138.7 86.6 A74 74 0 0 1 258.3 82.4" marker-end="url(#ah-a1)"/><path class="arc a2" d="M266.5 95.6 A74 74 0 0 1 212.8 200.9" marker-end="url(#ah-a2)"/><path class="arc a3" d="M187.2 200.9 A74 74 0 0 1 133.5 95.6" marker-end="url(#ah-a3)"/>
+  <text x="200" y="132" text-anchor="middle" class="b">Calvinův cyklus</text>
+  <text x="200" y="148" text-anchor="middle" class="mu">stroma chloroplastu</text>
+  <text x="200" y="22" text-anchor="middle" class="b">1 fixace CO₂</text>
+  <text x="200" y="37" text-anchor="middle" class="mu">enzym RuBisCO</text>
+  <line class="io" x1="200" y1="42" x2="200" y2="50" marker-end="url(#ah-io)"/>
+  <text x="222" y="50" class="b">+ CO₂</text>
+  <text x="300" y="72" class="b">3-fosfoglycerát</text><text x="300" y="86" class="mu">(3 C), 2 molekuly</text>
+  <text x="288" y="150" class="b">2 redukce</text><text x="288" y="165" class="mu">spotřebuje ATP</text><text x="288" y="179" class="mu">a NADPH + H⁺</text>
+  <text x="200" y="226" text-anchor="middle" class="b">glyceraldehyd-3-fosfát (3 C)</text>
+  <line class="io" x1="250" y1="236" x2="292" y2="250" marker-end="url(#ah-io)"/>
+  <text x="300" y="254" class="b">→ glukóza</text>
+  <text x="8" y="150" class="b">3 regenerace</text><text x="8" y="165" class="mu">akceptoru</text><text x="8" y="179" class="mu">(spotřebuje ATP)</text>
+  <text x="18" y="72" class="b">ribulosa-1,5-</text><text x="18" y="86" class="b">bisfosfát</text><text x="18" y="100" class="mu">(5 C) = akceptor</text>
+</svg>
+      <ol>
+        <li><b>Fixace CO₂ akceptorem.</b> Akceptor = <span class="term">ribulosa-1,5-bisfosfát</span> (5 C). Naváže CO₂ a vznikne nestabilní meziprodukt (6 C), který se hned rozpadne na <b>2 molekuly fosfoglycerátu</b> (3 C). Enzym = <span class="term">RuBisCO</span>.</li>
+        <li><b>Redukce navázaného CO₂.</b> Fosfoglycerát se pomocí <b>ATP</b> a <b>NADPH + H⁺</b> z primárních procesů zredukuje na tříuhlíkatý cukr (glyceraldehyd-3-fosfát). Ze dvou takových molekul vzniká <b>glukosa-6-fosfát</b>, z ní další sacharidy.</li>
+        <li><b>Regenerace akceptoru.</b> Zbytek tříuhlíkatých cukrů se přestaví zpátky na ribulosa-1,5-bisfosfát. Ten zase naváže CO₂ a cyklus se opakuje.</li>
+      </ol>
+      <div class="add"><p>Jedna otáčka naváže <b>1 CO₂ = 1 uhlík</b>. Glukóza má 6 uhlíků, takže na <b>1 molekulu glukózy musí cyklus proběhnout 6×</b>.</p></div>
+      <div class="add"><p><b>Pozor na název akceptoru:</b> v prezentaci je „ribulosa-1,6-difosfát“. Správně je <b>ribulosa-1,5-bisfosfát</b> (RuBP): ribulosa má jen 5 uhlíků, takže fosfát na 6. uhlíku mít nemůže. Fosfáty jsou na 1. a 5. uhlíku.</p></div>
+    </section>
+    <section id="typy" class="notes">
+      <h2>C3, C4 a CAM rostliny</h2>
+
+      <p>Sekundární procesy mají cyklický charakter a známe <b>3 typy</b>. Liší se tím, jak rostlina získá CO₂ do Calvinova cyklu.</p>
+      <div class="tbl"><table><thead><tr><th></th><th>C3</th><th>C4</th><th>CAM</th></tr></thead><tbody>
+        <tr><th>příklady</th><td>většina rostlin a řas mírného pásu: řepa, slunečnice, obiloviny</td><td>tropy a subtropy: kukuřice, cukrová třtina, proso</td><td>sukulenty: kaktusy, tučnolisté rostliny, pouštní rostliny</td></tr>
+        <tr><th>vazba CO₂</th><td>rovnou v Calvinově cyklu; převažují tříuhlíkaté látky</td><td>nejdřív do čtyřuhlíkaté látky (<span class="term">Hatchův–Slackův cyklus</span>), pak do Calvinova cyklu</td><td>v <b>noci</b> do vakuol, ve dne se uvolní do Calvinova cyklu</td></tr>
+        <tr><th>zvláštnosti</th><td>–</td><td>jiná stavba listu, <b>2 typy chloroplastů</b> (s grany a bez), hodně světla, vyšší teplotní optimum</td><td>šetří vodou: průduchy otevírají <b>v noci</b>, ve dne je mají zavřené</td></tr>
+        <tr><th>přírůstek biomasy</th><td><b>menší</b>, téměř 50 % produktů fotosyntézy prodýchají</td><td><b>větší</b>, protože mají nižší fotorespiraci</td><td>malý, ale přežijí sucho</td></tr>
+      </tbody></table></div>
+      <p><span class="term">Fotorespirace</span> je děj stimulovaný světlem, při kterém rostlina spotřebovává O₂ a uvolňuje CO₂. Část vyrobených látek tím ztrácí.</p>
+      <div class="add"><p>Prezentace řadí mezi C4 rostliny i <b>ananas a agáve</b>. V učebnicích se obvykle uvádějí jako <b>CAM</b> rostliny. Do testu radši ověř, co chce vyučující.</p></div>
+    </section>
+    <section id="faktory" class="notes">
+      <h2>Na čem fotosyntéza závisí</h2>
+
+      <div class="tbl"><table><thead><tr><th>Vnitřní faktory</th><th>Vnější faktory</th></tr></thead><tbody><tr><td><ul>
+        <li>množství a kvalita chloroplastů</li><li>množství chlorofylu</li><li>stáří listů</li><li>minerální výživa (např. hořčík je součástí chlorofylu)</li></ul></td><td><ul>
+        <li><b>světlo:</b> kvalita (400–700 nm) a intenzita</li>
+        <li><b>koncentrace CO₂:</b> ve vzduchu je ho málo (asi 0,03 %, dnes spíš 0,04 %). Rostliny to vyrovnávají velkou listovou plochou. Zvýšení koncentrace (až do 0,4 %) fotosyntézu zrychlí.</li>
+        <li><b>teplota:</b> závislost má tvar zvonu (Gaussovy křivky), optimum je <b>25–30 °C</b>, u C4 rostlin vyšší</li>
+        <li><b>voda:</b> potřebná pro fotolýzu a ovlivňuje otevírání průduchů, a tím příjem CO₂</li></ul></td></tr></tbody></table></div>
+    </section>
+    <section id="vyznam" class="notes">
+      <h2>Význam fotosyntézy</h2>
+
+      <ul>
+        <li>udržuje život na Zemi: mění světelnou energii na chemickou, kterou pak využívají i ostatní organismy</li>
+        <li>vytváří organické látky (potravu)</li>
+        <li>produkuje kyslík</li>
+        <li>udržuje koncentraci CO₂ v atmosféře</li>
+        <li>probíhá už více než 2 miliardy let a vytvořila energetické suroviny (uhlí, ropu, zemní plyn)</li>
+      </ul>
+    </section>
+    <section id="chyby" class="notes">
+      <h2>Na co si dát pozor</h2>
+
+      <ul>
+        <li>Kyslík z fotosyntézy pochází z <b>vody</b>, ne z CO₂.</li>
+        <li>„Temnostní“ fáze neběží jen v noci. Jen nepotřebuje světlo přímo.</li>
+        <li>Cyklická fosforylace dává <b>jen ATP</b>, kyslík a NADPH dává necyklická.</li>
+        <li>PS I = P700, PS II = P680. Čísla jsou podle pořadí objevu, ne podle pořadí v ději: elektrony jdou z vody nejdřív do PS II, pak do PS I.</li>
+        <li>Primární = thylakoidy, sekundární = stroma.</li>
+        <li>Akceptor CO₂ je ribulosa-<b>1,5</b>-bisfosfát, enzym RuBisCO.</li>
+        <li>Na 1 glukózu proběhne Calvinův cyklus <b>6×</b> (1 otáčka = 1 CO₂).</li>
+      </ul>
+    </section>
+
+    <section id="procvicovani">
+      <h2>Procvičování</h2>
+      <p class="src">Otázky se losují z větší sady, každé kolo je jiné.</p>
+      <div class="tabs" role="tablist"><button class="tab" type="button" data-p="d-cards">Kartičky</button><button class="tab" type="button" data-p="d-kde">Kde to probíhá</button><button class="tab" type="button" data-p="d-faze">Primární, nebo sekundární</button><button class="tab" type="button" data-p="d-typy">C3, C4, CAM</button><button class="tab" type="button" data-p="d-cisla">Čísla a rovnice</button><button class="tab" type="button" data-p="d-quiz">Kvíz</button></div>
+      <div class="panel" id="d-cards" hidden></div><div class="panel" id="d-kde" hidden></div><div class="panel" id="d-faze" hidden></div><div class="panel" id="d-typy" hidden></div><div class="panel" id="d-cisla" hidden></div><div class="panel" id="d-quiz" hidden></div>
+    </section>
+    <section id="pisemka" data-tq-after>
+      <div class="p-head"><h2>Cvičná písemka</h2><div class="meta"></div>
+        <p class="intro">Pokaždé jiné zadání. Vyplň všechno a pak dej Odevzdat, ukáže se známka i vysvětlení.</p></div>
+      <ol class="items"></ol>
+      <div class="result-box" hidden><div class="grade-row"><span class="grade">–</span><span class="score"></span></div>
+        <p class="note">Známka je jen orientační: 90 % = 1, 75 % = 2, 50 % = 3, 30 % = 4.</p></div>
+      <div class="actions"><button class="btn primary" type="button" data-a="submit">Odevzdat</button><button class="btn" type="button" data-a="again">Nové zadání</button></div>
+    </section>
+  </main>
+  <footer>Podle školní prezentace „Fotosyntéza“ (PowerPoint, Biologie). Text je přepsaný vlastními slovy, schémata jsou nakreslená pro tuto stránku, obrázky z prezentace nejsou použité.</footer>
+</div>
+<script>/* Shared practice engine for the maths pages: cards, multiple choice quiz, generated drills, practice paper. */
+var M = (function () {
+  "use strict";
+  var M = {};
+  M.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  M.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  M.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  M.esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  M.el = function (html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; };
+  M.grade = function (p) { return p >= .9 ? 1 : p >= .75 ? 2 : p >= .5 ? 3 : p >= .3 ? 4 : 5; };
+
+  /* ---------- tabs inside #procvicovani ---------- */
+  M.tabs = function (root) {
+    var tabs = [].slice.call(root.querySelectorAll(".tab"));
+    function show(t) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute("aria-selected", on); document.getElementById(x.dataset.p).hidden = !on; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t); }); });
+    show(tabs[0]);
+  };
+
+  /* ---------- flash cards ---------- */
+  M.cards = function (root, data) {
+    var order = [], i = 0;
+    root.innerHTML = '<div class="row"><span class="meter"></span><button class="btn" data-a="mix" type="button">Zamíchat</button></div>' +
+      '<button class="card" type="button" aria-label="Kartička, otoč kliknutím"><span class="card-inner"><span class="face front"><span class="small">Pojem</span><span class="big"></span></span>' +
+      '<span class="face back"><span class="small">Vysvětlení</span><span class="body"></span></span></span></button>' +
+      '<div class="row"><button class="btn" data-a="prev" type="button">← Předchozí</button><button class="btn primary" data-a="next" type="button">Další →</button></div>';
+    var card = root.querySelector(".card");
+    function draw() {
+      var c = data[order[i]]; card.classList.remove("flipped");
+      card.querySelector(".big").innerHTML = c[0]; card.querySelector(".body").innerHTML = c[1];
+      root.querySelector(".meter").textContent = (i + 1) + " / " + data.length;
+    }
+    function mix() { order = M.shuffle(data.map(function (_, k) { return k; })); i = 0; draw(); }
+    card.addEventListener("click", function () { card.classList.toggle("flipped"); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { i = (i + 1) % data.length; draw(); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { i = (i - 1 + data.length) % data.length; draw(); e.preventDefault(); }
+    });
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "mix") mix();
+      if (b.dataset.a === "next") { i = (i + 1) % data.length; draw(); }
+      if (b.dataset.a === "prev") { i = (i - 1 + data.length) % data.length; draw(); }
+    });
+    order = data.map(function (_, k) { return k; }); draw();
+  };
+
+  /* ---------- multiple choice quiz: items {q, opts:[[text, correct, why]], fig?} ---------- */
+  M.quiz = function (root, items, n) {
+    var list, i, score;
+    function start() {
+      list = M.shuffle(items).slice(0, Math.min(n || 10, items.length)); i = 0; score = 0; ask();
+    }
+    function ask() {
+      if (i >= list.length) {
+        var g = M.grade(score / list.length);
+        root.innerHTML = '<p class="result">Výsledek: ' + score + ' / ' + list.length + ' (známka ' + g + ')</p>' +
+          '<div class="row"><button class="btn primary" type="button" data-a="again">Začít znovu</button></div>';
+        return;
+      }
+      var it = typeof list[i] === "function" ? list[i]() : list[i];
+      list[i] = it;
+      root.innerHTML = '<div class="progress"><i style="width:' + (100 * i / list.length) + '%"></i></div>' +
+        '<span class="meter">Otázka ' + (i + 1) + ' / ' + list.length + ' · správně ' + score + '</span>' +
+        '<p class="q">' + it.q + '</p>' + (it.fig ? '<div class="qfig"></div>' : '') + '<div class="opts"></div><p class="explain" hidden></p>' +
+        '<div class="row"><button class="btn primary" type="button" data-a="next" hidden>Další otázka →</button></div>';
+      if (it.fig) it.fig(root.querySelector(".qfig"));
+      var box = root.querySelector(".opts");
+      M.shuffle(it.opts).forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = o[0];
+        b.addEventListener("click", function () {
+          [].forEach.call(box.children, function (x) { x.disabled = true; if (x._ok) x.classList.add("ok"); });
+          if (o[1]) score++; else b.classList.add("bad");
+          var ex = root.querySelector(".explain"); ex.hidden = false;
+          var right = it.opts.filter(function (x) { return x[1]; })[0];
+          ex.innerHTML = (o[1] ? "<b>Správně.</b> " : "<b>Špatně.</b> " + (o[2] ? o[2] + ". " : "")) + (right[2] || "");
+          root.querySelector('[data-a="next"]').hidden = false;
+        });
+        b._ok = o[1]; box.appendChild(b);
+      });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "next") { i++; ask(); }
+      if (b.dataset.a === "again") start();
+    });
+    start();
+  };
+
+  /* ---------- endless drill: gen() -> {q, fig?(el), input?:placeholder, check(v)->true|false|"msg", ans, how} ---------- */
+  M.drill = function (root, gen, hint) {
+    var cur, ok = 0, all = 0;
+    root.innerHTML = '<span class="meter"></span><p class="q"></p><div class="qfig"></div>' +
+      '<form class="ans-row"><input type="text" autocomplete="off" spellcheck="false" aria-label="Odpověď"><button class="btn primary" type="submit">Zkontrolovat</button></form>' +
+      (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      '<div class="fb" hidden></div><div class="row"><button class="btn" type="button" data-a="new">Další příklad →</button></div>';
+    var inp = root.querySelector("input"), fb = root.querySelector(".fb"), form = root.querySelector("form");
+    function next() {
+      cur = gen(); fb.hidden = true; inp.value = ""; inp.className = ""; inp.disabled = false;
+      root.querySelector(".q").innerHTML = cur.q;
+      var f = root.querySelector(".qfig"); f.innerHTML = ""; if (cur.fig) cur.fig(f);
+      inp.placeholder = cur.input || "";
+      root.querySelector(".meter").textContent = all ? "Správně " + ok + " z " + all : "";
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (inp.disabled) { next(); inp.focus(); return; }
+      var r = cur.check(inp.value);
+      if (typeof r === "string") { fb.hidden = false; fb.className = "fb warn"; fb.innerHTML = r; return; }
+      all++; if (r) ok++;
+      inp.disabled = true; inp.className = r ? "ok-f" : "bad-f";
+      fb.hidden = false; fb.className = "fb " + (r ? "good" : "bad");
+      fb.innerHTML = (r ? "<b>Správně!</b> " : "<b>Špatně.</b> Správně: <b>" + cur.ans + "</b>") + (cur.how ? '<div class="how">' + cur.how + '</div>' : "");
+      root.querySelector(".meter").textContent = "Správně " + ok + " z " + all;
+      root.querySelector('[data-a="new"]').focus();
+    });
+    root.querySelector('[data-a="new"]').addEventListener("click", function () { next(); inp.focus(); });
+    next();
+  };
+
+  /* ---------- practice paper: tasks() -> [{q, fig?, input?, opts?, check, ans, how, pts?}] ---------- */
+  M.paper = function (root, make, minutes) {
+    var tasks;
+    function build() {
+      tasks = make();
+      var total = tasks.reduce(function (s, t) { return s + (t.pts || 1); }, 0);
+      root.querySelector(".meta").innerHTML = '<span>Úloh: <b>' + tasks.length + '</b></span><span>Bodů: <b>' + total + '</b></span><span>Čas: <b>' + minutes + ' min</b></span>';
+      var ol = root.querySelector(".items"); ol.innerHTML = "";
+      tasks.forEach(function (t, k) {
+        var li = document.createElement("li"); li.className = "ptask";
+        li.innerHTML = '<div class="task-h"><h3>' + (k + 1) + '. ' + t.q + '</h3><span class="pts">' + (t.pts || 1) + ' b.</span></div><div class="qfig"></div>' +
+          (t.opts ? '<div class="p-opts">' + t.opts.map(function (o, j) { return '<label><input type="radio" name="pq' + k + '" value="' + j + '"><span class="letter">' + "abcd"[j] + ')</span> <span>' + o + '</span></label>'; }).join("") + '</div>'
+                  : '<input type="text" autocomplete="off" spellcheck="false" placeholder="' + (t.input || "") + '" aria-label="Odpověď na úlohu ' + (k + 1) + '">') +
+          '<div class="sol" hidden></div>';
+        if (t.fig) t.fig(li.querySelector(".qfig"));
+        ol.appendChild(li);
+      });
+      root.querySelector(".result-box").hidden = true;
+      root.querySelector('[data-a="submit"]').disabled = false;
+    }
+    function submit() {
+      var got = 0, total = 0;
+      [].forEach.call(root.querySelectorAll(".ptask"), function (li, k) {
+        var t = tasks[k], p = t.pts || 1, v, r; total += p;
+        if (t.opts) { var c = li.querySelector("input:checked"); v = c ? +c.value : -1; r = v === t.right; }
+        else { var inp = li.querySelector("input"); v = inp.value; r = v.trim() ? t.check(v) === true : false; inp.className = r ? "ok-f" : "bad-f"; inp.disabled = true; }
+        if (r) got += p;
+        li.querySelector(".pts").textContent = (r ? p : 0) + " / " + p + " b."; li.querySelector(".pts").classList.add("scored");
+        var s = li.querySelector(".sol"); s.hidden = false; s.className = "sol " + (r ? "good" : "bad");
+        s.innerHTML = (r ? "<b>Správně.</b> " : "<b>Správně je:</b> " + t.ans + ". ") + (t.how ? '<div class="how">' + t.how + '</div>' : "");
+        [].forEach.call(li.querySelectorAll("input[type=radio]"), function (x) { x.disabled = true; });
+      });
+      var box = root.querySelector(".result-box"); box.hidden = false;
+      box.querySelector(".grade").textContent = M.grade(got / total);
+      box.querySelector(".score").textContent = got + " / " + total + " bodů (" + Math.round(100 * got / total) + " %)";
+      root.querySelector('[data-a="submit"]').disabled = true;
+      box.scrollIntoView({ block: "nearest" });
+    }
+    root.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      if (b.dataset.a === "submit") submit();
+      if (b.dataset.a === "again") { build(); root.scrollIntoView({ block: "start" }); }
+    });
+    build();
+  };
+
+  /* ---------- "hide terms" toggle in the header ---------- */
+  M.hideTerms = function () {
+    var b = document.getElementById("hideToggle"), h = document.getElementById("hideHint"); if (!b) return;
+    b.addEventListener("click", function () {
+      var on = !document.body.classList.contains("hide-terms");
+      document.body.classList.toggle("hide-terms", on); b.setAttribute("aria-pressed", on); h.hidden = !on;
+      b.textContent = on ? "Ukázat pojmy" : "Skrýt pojmy";
+      [].forEach.call(document.querySelectorAll(".term.shown"), function (t) { t.classList.remove("shown"); });
+    });
+    document.addEventListener("click", function (e) { var t = e.target.closest("main .notes .term"); if (t && document.body.classList.contains("hide-terms")) t.classList.add("shown"); });
+  };
+  return M;
+})();
+</script>
+<script>/* Fotosyntéza: kartičky, kde děj probíhá, primární/sekundární, C3/C4/CAM, čísla a rovnice, kvíz, písemka. */
+(function () {
+  "use strict";
+  function norm(o) { return o.map(function (x) { return [x[0], !!x[1], x[2] || ""]; }); }
+
+  /* kde v chloroplastu */
+  var PL = { t: "na membráně thylakoidů", s: "ve stromatu" };
+  var WHERE = [
+    ["fotolýza vody", "t", "primární proces"], ["cyklická fosforylace", "t", "primární proces"], ["necyklická fosforylace", "t", "primární proces"],
+    ["Calvinův cyklus", "s", "sekundární proces"], ["fixace CO₂ enzymem RuBisCO", "s", "první fáze Calvinova cyklu"], ["regenerace ribulosa-1,5-bisfosfátu", "s", "třetí fáze Calvinova cyklu"],
+    ["vznik glukózy", "s", "Calvinův cyklus"], ["uložení fotosyntetických pigmentů", "t", "chlorofyl a ostatní pigmenty sedí na membráně thylakoidů"],
+    ["fotosystém I a fotosystém II", "t", "fotosystémy jsou na thylakoidech"], ["uvolňování kyslíku", "t", "kyslík vzniká při fotolýze vody"],
+    ["excitace chlorofylu světlem", "t", "primární proces"], ["redukce fosfoglycerátu pomocí NADPH + H⁺", "s", "druhá fáze Calvinova cyklu"]
+  ];
+  function qWhere() {
+    var m = M.pick(WHERE);
+    var opts = [[PL.t, m[1] === "t"], [PL.s, m[1] === "s"], ["v mezimembránovém prostoru", 0], ["v cytoplazmě mimo chloroplast", 0]];
+    return { q: "Kde v buňce probíhá / je: <b>" + m[0] + "</b>?", opts: norm(opts.map(function (o) { return [o[0], o[1], o[1] ? m[2] : ""]; })) };
+  }
+
+  /* primární, nebo sekundární */
+  var PHASE = [
+    ["fotolýza vody", 1], ["cyklická fosforylace", 1], ["necyklická fosforylace", 1], ["uvolnění kyslíku", 1], ["vznik ATP", 1], ["vznik NADPH + H⁺", 1],
+    ["excitace chlorofylu", 1], ["potřebuje přímé dodávky světla", 1], ["probíhá na thylakoidech", 1],
+    ["Calvinův cyklus", 0], ["spotřeba CO₂", 0], ["spotřeba ATP a NADPH + H⁺", 0], ["vznik glukózy", 0], ["probíhá ve stromatu", 0],
+    ["regenerace akceptoru CO₂", 0], ["Hatchův–Slackův cyklus u C4 rostlin", 0], ["působení enzymu RuBisCO", 0]
+  ];
+  function qPhase() {
+    var m = M.pick(PHASE);
+    return { q: "Patří to k primárním (světelným), nebo sekundárním (temnostním) procesům? <span class=\"big-q\">" + m[0] + "</span>",
+      opts: norm([["primární procesy", m[1] === 1, m[1] ? "světelná fáze na thylakoidech" : ""], ["sekundární procesy", m[1] === 0, m[1] ? "" : "temnostní fáze ve stromatu"]]) };
+  }
+
+  /* C3 / C4 / CAM */
+  var TYPES = [
+    ["většina rostlin mírného pásu", "C3"], ["řepa, slunečnice, obiloviny", "C3"], ["CO₂ se váže rovnou v Calvinově cyklu", "C3"],
+    ["téměř 50 % produktů fotosyntézy prodýchají", "C3"], ["menší přírůstek biomasy kvůli fotorespiraci", "C3"], ["převaha tříuhlíkatých látek", "C3"],
+    ["kukuřice", "C4"], ["cukrová třtina", "C4"], ["proso", "C4"], ["Hatchův–Slackův cyklus", "C4"], ["dva typy chloroplastů (s grany a bez)", "C4"],
+    ["CO₂ se nejdřív váže do čtyřuhlíkaté látky", "C4"], ["nižší fotorespirace a větší přírůstek biomasy", "C4"], ["hlavně tropy a subtropy, vyšší teplotní optimum", "C4"],
+    ["kaktusy", "CAM"], ["tučnolisté (sukulentní) rostliny", "CAM"], ["průduchy otevírají v noci", "CAM"], ["CO₂ přijatý v noci se uloží ve vakuolách", "CAM"],
+    ["ve dne mají průduchy zavřené, aby šetřily vodou", "CAM"], ["pouštní rostliny", "CAM"]
+  ];
+  var TWHY = { C3: "C3: Calvinův cyklus přímo, mírný pás", C4: "C4: CO₂ nejdřív do čtyřuhlíkaté látky, tropy", CAM: "CAM: sukulenty, CO₂ přijímají v noci" };
+  function qType() {
+    var m = M.pick(TYPES);
+    return { q: "Ke kterému typu rostlin to patří? <span class=\"big-q\">" + m[0] + "</span>",
+      opts: norm(["C3", "C4", "CAM"].map(function (t) { return [t + " rostliny", t === m[1], t === m[1] ? TWHY[t] : ""]; })) };
+  }
+
+  /* čísla a rovnice */
+  var EQ = "6 CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + 6 H₂O";
+  var NUM = [
+    ["Doplň: 6 CO₂ + <b>?</b> H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + 6 H₂O", 12, EQ + ". Kyslík pochází z vody: 12 H₂O dá 12 atomů O = 6 O₂."],
+    ["Doplň: <b>?</b> CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + 6 H₂O", 6, "Glukóza má 6 uhlíků, každý z jedné molekuly CO₂."],
+    ["Doplň: 6 CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + <b>?</b> O₂ + 6 H₂O", 6, EQ + "."],
+    ["Doplň: 6 CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + <b>?</b> H₂O", 6, EQ + "."],
+    ["Doplň fotolýzu: 2 H₂O → 2 H⁺ + <b>?</b> OH⁻", 2, "2 H₂O → 2 H⁺ + 2 OH⁻, pak 2 OH⁻ − 2 e⁻ → H₂O + ½ O₂."],
+    ["Kolikrát musí proběhnout Calvinův cyklus, aby vznikla 1 molekula glukózy?", 6, "Jedna otáčka naváže 1 CO₂, glukóza má 6 uhlíků."],
+    ["Kolik atomů uhlíku má akceptor CO₂ ribulosa-1,5-bisfosfát?", 5, "Ribulosa je pentóza (5 C)."],
+    ["Na kolik molekul fosfoglycerátu se rozpadne nestabilní meziprodukt po navázání CO₂?", 2, "6 C meziprodukt → 2 × fosfoglycerát (3 C)."],
+    ["Kolik atomů uhlíku má fosfoglycerát?", 3, "Proto se rostliny s jen Calvinovým cyklem jmenují C3."],
+    ["Kolik fází má Calvinův cyklus?", 3, "Fixace CO₂, redukce, regenerace akceptoru."],
+    ["Fotosystém I obsahuje chlorofyl P<b>?</b>", 700, "PS I = P700, PS II = P680."],
+    ["Fotosystém II obsahuje chlorofyl P<b>?</b>", 680, "PS I = P700, PS II = P680."],
+    ["Dolní hranice fotosynteticky aktivního záření v nm?", 400, "Fotosynteticky aktivní záření je 400–700 nm."],
+    ["Horní hranice fotosynteticky aktivního záření v nm?", 700, "Fotosynteticky aktivní záření je 400–700 nm."],
+    ["Kolik fosfátů obsahuje molekula ATP?", 3, "Adenosin<b>tri</b>fosfát: adenin + ribóza + 3 fosfáty."],
+    ["Kolik fosfátů obsahuje molekula ADP?", 2, "Adenosin<b>di</b>fosfát: ATP bez posledního fosfátu."],
+    ["Kolik atomů uhlíku má hexóza (např. glukóza)?", 6, "hexa = 6."],
+    ["Přibližně kolik procent produktů fotosyntézy prodýchají C3 rostliny?", 50, "Téměř 50 %, proto mají menší přírůstek biomasy."],
+    ["Kolik typů sekundárních procesů (typů rostlin) rozlišujeme?", 3, "C3, C4 a CAM."]
+  ];
+  function gNum() {
+    var m = M.pick(NUM);
+    return { q: m[0], input: "číslo",
+      check: function (v) { v = v.trim().replace(",", ".").replace(/\s*%$/, ""); if (!/^\d+(\.\d+)?$/.test(v)) return "Napiš jedno číslo."; return +v === m[1]; },
+      ans: String(m[1]), how: m[2] };
+  }
+
+  var QUIZ = [
+    { q: "Co se při fotosyntéze mění?", opts: [["světelná energie na chemickou", 1], ["chemická energie na světelnou", 0], ["tepelná energie na chemickou", 0], ["chemická energie na tepelnou", 0, "to dělá spíš dýchání"]] },
+    { q: "Odkud pochází kyslík uvolněný při fotosyntéze?", opts: [["z vody", 1, "uvolní se při fotolýze vody"], ["z oxidu uhličitého", 0], ["z glukózy", 0], ["ze vzduchu", 0]] },
+    { q: "Který pigment jako jediný přeměňuje světelnou energii na chemickou?", opts: [["chlorofyl a", 1], ["chlorofyl b", 0, "je pomocný"], ["karoteny", 0, "jsou pomocné"], ["fykocyanin", 0, "je pomocný"]] },
+    { q: "Jaké záření je fotosynteticky aktivní?", opts: [["400–700 nm", 1], ["100–400 nm", 0, "to je UV"], ["700–1000 nm", 0, "to je infračervené"], ["celé sluneční záření", 0]] },
+    { q: "Kde jsou uložené fotosyntetické pigmenty?", opts: [["na membráně thylakoidů", 1], ["ve stromatu", 0], ["ve vnější membráně chloroplastu", 0], ["ve vakuole", 0]] },
+    { q: "Hnědé řasy mají chlorofyl:", opts: [["a, c", 1], ["a, b", 0, "to jsou vyšší rostliny a zelené řasy"], ["a, d", 0, "to jsou červené řasy"], ["jen bakteriochlorofyl", 0]] },
+    { q: "Fykoerytrin je:", opts: [["červený fykobilin", 1], ["modrý fykobilin", 0, "to je fykocyanin"], ["žlutý karotenoid", 0], ["druh chlorofylu", 0]] },
+    { q: "Co vzniká při cyklické fosforylaci?", opts: [["jen ATP", 1, "elektrony se vracejí do PS I, voda se nerozkládá"], ["ATP, NADPH + H⁺ a O₂", 0, "to je necyklická"], ["glukóza", 0], ["jen kyslík", 0]] },
+    { q: "Co vzniká při necyklické fosforylaci?", opts: [["ATP, NADPH + H⁺ a O₂", 1], ["jen ATP", 0, "to je cyklická"], ["glukóza a voda", 0], ["CO₂ a voda", 0]] },
+    { q: "Odkud se doplní elektrony, které chybí fotosystému II?", opts: [["z OH⁻ z fotolýzy vody", 1], ["z fotosystému I", 0, "naopak: PS II doplňuje PS I"], ["z NADPH", 0], ["z CO₂", 0]] },
+    { q: "Odkud se při necyklické fosforylaci doplní elektrony fotosystému I?", opts: [["z fotosystému II", 1], ["přímo z vody", 0], ["z NADP⁺", 0], ["z ATP", 0]] },
+    { q: "Redukční činidlo je látka, která:", opts: [["elektrony odevzdává a sama se oxiduje", 1], ["elektrony přijímá a sama se redukuje", 0, "to je oxidační činidlo"], ["rozkládá vodu", 0], ["pohlcuje světlo", 0]] },
+    { q: "Co potřebují sekundární procesy z primárních?", opts: [["ATP a NADPH + H⁺", 1], ["O₂ a vodu", 0], ["glukózu", 0], ["CO₂", 0, "CO₂ přijímají ze vzduchu"]] },
+    { q: "Jak se jmenuje enzym, který váže CO₂ v Calvinově cyklu?", opts: [["RuBisCO", 1], ["ATP-syntáza", 0], ["amyláza", 0], ["NADP⁺", 0, "to je koenzym, ne enzym"]] },
+    { q: "Akceptorem CO₂ v Calvinově cyklu je:", opts: [["ribulosa-1,5-bisfosfát", 1], ["glukosa-6-fosfát", 0, "ta je produkt"], ["fosfoglycerát", 0, "ten vzniká po navázání CO₂"], ["NADPH", 0]] },
+    { q: "Fáze Calvinova cyklu jsou v pořadí:", opts: [["fixace CO₂ → redukce → regenerace akceptoru", 1], ["redukce → fixace CO₂ → regenerace akceptoru", 0], ["regenerace → redukce → fixace CO₂", 0], ["fotolýza → fixace → redukce", 0, "fotolýza do Calvinova cyklu nepatří"]] },
+    { q: "Co je fotorespirace?", opts: [["světlem stimulovaná spotřeba O₂ a uvolňování CO₂", 1], ["rozklad vody světlem", 0, "to je fotolýza"], ["dýchání rostlin jen v noci", 0], ["příjem CO₂ v noci u sukulentů", 0, "to je CAM"]] },
+    { q: "Proč mají C4 rostliny větší přírůstek biomasy než C3?", opts: [["mají nižší fotorespiraci", 1], ["fotosyntetizují i v noci", 0], ["nemají Calvinův cyklus", 0, "Calvinův cyklus mají i C4 rostliny"], ["mají víc chlorofylu b", 0]] },
+    { q: "Proč CAM rostliny otevírají průduchy v noci?", opts: [["aby šetřily vodou", 1, "v noci je chladněji a odpaří se méně vody"], ["protože v noci je víc CO₂", 0], ["v noci probíhá světelná fáze", 0], ["aby uvolnily kyslík", 0]] },
+    { q: "Optimální teplota pro fotosyntézu (C3 rostliny) je asi:", opts: [["25–30 °C", 1], ["5–10 °C", 0], ["40–45 °C", 0], ["60 °C", 0]] },
+    { q: "Co se stane s fotosyntézou při zvýšení koncentrace CO₂ (do 0,4 %)?", opts: [["zrychlí se", 1], ["zpomalí se", 0], ["zastaví se", 0], ["nezmění se", 0]] },
+    { q: "Proč je voda pro fotosyntézu důležitá?", opts: [["je potřebná pro fotolýzu a řídí otevírání průduchů", 1], ["je zdrojem uhlíku", 0, "uhlík je z CO₂"], ["pohlcuje světlo místo chlorofylu", 0], ["je produktem Calvinova cyklu", 0]] },
+    { q: "Co tvoří molekulu ATP?", opts: [["adenin, ribóza a 3 fosfáty", 1], ["adenin, deoxyribóza a 3 fosfáty", 0], ["adenin, ribóza a 2 fosfáty", 0, "to je ADP"], ["glukóza a 3 fosfáty", 0]] }
+  ];
+  QUIZ.forEach(function (q) { q.opts = norm(q.opts); });
+  for (var i = 0; i < 3; i++) QUIZ.push(qWhere, qPhase, qType);
+
+  var CARDS = [
+    ["Fotosyntéza", "Přeměna světelné energie na chemickou, uloženou v organických látkách z CO₂ a vody."],
+    ["Rovnice", "6 CO₂ + 12 H₂O + světlo → C₆H₁₂O₆ + 6 O₂ + 6 H₂O"],
+    ["Chloroplast", "Organela fotosyntézy: 2 membrány, stroma, thylakoidy (naskládané do gran), lamely."],
+    ["Thylakoid", "Plochý váček v chloroplastu; na membráně pigmenty a primární procesy."],
+    ["Stroma", "Vnitřní hmota chloroplastu; probíhá v něm Calvinův cyklus."],
+    ["Fotosynteticky aktivní záření", "400–700 nm"],
+    ["Chlorofyl a", "Jediný pigment, který mění světelnou energii na chemickou."],
+    ["Karotenoidy", "Žlutooranžové pomocné pigmenty: xantofyly a karoteny."],
+    ["Fykobiliny", "Fykoerytrin (červený) a fykocyanin (modrý)."],
+    ["Primární procesy", "Světelná fáze: potřebuje světlo, thylakoidy; vzniká ATP, NADPH + H⁺ a O₂."],
+    ["Sekundární procesy", "Temnostní fáze: přímo nepotřebuje světlo, stroma; z CO₂ vzniká glukóza."],
+    ["Fotolýza vody", "Rozklad vody světlem → O₂, H⁺ a elektrony pro fotosystém II."],
+    ["Fotosystém I / II", "PS I = P700, PS II = P680"],
+    ["Cyklická fosforylace", "Jen PS I, elektrony se vracejí; vzniká jen ATP."],
+    ["Necyklická fosforylace", "Voda → PS II → PS I → NADP⁺; vzniká ATP, NADPH + H⁺, O₂."],
+    ["ATP", "Adenin + ribóza + 3 fosfáty; odštěpením fosfátu (→ ADP) se uvolní energie."],
+    ["NADPH + H⁺", "Redukční činidlo z primárních procesů, spotřebuje se v Calvinově cyklu."],
+    ["Calvinův cyklus", "Fixace CO₂ (RuBisCO) → redukce → regenerace akceptoru; 6 otáček = 1 glukóza."],
+    ["Ribulosa-1,5-bisfosfát", "Akceptor CO₂ v Calvinově cyklu (5 C)."],
+    ["RuBisCO", "Enzym, který v Calvinově cyklu naváže CO₂ na akceptor."],
+    ["C3 rostliny", "Mírný pás (řepa, obilí); jen Calvinův cyklus, prodýchají skoro 50 %."],
+    ["C4 rostliny", "Tropy (kukuřice, třtina); Hatchův–Slackův cyklus, 2 typy chloroplastů, nízká fotorespirace."],
+    ["CAM rostliny", "Sukulenty; průduchy otevřené v noci, CO₂ ve vakuolách."],
+    ["Fotorespirace", "Světlem stimulovaná spotřeba O₂ a uvolňování CO₂."]
+  ];
+
+  function paper() {
+    var t = [gNum(), gNum(), gNum()];
+    while (t[1].q === t[0].q) t[1] = gNum();
+    while (t[2].q === t[0].q || t[2].q === t[1].q) t[2] = gNum();
+    [qWhere, qWhere, qPhase, qPhase, qType, qType].concat(M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 6)).forEach(function (g) {
+      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+    });
+    return t;
+  }
+
+  M.hideTerms();
+  M.tabs(document.getElementById("procvicovani"));
+  M.cards(document.getElementById("d-cards"), CARDS);
+  M.quiz(document.getElementById("d-kde"), Array(10).fill(qWhere), 10);
+  M.quiz(document.getElementById("d-faze"), Array(12).fill(qPhase), 12);
+  M.quiz(document.getElementById("d-typy"), Array(10).fill(qType), 10);
+  M.drill(document.getElementById("d-cisla"), gNum, "Napiš jedno číslo.");
+  M.quiz(document.getElementById("d-quiz"), QUIZ, 15);
+  M.paper(document.getElementById("pisemka"), paper, 20);
+  window.__FOTO = { WHERE: WHERE, PHASE: PHASE, TYPES: TYPES, NUM: NUM, QUIZ: QUIZ, gens: [qWhere, qPhase, qType, gNum] };
+})();
+</script>
+<style id="hub-theme">:root:root:root{--paper:#f4f5f6;--sheet:#ffffff;--ink:#1a1c22;--muted:#5d6170;--line:#d8dae2;--grid:#e7e8ee;--accent:#2e7d32;--accent-soft:#e5f2e6;--on-accent:#ffffff;--good:#2c7a4b;--good-soft:#e5f4ea;--mark:#c0365f;--mark-soft:#fbe9ef;--hl:#ffe9a0}@media (prefers-color-scheme: dark){:root:root:root:not([data-theme="light"]){--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7fd28a;--accent-soft:#1c3320;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}}:root:root:root[data-theme="dark"]{--paper:#121318;--sheet:#1c1d24;--ink:#e7e8ef;--muted:#a0a3b3;--line:#2e3040;--grid:#1b1c23;--accent:#7fd28a;--accent-soft:#1c3320;--on-accent:#121318;--good:#62cf85;--good-soft:#173326;--mark:#ff8aae;--mark-soft:#3b1f2a;--hl:#5c4a12;color-scheme:dark}</style>
+<style id="hub-fixed-grid">html,body{background-attachment:fixed!important}html{scroll-behavior:auto!important}</style>
+<script id="hub-hashfix">
+// scroll so the target sits just below any sticky/fixed bar at the top (tab bars etc.)
+window.__hubTopOffset=function(){
+  var off=0,vh=innerHeight;
+  [].forEach.call(document.body.querySelectorAll('*'),function(el){
+    if(el.closest('.hub-toc,.hub-toc-btn,#hub-lb'))return;
+    var cs=getComputedStyle(el);
+    if(cs.position!=='sticky'&&cs.position!=='fixed')return;
+    if(cs.display==='none'||cs.visibility==='hidden')return;
+    var t=parseFloat(cs.top);if(isNaN(t)||t>40)return;
+    var r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.height>vh*.35)return;
+    if(cs.position==='fixed'&&r.width<innerWidth*.5)return;
+    off=Math.max(off,t+r.height);
+  });
+  return off;
+};
+window.__hubScrollTo=function(el,smooth){
+  var y=el.getBoundingClientRect().top+scrollY-window.__hubTopOffset()-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+};
+window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(el)requestAnimationFrame(function(){window.__hubScrollTo(el)});
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  e.preventDefault();
+  var h=a.getAttribute('href').slice(1);
+  if(!h)return;
+  if(location.hash.slice(1)===h){var el=document.getElementById(decodeURIComponent(h));if(el)window.__hubScrollTo(el);}
+  else{location.hash=h;try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(_){}}
+});
+</script>
+<style id="cl-css">.cl-h{display:flex!important;align-items:center;gap:.6rem}
+.cl-btn{margin-left:auto;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;padding:0!important;border:1px solid var(--hub-l,#d9ddd3)!important;
+  border-radius:4px!important;background:transparent!important;color:inherit!important;cursor:pointer;font:16px/1 system-ui,sans-serif!important}
+.cl-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.cl-is-closed>.cl-btn::before,.cl-is-closed .cl-btn::before{transform:translateY(2px) rotate(-135deg)}
+.cl-btn:hover{border-color:currentColor!important}
+.cl-closed>:not(.cl-h){display:none!important}
+.cl-hide{display:none!important}
+.cl-closed{padding-bottom:1rem!important}
+@media (prefers-reduced-motion:reduce){.cl-btn::before{transition:none}}
+</style><script id="cl-js">(function(){
+  var KEY = "hub-cl:" + (document.title || location.pathname), saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {} }
+  var SKIP = ".hub-toc,header,nav,.card,.pv-q,.q,.tq-q,.enr,dialog,#hub-lb,figure";
+  var items = [];
+  function add(h, targets, id, cls){
+    if (h.querySelector(":scope > .cl-btn")) return;
+    h.classList.add("cl-h");
+    var b = document.createElement("button"); b.type = "button"; b.className = "cl-btn"; b.setAttribute("aria-label", "Sbalit nebo rozbalit"); b.setAttribute("aria-expanded", "true");
+    h.appendChild(b);
+    var it = {h: h, b: b, t: targets, id: id, cls: cls || "cl-closed"};
+    items.push(it);
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); set(it, !it.closed); });
+    if (saved[id]) set(it, true, true);
+  }
+  function set(it, closed, quiet){
+    it.closed = closed; it.b.setAttribute("aria-expanded", String(!closed));
+    it.t().forEach(function(el){ el.classList.toggle(it.cls, closed); });
+    it.h.classList.toggle("cl-is-closed", closed);
+    if (!quiet) { if (closed) saved[it.id] = 1; else delete saved[it.id]; save(); }
+  }
+  function scan(){
+    var n = 0;
+    [].forEach.call(document.querySelectorAll("h2"), function(h){
+      if (h.closest(SKIP) || h.querySelector(":scope > .cl-btn")) return;
+      var p = h.parentElement, id = (h.textContent || "").trim().slice(0, 60) + "#" + (n++);
+      if (h.classList.contains("nv-prac-title")) {
+        add(h, function(){ return [].filter.call(h.parentElement.children, function(e){ return e.classList.contains("op-panel") && !e.classList.contains("tq-panel"); }); }, id, "cl-hide"); return;
+      }
+      var first = p && p.firstElementChild;
+      if (p && p !== document.body && (first === h || (first && first.matches(".task-h") && first.contains(h))) && p.children.length > 1 && !p.matches("main.wrap,div.wrap,.wrap,body > *:only-child")) {
+        add(first === h ? h : first, function(){ return [p]; }, id);
+      }
+    });
+  }
+  scan(); addEventListener("load", scan);
+  function expandFor(el){ items.forEach(function(it){ if (it.closed && it.t().some(function(t){ return (t.contains(el) || t === el) && !it.h.contains(el); })) set(it, false); }); }
+  var orig = window.__hubScrollTo;
+  if (orig) window.__hubScrollTo = function(el, s){ expandFor(el); return orig(el, s); };
+  addEventListener("hashchange", function(){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) expandFor(el); }, true);
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (el) expandFor(el);
+  }, true);
+})();
+
+(function(){
+  // buttons inside a practice part used to scroll to the page top (from the old tab layout); keep the user at that part instead
+  var last = null, at = 0;
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button, a.btn, [role=button]");
+    if (!b || b.closest(".op-tabs, .hub-toc, .hub-toc-btn, .cl-btn, nav")) { last = null; return; }
+    last = b; at = Date.now();
+  }, true);
+  function anchorFor(b){
+    var p = b.closest(".pv-panel, .tq-panel");
+    if (p) return p;
+    p = b.closest(".op-panel");
+    if (p) {
+      var t = p.querySelector(":scope > .op-title"); if (t) return p;
+      var nv = document.querySelector(".nv-prac-title"); if (nv) return nv;
+      return p;
+    }
+    return b.closest("section[id], main[id], .panel");
+  }
+  function redirect(){
+    if (!last || Date.now() - at > 1500) return false;
+    var a = anchorFor(last); last = null;
+    if (!a || a === document.body) return false;
+    var go = function(){ var el = a.offsetParent !== null ? a : (document.querySelector(".nv-prac-title") || a); if (window.__hubScrollTo) window.__hubScrollTo(el); };
+    requestAnimationFrame(go); return true;
+  }
+  var orig = window.scrollTo.bind(window);
+  window.scrollTo = function(x, y){
+    var top = typeof x === "object" && x ? x.top : y;
+    if ((top === 0 || top === undefined && typeof x === "object" && x && x.top === 0) && redirect()) return;
+    return orig.apply(window, arguments);
+  };
+})();
+</script><style id="pdf-css">@media print{
+@page{margin:0}
+html{font-size:12px!important}
+html,body{background:#fff!important;background-image:none!important;margin:0!important}
+html{padding:0!important}
+body{padding:12mm 13mm!important;box-decoration-break:clone!important;-webkit-box-decoration-break:clone!important}
+body{line-height:1.38!important;font-size:12.5px!important}
+main,.wrap,.hub-grid{gap:0!important;padding:0!important}
+header,header.top,.nv-head,.hero{margin:0 0 3mm!important;padding:0!important;gap:.15rem!important}
+h1{font-size:1.9rem!important;margin:0 0 .15rem!important;line-height:1.1!important}
+h2{font-size:1.3rem!important;margin:.2rem 0 .3rem!important;line-height:1.2!important}
+h3{font-size:1.08rem!important;margin:.55rem 0 .2rem!important}
+h4{font-size:1rem!important;margin:.45rem 0 .15rem!important}
+.lede,.lede p{margin:0!important;max-width:none!important}
+section,.sheet,.notes,.nv-sheet,.nv-notes>section,article,.card-sheet,.block,.box,.pdf-sec{padding:2.5mm 0 1mm!important;margin:0 0 2.5mm!important;border:0!important;border-top:1px solid #c9ccd3!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+p{margin:.3rem 0!important;max-width:none!important}
+li{max-width:none!important}
+ul,ol{margin:.25rem 0!important;padding-left:1.15rem!important}
+li+li{margin-top:.08rem!important}
+.tbl,table{margin:.35rem 0!important}
+table{font-size:.95rem!important;min-width:0!important}
+th,td{padding:.22rem .45rem!important}
+.pairs,.gram,.powers,.vgrid,.kgrid{gap:.35rem .6rem!important;margin:.35rem 0!important}
+.pair,.gram>div,.ex{padding:.3rem .55rem!important}
+.ex{margin:.4rem 0!important}
+.add,.callout,.note,.tip,.warn{padding:.3rem .6rem!important;margin:.4rem 0!important}
+.eq{padding:.2rem .5rem!important;margin:.2rem 0!important}
+.quote{margin:.4rem 0!important}
+canvas.venn{max-width:190px!important}
+.vfig{max-width:210px!important}
+.kg{max-width:240px!important}
+.nl{max-width:520px!important;margin:.1rem 0!important}
+img{max-height:95mm!important;width:auto!important}
+figure{margin:.3rem 0!important}
+footer{font-size:.85rem!important;margin-top:2mm!important}
+nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,
+.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,.no-pdf,[role=tablist],button,.pdf-hide{display:none!important}
+.wrap,.hub-grid{display:block!important;max-width:none!important}
+main{display:block!important}
+h1,h2,h3,h4,h5,summary,.task-h,th{break-after:avoid!important;page-break-after:avoid!important}
+p,li,dd,blockquote{orphans:3;widows:3}
+.pdf-keep{break-inside:avoid!important;page-break-inside:avoid!important;display:block}
+.pdf-keep.sp{margin-bottom:-28mm!important}
+.pdf-sp{height:28mm}
+li,tr,figure,.pair,.ex,.add,.quote,canvas,svg,img,.vgrid figure,.kgrid figure,.eq,.flow,.ladder,.powers>div,.gram>div,blockquote,pre{break-inside:avoid!important;page-break-inside:avoid!important}
+thead{display:table-header-group}
+a{color:inherit!important;text-decoration:none!important}
+}</style><script id="pdf-js">(function(){
+  var undo=[];
+  function addCls(e,c){var o=e.getAttribute("class");e.classList.add(c);undo.push(function(){o===null?e.removeAttribute("class"):e.setAttribute("class",o);});}
+  addEventListener("beforeprint",function(){
+    undo=[];var r=document.documentElement,t=r.getAttribute("data-theme");
+    undo.push(function(){t===null?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);});r.setAttribute("data-theme","light");
+    [].forEach.call(document.querySelectorAll(".cl-closed,.cl-hide"),function(e){var c=e.className;undo.push(function(){e.className=c;});e.classList.remove("cl-closed","cl-hide");});
+    [].forEach.call(document.querySelectorAll("details:not([open])"),function(d){undo.push(function(){d.open=false;});d.open=true;});
+    // mark what the print hides before anything is moved around
+    [].forEach.call(document.querySelectorAll("nav.toc,.hub-toc,.hub-toc-btn,details.toc,.toolbar,.cl-btn,#procvicovani,#pisemka,.tq-panel,.pv-panel,.op-tabs,.nv-tabs,.pv-tabs,.op-panel:has(>h2.op-title),.nv-prac-title,.nv-prac-title~.op-panel,.enr,[role=tablist],button"),function(e){if(!e.classList.contains("pdf-hide"))addCls(e,"pdf-hide");});
+    // every box that starts with a section title gets the compact print look
+    [].forEach.call(document.querySelectorAll("h2"),function(h){var p=h.parentNode;if(h.parentNode.classList&&h.parentNode.classList.contains("cl-h"))p=p.parentNode;
+      if(!p||p===document.body||h.closest(".pdf-hide")||/^(MAIN|HEADER)$/.test(p.tagName)||p.classList.contains("wrap")||p.classList.contains("pdf-sec"))return;
+      addCls(p,"pdf-sec");});
+    // keep every heading together with what follows it, so no title is left alone at the bottom of a page
+    [].forEach.call(document.querySelectorAll("h1,h2,h3,h4,h5"),function(h){
+      if(h.closest(".pdf-keep,.pdf-hide")||!h.parentNode||h.parentNode.closest(".pdf-keep")||getComputedStyle(h).display==="none")return;
+      var lv=+h.tagName[1],ps=getComputedStyle(h.parentNode);
+      // heading sitting in a small row (e.g. "title + points"): keep the whole row with what follows
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0){if(h.parentNode.offsetHeight>140||h.parentNode===document.body)return;h=h.parentNode;ps=getComputedStyle(h.parentNode);}
+      if(ps.display.indexOf("grid")>=0&&ps.gridTemplateColumns.trim().split(/\s+/).length>1)return;
+      if(ps.display.indexOf("flex")>=0&&ps.flexDirection.indexOf("row")===0)return;
+      var take=[h],n=h.nextElementSibling,hh=0,big=false;
+      while(n&&take.length<5){
+        if(getComputedStyle(n).display==="none"){n=n.nextElementSibling;continue;}
+        var isH=/^H[1-5]$/.test(n.tagName);if(isH&&+n.tagName[1]<=lv)break;
+        if(!isH&&n.offsetHeight>160){if(hh===0)big=true;break;}
+        take.push(n);if(!isH){hh+=n.offsetHeight;if(hh>70)break;}n=n.nextElementSibling;}
+      if(take.length<2&&!big)return;
+      var w=document.createElement("div"),marks=[];w.className="pdf-keep"+(big?" sp":"");h.parentNode.insertBefore(w,h);
+      take.forEach(function(e){var c=document.createComment("");e.parentNode.insertBefore(c,e);marks.push([c,e]);w.appendChild(e);});if(big){var sp=document.createElement("div");sp.className="pdf-sp";w.appendChild(sp);}
+      undo.push(function(){marks.forEach(function(m){m[0].parentNode.replaceChild(m[1],m[0]);});w.remove();});
+    });
+    dispatchEvent(new Event("resize"));
+  });
+  addEventListener("afterprint",function(){undo.reverse().forEach(function(f){f();});undo=[];dispatchEvent(new Event("resize"));});
+})();</script></body></html>
