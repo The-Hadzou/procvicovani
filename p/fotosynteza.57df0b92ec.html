@@ -475,8 +475,8 @@ svg.sch { width: 100%; max-width: 520px; height: auto; display: block; margin: .
   <g><circle class="nc" cx="38" cy="182" r="9"/><text class="num" x="38" y="186">2</text><line class="io" x1="45" y1="176" x2="62" y2="160"/></g>
   <g><circle class="nc" cx="150" cy="185" r="9"/><text class="num" x="150" y="189">3</text><line class="io" x1="150" y1="176" x2="150" y2="155"/></g>
   <g><circle class="nc" cx="248" cy="190" r="9"/><text class="num" x="248" y="194">4</text><line class="io" x1="243" y1="182" x2="206" y2="148"/></g>
-  <g><circle class="nc" cx="330" cy="30" r="9"/><text class="num" x="330" y="34">5</text><line class="io" x1="322" y1="37" x2="290" y2="72"/></g>
-  <g><circle class="nc" cx="240" cy="30" r="9"/><text class="num" x="240" y="34">6</text><line class="io" x1="238" y1="39" x2="236" y2="80"/></g>
+  <g><circle class="nc" cx="330" cy="30" r="9"/><text class="num" x="330" y="34">6</text><line class="io" x1="323" y1="37" x2="298" y2="69"/></g>
+  <g><circle class="nc" cx="240" cy="30" r="9"/><text class="num" x="240" y="34">5</text><line class="io" x1="238" y1="39" x2="227" y2="79"/></g>
 </svg>
       <ol class="legend">
         <li><b>vnější membrána</b></li>
@@ -1018,9 +1018,13 @@ var M = (function () {
     var t = [gNum(), gNum(), gNum()];
     while (t[1].q === t[0].q) t[1] = gNum();
     while (t[2].q === t[0].q || t[2].q === t[1].q) t[2] = gNum();
+    var seen = {};
     [qWhere, qWhere, qPhase, qPhase, qType, qType].concat(M.shuffle(QUIZ.filter(function (q) { return typeof q !== "function"; })).slice(0, 6)).forEach(function (g) {
-      var q = typeof g === "function" ? g() : g, o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
-      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<b>$1</b>"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
+      var q = typeof g === "function" ? g() : g, n = 0;
+      while (seen[q.q] && typeof g === "function" && n++ < 50) q = g();
+      seen[q.q] = 1;
+      var o = M.shuffle(q.opts), r = o.filter(function (x) { return x[1]; })[0];
+      t.push({ q: q.q.replace(/<span class="big-q">(.*?)<\/span>/, "<br>„$1“"), opts: o.map(function (x) { return x[0]; }), right: o.indexOf(r), ans: r[0], how: r[2] });
     });
     return t;
   }
